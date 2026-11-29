@@ -157,7 +157,22 @@
     padding: 9px 22px; font-size: 14px; font-weight: 700; color: #10233a;
     background: rgba(255,255,255,.6); }
 
-  #achpanel, #mispanel { position: fixed; inset: 0; z-index: 14; display: none;
+  /* ---- Renk leveli: renk sırası çipleri ---- */
+  #colorq { display: none; justify-content: center; gap: 6px; margin-top: 5px; }
+  .cchip { display: flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px;
+    background: rgba(10,14,22,.5); font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums;
+    border: 2px solid transparent; transition: transform .2s ease, opacity .2s ease; }
+  .cchip .cdot { width: 11px; height: 11px; border-radius: 50%; box-shadow: 0 0 0 1.5px rgba(255,255,255,.7); }
+  .cchip.cur { transform: scale(1.15); border-color: #fff; }
+  .cchip.done { opacity: .45; }
+  .cchip.next { opacity: .75; }
+  #contpanel .cbtn { display: block; width: 100%; margin-top: 10px; border: none; border-radius: 999px;
+    padding: 14px 18px; font-weight: 900; font-size: 17px; cursor: pointer; }
+  #contAd { color: #fff; background: linear-gradient(180deg,#4ecb6a,#22a34a); box-shadow: 0 5px 0 #177735; }
+  #contAd:disabled { opacity: .6; }
+  #contNo { color: #10233a; background: #cdd6e0; box-shadow: 0 4px 0 #aab4c0; }
+  #contpanel p { font-size: 16px; opacity: .8; }
+  #achpanel, #mispanel, #contpanel { position: fixed; inset: 0; z-index: 14; display: none;
     align-items: center; justify-content: center; padding: 22px;
     background: rgba(8,11,18,.72); backdrop-filter: blur(4px);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
@@ -222,6 +237,7 @@
     <div class="lvl-label">LEVEL <span id="lvlNum">1</span></div>
     <div class="lvl-track"><div class="lvl-fill" id="lvlFill"></div></div>
     <div class="lvl-count"><span id="lvlCur">0</span> / <span id="lvlTgt">0</span></div>
+    <div id="colorq"></div>
   </div>
 
   <div id="combo"></div>
@@ -272,6 +288,15 @@
       <h2>📋 Günlük Görevler</h2>
       <div id="mislist"></div>
       <button id="misClose">Kapat</button>
+    </div>
+  </div>
+
+  <div id="contpanel">
+    <div class="ach-inner">
+      <h2>⏱ Süre Doldu!</h2>
+      <p>Az kaldı: <b id="contLeft">0</b> nesne</p>
+      <button class="cbtn" id="contAd">🎬 +15 sn Devam Et</button>
+      <button class="cbtn" id="contNo">Vazgeç</button>
     </div>
   </div>
 
@@ -381,6 +406,21 @@
     const level = parseInt(localStorage.getItem('hole_level') || '1', 10) || 1;
     const layout = buildLayout(level);      // dizilimdeki obje yerleşimleri
     const levelTarget = layout.length;      // hedef = dizilimin tamamını yut
+
+    // ---- RENK LEVELİ (sort-puzzle katmanı): her 3. level'da nesneler 3 renge ayrılır,
+    //      delik bir seferde tek renk yutar; o renk bitince sıradaki renge geçer.
+    const isColorLevel = L => L >= 3 && L % 3 === 0;
+    const COLOR_LEVEL = isColorLevel(level);
+    const COLOR_SET = [
+      { hex: 0xff4d4d, css: '#ff4d4d', name: 'KIRMIZI' },
+      { hex: 0x4d7cff, css: '#4d7cff', name: 'MAVİ' },
+      { hex: 0xffd23f, css: '#ffd23f', name: 'SARI' },
+    ];
+    if (COLOR_LEVEL) {                       // dengeli + karışık renk dağıtımı
+      const idx = layout.map((_, i) => i % COLOR_SET.length);
+      for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+      layout.forEach((p, i) => { p.color = idx[i]; });
+    }
 
     const GRAVITY = -22;
     const HOLE_R0 = 1.35;        // başlangıç delik yarıçapı
@@ -637,7 +677,7 @@
     function colArr(hex) { _c.set(hex); return [_c.r, _c.g, _c.b]; }
 
     // model tanımı: parça listesi + collider bilgisi
-    function buildModel(kind, s, accent) {
+    function buildModel(kind, s, accent, tag) {
       const parts = [];
       const add = (geo, hex, pos, euler) => {
         const q = new THREE.Quaternion();
@@ -744,6 +784,13 @@
         add(new THREE.SphereGeometry(0.17, 10, 8), 0xf1c27d, [0, 0.5, 0]);
         colliderDesc = () => RAPIER.ColliderDesc.cylinder(0.6 * s, 0.28 * s);
         horizR = 0.28 * s; halfH = 0.6 * s;
+      }
+
+      // renk leveli: tüm parçaları renge doğru boya + altına renkli taban diski
+      if (tag != null) {
+        const tc = colArr(tag);
+        for (const p of parts) for (let k = 0; k < 3; k++) p.c[k] += (tc[k] - p.c[k]) * 0.4;
+        add(new THREE.CylinderGeometry(horizR / s * 0.95, horizR / s * 0.95, 0.06, 20), tag, [0, -halfH / s + 0.03, 0]);
       }
 
       // tüm modeli origin etrafında s ile ölçekle
@@ -884,8 +931,9 @@
     function addObject(place) {
       const kind = place.kind;
       const s = place.s != null ? place.s : rnd(0.85, 1.2);
-      const accent = PALETTE[Math.floor(rnd(0, PALETTE.length))];
-      const model = buildModel(kind, s, accent);
+      const color = COLOR_LEVEL ? place.color : -1;
+      const accent = color >= 0 ? COLOR_SET[color].hex : PALETTE[Math.floor(rnd(0, PALETTE.length))];
+      const model = buildModel(kind, s, accent, color >= 0 ? accent : null);
 
       const mesh = new THREE.Mesh(model.geo, objMaterial);
       mesh.castShadow = true; mesh.receiveShadow = true;
@@ -916,7 +964,7 @@
 
       mesh.position.set(x, y, z);
       scene.add(mesh);
-      objects.push({ body, mesh, r: model.horizR, halfH: model.halfH, kind, swallowed: false, removeAt: 0, drive });
+      objects.push({ body, mesh, r: model.horizR, halfH: model.halfH, kind, color, swallowed: false, removeAt: 0, drive });
     }
     for (const p of layout) addObject(p);
 
@@ -1026,7 +1074,49 @@
     const flashEl = document.getElementById('flash');
     document.getElementById('loading').style.display = 'none';
 
-    function growHole() { hole.r = Math.min(HOLE_MAX, startRadius + HOLE_K * Math.log(1 + swallowed)); }
+    let holeFloor = 0;   // renk levelinde: sıradaki rengin en büyük nesnesi yutulabilsin (takılmayı önler)
+    function growHole() { hole.r = Math.min(HOLE_MAX, Math.max(holeFloor, startRadius + HOLE_K * Math.log(1 + swallowed))); }
+
+    // ---- Renk leveli durumu ----
+    const colorLeft = [0, 0, 0];
+    let colorOrder = [], colorStep = 0;
+    const curColor = () => (COLOR_LEVEL ? colorOrder[colorStep] : -1);
+    if (COLOR_LEVEL) {
+      const sum = [0, 0, 0];
+      for (const o of objects) { colorLeft[o.color]++; sum[o.color] += o.r; }
+      // ortalama boyutu küçük olan renk önce (büyüme akışına uygun)
+      colorOrder = [0, 1, 2].filter(c => colorLeft[c] > 0).sort((a, b) => sum[a] / colorLeft[a] - sum[b] / colorLeft[b]);
+    }
+    const colorqEl = document.getElementById('colorq');
+    function renderColorQueue() {
+      if (!COLOR_LEVEL) return;
+      colorqEl.style.display = 'flex';
+      colorqEl.innerHTML = colorOrder.map((c, i) => {
+        const st = i < colorStep ? 'done' : i === colorStep ? 'cur' : 'next';
+        return '<div class="cchip ' + st + '"><span class="cdot" style="background:' + COLOR_SET[c].css + '"></span>' +
+               (st === 'done' ? '✓' : colorLeft[c]) + '</div>';
+      }).join('');
+    }
+    function enterColor() {
+      const c = curColor();
+      if (c == null || c < 0) return;
+      const col = COLOR_SET[c];
+      rim.material.color.setHex(col.hex);
+      rim.material.emissive.setHex(col.hex);
+      rim.material.emissiveIntensity = 0.9;
+      glowRing.material.color.setHex(col.hex);
+      glowRing.material.opacity = 0.55;
+      let maxR = 0;
+      for (const o of objects) if (!o.swallowed && o.color === c) maxR = Math.max(maxR, o.r);
+      holeFloor = Math.min(HOLE_MAX, maxR / 0.9 + 0.05);
+      growHole();
+      renderColorQueue();
+    }
+    function announce(text, color) {
+      comboEl.textContent = text;
+      comboEl.style.color = color || '';
+      comboEl.classList.remove('show'); void comboEl.offsetWidth; comboEl.classList.add('show');
+    }
 
     // ---- Hareket: araçları sürer, insanları dolaştırır (fizik hızıyla) ----
     function updateDrive(o, t, dt) {
@@ -1089,6 +1179,7 @@
 
       // combo göstergesi (2+)
       if (combo >= 2) {
+        comboEl.style.color = '';
         comboEl.textContent = 'COMBO x' + combo;
         comboEl.classList.remove('show'); void comboEl.offsetWidth; comboEl.classList.add('show');
       }
@@ -1102,6 +1193,18 @@
         flashEl.style.transition = 'none';
         flashEl.style.opacity = String(Math.min(0.6, 0.22 + combo * 0.05));
         requestAnimationFrame(() => { flashEl.style.transition = 'opacity .35s ease'; flashEl.style.opacity = '0'; });
+      }
+
+      // renk leveli: o renk bitti mi? -> sıradaki renge geç
+      if (COLOR_LEVEL && o.color >= 0) {
+        colorLeft[o.color]--;
+        if (colorLeft[curColor()] <= 0 && colorStep < colorOrder.length - 1) {
+          colorStep++;
+          enterColor();
+          const nc = COLOR_SET[curColor()];
+          setTimeout(() => announce('SIRA ' + nc.name + '!', nc.css), 350);
+          sfx.coin();
+        } else renderColorQueue();
       }
 
       // level hedefi tamamlandı mı?
@@ -1179,8 +1282,35 @@
       }, coinsThisRun + bonus);
       setupDouble(coinsThisRun, coinsThisRun + bonus);
     }
+    // ---- Süre bitince: bir kez "reklam izle, +15 sn devam et" şansı ----
+    let continueUsed = false;
+    const contPanel = document.getElementById('contpanel');
+    function offerContinue() {
+      playing = false;
+      document.getElementById('contLeft').textContent = Math.max(0, levelTarget - swallowed);
+      const adBtn = document.getElementById('contAd');
+      adBtn.disabled = false;
+      contPanel.style.display = 'flex';
+      adBtn.onclick = async () => {
+        adBtn.disabled = true;
+        const ok = await showRewarded();
+        if (!ok) { adBtn.disabled = false; return; }
+        continueUsed = true;
+        contPanel.style.display = 'none';
+        timeLeft = 15; lastT = performance.now();
+        playing = true;
+        sfx.coin();
+      };
+      document.getElementById('contNo').onclick = () => {
+        continueUsed = true;
+        contPanel.style.display = 'none';
+        playing = true;            // failLevel'ın beklediği durum
+        failLevel();
+      };
+    }
     function failLevel() {
       if (levelDone || !playing) return;
+      if (!continueUsed && swallowed < levelTarget) { offerContinue(); return; }
       playing = false;
       sfx.lose();
       finishRun(0);
@@ -1344,7 +1474,7 @@
       let curEl = null;
       for (let L = from; L <= to; L++) {
         const st = L < level ? 'done' : L === level ? 'cur' : 'lock';
-        const icon = PATTERN_ICON[(L - 1) % PATTERN_ICON.length];
+        const icon = isColorLevel(L) ? '🎨' : PATTERN_ICON[(L - 1) % PATTERN_ICON.length];
         const el = document.createElement('div');
         el.className = 'lnode ' + st;
         el.innerHTML = '<div class="lemoji">' + (st === 'done' ? '✓' : icon) + '</div><div class="lnum">' + L + '</div>';
@@ -1439,6 +1569,12 @@
       updateLevelBar();
       homeEl.style.display = 'none';
       playing = true;
+      if (COLOR_LEVEL) {
+        enterColor();
+        const c0 = COLOR_SET[curColor()];
+        document.getElementById('hint').textContent = 'Sadece deliğin rengindekileri yut!';
+        setTimeout(() => announce('🎨 RENK LEVELİ · ' + c0.name, c0.css), 250);
+      }
       showBanner();   // native: oyun sırasında altta banner reklam
     }
     document.getElementById('playBtn').addEventListener('click', startGame);
@@ -1497,8 +1633,16 @@
             const hd = Math.hypot(hx, hz);
             const R2 = hole.r * 1.55;                // çekim menzili (daha kısa)
             const grounded = t.y < o.halfH + 0.7;   // objenin dinlenme yüksekliğine göre
-            const inSuction = (grounded && o.r < hole.r * 1.05 && hd > 0.001 && hd < R2);
-            if (inSuction) {
+            const colorOk = !COLOR_LEVEL || o.color === curColor();
+            const inSuction = (colorOk && grounded && o.r < hole.r * 1.05 && hd > 0.001 && hd < R2);
+            if (!colorOk && grounded && hd < hole.r + o.r * 0.4) {
+              // ---- yanlış renk: delik itiyor ----
+              const ux = hd > 0.001 ? -hx / hd : 1, uz = hd > 0.001 ? -hz / hd : 0;
+              const lv = o.body.linvel();
+              o.body.setLinvel({ x: ux * 2.6, y: lv.y, z: uz * 2.6 }, true);
+              o.body.setAngvel({ x: 0, y: 0, z: 0 }, true);   // devirmeden kaydır
+              o.body.wakeUp();
+            } else if (inSuction) {
               // ---- KENAR ÇEKİMİ (suction): sadece ağza yakın objeyi hafifçe içeri al ----
               const speed = (1 - hd / R2) * 2.3;     // çekim gücü (daha yumuşak)
               const lv = o.body.linvel();
@@ -1509,7 +1653,7 @@
               updateDrive(o, t, dt);
             }
             // ---- YUTMA TESPİTİ (mekanik) ----
-            if (grounded) {
+            if (grounded && colorOk) {
               const dx = t.x - hole.x, dz = t.z - hole.z;
               const dist = Math.hypot(dx, dz);
               if (o.r < hole.r * 0.92 && dist < hole.r - o.r * 0.55) {
