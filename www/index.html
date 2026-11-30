@@ -840,11 +840,19 @@
         for (const sx of [1, -1]) for (const sz of [1, -1]) push('tree', sx * 4.6, sz * 4.6, 0);
 
       } else if (pat === 'traffic') {             // yollarda sıra sıra trafik + kaldırımda yayalar
-        const lanes = [-2.6, -1.0, 1.0, 2.6], gapz = 2.9 - Math.min(0.9, tier * 0.3);
-        for (const lane of lanes) for (let z = -11; z <= 11; z += gapz)
-          push(Math.random() < 0.12 ? 'bus' : 'car', lane, z + R(-0.2, 0.2), Math.PI / 2);
-        for (const lane of lanes) for (let x = -11; x <= 11; x += gapz)
-          push(Math.random() < 0.12 ? 'bus' : 'car', x + R(-0.2, 0.2), lane, 0);
+        // not: iç içe doğan araçlar fizikte birbirini dünyanın dışına fırlatıyordu -> otobüse ekstra yer
+        const lanes = [-2.6, -1.0, 1.0, 2.6], gapz = 2.9 - Math.min(0.6, tier * 0.2);
+        for (const lane of lanes) for (let z = -11; z <= 11; z += gapz) {
+          const bus = Math.random() < 0.12 && z + 1.2 <= 11;
+          push(bus ? 'bus' : 'car', lane, (bus ? z + 0.6 : z) + R(-0.1, 0.1), Math.PI / 2);
+          if (bus) z += 1.2;
+        }
+        for (const lane of lanes) for (let x = -11; x <= 11; x += gapz) {
+          if (Math.abs(x) < 3.6) continue;                       // kavşakta dikey şeritlerle çakışmasın
+          const bus = Math.random() < 0.12 && x + 1.2 <= 11;
+          push(bus ? 'bus' : 'car', (bus ? x + 0.6 : x) + R(-0.1, 0.1), lane, 0);
+          if (bus) x += 1.2;
+        }
         for (let z = -11; z <= 11; z += 3.2) { push('human', 4.7, z, 0); push('human', -4.7, z, 0); }
         for (const sx of [1, -1]) for (const sz of [1, -1]) push('lamp', sx * 4.4, sz * 4.4, 0);
 
@@ -913,10 +921,15 @@
         for (let k = 0; k < 6; k++) push('tree', R(-4, 4), R(-2, 4), 0);
 
       } else {                                    // stadium: oval stant + iç saha
-        const n = 24 + tier * 6;
+        // tribün halkası en fazla 24 büyük nesne alır (fazlası iç içe doğup fırlıyordu); fazlası iç halkaya
+        const n = 24, extra = Math.min(24, tier * 6);
         for (let i = 0; i < n; i++) {
           const a = (i / n) * Math.PI * 2;
           push(pick(['building', 'house', 'tree']), Math.cos(a) * 10.5, Math.sin(a) * 7.5, a + Math.PI / 2);
+        }
+        for (let i = 0; i < extra; i++) {
+          const a = (i / extra) * Math.PI * 2 + 0.13;
+          push(pick(['tree', 'bench', 'bush', 'trash']), Math.cos(a) * 8.3, Math.sin(a) * 5.6, a + Math.PI / 2);
         }
         for (let x = -6; x <= 6; x += 2.2) for (let z = -3.5; z <= 3.5; z += 2.2) {
           if (Math.hypot(x, z) < 1.9) continue;
@@ -925,7 +938,18 @@
       }
 
       // delik başlangıcı (0,0) çevresini boşalt + üst sınır (perf)
-      return out.filter(p => Math.hypot(p.x, p.z) > 1.9).slice(0, 130);
+      // + aşırı üst üste binenleri at (fizik onları dünyanın dışına fırlatıyor)
+      const KR = { building: 1.0, house: 0.8, bus: 0.55, car: 0.45, bench: 0.3, tree: 0.5, bush: 0.42,
+                   trash: 0.34, lamp: 0.16, hydrant: 0.18, cone: 0.24, human: 0.28 };
+      const kept = [];
+      for (const p of out) {
+        if (Math.hypot(p.x, p.z) <= 1.9) continue;
+        const rp = (KR[p.kind] || 0.4) * p.s;
+        if (kept.some(q => Math.hypot(q.x - p.x, q.z - p.z) < (rp + (KR[q.kind] || 0.4) * q.s) * 0.85)) continue;
+        kept.push(p);
+        if (kept.length >= 130) break;
+      }
+      return kept;
     }
 
     function addObject(place) {
@@ -1598,6 +1622,7 @@
     //  Main loop
     // ========================================================================
     const shakeOff = new THREE.Vector3();
+    let physAcc = 0;
     function tick(now) {
       requestAnimationFrame(tick);
       const dt = Math.min(0.05, (now - lastT) / 1000);
@@ -1619,7 +1644,9 @@
           else { hole.x += (dx / d) * step; hole.z += (dz / d) * step; }
         }
 
-        world.step();
+        // sabit adımlı fizik: 30/60/120 Hz ekranlarda aynı hız
+        physAcc = Math.min(physAcc + dt, 4 / 60);
+        while (physAcc >= 1 / 60) { world.step(); physAcc -= 1 / 60; }
 
         for (let i = objects.length - 1; i >= 0; i--) {
           const o = objects[i];
@@ -1628,6 +1655,15 @@
           o.mesh.position.set(t.x, t.y, t.z);
           o.mesh.quaternion.set(q.x, q.y, q.z, q.w);
 
+          if (!o.swallowed && (t.y < -3 || Math.abs(t.x) > FIELD + 2 || Math.abs(t.z) > FIELD + 2)) {
+            // dünyanın dışına düştü/fırladı: alana geri bırak (yoksa level bitirilemez)
+            const a = Math.random() * Math.PI * 2, rr = 3 + Math.random() * (FIELD - 5);
+            o.body.setTranslation({ x: Math.cos(a) * rr, y: o.halfH + 1.5, z: Math.sin(a) * rr }, true);
+            o.body.setLinvel({ x: 0, y: 0, z: 0 }, true);
+            o.body.setAngvel({ x: 0, y: 0, z: 0 }, true);
+            o.body.setRotation({ x: 0, y: 0, z: 0, w: 1 }, true);
+            continue;
+          }
           if (!o.swallowed) {
             const hx = hole.x - t.x, hz = hole.z - t.z;
             const hd = Math.hypot(hx, hz);
