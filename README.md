@@ -51,28 +51,31 @@ Android Studio'da:
 
 Reklam kodu oyunda **hazır ve bağlı** (`index.html` içindeki `AD_UNITS`, `showRewarded`, `showInterstitial`):
 - "2× Coin" butonu → **rewarded** reklam (izlenince ödül verilir)
+- Süre dolunca "🎬 +15 sn Devam Et" (koşu başına 1 kez) → **rewarded** reklam
 - Her 2 level'da bir ve başarısızlıkta → **interstitial** ara reklam
+- Oyun sırasında altta → **banner** reklam
 - Tarayıcıda reklam **no-op**'tur (oyun aynı çalışır); sadece native uygulamada gösterilir.
 
-Şu an **Google resmi TEST reklam ID'leri** kullanılıyor — geliştirmede güvenle çalışır.
+`AD_UNITS` içinde **gerçek AdMob reklam birimi ID'leri** takılı (rewarded, interstitial, banner).
+Geliştirirken kendi reklamlarına tıklama (hesap askıya alınabilir); test için AdMob'da cihazını test cihazı olarak ekle.
 
 Kurulum (Android):
 ```bash
 npm install                 # @capacitor-community/admob dahil
 npx cap sync
 ```
-`android/app/src/main/AndroidManifest.xml` içinde `<application>` etiketine AdMob App ID ekle:
+`android/app/src/main/AndroidManifest.xml` içinde `<application>` etiketine **kendi AdMob App ID'ni** ekle
+(AdMob → Uygulamalar → Hole → Uygulama ayarları; `~` içeren ID, reklam birimi ID'si değil):
 ```xml
 <meta-data
   android:name="com.google.android.gms.ads.APPLICATION_ID"
-  android:value="ca-app-pub-3940256099942544~3347511713"/>
+  android:value="ca-app-pub-2542927456156553~XXXXXXXXXX"/>
 ```
+> Google'ın test App ID'si (`ca-app-pub-3940256099942544~3347511713`) ile yayına çıkarsan gerçek reklam gösterilmez.
 
-**Yayına çıkmadan önce** (kendi AdMob hesabınla):
-1. AdMob'da uygulama + reklam birimleri (rewarded, interstitial) oluştur.
-2. Yukarıdaki manifest App ID'sini kendi **App ID**'nle değiştir.
-3. `index.html` içindeki `AD_UNITS.rewarded` ve `AD_UNITS.interstitial` değerlerini kendi **reklam birimi ID**'lerinle değiştir, sonra `npm run build:www && npx cap sync`.
-4. Reklam varsa Play Console'da **gizlilik politikası** ve **veri güvenliği** formu zorunlu.
+**Yayına çıkmadan önce:**
+1. Manifest'teki App ID'nin kendi App ID'n olduğundan emin ol.
+2. Reklam varsa Play Console'da **gizlilik politikası** ve **veri güvenliği** formu zorunlu.
 
 ## İkon & Splash
 
@@ -97,6 +100,15 @@ PNG'leri değiştirip komutu tekrar çalıştır.
 Play Console'da: en az 2 ekran görüntüsü + feature grafiği + 512×512 ikon
 (ikon `@capacitor/assets` çıktısından veya `assets/icon-only.png`'den) yükle.
 
+## Oyun modları
+
+- **Normal level'lar:** 8 şehir dizilimi sırayla döner (şehir, trafik, park, halkalar, sıralar, spiral, kalp, stadyum).
+- **Renk level'ları (her 3. level):** nesneler kırmızı/mavi/sarı'ya bölünür; delik bir seferde tek renk yutar,
+  yanlış renkleri iter. Renk bitince sıradaki renge geçilir (HUD'da renk sırası). Takılmayı önlemek için
+  yeni renge geçerken delik o rengin en büyük nesnesini yutabilecek boyuta büyür.
+
 ## Sonraki adımlar (opsiyonel)
 
-- **Banner reklam**, günlük ödül, daha çok skin, level haritası vb.
+- Booster'lar (mıknatıs, zaman dondurma, büyüme) — coin veya rewarded reklamla
+- "Reklamları kaldır" uygulama içi satın alma
+- Level temaları (çöl, kar, gece)
