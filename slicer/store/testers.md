@@ -263,3 +263,55 @@ adres olursa link sende açılmıyor — en sık buradan patlıyor.
 Hangisini istersen: bıçaklı olan (Slice Rush) ya da fabrika olan
 (Motor Works). İkisi de olur.
 ```
+
+## 7 Kasım: üretim başvurusu reddedildi — "daha fazla test"
+
+Başvuru 7 Kasım (Cumartesi) 05:08'de incelendi: *"üretim kanalına
+erişebilmeniz için oyununuzun daha fazla test edilmesi gerekiyor."* Yeni
+şart: **inceleme tarihinden itibaren** 12 testçiyle 14 gün daha kapalı
+test. 9 Kasım'da sayaç "12 test kullanıcısı kesintisiz olarak 2 gündür
+kayıtlı" diyor; en erken yeniden başvuru **21 Kasım**.
+
+(Bu ekran önce Motor Works'ün sanıldı ve not onun dosyasına yazılıp geri
+alındı. Motor Works'ün başvurusunun cevabı ayrıca bakılacak.)
+
+Sebep Play'in cevabında yazmıyor. Elimizdeki iki sayı:
+
+- 5 Kasım, son 28 gün: 10 edinme, **9 ilk açılış**, 10 aylık etkin
+  cihaz. Kayıtlıların çoğu oyunu en az bir kez açmış — yani "kimse
+  açmadı" sebebi burada geçerli değil.
+- Sayılan 14 günde (20 Ekim'de 12 testçiye ulaşıldı) **güncelleme
+  yüklenmedi**. Son sürüm 3 (1.0), 15 Ekim 21:03'te alpha'ya çıkmış —
+  Play Console'dan görüldü, 9 Kasım; `app-version.json` bunu bilmiyordu
+  ve 3'ü yüklenmemiş sanıyordu, düzeltildi (sıradaki kod 4). Başvuru
+  formu "testçi geri bildirimiyle neyi değiştirdiniz" diye soruyor.
+
+Açılış yetiyor gibi görünüyor ama **tekrar** açılış bilinmiyor; 14 gün
+boyunca oynanıp oynanmadığı bu sayılardan çıkmıyor. Bu 14 günde:
+
+1. Testçilere oyunu birkaç gün aralıkla açıp oynamalarını isteyen mesaj.
+2. Test içinde bir güncelleme: versionCode 4. 15 Ekim'den beri girenler
+   (teşhis ekranı, sürüm etiketinin GOALS'tan taşınması, geri tuşu)
+   onun içinde.
+3. Başvuru cevaplarında güncellemenin neyi değiştirdiği somut yazılır.
+
+### 9 Kasım: "Kullanıcı sayısını artırın" sayfası, son 28 gün (12 Eki - 8 Kas)
+
+| | |
+|---|---|
+| cihaz gösterimi | 18 (+%20) |
+| cihaz edinme | 10 |
+| cihaz ilk açılış | 11 |
+| aylık etkin cihaz | 12 (+%20) |
+| **7 gün cihazı elde tutma** | **1** |
+
+Grafikler (gözle okundu): edinme ve ilk açılış **20 Ekim civarında**
+tek bir sıçrama (~5), sonra bir iki tane. Günlük etkin cihaz o gün ~6,
+bir hafta boyunca ~2, sonra 0-1; Kasım başında kısa bir ~2, 8 Kasım'a
+doğru yine sıfır. Yani testçiler oyunu **bir kez** açmış, ikinci haftada
+neredeyse kimse dönmemiş, yedi gün kalan **tek** cihaz.
+
+Bu, yukarıdaki "açılış yetiyor gibi görünüyor ama tekrar açılış
+bilinmiyor" sorusunun cevabı: tekrar açılış yok. Ret sebebi büyük
+ihtimalle bu, güncelleme eksikliğiyle birlikte. Yeni 14 günde ölçü bu
+grafik: günlük etkin cihaz her gün en az birkaç olmalı.

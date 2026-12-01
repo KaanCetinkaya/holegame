@@ -115,10 +115,13 @@ düzeltmesi ve kayıt satırlarını taşıyan v51 hiç yüklenmedi; yani bu
 dosyadaki reklam turunun "ölçülebilir kohort" gerekçesi, gelen
 oyuncunun Türkçe görmediği bir sürüm üzerinden okunurdu.
 
-Motor Works'ün sayısı ayrı bir risk: 12 testçi kayıtlı ama 28 günde
-yalnızca 2 cihaz oyunu açmış. Üretim başvurusu "test gerçekten
-yapıldı mı"ya bakıyor; Slice Rush'ta 12 testçinin 9'u oyunu açmış,
-Motor Works'te neredeyse hiçbiri.
+Motor Works'ün 2 cihazı: 28 günde yalnızca 2 cihaz oyunu açmış.
+
+**Düzeltme, 9 Kasım.** Burada "12 testçi kayıtlı" yazıyordu ve
+konuşmada Motor Works'ün 5 Kasım'da üretime başvurduğu söylendi. İkisi
+de yanlıştı: Kaan Motor Works için **testçi hiç aramadı**. 7 Kasım'da
+reddedilen başvuru Slice Rush'ınki (`slicer/store/testers.md`). Motor
+Works'ün kapalı testi 12 testçi ve 14 gün şartına daha başlamadı.
 
 ## 6 Kasım: son yedi günün AdMob raporu
 
@@ -249,3 +252,20 @@ kullandığı kimliğe (`~4653695871`) dokunulmaz.
 Edinenlerin **yarısı oyunu hiç açmamış** (12 edinme, 6 ilk açılış).
 Altı kişilik bir kohortta elde tutma oranı bir sayı değil, gürültü;
 5 Kasım'daki "edinme 14" ile bugünkü 12 de aynı pencerenin kaymasından.
+
+**9 Kasım: karar ve uygulama.** Bilgisayardan bakılan tablo kesinleştirdi:
+`fruit-hole` "Sınırlı reklam sunumu — limiti kaldırmak için mağaza
+ekleyin", `Peelo: Fruit Hole` "Hazır, reklam sunma etkin, Google Play".
+Bağlamayı taşımak yerine **oyun doğrulanmış kayda taşındı**: Kaan
+`Peelo: Fruit Hole`'da üç birim açtı (banner `/9507834591`, geçiş
+`/1629344577`, ödüllü `/1107755343`), kod ve `patch-manifest.mjs` bunlara
+çevrildi. Etkisi v51 yüklenince başlıyor; yeni birimlerin reklam
+göstermeye başlaması AdMob'a göre bir saate kadar sürebilir.
+
+**Slice Rush ve Motor Works için ders.** İkisi de AdMob'da kendi
+kayıtlarında (`Slice rush` ~2923303466, `Motor Works` ~3883131532), birer
+birimle ve kodla eşleşiyor; ikisi de "sınırlı reklam sunumu"nda, çünkü
+kapalı testteki bir uygulama mağazaya bağlanamıyor. Üretime çıktıklarında
+bağlama **o satırdaki "Mağaza ekle"den** yapılacak — "Uygulama ekle" ile
+Play tarafından başlanırsa Fruit Hole'daki gibi ikinci, boş bir kayıt
+açılıyor ve kod yine bağlanmamış olanı kullanıyor.
