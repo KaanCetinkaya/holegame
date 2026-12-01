@@ -9,39 +9,22 @@ beri değişti, ve kapalı testteki kişinin neye bakacağını söyleyen tek
 
 ---
 
-## Bu sürüm (sürüm kodu 4)
+## Bu sürüm (sürüm kodu 5)
 
-**Başlık 9 Kasım'da 3'ten 4'e düzeltildi.** Kod 3, 15 Ekim 21:03'te
-alpha'ya yüklenmiş (Play Console'da görüldü) ama `app-version.json`
-bunu bilmiyordu ve bu notlar 3 için yazıldı. Aşağıdaki maddelerin
-neredeyse hepsi (arkadan ölüm 16 Ekim, geri tuşu, ses ve titreşim 17
-Ekim, yerinde durmayan pencere 18 Ekim) 15 Ekim'den **sonra** girdi; yani
-3'te değiller, 4'te ilk kez çıkıyorlar. Not metni olduğu gibi doğru.
-
-### İngilizce — `en-US` (497 karakter)
+### İngilizce — `en-US` (120 karakter)
 
 ```
-The corridor keeps asking new questions past level 17, and it stops looking the same while it does.
-
-• An obstacle you have already cleared can no longer kill you
-• Back closes the screen you are on; leaving the app pauses the run
-• A sound toggle in the menu and on pause; the blade buzzes as it cuts
-• Six sceneries, changing every four levels
-• Three new obstacles: twin windows, a mine past a gap, and a window that will not hold still
-• A damaged save can no longer stop the game from opening
+• Levels 1 and 2 now teach you to slide
+• The clear screen shows your next goal
+• Optional reminder for the daily reward
 ```
 
-### Türkçe — `tr-TR` (459 karakter)
+### Türkçe — `tr-TR` (124 karakter)
 
 ```
-Koridor 17. bölümden sonra da yeni şeyler soruyor, ve bunu yaparken aynı görünmüyor.
-
-• Temiz geçtiğin engel artık arkandan öldürmüyor
-• Geri tuşu oyundan çıkmıyor, açık ekranı kapatıyor; çıkınca tur duruyor
-• Menüde ve duraklatta ses tuşu, ve kesimde telefon titriyor
-• Altı manzara, dört bölümde bir değişiyor
-• Üç yeni engel: iki pencere, dar bir geçidin ardındaki mayın, ve yerinde durmayan bir pencere
-• Bozulan kayıt artık oyunun açılmasını engellemiyor
+• İlk iki bölüm artık kaydırmayı öğretiyor
+• Bölüm sonunda sıradaki hedefin görünüyor
+• İstersen günlük ödül için hatırlatma
 ```
 
 ---
@@ -49,18 +32,18 @@ Koridor 17. bölümden sonra da yeni şeyler soruyor, ve bunu yaparken aynı gö
 ## Kısa sürüm (tek satır isteyen yerler için)
 
 ```
-No more deaths from an obstacle you already cleared, six sceneries, three new obstacles.
+Levels 1 and 2 teach you to slide, and the clear screen shows your next goal.
 ```
 
 ```
-Geçtiğin engel artık arkandan öldürmüyor; altı manzara, üç yeni engel.
+İlk iki bölüm kaydırmayı öğretiyor, bölüm sonunda sıradaki hedef görünüyor.
 ```
 
 ---
 
 ## Bu sürümde ne var (iç liste — Play'e girmiyor)
 
-Kapalı testte bakılacak şeyler:
+Kapalı testte bakılacak şeyler (4'te çıkanlar; 5'in yenileri 8-10):
 
 1. **Manzaralar** — 1-4 alacakaranlık, 5-8 çöl, 9-12 buz, 13-16 orman,
    17-20 volkan, 21-24 gece, sonra başa dönüyor. Gökyüzü, tepeler, sis,
@@ -91,5 +74,14 @@ Kapalı testte bakılacak şeyler:
    **Copy** düğmesi hepsini panoya alıyor. Testçiye söylenecek tek
    cümle bu: *"bir sorun olursa sürüm yazısına beş kez dokun, Copy'ye
    bas, bana yapıştır."* Oyunun kendisi bozukken de açılıyor.
+
+8. **İlk iki bölüm** — 1. bölüm dokunmadan bitiyor ama yıldız vermiyor;
+   2. bölümde tek ve geniş bir demir var. 3. bölüm zor geliyor mu?
+
+9. **Sıradaki hedef** — bölüm sonundaki kart hazırsa basılıyor ve turun
+   parasını yazıp ilgili ekranı açıyor.
+
+10. **Hatırlatma** — üçüncü bölüm geçilince izin bir kez soruluyor, 19:00'a
+    tek bildirim kuruluyor. Telefonda henüz denenmedi (1 Aralık).
 
 Ölçümler: `npm run test:slicer` (25 ölçüm betiği).
