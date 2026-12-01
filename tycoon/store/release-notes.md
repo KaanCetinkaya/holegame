@@ -8,7 +8,27 @@ altında; karakter sayıları başlıkların yanında.
 
 ---
 
-## Bu sürüm (sürüm kodu 8)
+## Bu sürüm (sürüm kodu 9)
+
+### İngilizce — `en-US` (149 karakter)
+
+```
+• The tutorial now takes you all the way to your first money
+• Your cash is fully readable on small screens
+• Fixed goods that could not be picked up
+```
+
+### Türkçe — `tr-TR` (117 karakter)
+
+```
+• Öğretici artık seni ilk paraya kadar götürüyor
+• Küçük ekranda para artık tam görünüyor
+• Alınamayan mal düzeltildi
+```
+
+---
+
+## Önceki sürüm (sürüm kodu 8)
 
 ### İngilizce — `en-US` (483 karakter)
 
@@ -40,7 +60,7 @@ Fabrikanı kaybetmek zorlaştı, ve büyüdükçe görünüşü değişiyor.
 
 ---
 
-## Önceki sürüm (sürüm kodu 7)
+## Daha önceki sürüm (sürüm kodu 7)
 
 ### İngilizce — `en-US` (415 karakter)
 
