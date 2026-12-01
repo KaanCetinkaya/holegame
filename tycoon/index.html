@@ -38,9 +38,10 @@
   }
   #cashPill { background: linear-gradient(180deg, #ffc44d, #eb9412); color: #40260a; font-size: 19px; }
   #rate { font-size: 13px; opacity: .85; font-weight: 700; margin-top: 3px; text-align: center; }
-  /* Kasa uzun bir sayıyla büyüyor; büyüyeceği yer yoksa kısaltılıyor. */
+  /* Kasa küçülmüyor: yer darsa kısalan soldaki ürün yazısı. Tersi Türkçede
+     360 pikselde paranın yerine "…" gösteriyordu (1 Aralık). */
   #cashWrap { display: flex; flex-direction: column; align-items: center;
-              flex: 0 1 auto; min-width: 0; overflow: hidden; }
+              flex: 0 0 auto; }
   #cashPill { max-width: 100%; overflow: hidden; text-overflow: ellipsis; display: inline-block; }
   #branchPill { font-size: 15px; }
   #leftWrap { display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
@@ -711,6 +712,10 @@ const METIN = {
          '<b>Döküm</b> alanına yürü ve külçeleri al.'],
   tut2: ['Carry them to <b>Stamping</b> and drop them off.',
          'Onları <b>Pres</b>e taşı ve bırak.'],
+  tutPanel: ['Now the panels: pick them up at <b>Stamping</b> and carry them to <b>Assembly</b>.',
+             'Şimdi paneller: <b>Pres</b>ten al, <b>Montaj</b>a taşı.'],
+  tutAraba: ['Last stop: take the cars from <b>Assembly</b> to <b>Dispatch</b>. That is where the money comes from.',
+             'Son durak: arabaları <b>Montaj</b>dan <b>Sevkiyat</b>a götür. Para oradan geliyor.'],
   tut3: ['Now spend the money: upgrade the station marked <b>BOTTLENECK</b>.',
          'Şimdi parayı harca: <b>DARBOĞAZ</b> yazan istasyonu yükselt.'],
   tipMgr: ['You can afford a <b>manager</b>. A station with one runs itself — and keeps running while the app is closed.',
@@ -1326,6 +1331,7 @@ const G = Object.assign({
   // Dört adımın hepsi onun çoktan yaptığı şeyler olduğu için öğretici
   // ilk turda kendini kapatıyor.
   tut: 0,
+  tutV: 0,                // öğreticinin sürümü (adım sayısı değişince)
   tipMgr: 0,
   tipNez: 0,              // nezaret ipucu gösterildi mi
   // Günlük görevler: gün numarası, sayaçlar, seçilen üç görev.
@@ -2006,7 +2012,7 @@ function refreshBoardBtn() {
 // bulamadı, sürüklenerek yürütüldüğünü bilmiyordu, ve müdürün ne işe
 // yaradığını kaçırdı. Oyunu yapan takılıyorsa yabancının hiç şansı yok.
 //
-// Dört adım, ve hiçbiri "tamam"a basarak geçilmiyor: her adım oyuncunun o
+// Altı adım, ve hiçbiri "tamam"a basarak geçilmiyor: her adım oyuncunun o
 // şeyi **yapmasıyla** kapanıyor. Okunmayan bir öğretici, öğretici değil.
 //
 // Müdür buraya girmiyor: Foundry'nin müdürü 40.000 ve düğmesi 8. seviyeden
@@ -2019,9 +2025,23 @@ const TUT = [
     bitti: g => g.carry > 0 },
   { id: 'birak', metinT: 'tut2',
     bitti: g => g.buf0 > 0 },
+  // Bu ikisi yoktu: "Pres'e bırak"tan sonra "şimdi parayı harca" geliyordu,
+  // oysa para ancak Sevkiyat'ta kazanılıyor. Öğreticinin dediğini yapıp
+  // durmayan bir oyuncu otuz dakikada **sıfır** kazanıyordu (1 Aralık).
+  //
+  // Seviyesi artmış oyuncu parayı zaten bulmuş demektir, ders ona kapalı.
+  { id: 'panel', metinT: 'tutPanel',
+    bitti: g => g.buf1 > 0 || g.pile2 > 0 || g.tur === 2 || g.kazandi || g.lvlToplam > 4 },
+  { id: 'araba', metinT: 'tutAraba',
+    // Tek araba 10, en ucuz yükseltme 16: "harca" ancak yetince deniyor.
+    bitti: g => g.yetiyor || g.lvlToplam > 4 },
   { id: 'al2',   metinT: 'tut3',
     bitti: g => g.lvlToplam > 4, isaret: 0 },
 ];
+// Adım sayısı dörttü, altı oldu. Eski kayıtta 4 "bitti" demek, yenisinde
+// beşinci adım: şube devredip seviyesi sıfırlanmış eski oyuncuya öğretici
+// yeniden açılmasın.
+if (!G.tutV) { if (G.tut >= 4) G.tut = TUT.length; G.tutV = 2; }
 let tutYurudu = false;          // bu açılışta işçi hiç hareket etti mi
 
 function tutDurum() {
@@ -2029,6 +2049,11 @@ function tutDurum() {
     yurudu: tutYurudu,
     carry: carryN,
     buf0: G.buf[0] || 0,
+    buf1: G.buf[1] || 0,
+    pile2: G.pile[2] || 0,
+    tur: carryKind,
+    kazandi: G.totalEarned > 0,
+    yetiyor: G.cash >= costOf(chain().neck, 1),
     lvlToplam: G.lvl.reduce((a, b) => a + b, 0),
   };
 }
@@ -2827,6 +2852,7 @@ function dropCrate(m) { scene.remove(m); m.visible = false; cratePool.push(m); }
 const WORKER_SPEED = 7.2;
 const CARRY_BASE = 6;
 const REACH = 2.6;
+const YUVARLAMA = 1e-6;
 // Kapasite **parça sayısı değil, kaç saniyelik üretim**.
 //
 // Sabit 6'ydı ve istasyon üretimi seviyeyle üstel büyüyor. Ölçüldü
@@ -3067,9 +3093,11 @@ function stepWorker(dt) {
   if (bay < 0) return;
 
   // Elimiz boşsa ve buradaki yığında mal varsa al.
-  if (carryN === 0 && bay < LAST && G.pile[bay] >= 1) {
-    const al = Math.min(carryMax(bay), Math.floor(G.pile[bay]));
-    G.pile[bay] -= al;
+  if (carryN === 0 && bay < LAST && G.pile[bay] >= 1 - YUVARLAMA) {
+    // Kesirli üretim toplana toplana 0,9999… kalıyor: ekranda 1 yazıyor ve
+    // işçi alamıyordu. Pay, o yuvarlama hatası kadar.
+    const al = Math.min(carryMax(bay), Math.floor(G.pile[bay] + YUVARLAMA));
+    G.pile[bay] = Math.max(0, G.pile[bay] - al);
     carryN = al; carryKind = bay;
     setCarryVisual(Math.min(CARRY_SHOW, al), bay);
     ping(520, 0.07);

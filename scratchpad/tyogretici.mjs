@@ -2,7 +2,7 @@
 //
 // Oyunun kendisini yapan kişi 60. seviyede kilitlendi: işçiyi bulamadı,
 // sürüklenerek yürütüldüğünü bilmiyordu, müdürün ne işe yaradığını kaçırdı.
-// Dört adımın hiçbiri "tamam"a basarak geçilmiyor — her biri oyuncunun o
+// Adımların hiçbiri "tamam"a basarak geçilmiyor — her biri oyuncunun o
 // şeyi yapmasıyla kapanıyor. Ölçülen tam olarak bu: adımı **yapmadan**
 // ilerlemiyor, yapınca ilerliyor.
 //
@@ -78,7 +78,25 @@ await pg.evaluate(() => {
 });
 t = await tur();
 console.log(`     bıraktıktan sonra adım: ${t.id} · işaretli satır: ${t.isaretli}`);
-ok(t.id === 'al2', '4. adım: yükseltme al', t.id);
+ok(t.id === 'panel', '4. adım: panelleri Assembly istasyonuna taşı', t.id);
+
+// Para Dispatch'te kazanılıyor. Öğretici zincirin yalnızca ilk halkasını
+// gösterip "parayı harca" diyordu; kasada sıfır varken.
+console.log('\n4b) Zincirin kalanı — para gelene kadar');
+// Tek araba 10 ediyor, en ucuz yükseltme 16: ikinci tur gerekiyor.
+for (const [al, birak, beklenen] of [[1, 2, 'araba'], [2, 3, 'araba'],
+                                     [0, 1, 'araba'], [1, 2, 'araba'], [2, 3, 'al2']]) {
+  await pg.evaluate(([al, birak]) => {
+    window.jeWalk(al); for (let i = 0; i < 40; i++) window.jeStep(0.1);
+    window.jeWalk(birak); for (let i = 0; i < 30; i++) window.jeStep(0.1);
+  }, [al, birak]);
+  t = await tur();
+  ok(t.id === beklenen, 'sıradaki adım: ' + beklenen, t.id);
+}
+const kasa = await pg.evaluate(() => ({ c: window.jeProbe().cash,
+  f: Math.min(...[0, 1, 2, 3].map(i => window.jeCost(i))) }));
+ok(kasa.c >= kasa.f, '"harca" denirken harcayacak para var',
+   kasa.c.toFixed(0) + ' / ' + kasa.f.toFixed(0));
 ok(t.isaretli === 0, 'Foundry satırı işaretli', `${t.isaretli}`);
 
 console.log('\n5) Yükseltme alınca öğretici kapanıyor');
