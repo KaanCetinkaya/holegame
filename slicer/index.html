@@ -123,6 +123,18 @@
   .row { display: flex; justify-content: space-between; align-items: center;
          font-size: 16px; font-weight: 700; padding: 6px 0; }
   .row span:last-child { color: #ffd23f; }
+  /* Bölüm sonunda sıradaki hedef. Hazır değilken basılacak bir şey değil. */
+  #siradaki { display: none; width: 100%; max-width: 340px; margin-bottom: 14px;
+    padding: 11px 16px 13px; border-radius: 16px; font: inherit; color: #fff; text-align: left;
+    background: rgba(255,255,255,.09); border: 2px solid rgba(255,255,255,.16); }
+  #siradaki.show { display: block; }
+  #siradaki.hazir { border-color: #ffd23f; background: rgba(255,210,63,.18); cursor: pointer; }
+  #siradaki .ust { display: flex; justify-content: space-between; gap: 10px;
+    font-size: 15px; font-weight: 800; white-space: nowrap; }
+  #sSayi { color: #ffd23f; }
+  #siradaki .yol { display: block; height: 9px; margin-top: 8px; border-radius: 9px;
+    background: rgba(0,0,0,.35); overflow: hidden; }
+  #sDolu { display: block; height: 100%; background: #ffc44d; border-radius: 9px; }
   .stars { font-size: 38px; letter-spacing: 6px; margin: 4px 0 14px; }
   .stars .off { opacity: .22; }
   .stack { width: 100%; max-width: 340px; display: flex; flex-direction: column; gap: 11px; }
@@ -366,9 +378,13 @@
       <div class="row"><span>Longest combo</span><span id="cCombo">0</span></div>
       <div class="row"><span>Collected</span><span id="cCoins">🪙 0</span></div>
     </div>
+    <button id="siradaki" type="button">
+      <span class="ust"><span id="sAd"></span><span id="sSayi"></span></span>
+      <span class="yol"><span id="sDolu"></span></span>
+    </button>
     <div class="stack">
-      <button class="btn" id="dblBtn">📺 WATCH AD, TAKE ×2</button>
       <button class="btn" id="nextBtn">NEXT LEVEL</button>
+      <button class="btn alt" id="dblBtn">📺 WATCH AD, TAKE ×2</button>
       <button class="btn alt" id="clearQuitBtn">MAIN MENU</button>
     </div>
   </div>
@@ -2019,7 +2035,6 @@ function buildCourse(n) {
   // hiçbiri sıfıra inmiyor, çünkü yalnızca zor parçalardan kurulu bir
   // parkur okunmuyor.
   const pool = PIECES.filter(p => n >= p.minLevel);
-  const total = pool.reduce((a, p) => a + agirlik(p, n), 0);
   let guard = 0;
   // Hangi parça seçildi ve **ne koydu**. Ölçüm için tutuluyor
   // (`sliceParcalar`), oyunun davranışına girmiyor.
@@ -2033,9 +2048,44 @@ function buildCourse(n) {
   // ne olduğunu söylemiyor.
   sonParcalar = [];
   const sayac = () => items.reduce((a, i) => (a[i.kind] = (a[i.kind] || 0) + 1, a), {});
+  // İlk iki bölüm rastgele değil, **ders**.
+  //
+  // 1. bölüm hiç dokunmadan üç yıldızla bitebiliyordu (1 Aralık'ta gerçek
+  // oynatmada 25/25): havuzda yalnızca sıra ile merdiven var ve sıra,
+  // bıçağın zaten durduğu yükseklikte diziliyor. Oyuncu kaydırmayı
+  // öğrenmeden ödül alıyor, sonra 2. bölümde ilk demire giriyordu.
+  //
+  // Şimdi meyve iki yükseklik arasında gidip geliyor. Aradaki ortadaki
+  // tek meyve hem yolu gösteriyor hem geçişe yer veriyor. 1.4 birimlik
+  // fark, en büyük meyveyle en uzun bıçağın menzilinden (1.08) büyük:
+  // ortada duran bıçak sıraların hiçbirine değmiyor. Çarpacak şey yok.
+  //
+  // Ders `sonParcalar`a yazılmıyor: orası havuzdan **seçilen** parçaların
+  // kaydı, ders ise seçilmiyor.
+  if (n === 1) {
+    const ORTA = c.y, SAPMA = 1.4;
+    let yon = 1;
+    while (slot < slots) {
+      for (let k = 0; k < 5; k++) c.fruit(ORTA + yon * SAPMA);
+      c.fruit(ORTA);
+      yon *= -1;
+    }
+  }
+  // 2. bölüm: tek demir, açıklığı öteki kapılarınkinden geniş (2.6'ya kadar;
+  // sıradan kapıda 1.9) ve meyve sırası oyuncuyu ondan **önce** açıklığa
+  // indiriyor. Geri kalanı demirsiz: ilk demir tek başına okunsun.
+  if (n === 2) {
+    const gapY = 2.05, hat = 1.5;
+    for (let k = 0; k < 4; k++) c.fruit(hat);
+    c.bar(true, gapY);
+    for (let k = 0; k < 4; k++) c.fruit(hat);
+    c.y = hat;
+  }
+  const havuz = n === 2 ? pool.filter(p => p.id !== 'gate') : pool;
+  const total = havuz.reduce((a, p) => a + agirlik(p, n), 0);
   while (slot < slots && guard++ < 200) {
-    let roll = Math.random() * total, pick = pool[0];
-    for (const p of pool) { roll -= agirlik(p, n); if (roll <= 0) { pick = p; break; } }
+    let roll = Math.random() * total, pick = havuz[0];
+    for (const p of havuz) { roll -= agirlik(p, n); if (roll <= 0) { pick = p; break; } }
     const once = sayac();
     c.y = c.clamp(pick.build(c));
     const sonra = sayac();
@@ -2283,7 +2333,7 @@ function renderMap() {
 // coins are actually taken — closing the app on the overlay used to burn the
 // day and pay nothing.
 const DAILY = [30, 45, 65, 95, 140, 200, 300];
-const dayNumber = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
+const dayNumber = (t = new Date()) => Math.floor((t.getTime() - t.getTimezoneOffset() * 60000) / 86400000);
 // ---------------------------------------------------------------------
 // Hedefler
 // ---------------------------------------------------------------------
@@ -2365,7 +2415,64 @@ $('dOk').onclick = () => {
   $('daily').classList.remove('show');
   refreshMenu();
   sfx.clear();
+  hatirlatKur();
 };
+
+// ---------------------------------------------------------------------
+// Hatırlatma
+// ---------------------------------------------------------------------
+// Günlük ödül vardı, haber veren bir şey yoktu. Fruit Hole'daki düzenin
+// aynısı: sunucusuz, cihazda zamanlanıyor. Her açılışta **tek** bildirim
+// yeniden kuruluyor; oyunu hiç açmayan bir tane görür, peşine düşülmez.
+//
+// İzin açılışta değil, üçüncü bölüm geçilince ve **bir kez** soruluyor.
+const _Notif = _Cap && _Cap.Plugins ? _Cap.Plugins.LocalNotifications : null;
+const HATIRLAT_ON = !!(_Cap && _Cap.isNativePlatform && _Cap.isNativePlatform() && _Notif);
+const HATIRLAT_ID = 1, HATIRLAT_SAAT = 19, HATIRLAT_BOLUM = 3;
+let hatirlatSoruldu = !!store.get('slicerush_notifAsked', false);
+let hatirlatIzinli = false, hatirlatHata = '';
+
+// Bugünün ödülü alındıysa yarın, alınmadıysa bugün 19:00; geçtiyse yarın.
+function hatirlatNe(simdiki = new Date()) {
+  const at = new Date(simdiki);
+  at.setHours(HATIRLAT_SAAT, 0, 0, 0);
+  if (dayLast === dayNumber(simdiki) || at <= simdiki) at.setDate(at.getDate() + 1);
+  // O gün gerçekten verilecek ödül: seri kırılmışsa ilk günden başlıyor.
+  const gun = dayNumber(at) - dayLast === 1 ? Math.min(7, dayStreak + 1) : 1;
+  return { at, title: 'Your daily reward is ready',
+           body: 'Day ' + gun + ': ' + DAILY[gun - 1] + ' coins are waiting.' };
+}
+async function hatirlatKur() {
+  if (!HATIRLAT_ON || !hatirlatIzinli) return;
+  try {
+    await _Notif.cancel({ notifications: [{ id: HATIRLAT_ID }] });
+    const { at, title, body } = hatirlatNe();
+    await _Notif.schedule({ notifications: [
+      { id: HATIRLAT_ID, title, body, schedule: { at, allowWhileIdle: true } }] });
+    hatirlatHata = '';
+  } catch (e) { hatirlatHata = String((e && e.message) || e); }
+}
+async function hatirlatIzin() {
+  if (!HATIRLAT_ON || hatirlatSoruldu || stats.cleared < HATIRLAT_BOLUM) return;
+  hatirlatSoruldu = true;
+  store.set('slicerush_notifAsked', true);
+  try {
+    const r = await _Notif.requestPermissions();
+    hatirlatIzinli = !!(r && r.display === 'granted');
+  } catch (e) { hatirlatHata = String((e && e.message) || e); }
+  hatirlatKur();
+}
+async function hatirlatAc() {
+  if (!HATIRLAT_ON) return;
+  try {
+    const r = await _Notif.checkPermissions();
+    hatirlatIzinli = !!(r && r.display === 'granted');
+  } catch (e) { hatirlatHata = String((e && e.message) || e); }
+  hatirlatKur();
+}
+window.sliceHatirlat = t => ({ acik: HATIRLAT_ON, soruldu: hatirlatSoruldu, izin: hatirlatIzinli,
+                               hata: hatirlatHata, ...hatirlatNe(t ? new Date(t) : undefined) });
+window.sliceSiradaki = () => siradakiNe();
 
 // Tur başındaki tek satır.
 //
@@ -2452,6 +2559,36 @@ function bankCoins(mult) {
   return got;
 }
 
+// Bölüm sonunda oyuncuya gösterilen **sıradaki şey**.
+//
+// Ekran yıldızı ve parayı söylüyordu ama paranın neye yaradığını
+// söylemiyordu: bıçaklar ve hedefler menüde ayrı ekranlarda, kısa oynayan
+// hiç görmüyor. Önce alınmayı bekleyen ödül, yoksa en ucuz alınmamış bıçak.
+//
+// Turun parası bu ekranda henüz kasada değil (`bankCoins` çıkışta
+// yazıyor), o yüzden banka edilmemişse üstüne ekleniyor.
+function siradakiNe() {
+  const g = GOALS.find(goalClaimable);
+  if (g) return { tur: 'goals', ad: g.icon + ' ' + g.name, sayi: '🪙 ' + g.pay + ' ›', oran: 1, hazir: true };
+  const i = BLADES.findIndex((b, k) => !ownedBlades.includes(k));
+  if (i < 0) return null;
+  const kasa = coins + (paidOut ? 0 : runCoins), p = BLADES[i].price;
+  const hazir = kasa >= p;
+  return { tur: 'shop', ad: BLADES[i].name + ' blade',
+           sayi: hazir ? 'GET IT ›' : '🪙 ' + kasa + ' / ' + p,
+           oran: Math.min(1, kasa / p), hazir };
+}
+function siradakiYaz() {
+  const s = siradakiNe(), el = $('siradaki');
+  el.classList.toggle('show', !!s);
+  if (!s) return;
+  el.classList.toggle('hazir', s.hazir);
+  el.disabled = !s.hazir;
+  $('sAd').textContent = s.ad;
+  $('sSayi').textContent = s.sayi;
+  $('sDolu').style.width = Math.round(s.oran * 100) + '%';
+}
+
 function endRun(ok) {
   // Ömür boyu sayaçlar, turun iyi ya da kötü bitmesinden bağımsız: kesilen
   // kesilmiştir. Hedeflerin okuduğu yer burası.
@@ -2476,9 +2613,11 @@ function endRun(ok) {
     $('cCoins').textContent = '🪙 ' + runCoins;
     $('dblBtn').disabled = false;
     $('dblBtn').textContent = '📺 WATCH AD, TAKE ×2';
+    siradakiYaz();
     state = 'clear';
     showScreen('clear');
     sfx.clear();
+    hatirlatIzin();
   } else {
     // Başlık neye çarpıldığını söylüyor. "You hit a bar!" yazarken mayına
     // basmak, oyuncuya yanlış şeyi öğretirdi: bir daha aynı hatayı yapmamak
@@ -2603,6 +2742,7 @@ $('dblBtn').onclick = async () => {
   const got = bankCoins(ok ? 2 : 1);
   $('cCoins').textContent = '🪙 ' + got;
   b.textContent = ok ? '×2 TAKEN ✓' : 'AD DID NOT OPEN';
+  siradakiYaz();
 };
 $('muteBtn').onclick      = () => { audio(); sesCevir(); };
 $('pauseMute').onclick    = () => sesCevir();
@@ -2617,6 +2757,14 @@ const leaveRun = () => { bankCoins(1); };
 $('retryBtn').onclick     = () => { leaveRun(); startLevel(); };
 $('overQuitBtn').onclick  = () => { leaveRun(); state = 'menu'; refreshMenu(); showScreen('menu'); };
 $('nextBtn').onclick      = () => { leaveRun(); level = Math.min(level + 1, maxLevel); startLevel(); };
+$('siradaki').onclick = () => {
+  const s = siradakiNe();
+  // Reklam açılırken çıkmak turun parasını iki kat yerine bir kat yazardı.
+  if (!s || !s.hazir || $('dblBtn').textContent === 'OPENING AD…') return;
+  leaveRun(); state = 'menu'; refreshMenu();
+  if (s.tur === 'goals') { renderGoals(); showScreen('goals'); }
+  else { renderShop(); showScreen('shop'); }
+};
 $('clearQuitBtn').onclick = () => { leaveRun(); state = 'menu'; refreshMenu(); showScreen('menu'); };
 
 // ---------------------------------------------------------------------
@@ -3320,6 +3468,7 @@ window.sliceReset = () => {
 buildCourse(level);
 refreshMenu();
 checkDaily();
+hatirlatAc();
 fit();
 requestAnimationFrame(tick);
 

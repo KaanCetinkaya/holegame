@@ -150,6 +150,26 @@ const ayniMi = new Set(saniye.map(v => v.toFixed(2))).size === 1;
 check(ayniMi, 'açılış her tahtada aynı — ilk kesim tasarımla sabit',
   `${new Set(saniye.map(v => v.toFixed(2))).size} ayrı değer: ` +
   [...new Set(saniye.map(v => v.toFixed(2)))].slice(0, 5).join(', '));
+// İlk iki bölüm ders. Hiç dokunmayan oyuncu 1. bölümü bitiriyor ama
+// yıldızını almıyor; 2. bölümde demir **tek**. Dersten önce ikisi de
+// tutmuyordu: 1. bölüm dokunmadan 25/25 bitebiliyordu.
+const ders = await pg.evaluate(() => {
+  let enCok = 0, oldu = 0;
+  for (let k = 0; k < 20; k++) {
+    window.sliceStart(1);
+    for (let i = 0; i < 1500 && window.sliceProbe().state === 'playing'; i++) window.sliceStep(1 / 60);
+    const p = window.sliceProbe();
+    if (p.state !== 'clear') oldu++;
+    enCok = Math.max(enCok, p.cut / p.total);
+  }
+  const demir = [];
+  for (let k = 0; k < 20; k++) { window.sliceStart(2); demir.push(window.sliceBars().length); }
+  return { enCok, oldu, demir: [...new Set(demir)] };
+});
+check(ders.oldu === 0, '1. bölümde dokunmayan da ölmüyor', `${ders.oldu}/20`);
+// 0.4 oyunun kendi tek yıldız eşiği (endRun).
+check(ders.enCok < 0.4, '1. bölüm dokunmadan yıldız vermiyor', `en çok %${Math.round(ders.enCok * 100)}`);
+check(ders.demir.length === 1 && ders.demir[0] === 1, '2. bölümde tek demir', ders.demir.join(', '));
 check(hata.length === 0, 'sayfa hatası yok', hata[0] || '');
 
 console.log(fails.length ? `\n${fails.length} HATA:\n  ` + fails.join('\n  ') : '\nhepsi geçti');

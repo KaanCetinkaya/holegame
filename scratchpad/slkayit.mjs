@@ -88,6 +88,7 @@ const VAKALAR = [
   ['hedefler dizi',       { slicerush_goals: '[1,2]' }],
   ['son gün kelime',      { slicerush_dayLast: '"dün"' }],
   ['ipuçları dizi',       { slicerush_hints: '[]' }],
+  ['bildirim izni nesne',  { slicerush_notifAsked: '{}' }],
   ['hepsi birden',        { slicerush_blade: '99', slicerush_level: '-5',
                             slicerush_coins: '"muz"', slicerush_blades: 'null',
                             slicerush_stars: '7', slicerush_stats: '[]',
