@@ -122,6 +122,87 @@ dosya onun için var. Aday kanallar, 18 Ekim 2026'da arandı:
 | `t.me/console_testers` | Bir duyurudan geliyor ama duyuru ~923 günlük; yaşıyor mu belirsiz |
 | `t.me/GooglePlay20Testers` | ~110 üye, kimin işlettiği doğrulanmadı |
 
+### 2 Aralık 2026: yanlış oyun için çağrı atıldı ve geri alındı
+
+Slice Rush'ın üretim başvurusu (1 Aralık) yine "daha fazla test" ile
+döndü. Ama Play Console'da **"en az 12 test kullanıcısı kaydoldu"
+maddesi işaretli**: Slice Rush'ın testçi eksiği yok, eksik olan kayıtlı
+12 kişinin oyunu 14 gün boyunca **açması**. Bu ekran "iki oyuna da
+testçi lazım" diye yanlış okundu ve Telegram'a Slice Rush çağrısı da
+atıldı. Kaan durdurdu; o akşam atılan bütün mesajlar (Slice Rush ve
+Motor Works) "herkes için sil" ile silindi. **Testçi aranan tek oyun
+Motor Works.**
+
+Gruplar hakkında o akşam öğrenilenler:
+
+| Kanal | Ne görüldü |
+|---|---|
+| `t.me/console_testers` (~477 üye) | Kaan üye. Bağlantılı gönderiler duruyor. |
+| `t.me/play_console_closed_testers` (~987 üye) | Kaan üye. Bağlantılı mesaj anında kayboldu, bağlantısız olan durdu: bağlantılar burada özel mesajda verilir. |
+| `t.me/google_play_closed_testing` (~166 üye) | Kaan üye. Konulara ayrılmış; ücretsiz olan **"Test 4 Test"** bölümünde bağlantılı gönderiler duruyor. "Guaranteed Testers" bölümü **ücretli testçi satıyor**, dokunulmaz. |
+| `t.me/testing_android` (~691 üye) | **Ücretli** (kurucu aylık abonelik istiyor) ve özel mesajı yasaklıyor. Katılınmadı. |
+| "Android Closed Testing – Zero Scams Club" (36 üye) | Kaan üye. Bağlantılı gönderiler duruyor. |
+
+Aynı akşam ikinci tur: 20 Ekim'den kalan **eski Slice Rush çağrıları
+silindi** (Zero Scams'te çağrı + "Dm me guys", Test 4 Test'te çağrı) ve
+yerine **yalnızca Motor Works** atıldı:
+
+| Kanal | Gönderi |
+|---|---|
+| Zero Scams Club | üç bağlantılı Motor Works, 21:17 |
+| google_play_closed_testing → Test 4 Test | üç bağlantılı Motor Works, 21:19 |
+| console_testers | üç bağlantılı Motor Works, 21:21 |
+| play_console_closed_testers | bağlantısız *"Test for test — Motor Works (idle car factory game), DM me"*, 21:22 |
+| `t.me/GooglePlayClosedTesters` (~148 üye; yönetici ücretli testçi satıyor, üyeler karşılıklı yazıyor) | üç bağlantılı Motor Works, 21:30 |
+| `t.me/googleplayclosedtest` (92 üye) | üç bağlantılı Motor Works, 21:31 |
+
+console_testers'ta Kaan'ın Ekim'den kalma, oyun adı geçmeyen bir
+"test 4 test" mesajı duruyor; grup içi aramada bulunamadığı için
+silinmedi.
+
+### 2-3 Aralık 2026: Motor Works 1'den 12'ye
+
+Sayılar Play Console'un kontrol panelinden okundu ("An itibarıyla N test
+kullanıcısı kayıtlı"): **1 → 5 → 7 → 9 → 10 → 11 → 12**. 12 olunca o
+satır kayboldu ve "en az 12 test kullanıcısı kaydolsun" maddesinin
+yanına onay işareti geldi; tam sayı artık gösterilmiyor. 14 günlük süre
+3 Aralık'ta başladı, üretime en erken **~17 Aralık**.
+
+Ne işe yaradı:
+
+- Gruplardaki kısa mesaj **"test for test dm me"** (Kaan'ın isteği:
+  oyun adı yok). Linkli mesajın olduğu grupta "dm me" yalnızca kısa
+  mesaja yazıldı, ikisine birden değil.
+- Asıl getiren şey **DM**: gruplarda test linki atan, "dm me" ya da
+  "test for test" yazan herkese tek mesajda üç bağlantı (gruba katıl,
+  testçi ol, indir). İki turda ~25 kişiye gitti.
+- Önceden Slice Rush ya da Fruit Hole için konuşulmuş kişilere "Slice
+  Rush doldu / yeni bir oyunum daha var" diye Motor Works atıldı.
+- `t.me/googleplaytestrs` (204 üye) yeni eklendi; Kaan üyeydi, hiç
+  yazılmamıştı.
+
+Ne işe yaramadı / dikkat:
+
+- **Yabancıya DM'lerin yaklaşık üçte biri gitmiyor** (mesajda hata
+  işareti). Hesapta kısıt yok — `@SpamBot` "no limits" dedi; karşı
+  taraf yabancıdan mesajı kapatmış. Gruplarda başkaları da "Telegram is
+  blocking it" yazıyor. Gitmeyen mesaj yalnız bizim ekranda kalır.
+- Atlananlar: para karşılığı testçi satanlar ("5 dollar", "I provide
+  20 testers"), **puan/yorum değişimi** isteyenler (Play kuralına
+  aykırı), kanal/platform reklamı yapanlar, DevTest Hub gibi bir bota
+  yönlendirenler (bot açılmadı, "direkt yapalım" denip bağlantılar
+  atıldı).
+- E-posta isteyene Kaan'ın adresi verilmedi: Motor Works'te testçi
+  Google Grubu üzerinden giriyor, e-posta gerekmiyor.
+- Telegram Web'i Kaan aynı anda kullanınca tıklamalar yanlış sohbete
+  düşüyor. Sohbeti `appImManager.setInnerPeer({peerId})` ile açıp
+  başlığı ve taslağı okumadan göndermemek gerekiyor.
+
+Karşılığını verme borcu Kaan'da: değiş tokuş yapılanların oyunları
+telefona kurulacak ve 14 gün silinmeyecek (Enes / FLIP DUEL, "." / My
+Perfect Mall, Tsunami / Cat Runner ve link atan diğerleri). Silinirse
+karşı taraf da Motor Works'ü siler ve sayı 12'nin altına düşer.
+
 Girmeden önce bakılacak şey: **üyeler gerçek insan mı.** Bu gruplar için
 dile getirilen asıl risk bot ağları, ve sahte etkileşim yakalanırsa
 ceza uygulamaya değil **geliştirici hesabına** yazılıyor. (Uyarıyı dile
