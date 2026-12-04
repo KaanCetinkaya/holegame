@@ -29,18 +29,30 @@
 // bir hızda, meyvenin düşüşü başka bir hızda ilerlerdi.
 // ---------------------------------------------------------------------
 
-import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';
 import { createServer } from 'http';
-import { readFileSync, mkdirSync, rmSync, existsSync, renameSync } from 'fs';
+import { readFileSync, mkdirSync, rmSync, existsSync, renameSync, readdirSync } from 'fs';
 import { spawnSync } from 'child_process';
 import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
+import { tmpdir, homedir } from 'os';
+
+// Playwright iki yoldan biriyle geliyor: bulut konteynerinde /opt'a global
+// kurulu, Kaan'ın kendi makinesinde (Windows) `npm install` ile proje
+// içine. İkisini de dene — dosya tek kalsın, iki makineye göre çatallanmasın.
+let chromium;
+try {
+  ({ chromium } = await import('playwright'));
+} catch {
+  ({ chromium } = await import('/opt/node22/lib/node_modules/playwright/index.mjs'));
+}
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
 const WWW = join(ROOT, 'www-fruithole');
 const OUT = join(HERE, 'store', 'clips');
-const TMP = '/tmp/fhclips';
+// `os.tmpdir()` bulutta da Windows'ta da doğru yeri veriyor (/tmp, ya da
+// Windows'un kendi geçici klasörü) — sabit bir Unix yolu yazmaya gerek yok.
+const TMP = join(tmpdir(), 'fhclips');
 const PORT = 8232;
 
 const FPS = 30;
@@ -137,6 +149,11 @@ const ONLY = (() => {
   const v = arg('only', null);
   return v ? v.split(',').map(x => x.trim()).filter(Boolean) : null;
 })();
+// Oyun dili tarayıcının kendi dilinden okunuyor (`navigator.language`, bkz.
+// index.html'de dil seçimi). Varsayılan: Playwright/Chromium'un gerçek
+// sistem diline dokunulmuyor — bulutta zaten en-US. Kaan'ın kendi Chrome'u
+// Türkçe olduğundan `--lang en-US` verilirse klip İngilizce çekiliyor.
+const LANG = arg('lang', null);
 
 // Hangi bölümler?
 //
@@ -475,16 +492,53 @@ if (!existsSync(join(WWW, 'index.html'))) {
 }
 mkdirSync(OUT, { recursive: true });
 
-const br = await chromium.launch({
-  executablePath: '/opt/pw-browsers/chromium',
-  args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'],
-});
+// Bulutta GPU yok, SwiftShader'la (yazılımla) çiziliyor — dosya başlığındaki
+// not bunu ölçüyor. Kaan'ın kendi makinesinde GPU var: kendi kurulu Chrome'u,
+// GPU'suyla kullanılıyor, SwiftShader zorlanmıyor.
+const br = process.platform === 'win32'
+  ? await chromium.launch({ channel: 'chrome' })
+  : await chromium.launch({
+      executablePath: '/opt/pw-browsers/chromium',
+      args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'],
+    });
 
-const ffmpeg = existsSync('/usr/bin/ffmpeg') ? '/usr/bin/ffmpeg' : 'ffmpeg';
+// ffmpeg'i bul: bulutta sabit yolda duruyor, Windows'ta PATH'te olabilir ya
+// da hiç kurulu olmayabilir — üçüncü durumda winget ile kuruluyor. winget
+// kurulumdan sonra "restart your shell" diyor, yani bu sürecin PATH'i henüz
+// güncel olmayabilir; o yüzden PATH'in yanında kurulu paketin kendi klasörü
+// de taranıyor.
+const findFfmpeg = () => {
+  if (existsSync('/usr/bin/ffmpeg')) return '/usr/bin/ffmpeg';
+  const nerede = spawnSync(process.platform === 'win32' ? 'where' : 'which', ['ffmpeg']);
+  const ilk = nerede.status === 0
+    ? nerede.stdout.toString().split(/\r?\n/).map(s => s.trim()).find(Boolean)
+    : null;
+  if (ilk) return ilk;
+  if (process.platform !== 'win32') return null;
+  const pkgRoot = join(homedir(), 'AppData', 'Local', 'Microsoft', 'WinGet', 'Packages');
+  if (!existsSync(pkgRoot)) return null;
+  for (const d of readdirSync(pkgRoot)) {
+    if (!d.toLowerCase().startsWith('gyan.ffmpeg')) continue;
+    const alt = readdirSync(join(pkgRoot, d), { recursive: true })
+      .find(f => f.toLowerCase().endsWith('ffmpeg.exe'));
+    if (alt) return join(pkgRoot, d, alt);
+  }
+  return null;
+};
+let ffmpeg = findFfmpeg();
+if (!ffmpeg && process.platform !== 'win32') ffmpeg = 'ffmpeg'; // eski davranış: PATH'e güven
+if (!ffmpeg) {
+  console.log('ffmpeg bulunamadı, winget ile kuruluyor (Gyan.FFmpeg)...');
+  const kur = spawnSync('winget', ['install', '--id', 'Gyan.FFmpeg', '-e', '--source', 'winget',
+    '--accept-package-agreements', '--accept-source-agreements'], { stdio: 'inherit', shell: true });
+  if (kur.status !== 0) throw new Error('ffmpeg kurulamadı; elle kurup tekrar çalıştırın.');
+  ffmpeg = findFfmpeg();
+  if (!ffmpeg) throw new Error('ffmpeg kuruldu ama bulunamadı — kabuğu yeniden başlatıp tekrar deneyin.');
+}
 
 // Düzen adı -> bölüm numarası, oyunun kendi sırasından.
 {
-  const pg = await br.newPage({ viewport: { width: 412, height: 915 } });
+  const pg = await br.newPage({ viewport: { width: 412, height: 915 }, ...(LANG ? { locale: LANG } : {}) });
   await pg.goto(`http://localhost:${PORT}/`, { waitUntil: 'load' });
   await pg.waitForFunction(() => typeof window.fruitHoleThemeTable === 'function', null,
     { timeout: 25000 });
@@ -621,7 +675,7 @@ for (const clip of CLIPS) {
   rmSync(frameDir, { recursive: true, force: true });
   mkdirSync(frameDir, { recursive: true });
 
-  const pg = await br.newPage({ viewport: { width: CAP_W, height: CAP_H } });
+  const pg = await br.newPage({ viewport: { width: CAP_W, height: CAP_H }, ...(LANG ? { locale: LANG } : {}) });
   pg.on('pageerror', e => console.log('  SAYFA HATASI: ' + e));
   await pg.addInitScript(FAKE_CLOCK);
   await pg.addInitScript(ENGEL_KUR);
