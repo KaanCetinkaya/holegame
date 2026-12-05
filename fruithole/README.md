@@ -568,6 +568,32 @@ ortaya çıktı:
   bir anahtarın İngilizce karşılığı Türkçe ekranda görünüyorsa, orası
   çevrilmemiş demek.
 
+### Kapının hiç bakmadığı yer: oyunun kendisi (6 Aralık)
+
+Kapı altı **menü** ekranını açıyordu, ve 19 Ekim'den 6 Aralık'a kadar
+Türkçe oyuncu her bölümde şunları İngilizce gördü: "LEVEL 5", ipucu
+satırı, bütün görev kuralları ("ORDER: swallow every…"), bitiş perdesi
+("Level Complete!", "Time's Up!", "Retry", "Next"), sandık, günlük seri,
+bildirimler, ve düğmelerin yarısı (Upgrade, Buy, Wear, Claim). Tabloda
+karşılıkların çoğu **vardı** (`complete`, `next`, `claim`, `wear`…) ama
+kod onları hiç çağırmıyordu — elle yazılmış İngilizce metni basıyordu.
+
+Bir de çoğul: İngilizce `+ 's'` kuralı Türkçe ada uygulanıyordu ve
+ekranda "MUZS", "63 muzs left" yazıyordu. Artık Türkçede çoğul eki son
+ünlüye uyuyor (ELMALAR, ÇİLEKLER) ve sayıdan sonra hiç gelmiyor
+("63 muz kaldı").
+
+`holedil`'e 4c eklendi: Türkçede bir sipariş bölümü açıp süreyi
+bitiriyor, sonra 1. bölümü bitiriyor, ve okunan her satırda tablonun
+İngilizce karşılığını arıyor. Okunacak alanlar her denemeden önce
+boşaltılıyor. Hata geri konarak koşturuldu: dokuz kaçak buldu ve düştü;
+düzeltmeyle geçti.
+
+Kapı bir de yerel sabitledi (`locale: 'en-US'`): oyun ilk açılışta
+telefonun dilini alıyor ve Türkçe bir Windows'ta kapı İngilizceden değil
+Türkçeden başlıyordu — dil düğmesi onu İngilizceye çeviriyor ve beş
+kontrol "oyun bozuk" diye düşüyordu.
+
 ## Ölçümler
 
     npm run test:fruithole        # yükleme öncesi küme, 21 betik, ~29 dakika

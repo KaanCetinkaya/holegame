@@ -42,7 +42,10 @@ const br = await chromium.launch({
   executablePath: '/opt/pw-browsers/chromium',
   args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'],
 });
-const pg = await br.newPage({ viewport: { width: 412, height: 915 } });
+// Yerel sabit: oyun ilk açılışta dili telefonun dilinden seçiyor, ve kapı
+// İngilizceden başlayıp düğmeyle Türkçeye geçtiğini varsayıyor. Türkçe bir
+// Windows'ta koşunca düğme tersine, İngilizceye çeviriyordu.
+const pg = await br.newPage({ viewport: { width: 412, height: 915 }, locale: 'en-US' });
 const hata = [];
 pg.on('pageerror', e => hata.push(String(e).split('\n')[0]));
 // Depo yalnızca **ilk** yüklemede siliniyor. `addInitScript` her
@@ -210,6 +213,56 @@ if (!parcali.length) console.log('     (yok)');
 for (const x of parcali) console.log(`     ${x}`);
 ok(parcali.length === 0, 'Türkçe satırın içinde İngilizce parça yok',
   `${parcali.length} tane`);
+
+// Oyunun içi ve bitiş perdesi. 6 Aralık'a kadar bu kapı yalnızca altı
+// menü ekranını açıyordu ve oyuncunun **her bölümde** gördüğü yazılar
+// hiç ölçülmüyordu: "LEVEL 5", "Level Complete!", "Time's Up!", "Retry",
+// görev kuralları — Türkçe oyunda hepsi İngilizceydi ve kapı geçiyordu.
+// Bu bölüm Türkçede bir sipariş bölümü açıp süreyi bitiriyor, sonra
+// 1. bölümü bitiriyor, ve görünen her satırda tablonun **İngilizce**
+// karşılığını arıyor (4b ile aynı yöntem).
+console.log('\n4c) Oyun içi ve bitiş perdesi Türkçe');
+const oyunIci = await pg.evaluate(async () => {
+  const bekle = ms => new Promise(r => setTimeout(r, ms));
+  // Okunacak yerler her denemeden önce boşaltılıyor: perdede bir önceki
+  // açılışın metni kalırsa kapı onu okur ve hiç açılmayan bir perde için
+  // de "Türkçe" der.
+  const ALAN = ['levelBadge', 'patternTag', 'hint', 'overlayTitle', 'overlaySub',
+                'actionBtn', 'overlayStats'];
+  const bosalt = () => { for (const id of ALAN) { const e = document.getElementById(id); if (e) e.textContent = ''; } };
+  const oku = () => ALAN.map(id => ({ id, yazi: (document.getElementById(id)?.innerText || '').trim() }))
+    .filter(x => x.yazi);
+  const out = {};
+  bosalt();
+  window.fruitHoleSetLevel(5); window.fruitHoleStartLevel(); await bekle(2000);
+  window.fruitHoleTimeUp(); await bekle(600);
+  out.kayip = oku();
+  bosalt();
+  window.fruitHoleSetLevel(1); window.fruitHoleStartLevel(); await bekle(2000);
+  window.fruitHoleClear(); await bekle(3500);
+  out.kazanc = oku();
+  return out;
+});
+for (const [ad, satir] of Object.entries(oyunIci)) console.log(`     ${ad.padEnd(7)} ${satir.map(x => x.yazi).join(' | ').slice(0, 150)}`);
+ok(oyunIci.kayip.length >= 5 && oyunIci.kazanc.length >= 5, 'bitiş perdeleri açıldı ve okundu',
+  `${oyunIci.kayip.length} / ${oyunIci.kazanc.length} satır`);
+const ingIc = [];
+for (const [k, v] of Object.entries(t.tablo)) {
+  if (v[0] === v[1]) continue;
+  // Sabit kısımlar ayrı ayrı aranıyor: "{0} left" kalıbının sabiti
+  // "left". Uzun parça satırın içinde, kısa olan ("LEVEL", "Retry") tam
+  // kelime olarak. Düzen etiketinde kısa kelime aranmıyor: orada yer
+  // adları duruyor ve "Gadget Shop" tablodaki "Shop" ile çakışır.
+  const parca = String(v[0]).split(/\{\d\}/).map(x => x.trim()).filter(x => x.length >= 4);
+  const kelime = (p, y) => (' ' + y.replace(/[^A-Za-z']/g, ' ') + ' ').includes(' ' + p + ' ');
+  for (const { id, yazi } of [...oyunIci.kayip, ...oyunIci.kazanc]) {
+    const bul = parca.some(p => p.length >= 8 ? yazi.includes(p)
+      : id !== 'patternTag' && /^[A-Za-z']+$/.test(p) && kelime(p, yazi));
+    if (bul) { ingIc.push(`${k}: "${yazi.slice(0, 50)}"`); break; }
+  }
+}
+for (const x of ingIc) console.log(`     ${x}`);
+ok(ingIc.length === 0, 'oyun içinde ve perdede İngilizce yok', `${ingIc.length} tane`);
 
 console.log('\n5) Seçim kalıcı');
 // Bir kere Türkçeye alan oyuncu, oyunu kapatıp açınca İngilizce

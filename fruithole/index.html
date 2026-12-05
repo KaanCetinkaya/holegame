@@ -920,8 +920,10 @@
   /* the pedestal is part of the render, so no plate is drawn behind it */
   #menuShelf .slot2 .ic.icon3d { width: 74px; height: 84px; background-size: contain;
     filter: drop-shadow(0 3px 3px rgba(0,0,0,.28)); }
-  #menuShelf .slot2 .tx { display: inline-block; padding: 3px 10px; border-radius: 999px;
-    font-size: 11px; font-weight: 800; color: #fff;
+  /* Tek satır: Türkçede "13. bölüm" yazıyor ve kırılınca iki satırlık bir
+     hap oluyordu. Yan dolgu 10'dan 7'ye indi ki 360'lık telefonda da sığsın. */
+  #menuShelf .slot2 .tx { display: inline-block; padding: 3px 7px; border-radius: 999px;
+    white-space: nowrap; font-size: 11px; font-weight: 800; color: #fff;
     background: #4a3a99; border: 2px solid #7a68d8; box-shadow: 0 3px 0 rgba(0,0,0,.2); }
   #menuShelf .slot2.locked .ic { filter: grayscale(1); opacity: .8; }
   #overlay { background: rgba(30,18,60,.72); backdrop-filter: blur(4px); }
@@ -1389,41 +1391,49 @@ const MISSION_ICON = { order: '📋', giants: '🍉', rush: '⏱', mines: '💣'
 // Menüde ve bitiş ekranında görünen ad. `mk === 'order' ? 'ORDER' : 'GIANTS'`
 // yazıyordu ve rush bölümü menüde "GIANTS" diyordu — iki tip varken doğru
 // olan satır, üçüncüsü eklenince sessizce yanlış oldu.
-const MISSION_NAME = { order: 'ORDER', giants: 'GIANTS', rush: 'RUSH',
-                       mines: 'MINEFIELD', puzzle: 'PUZZLE' };
+const missionName = mk => T('mn_' + mk);
 function missionNoun() {
   if (missionKind === 'order') return fruitAd(orderType);
-  if (missionKind === 'giants') return 'Giant';
-  return 'Fruit';   // rush ve mines: tahtanın tamamı
+  if (missionKind === 'giants') return T('n_giant');
+  return T('n_fruit');   // rush ve mines: tahtanın tamamı
 }
 // Çoğulu ekleyen yer bir tane. `label + 's'` diyen üç satır vardı ve üçü de
 // "strawberrys" yazıyordu; dördüncüsü yazılınca dördü de yazacaktı.
+//
+// Türkçede çoğul eki son ünlüye uyuyor (çilek**ler**, muz**lar**), ve sayıdan
+// sonra hiç gelmiyor: "3 çilek", "3 çilekler" değil. İngilizce kural
+// Türkçe ada uygulanınca "Çileks" yazıyordu.
 function plural(w) {
+  if (dil === 1) {
+    const u = (String(w).match(/[aeıioöuüAEIİOÖUÜ](?=[^aeıioöuüAEIİOÖUÜ]*$)/) || ['e'])[0];
+    return w + (/[aıouAIOU]/.test(u) ? 'lar' : 'ler');
+  }
   return /[^aeiou]y$/i.test(w) ? w.slice(0, -1) + 'ies' : w + 's';
 }
 function missionNouns(n) {
   const w = missionNoun();
-  return n === 1 ? w : plural(w);
+  return n === 1 || dil === 1 ? w : plural(w);
 }
+const kucuk = s => String(s).toLocaleLowerCase(dil === 1 ? 'tr-TR' : 'en-US');
 function missionRule() {
   if (missionKind === 'order') {
-    return `ORDER: swallow every ${missionNoun().toLowerCase()} before the clock runs out`;
+    return T('r_order', kucuk(missionNoun()));
   }
   if (missionKind === 'giants') {
-    return 'GIANTS: eat your way up to size, then swallow every giant';
+    return T('r_giants');
   }
   if (missionKind === 'rush') {
-    return 'RUSH: the clock is short — every fruit you swallow adds to it';
+    return T('r_rush');
   }
   if (missionKind === 'mines') {
     // Sayı `BOMB_COST`'tan: satırda "five" yazılıydı ve bedel başka bir
     // yerde duruyordu. Aynı sayı oyuncuya üçüncü bir yerde daha
     // gösteriliyor — bombayı yutunca bombanın üstünde beliren `−5s` —
     // yani üç yerin üçü de tek bir sabitten okumalı.
-    return `MINEFIELD: the crop is full of bombs — every one costs you ${BOMB_COST} seconds`;
+    return T('r_mines', BOMB_COST);
   }
   if (missionKind === 'puzzle') {
-    return 'PUZZLE: no clock. The hole only grows — go through the narrow doors first';
+    return T('r_puzzle');
   }
   // Dikenin tanıtıldığı bölüm. Bomba ile kaya hiç tanıtılmamıştı ve ikisi de
   // kendini anlatıyor: bomba patlıyor, kaya geçirmiyor. Diken anlatmıyor —
@@ -1449,36 +1459,36 @@ function missionRule() {
   // kalıyor. Orada satır susuyor: söylenmemiş bir kural, yanlış söylenmiş
   // bir kuraldan iyidir.
   if (level === SPIKE_FROM && spikes.length) {
-    return 'SPIKES: they do not stop you — running over one costs you a size';
+    return T('r_spikes');
   }
   // Mancınığın tanıtıldığı bölüm. Dikenden de çok anlatılması gereken şey,
   // çünkü ilk kez tahtadaki bir şey oyuncuya **geliyor**: halkanın ne
   // olduğunu bilmeyen biri onu süs sanıp üstünde durur.
   if (level === CATAPULT_FROM && catapults.length) {
-    return 'CATAPULTS: a red ring means a bomb is landing there — keep moving';
+    return T('r_catap');
   }
   // Silindir hiçbir şey almıyor, o yüzden anlatılacak şey ceza değil **yol**:
   // oyuncunun bilmesi gereken tek şey, boş şeridin boş olmadığı.
   if (level === ROLLER_FROM && rollers.length) {
-    return 'ROLLERS: the bare lane is not empty — time your crossing';
+    return T('r_roller');
   }
   // Çamur hiçbir şey almıyor ve ekranda hiçbir şey çakmıyor, yani oyuncunun
   // yavaşladığını fark etmesi gerekiyor. Söylenmezse "oyun bazen ağırlaşıyor"
   // diye okunur.
   if (level === MUD_FROM && muds.length) {
-    return 'MUD: you can cross it, but at half speed — going round may be faster';
+    return T('r_mud');
   }
   // Rakip: ekranda ikinci bir koyu daire var ve oyuncunun hangisinin kendisi
   // olduğunu bilmesi gerekiyor. Kenarı kırmızı, ve satır da onu söylüyor.
   if (level === RIVAL_FROM && rival) {
-    return 'A RIVAL HOLE: the red one eats the crop too — get there first';
+    return T('r_rival');
   }
   // Rüzgâr: oyuncunun sürdüğü yönle deliğin gittiği yön ayrılıyor, ve bu
   // söylenmezse "kontroller bozuk" diye okunur — en pahalı yanlış anlama.
   if (level === WIND_FROM && wind) {
-    return 'WIND: inside the marked band you drift — steer into it';
+    return T('r_wind');
   }
-  return HINT_DEFAULT;
+  return T('dragHint');
 }
 // Görevin durumu: tipi, (siparişte) hedef meyve, kaç tane var, kaçı yendi.
 // Görev yoksa `missionKind` null ve her şey eskisi gibi çalışıyor.
@@ -2292,6 +2302,79 @@ const METIN = {
   newLevel:  ['New level', 'Yeni bölüm'],
   collCount: ['🧺 Collection {0}/{1}', '🧺 Koleksiyon {0}/{1}'],
   lvlSummary:['{0} cleared · {1} stars', '{0} bitti · {1} yıldız'],
+  // Oyun içi, sonradan bağlananlar. 6 Aralık'ta bu yazıların hepsi Türkçe
+  // oyunda İngilizce çıkıyordu: bölüm sonu perdesi, görev kuralları, bölüm
+  // rozeti, düğmeler. `holedil` altı ekranı açıp ölçüyordu ve bitiş
+  // perdesi o altısından biri değildi.
+  dailyCap:  ['DAILY', 'GÜNLÜK'],
+  loop:      ['LOOP {0}', '{0}. TUR'],
+  finalTag:  ['FINAL', 'FİNAL'],
+  bossTag:   ['BOSS', 'PATRON'],
+  n_giant:   ['Giant', 'Dev'],
+  n_fruit:   ['Fruit', 'Meyve'],
+  mn_order:  ['ORDER', 'SİPARİŞ'],
+  mn_giants: ['GIANTS', 'DEVLER'],
+  mn_rush:   ['RUSH', 'ACELE'],
+  mn_mines:  ['MINEFIELD', 'MAYIN TARLASI'],
+  mn_puzzle: ['PUZZLE', 'BULMACA'],
+  r_order:   ['ORDER: swallow every {0} before the clock runs out',
+              'SİPARİŞ: süre bitmeden bütün {0} tanelerini yut'],
+  r_giants:  ['GIANTS: eat your way up to size, then swallow every giant',
+              'DEVLER: önce yiyerek büyü, sonra bütün devleri yut'],
+  r_rush:    ['RUSH: the clock is short — every fruit you swallow adds to it',
+              'ACELE: süre kısa — yuttuğun her meyve süreye ekleniyor'],
+  r_mines:   ['MINEFIELD: the crop is full of bombs — every one costs you {0} seconds',
+              'MAYIN TARLASI: tarla bomba dolu — her biri {0} saniye götürüyor'],
+  r_puzzle:  ['PUZZLE: no clock. The hole only grows — go through the narrow doors first',
+              'BULMACA: süre yok. Delik yalnızca büyüyor — önce dar kapılardan geç'],
+  r_spikes:  ['SPIKES: they do not stop you — running over one costs you a size',
+              'DİKENLER: seni durdurmuyor — üstünden geçmek bir boy götürüyor'],
+  r_catap:   ['CATAPULTS: a red ring means a bomb is landing there — keep moving',
+              'MANCINIKLAR: kırmızı halka oraya bomba düşüyor demek — durma'],
+  r_roller:  ['ROLLERS: the bare lane is not empty — time your crossing',
+              'SİLİNDİRLER: boş şerit boş değil — geçişini zamanla'],
+  r_mud:     ['MUD: you can cross it, but at half speed — going round may be faster',
+              'ÇAMUR: geçebilirsin ama yarı hızda — dolaşmak daha hızlı olabilir'],
+  r_rival:   ['A RIVAL HOLE: the red one eats the crop too — get there first',
+              'RAKİP DELİK: kırmızı olan da meyve yiyor — ondan önce yetiş'],
+  r_wind:    ['WIND: inside the marked band you drift — steer into it',
+              'RÜZGÂR: işaretli şeritte sürükleniyorsun — rüzgâra karşı sür'],
+  places:    ['A new place every level', 'Her bölümde yeni bir yer'],
+  allStars:  ['{0} stars collected — everything unlocked',
+              '{0} yıldız toplandı — her şey açık'],
+  lvlShort:  ['Lvl {0}', '{0}. bölüm'],
+  upgrade:   ['Upgrade', 'Yükselt'],
+  buy:       ['Buy', 'Al'],
+  freeLow:   ['free', 'bedava'],
+  restored:  ['Purchases restored.', 'Satın alımlar geri yüklendi.'],
+  restoreApp:['Restoring works only in the app.', 'Geri yükleme yalnızca uygulamada çalışıyor.'],
+  streakDay: ['Day {0} streak', '{0}. gün serisi'],
+  streakBack:['Day {0} streak — come back tomorrow', '{0}. gün serisi — yarın yine gel'],
+  tReady:    ['Ready — one every 4 hours', 'Hazır — her 4 saatte bir'],
+  tNext:     ['Next chest in {0}', 'Sonraki sandık {0} sonra'],
+  restart:   ['Restart', 'Yeniden başlat'],
+  retry:     ['Retry', 'Yeniden dene'],
+  tryAgain:  ['Try again', 'Tekrar dene'],
+  nBody1:    ["Today's field is waiting. Keep the streak going.",
+              'Bugünün tarlası seni bekliyor. Seriyi bozma.'],
+  nTitle2:   ["Today's field is up", 'Bugünün tarlası hazır'],
+  nBody2:    ['A new Daily Challenge — the same board for everyone.',
+              'Yeni Günlük Meydan Okuma — herkese aynı tahta.'],
+  newSkin:   ['New skin: {0}!', 'Yeni kaplama: {0}!'],
+  bestNew:   ['New best!', 'Yeni rekor!'],
+  nextLvl:   ['Next: level {0}', 'Sıradaki: {0}. bölüm'],
+  bestDay:   ['New best today!', 'Bugünün yeni rekoru!'],
+  swept:     ['Swept the whole field!', 'Bütün tarlayı süpürdün!'],
+  bestTodayN:['Best today: {0}', 'Bugünün en iyisi: {0}'],
+  dailyDone: ['Daily Cleared! 📅', 'Günlük Tamam! 📅'],
+  nFruit:    ['{0} fruit', '{0} meyve'],
+  nSecs:     ['{0}s', '{0} sn'],
+  nLeft:     ['{0} left', '{0} kaldı'],
+  soClose:   ['so close', 'çok az kaldı'],
+  timeUp:    ["Time's Up! ⏱", 'Süre Doldu! ⏱'],
+  stuck:     ['Stuck! 🧩', 'Sıkıştın! 🧩'],
+  stuckSub:  ['the hole no longer fits — {0} fruit left',
+              'delik artık sığmıyor — {0} meyve kaldı'],
   // Dil düğmesi
   lang:      ['EN', 'TR'],
 };
@@ -2689,8 +2772,6 @@ const timeNEl = document.getElementById('timeN');
 const patternTagEl = document.getElementById('patternTag');
 const hintEl = document.getElementById('hint');
 const giantArrowEl = document.getElementById('giantArrow');
-// Sipariş bölümü ipucu satırını devralıyor, sonra buraya geri dönüyor.
-const HINT_DEFAULT = hintEl.textContent;
 const joyBaseEl = document.getElementById('joyBase');
 const joyKnobEl = document.getElementById('joyKnob');
 const menuEl = document.getElementById('menu');
@@ -3101,8 +3182,8 @@ function notifWhen() {
 function notifText() {
   const s = daily.streak || 0;
   return s >= 2
-    ? { title: `Day ${s} streak`, body: "Today's field is waiting. Keep the streak going." }
-    : { title: "Today's field is up", body: 'A new Daily Challenge — the same board for everyone.' };
+    ? { title: T('streakDay', s), body: T('nBody1') }
+    : { title: T('nTitle2'), body: T('nBody2') };
 }
 
 async function scheduleNotif() {
@@ -3518,7 +3599,7 @@ function refreshMenuLevel() {
   // Menüde de yazıyor: sıradaki bölüm sipariş bölümüyse oyuncu Play'e basmadan
   // önce bilsin. Görevin sürprizi kuralın kendisi değil, hangi meyve olduğu.
   const mk = missionKindFor(level);
-  menuSubEl.textContent = (mk ? `${MISSION_ICON[mk]} ${MISSION_NAME[mk]} · ` : '') +
+  menuSubEl.textContent = (mk ? `${MISSION_ICON[mk]} ${missionName(mk)} · ` : '') +
     (best ? '★'.repeat(best) + '☆'.repeat(3 - best) : T('newLevel'));
 
   // Banner: the next thing the player will be given, or the star total once
@@ -3545,13 +3626,13 @@ function refreshMenuLevel() {
     // yakaladı. Bayrak da bunun için var.
     const t = _patternsReady ? themeForLevel() : null;
     banner.innerHTML = `<span class="bi">${(t && t.icon) || '🗺️'}</span>` +
-      `<span class="bt">${(t && t.name) || 'Fifty-three places'}</span>`;
+      `<span class="bt">${(t && t.name) || T('places')}</span>`;
   } else if (next) {
     banner.innerHTML = iconHTML('lock', '🔒', 'bi') +
       `<span class="bt">${T('nextBoost', T('b_' + next.id), next.unlock)}</span>`;
   } else {
     const total = Object.values(stars).reduce((a, b) => a + b, 0);
-    banner.innerHTML = `<span class="bi">⭐</span><span class="bt">${total} stars collected — everything unlocked</span>`;
+    banner.innerHTML = `<span class="bi">⭐</span><span class="bt">${T('allStars', total)}</span>`;
   }
 
   // Shelf: the three boosters, greyed until their level comes round.
@@ -3568,7 +3649,7 @@ function refreshMenuLevel() {
     const el = document.createElement('div');
     el.className = 'slot2' + (open ? '' : ' locked');
     el.innerHTML = iconHTML('plinth_' + BOOSTER_ICON[b.id], b.icon, 'ic') +
-      `<span class="tx">${open ? '×' + (boosters[b.id] || 0) : 'Lvl ' + b.unlock}</span>`;
+      `<span class="tx">${open ? '×' + (boosters[b.id] || 0) : T('lvlShort', b.unlock)}</span>`;
     shelf.appendChild(el);
   });
 }
@@ -3666,7 +3747,7 @@ function refreshLevelTag() {
   // what day's run this is instead.
   if (dailyRun) {
     document.getElementById('levelBadge').innerHTML =
-      `DAILY <span id="levelN">${(chall.plays || 0) + 1}</span>`;
+      `${T('dailyCap')} <span id="levelN">${(chall.plays || 0) + 1}</span>`;
     const th = p && THEMES[p.theme];
     patternTagEl.textContent =
       `📅 ${th ? th.icon + ' ' : ''}${p ? p.icon + ' ' + p.name : ''}`;
@@ -3674,7 +3755,7 @@ function refreshLevelTag() {
   }
   document.getElementById('levelBadge').innerHTML =
     (isFinalLevel(level) ? '🏆 ' : isBossLevel(level) ? '👑 ' : '') +
-    `LEVEL <span id="levelN">${level}</span>`;
+    `${buyuk(T('levelWord'))} <span id="levelN">${level}</span>`;
   // Yıldızlar bu satırdan çıktı.
   //
   // Yer adı eklenince en uzun hâl 360 piksellik bir telefonda 364 piksele
@@ -3697,7 +3778,7 @@ function refreshLevelTag() {
   // kez oradan geçiyor, ve `tier()` desen listesini okuyor. Liste o an hâlâ
   // tanımlanmamış oluyor, yani koşulsuz bir `tier()` çağrısı sayfayı hiç
   // açılmadan düşürüyor.
-  const loop = p && tier() > 0 ? `LOOP ${tier() + 1} · ` : '';
+  const loop = p && tier() > 0 ? `${T('loop', tier() + 1)} · ` : '';
   // Sipariş bölümünde satır görevin **ne** olduğunu söylüyor; kaçta kaç
   // olduğu sağ üstteki hedef rozetinde. Düzenin adı da kalıyor — tahtanın
   // şekli yine tahtanın şekli.
@@ -3705,7 +3786,7 @@ function refreshLevelTag() {
   // Sayı eskiden buradaydı ve her yemede bu satırın tamamı yeniden
   // yazılıyordu; artık yalnızca bölüm değişince yazılıyor.
   const ord = missionKind
-    ? `${MISSION_ICON[missionKind]} ${plural(missionNoun()).toUpperCase()} · ` : '';
+    ? `${MISSION_ICON[missionKind]} ${buyuk(plural(missionNoun()))} · ` : '';
   // Resim bölümünde düzenin adı yanlış: tahtayı desen kurmuyor, harita
   // kuruyor. Mantar tahtasının üstünde "Orbits" yazıyordu — oyuna baktığında
   // gördüğün şeyin adı olmayan bir ad, yani bilgi değil gürültü.
@@ -3727,7 +3808,7 @@ function refreshLevelTag() {
   // şeyin iki yarısı, ayrı iki alan değil.
   const yer = th ? `${th.icon} ${th.name} ` : '';
   patternTagEl.textContent = loop + ord +
-    (isFinalLevel(level) ? 'FINAL · ' : isBossLevel(level) ? 'BOSS · ' : '') +
+    (isFinalLevel(level) ? T('finalTag') + ' · ' : isBossLevel(level) ? T('bossTag') + ' · ' : '') +
     (resim ? `${yer}🎨 ${resim.name}`
            : p ? `${yer}${p.icon} ${p.name}` : '') + best;
 }
@@ -3765,7 +3846,7 @@ function renderUpgrades() {
       btn.textContent = T('max');
       btn.disabled = true;
     } else {
-      btn.innerHTML = `Upgrade${priceHTML(cost, pay.id)}`;
+      btn.innerHTML = `${T('upgrade')}${priceHTML(cost, pay.id)}`;
       btn.disabled = !afford;
       btn.onclick = () => buyUpgrade(u);
     }
@@ -3807,13 +3888,13 @@ function renderSkinShop() {
       btn.textContent = '✓';
       btn.disabled = true;
     } else if (owned) {
-      btn.textContent = 'Wear';
+      btn.textContent = T('wear');
       btn.onclick = () => wearSkin(sk);
     } else if (sk.level !== undefined) {
       btn.textContent = '🔒';
       btn.disabled = true;
     } else {
-      btn.innerHTML = `Buy${priceHTML(sk.cost, pay.id)}`;
+      btn.innerHTML = `${T('buy')}${priceHTML(sk.cost, pay.id)}`;
       btn.disabled = currency[sk.pay] < sk.cost;
       btn.onclick = () => buySkin(sk);
     }
@@ -3867,7 +3948,7 @@ function renderBoostShop() {
     if (!locked && !dailyFreeTaken(b.id)) {
       const free = document.createElement('button');
       free.className = 'buy adBuy';
-      free.innerHTML = `📺<span class="cost">free</span>`;
+      free.innerHTML = `📺<span class="cost">${T('freeLow')}</span>`;
       free.onclick = () => watchAdFor(free, () => {
         boosters[b.id] = (boosters[b.id] || 0) + 1;
         saveBoosters();
@@ -3884,7 +3965,7 @@ function renderBoostShop() {
       btn.textContent = '🔒';
       btn.disabled = true;
     } else {
-      btn.innerHTML = `Buy${priceHTML(b.cost, pay.id)}`;
+      btn.innerHTML = `${T('buy')}${priceHTML(b.cost, pay.id)}`;
       btn.disabled = !afford;
       btn.onclick = () => buyBooster(b);
     }
@@ -3912,7 +3993,7 @@ function goalRow(icon, name, desc, at, goal, claimed, onClaim) {
   const btn = document.createElement('button');
   btn.className = 'buy';
   if (claimed) { btn.textContent = '✓'; btn.disabled = true; }
-  else if (ready) { btn.textContent = 'Claim'; btn.onclick = onClaim; }
+  else if (ready) { btn.textContent = T('claim'); btn.onclick = onClaim; }
   else {
     btn.innerHTML = ICONS.lock
       ? `<span class="icoImg" style="background-image:url(${ICONS.lock});width:20px;height:20px"></span>`
@@ -3955,10 +4036,10 @@ function refreshChallLeaderBtn() {
   if (!b) return;
   if (gamesReady()) {
     b.hidden = false;
-    b.textContent = '🏆 Leaderboard';
+    b.textContent = T('board');
   } else if (GAMES_ON && LEADERBOARD_ID) {
     b.hidden = false;
-    b.textContent = '🏆 Sign in for the leaderboard';
+    b.textContent = T('boardSign');
   } else {
     b.hidden = true;
   }
@@ -3968,7 +4049,7 @@ document.getElementById('challLeaderBtn').addEventListener('click', async () => 
   const b = document.getElementById('challLeaderBtn');
   const geri = b.textContent;
   b.disabled = true;
-  b.textContent = 'Signing in…';
+  b.textContent = T('signingIn');
   const ok = await signInInteractive();
   b.disabled = false;
   // Giriş olduysa refreshChallLeaderBtn yazıyı zaten değiştirdi; olmadıysa
@@ -4479,7 +4560,7 @@ function renderShop() {
     const sellable = !IAP_ON || !!p.livePrice;
     const btn = document.createElement('button');
     btn.className = 'buy' + (owned ? ' owned' : '');
-    if (owned) { btn.textContent = '✓ Owned'; btn.disabled = true; }
+    if (owned) { btn.textContent = T('owned'); btn.disabled = true; }
     else if (!sellable) { btn.textContent = '—'; btn.disabled = true; }
     else { btn.textContent = p.livePrice || p.price; btn.onclick = () => buyProduct(p, btn); }
     row.appendChild(btn);
@@ -4524,8 +4605,8 @@ document.getElementById('restoreBtn').addEventListener('click', async (e) => {
   const ok = await restorePurchases();
   e.target.disabled = false;
   document.getElementById('shopNote').textContent = ok
-    ? 'Purchases restored.'
-    : 'Restoring works only in the app.';
+    ? T('restored')
+    : T('restoreApp');
   renderShop();
 });
 
@@ -4540,11 +4621,11 @@ function showDaily() {
   const t = TYPE_BY_ID[daily.loot.type];
   const got = daily.rewardClaimed;
   document.getElementById('dailySub').textContent = got
-    ? `Day ${daily.streak} streak — come back tomorrow`
-    : `Day ${daily.streak} streak`;
+    ? T('streakBack', daily.streak)
+    : T('streakDay', daily.streak);
   document.getElementById('dailyLoot').innerHTML =
     `<span class="pill">${daily.loot.amount} ${fruitAd(t.id)}</span>`;
-  document.getElementById('dailyBtn').textContent = got ? 'Close' : 'Claim';
+  document.getElementById('dailyBtn').textContent = got ? T('close') : T('claim');
   // Only while there is something to claim. Offering to double a reward
   // that has already been taken is an ad with nothing behind it.
   const two = document.getElementById('daily2x');
@@ -4710,15 +4791,15 @@ function refreshTchestBtn() {
   b.hidden = false;
   const left = tchestLeft();
   b.classList.toggle('ready', left === 0);
-  b.querySelector('.tl').textContent = left === 0 ? 'Free' : fmtLeft(left);
+  b.querySelector('.tl').textContent = left === 0 ? T('freeChest') : fmtLeft(left);
 }
 
 function showTchest() {
   const left = tchestLeft();
   const hazir = left === 0;
   document.getElementById('tchestSub').textContent = hazir
-    ? 'Ready — one every 4 hours'
-    : `Next chest in ${fmtLeft(left)}`;
+    ? T('tReady')
+    : T('tNext', fmtLeft(left));
   document.getElementById('tchestLoot').innerHTML =
     `<span class="pill">${tchestLootText()}</span>`;
   const take = document.getElementById('tchestTake');
@@ -4926,7 +5007,7 @@ function refreshGlNotice() {
   // kuruyor. Kaybedilen tek şey o anki bölüm — ilerleme, para ve yıldızlar
   // `localStorage`'da. Oyuncu zaten bomboş bir tahtaya bakıyor, yani
   // kaybedecek bir şeyi yok; alternatif uygulamayı kendi eliyle kapatması.
-  if (barBtn) barBtn.textContent = bitti ? 'Restart' : 'Retry';
+  if (barBtn) barBtn.textContent = bitti ? T('restart') : T('retry');
 }
 
 // Bağlamı geri almayı dene, birkaç kez.
@@ -25257,7 +25338,7 @@ function offerReward(earnedStars, clearedLevel, unlockedAt) {
   chestEl.disabled = false;
   chestEl.classList.remove('open');
   chest2xEl.hidden = true;
-  rewardLineEl.textContent = 'Tap the chest';
+  rewardLineEl.textContent = T('tapChest');
   applyIcons();
 }
 
@@ -25298,7 +25379,7 @@ function takeReward() {
     // Two lines of news at once is one line too many; the skin waits a beat
     // so it is read as its own event.
     setTimeout(() => {
-      rewardLineEl.textContent = `New skin: ${skin.name}!`;
+      rewardLineEl.textContent = T('newSkin', T('s_' + skin.id));
       burstPips(chestEl, skin.rim);
       sfx.win();
     }, 900);
@@ -25388,11 +25469,11 @@ function fillStats(earnedStars) {
   // yolda toplam ne yendi. Yalnızca toplamı göstermek, bölümü bitiren işi
   // görünmez bırakırdı.
   const ordLine = missionKind
-    ? `<span class="pill">${MISSION_ICON[missionKind]} ${missionEaten}/${missionGoal} ${plural(missionNoun()).toLowerCase()}</span>`
+    ? `<span class="pill">${MISSION_ICON[missionKind]} ${missionEaten}/${missionGoal} ${kucuk(missionNouns(missionGoal))}</span>`
     : '';
   overlayStatsEl.innerHTML = starLine + ordLine +
-    `<span class="pill">🍇 ${eatenCount} fruit</span>` +
-    `<span class="pill">⏱ ${secs}s</span>`;
+    `<span class="pill">🍇 ${T('nFruit', eatenCount)}</span>` +
+    `<span class="pill">⏱ ${T('nSecs', secs)}</span>`;
 }
 
 // A daily run ends the same way whether the clock ran out or the field was
@@ -25414,13 +25495,13 @@ function endDailyRun(swept) {
   state = swept ? 'won' : 'lost';
   if (swept) sfx.win(); else sfx.lose();
   fillStats(0);
-  const line = best && chall.plays > 1 ? 'New best today!'
-             : swept ? 'Swept the whole field!'
-             : `Best today: ${chall.best}`;
+  const line = best && chall.plays > 1 ? T('bestDay')
+             : swept ? T('swept')
+             : T('bestTodayN', chall.best);
   showOverlay(
-    swept ? 'Daily Cleared! 📅' : `${score} fruit 📅`,
-    `${line} · Day ${chall.streak} streak`,
-    'Try again', startDailyRun, false);
+    swept ? T('dailyDone') : `${T('nFruit', score)} 📅`,
+    `${line} · ${T('streakDay', chall.streak)}`,
+    T('tryAgain'), startDailyRun, false);
   renderChall();
 }
 
@@ -25460,8 +25541,8 @@ function onCleared() {
   level = Math.max(cleared + 1, progress);
   if (!START_LEVEL) fhYaz('fruithole_level', String(level));
   refreshMenuLevel();
-  const sub = isBest && prevBest > 0 ? 'New best!' : `Next: level ${level}`;
-  showOverlay('Level Complete! 🎉', sub, 'Next', nextLevel, false);
+  const sub = isBest && prevBest > 0 ? T('bestNew') : T('nextLvl', level);
+  showOverlay(T('complete') + ' 🎉', sub, T('next'), nextLevel, false);
   offerReward(earned, cleared, advanced ? level : 0);
   // Sandıktan sonra: ödül anının üstüne binmesin, oyuncu kazandığını
   // görsün, sonra sorulsun.
@@ -25618,14 +25699,14 @@ function onTimeUp() {
   if (cards.length) {
     const eksik = cards.filter(k => k.got < k.need)
       .map(k => `${k.need - k.got} ${fruitAd(k.type).toLocaleLowerCase(dil === 1 ? 'tr-TR' : 'en-US')}`);
-    mesaj = eksik.length ? `${eksik.join(', ')} left` : 'so close';
+    mesaj = eksik.length ? T('nLeft', eksik.join(', ')) : T('soClose');
   } else {
     const left = missionKind
       ? Math.max(0, missionGoal - missionEaten)
       : Math.max(0, levelGoal - eatenCount);
-    mesaj = `${left} ${missionKind ? `${missionNouns(left).toLowerCase()} left` : 'fruit left'}`;
+    mesaj = T('nLeft', `${left} ${kucuk(missionKind ? missionNouns(left) : T('n_fruit'))}`);
   }
-  showOverlay("Time's Up! ⏱", mesaj, 'Retry', startLevel, !revivedThisLevel);
+  showOverlay(T('timeUp'), mesaj, T('retry'), startLevel, !revivedThisLevel);
 }
 
 // Bulmacanın kaybı: tahta artık bitirilemez.
@@ -25641,8 +25722,8 @@ function onStuck() {
   fillStats();
   puzzleTries++;
   const left = Math.max(0, missionGoal - missionEaten);
-  showOverlay('Stuck! 🧩', `the hole no longer fits — ${left} fruit left`,
-              'Retry', startLevel, false);
+  showOverlay(T('stuck'), T('stuckSub', left),
+              T('retry'), startLevel, false);
 }
 
 // ---------------------------------------------------------------------
