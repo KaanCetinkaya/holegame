@@ -53,6 +53,16 @@ kanal adı görünüyor.
 Google bazı günler günlük bütçenin 2 katına kadar harcayabilir ama
 toplamı aşmaz. Ödeme bilgisini Kaan girdi.
 
+**6 Aralık 2026: duraklatıldı, bir hafta ertelendi.** Reklamlar henüz
+incelemedeydi, tek gösterim olmadan ₺0 harcanmışken. Sebep aynı gün
+bulunan hata: Türkçe oyunda bölümün içi ve bitiş perdesi İngilizceydi
+("LEVEL 1", "Time's Up!", "Retry"), yani parayla gelen Türk oyuncu ilk
+saniyede yarı İngilizce bir oyun görecekti ve ölçülen tutma oranı oyunun
+değil o hatanın tutma oranı olurdu. Düzeltme `393bbba`'da. Yeniden
+açarken: önce düzeltmeli sürüm yüklenip yayına girmeli, sonra kampanya
+etkinleştirilmeli ve **bitiş tarihi (şu an 11 Aralık) yeni 7 güne
+çekilmeli** — yoksa ya hiç dönmez ya da birkaç günde biter.
+
 ## Asıl soru: bulunamıyor mu, tutmuyor mu
 
 AdMob'da istekler bir günde %61 düştü ve eşleşme oranı %100 — yani
