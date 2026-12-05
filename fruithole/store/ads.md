@@ -34,6 +34,13 @@ geliyor ve orada casual oyun CPI'ı kabaca ₺3-6. Yani ₺1000 ile
 150-300 indirme beklenir — para geri gelmez ama **ölçülebilir
 büyüklükte bir kohort** alınır. Turun gerekçesi bu.
 
+**5 Aralık 2026: bütçe ₺500'e indi.** Kaan turu ₺1000 yerine ₺500 ile
+başlatmaya karar verdi ve Slice Rush / Motor Works'ün üretime çıkmasını
+beklemeden yalnızca Fruit Hole için açılıyor (bekleme gerekçesi yoktu:
+ölçülen şey zaten yalnız Fruit Hole). ₺500 ile beklenen kohort ~80-160
+indirme: 1. gün elde tutma için hâlâ okunabilir ama gürültülü, yani
+%30 eşiğine yakın bir sonuç kesin sayılmaz.
+
 ## Asıl soru: bulunamıyor mu, tutmuyor mu
 
 AdMob'da istekler bir günde %61 düştü ve eşleşme oranı %100 — yani
@@ -56,7 +63,7 @@ Android → `Peelo: Fruit Hole` → hedef **Yükleme sayısı**.
 |---|---|---|
 | Ülke | Türkiye | kitle zaten orada; en ucuz indirme orada |
 | Dil | Türkçe + İngilizce | mağaza metni İngilizce, oyuncular Türk |
-| Günlük bütçe | ₺150 | 7 güne ₺1050; uygulama kampanyası günlük bütçeyi hedef EBM'nin ~50 katında istiyor |
+| Günlük bütçe | ₺70 (5 Aralık'tan beri; önce ₺150) | 7 güne ~₺490; hedef EBM boş olduğu için Google'ın "50 kat" kuralı devreye girmiyor |
 | Hedef EBM | boş | ilk turda Google hacmi bulsun; eşik koymak erken |
 | Süre | 7 gün, sonra **dur** | üst sınır olmayan bir test, test değil |
 
