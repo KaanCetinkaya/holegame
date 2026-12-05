@@ -41,6 +41,14 @@ beklemeden yalnızca Fruit Hole için açılıyor (bekleme gerekçesi yoktu:
 indirme: 1. gün elde tutma için hâlâ okunabilir ama gürültülü, yani
 %30 eşiğine yakın bir sonuç kesin sayılmaz.
 
+**Yayında: 5 Aralık 2026.** Google Ads hesabı 685-210-0797 (saat dilimi
+GMT+3, değiştirilemez), kampanya "Fruit Hole - olcum turu 500 TL"
+(campaignId 281499582317750): uygulama yüklemeleri, Türkiye, Türkçe +
+İngilizce, ₺70/gün, bitiş tarihi **11 Aralık 2026** (elle durdurmaya gerek
+yok). Kitle sinyali ve video/görsel yok, yalnız 5 başlık + 2 açıklama.
+Google bazı günler günlük bütçenin 2 katına kadar harcayabilir ama
+toplamı aşmaz. Ödeme bilgisini Kaan girdi.
+
 ## Asıl soru: bulunamıyor mu, tutmuyor mu
 
 AdMob'da istekler bir günde %61 düştü ve eşleşme oranı %100 — yani
