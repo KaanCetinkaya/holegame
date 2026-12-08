@@ -3835,6 +3835,23 @@ function buildMenuDiorama() {
                      sx: vis.sx, sy: vis.sy });
   }
   menuZip = null; menuZipBekle = 1.6;
+  // Kumsal eşyaları, halkanın dışında. Menü kumu düz bir zemin ve bir meyve
+  // halkasıydı; birkaç eşya burayı bir **yer** yapıyor — oyunda her bölümün
+  // bir yer olması gibi. Hepsi oyunun kendi eşyaları (`PROPS`), yalnızca
+  // kumsalınkiler.
+  for (const [id, x, z, r, ry] of [
+    ['starfish', -3.9, -2.4, 0.5, 0.6], ['shell', 3.9, 2.5, 0.42, 2.1],
+    ['bucket', -4.1, 2.7, 0.5, 0.3], ['shell', 3.7, -2.9, 0.34, 4.0],
+    ['starfish', 0.6, 4.1, 0.38, 1.7], ['crab', -0.9, -4.0, 0.45, 2.8],
+  ]) {
+    if (!PROPS[id]) continue;
+    const g = PROPS[id].g.clone();
+    g.scale.setScalar(r);
+    g.position.set(x, 0, z);
+    g.rotation.y = ry;
+    g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    fieldGroup.add(g);
+  }
   holeX = 0; holeZ = 0;
   holeRadius = 1.35;
   camX = 0; camZ = 0;
@@ -14002,21 +14019,103 @@ let forceBoss = null;
 // ---------------------------------------------------------------------
 // Ground
 // ---------------------------------------------------------------------
+// Kumsalın kumu.
+//
+// Eskiden düz bir renk ve üstünde soluk noktalardı: menünün ve ilk
+// bölümün, yani her oyuncunun ilk gördüğü yüzeyin tamamı. Kaan'ın sözüyle
+// "çok basit duruyor" — ve haklıydı, ekranın üçte biri bir renk
+// örneğiydi. Kumu kum yapan üç şey eklendi:
+//
+//   - **Rüzgâr dalgacıkları**: asimetrik (rüzgâr yönü yumuşak, arkası
+//     dik), yer yer kıvrılan ve lekelerle sönen bantlar.
+//   - **Lekeler**: büyük, yumuşak açık-koyu alanlar; yüzey tek düze
+//     bir renk olmaktan çıkıyor.
+//   - **Tane ve kırıntı**: üç tonlu tane, ve arada küçük kabuk/çakıl
+//     parçaları.
+//
+// Hepsi meyvenin altında kalacak kadar sessiz: zemin nerede olduğunu
+// söylüyor, bakılacak şey tahta. Desen karo kenarlarında dikişsiz: bütün
+// dalga ve leke frekansları karoya tam sayı kez sığıyor, tane ve kırıntı
+// kenara taşınca öbür kenara da çiziliyor.
+//
+// Karo artık sabit 14×14 tekrar etmiyor: `birim` (bir karonun dünya
+// birimi) kadar, ve `zeminTekrar` tekrarı tahtanın boyundan hesaplıyor.
+// Sabit tekrar büyük tahtada her taneyi üç kat iri çiziyordu; dalgacıklar
+// gelince bu bir tahtada ince kum, ötekinde çakıl demek olurdu.
 function groundTexture() {
-  const S = 256, [c, ctx] = newCanvas(S);
-  ctx.fillStyle = '#f7cf95';
-  ctx.fillRect(0, 0, S, S);
-  for (let i = 0; i < 2400; i++) {
-    ctx.globalAlpha = 0.03 + Math.random() * 0.05;
-    ctx.fillStyle = Math.random() < 0.5 ? '#e6b877' : '#ffe6bb';
-    const x = Math.random() * S, y = Math.random() * S, r = 1 + Math.random() * 2.6;
-    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  const S = 512, [c, ctx] = newCanvas(S);
+  const img = ctx.createImageData(S, S), px = img.data;
+  const TAU = Math.PI * 2;
+  // Sinüsler tablodan. Doğrudan Math.sin ile karo masaüstünde 172 ms
+  // sürüyordu — telefonda yarım saniyeyi geçen bir açılış gecikmesi. Bütün
+  // frekanslar karoya tam sayı kez sığdığı için her açı bir piksel adımına
+  // denk geliyor: tablo kayıpsız. (Dalgacığın dış sinüsü tam sayı değil,
+  // ona en yakın adım alınıyor: döngünün 1/512'si, gözle görülmüyor.)
+  const SN = new Float32Array(S);
+  for (let i = 0; i < S; i++) SN[i] = Math.sin(TAU * i / S);
+  const M = S - 1, sn = k => SN[k & M];
+  for (let y = 0; y < S; y++) {
+    for (let x = 0; x < S; x++) {
+      // Lekeler: tam sayı frekanslı birkaç dalganın toplamı, -1…1 civarı.
+      const n = 0.5 * sn(2 * x + 154) * sn(y + 358) +
+                0.3 * sn(3 * x - 2 * y + 102) +
+                0.2 * sn(x + 4 * y + 282);
+      // Dalgacık: beş bant, yanlara doğru kıvrılıyor. Altı bant ve hafif
+      // kıvrım ilk denemede kadife kumaş gibi duruyordu: fazla düzenli.
+      const k = Math.round(5 * y + S * (0.55 * sn(x + 51) +
+                                        0.22 * sn(2 * x + y + 205) +
+                                        0.08 * sn(5 * x - 2 * y)));
+      const dalga = (sn(k) + 0.38 * sn(2 * k)) * Math.max(0, 0.45 + 0.55 * n);
+      const b = 1 + 0.046 * dalga + 0.045 * n;
+      // Gölge tarafı biraz daha sıcak: kumun gölgesi griye değil turuncuya
+      // kaçıyor.
+      const sic = b < 1 ? (1 - b) * 0.9 : 0;
+      const i = (y * S + x) * 4;
+      px[i]     = Math.min(255, 247 * b);
+      px[i + 1] = Math.min(255, 207 * b * (1 - sic * 0.25));
+      px[i + 2] = Math.min(255, 149 * b * (1 - sic * 0.9));
+      px[i + 3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  // Kenara taşan bir noktayı öbür kenara da çiz: karo dikişsiz kalsın.
+  const sar = (x, y, r, ciz) => {
+    for (const dx of [0, x < r ? S : x > S - r ? -S : 0])
+      for (const dy of [0, y < r ? S : y > S - r ? -S : 0]) ciz(x + dx, y + dy);
+  };
+  const TANE = ['#e0ad6c', '#fff1d2', '#d49a5c', '#f2c488'];
+  for (let i = 0; i < 6000; i++) {
+    ctx.globalAlpha = 0.07 + Math.random() * 0.14;
+    ctx.fillStyle = TANE[(Math.random() * TANE.length) | 0];
+    const x = Math.random() * S, y = Math.random() * S, r = 0.6 + Math.random() * 1.2;
+    sar(x, y, r, (a, b) => { ctx.beginPath(); ctx.arc(a, b, r, 0, TAU); ctx.fill(); });
+  }
+  // Kırıntı: kabuk parçası ve çakıl. Seyrek — birkaç tanesi yeter.
+  const KIRINTI = ['#fff8ef', '#ffd8cc', '#f6c9a6', '#fff8ef', '#bba693'];
+  for (let i = 0; i < 26; i++) {
+    const x = Math.random() * S, y = Math.random() * S;
+    const rx = 1.4 + Math.random() * 1.8, ry = rx * (0.55 + Math.random() * 0.3);
+    const a = Math.random() * Math.PI, renk = KIRINTI[(Math.random() * KIRINTI.length) | 0];
+    sar(x, y, rx + 2, (p, q) => {
+      ctx.globalAlpha = 0.28; ctx.fillStyle = '#b07a3e';
+      ctx.beginPath(); ctx.ellipse(p + 0.7, q + 0.9, rx, ry, a, 0, TAU); ctx.fill();
+      ctx.globalAlpha = 0.9; ctx.fillStyle = renk;
+      ctx.beginPath(); ctx.ellipse(p, q, rx, ry, a, 0, TAU); ctx.fill();
+    });
   }
   ctx.globalAlpha = 1;
   const tex = finishTexture(c);
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(14, 14);
+  tex.repeat.set(7, 7);
+  tex.userData.birim = 3.2;
   return tex;
+}
+// Birimi olan bir zeminin tekrarı tahtanın boyundan. Birimi olmayanlar
+// (bütün öteki zeminler) eskisi gibi kendi sabit tekrarında kalıyor.
+function zeminTekrar() {
+  const m = ground.material.map;
+  if (m && m.userData && m.userData.birim)
+    m.repeat.set(ground.scale.x / m.userData.birim, ground.scale.y / m.userData.birim);
 }
 
 // Kara kum: Hawaii'nin volkanik sahili.
@@ -18012,6 +18111,7 @@ function applyTheme(theme) {
   applyLight(theme);
   applyAir(theme);
   ground.material.map = groundTex(theme.ground);
+  zeminTekrar();
   ground.material.needsUpdate = true;
   // Tarlanın dışı. Plajda dalgalanan deniz, kalan yerlerde o yerin kendi
   // zemini — önceden dokuz tema tek renk bir boyaya bakıyordu.
@@ -18033,6 +18133,7 @@ function fitGround() {
   const w = fieldHalfX * 2 + 3.0;
   const h = fieldHalfZ * 2 + 3.0;
   ground.scale.set(w, h, 1);
+  zeminTekrar();
   shoreW = w + 1.4; shoreH = h + 1.4;
   shore.scale.set(shoreW, shoreH, 1);
   surf.scale.set(shoreW, shoreH, 1);

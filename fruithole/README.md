@@ -651,6 +651,31 @@ düştü (tasarlandığı gibi). Aynı kapı `fruithole_lang`ı da eksik
 buluyordu: bu bilgisayarda "ortama bağlı" sanılan düşüş buydu. İkisine
 de bozuk kayıt vakası eklendi.
 
+### Kumsalın kumu (9 Aralık)
+
+Menünün ve kumsal bölümlerinin zemini düz bir renk ve soluk noktalardı
+(Kaan: "çok basit duruyor"). Artık `groundTexture` 512 piksellik bir
+karo hesaplıyor: asimetrik rüzgâr dalgacıkları, büyük yumuşak açık-koyu
+lekeler, üç tonlu tane ve seyrek kabuk/çakıl kırıntısı. Karo dikişsiz:
+bütün frekanslar karoya tam sayı kez sığıyor.
+
+İki ölçülen şey:
+
+- **Ölçek.** Zemin karosu her tahtada sabit 14×14 tekrar ediyordu, yani
+  büyük tahtada her tane üç kat iri çiziliyordu. Kumun artık bir `birim`i
+  var (bir karo = 3.2 dünya birimi) ve `zeminTekrar` tekrarı tahtanın
+  boyundan hesaplıyor. Öteki zeminlerin birimi yok ve eskisi gibi
+  kalıyor.
+- **Süre.** İlk hâli piksel başına dokuz `Math.sin` çağırıyordu: karo
+  masaüstünde 172 ms, telefonda yarım saniyeyi geçen bir açılış
+  gecikmesi. Frekanslar tam sayı olduğu için sinüsler bir tablodan
+  okunuyor: 34 ms, görüntü aynı.
+
+İlk deneme altı düzenli bant çiziyordu ve kadife kumaş gibi duruyordu;
+beş bant, daha çok kıvrım ve lekelerle sönen bir genlik bunu kumsala
+çevirdi. Menü dioramasına da halkanın dışına altı kumsal eşyası kondu
+(deniz yıldızı, kabuk, kova, yengeç), hepsi oyunun kendi `PROPS`'undan.
+
 ## Ölçümler
 
     npm run test:fruithole        # yükleme öncesi küme, 21 betik, ~29 dakika
