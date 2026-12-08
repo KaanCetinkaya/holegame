@@ -278,6 +278,29 @@ console.log(`     yenilemeden sonra dil ${sonra.dil} · Play düğmesi "${sonra.
 ok(sonra.dil === 1, 'seçim yenilemeden sonra duruyor', `${sonra.dil}`);
 ok(sonra.oyna === 'Oyna', 'ekran da Türkçe açıldı', sonra.oyna);
 
+console.log('\n6) İşaret kapanış etiketinde değil, ses düğmesi dili tutuyor');
+// 8 Aralık'ta bulundu: yedi yerde `</span data-t="sound">Sound` yazılmıştı.
+// Tarayıcı kapanış etiketindeki özniteliği sessizce atıyor, yani yazı hiç
+// işaretlenmiyor ve 1. bölümdeki karşılaştırma onu hiç görmüyor —
+// duraklatma ekranı ve menü başlıkları Türkçe oyunda İngilizceydi.
+// Bu yüzden kaynağın kendisine bakılıyor: kapanış etiketinde öznitelik
+// geçerli HTML'de hiçbir yerde olamaz.
+const kaynak = readFileSync('/home/user/holegame/www-fruithole/index.html', 'utf8');
+const kapanis = [...kaynak.matchAll(/<\/[a-z][\w-]*\s+[^>]*>/gi)].map(m => m[0]);
+for (const x of kapanis.slice(0, 8)) console.log(`     ${x}`);
+ok(kapanis.length === 0, 'kapanış etiketinde öznitelik yok', `${kapanis.length} tane`);
+// Ses düğmesi her basışta yeniden yazılıyor ve eskiden `textContent =
+// '🔊 Sound'` ile hem simgeyi siliyor hem İngilizceye dönüyordu.
+const ses = await pg.evaluate(() => {
+  const b = document.getElementById('pauseMute');
+  const oku = () => ({ yazi: b.textContent.trim(), simge: !!b.querySelector('.bIco') });
+  b.click(); const bir = oku(); b.click(); const iki = oku();
+  return { bir, iki };
+});
+console.log(`     ses düğmesi: "${ses.bir.yazi}" (simge ${ses.bir.simge}) → "${ses.iki.yazi}" (simge ${ses.iki.simge})`);
+ok(ses.bir.yazi === 'Ses' && ses.iki.yazi === 'Ses', 'ses düğmesi basınca da Türkçe', ses.bir.yazi);
+ok(ses.bir.simge && ses.iki.simge, 'ses düğmesi basınca simgesini kaybetmiyor');
+
 ok(hata.length === 0, 'sayfa hatası yok', hata[0] || '');
 console.log(fail ? `\n${fail} kontrol düştü` : '\nhepsi geçti');
 process.exitCode = fail ? 1 : 0;

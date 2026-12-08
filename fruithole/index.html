@@ -805,6 +805,7 @@
   /* Kapalıyken: soluk ve üstünde bir çapraz çizgi. 3B simge tek bir
      hoparlör, yani durumu simgenin kendisi söyleyemiyor. */
   #menuSound.kapali { opacity: .6; }
+  #pauseMute.kapali .bIco { opacity: .45; }
   #menuSound.kapali::after {
     content: ''; position: absolute; left: 16%; right: 16%; top: 48%;
     height: 3px; border-radius: 2px; background: #fff;
@@ -999,8 +1000,8 @@
       <button class="btn" id="resumeBtn" data-t="resume">Resume</button>
     </div>
     <div class="menuRow">
-      <button class="btn ghost" id="pauseMute"><span class="bIco" data-icon="speaker"></span data-t="sound">Sound</button>
-      <button class="btn ghost" id="pauseMenu"><span class="bIco" data-icon="house"></span data-t="menu">Menu</button>
+      <button class="btn ghost" id="pauseMute"><span class="bIco" data-icon="speaker"></span><span data-t="sound">Sound</span></button>
+      <button class="btn ghost" id="pauseMenu"><span class="bIco" data-icon="house"></span><span data-t="menu">Menu</span></button>
     </div>
   </div>
 
@@ -1068,7 +1069,7 @@
     </div>
     <p class="sect" data-t="dailyMiss">Daily missions</p>
     <div id="missionList"></div>
-    <p class="sect"><span class="sIco" data-icon="trophy"></span data-t="achieve">Achievements</p>
+    <p class="sect"><span class="sIco" data-icon="trophy"></span><span data-t="achieve">Achievements</span></p>
     <div id="achList"></div>
     <button class="btn ghost" id="collBtn" data-t="collBtn">🧺 Collection</button>
     <button class="btn ghost" id="goalsClose" data-t="close">Close</button>
@@ -1082,7 +1083,7 @@
   </div>
 
   <div id="daily" class="screen">
-    <h1><span class="hIco" data-icon="star"></span data-t="dailyRew">Daily Reward</h1>
+    <h1><span class="hIco" data-icon="star"></span><span data-t="dailyRew">Daily Reward</span></h1>
     <p id="dailySub"></p>
     <div class="stats" id="dailyLoot"></div>
     <!-- Claim first. The free thing is the easy thing, and an optional
@@ -1092,7 +1093,7 @@
   </div>
 
   <div id="tchest" class="screen">
-    <h1><span class="hIco" data-icon="chest"></span data-t="chestFree">Free Chest</h1>
+    <h1><span class="hIco" data-icon="chest"></span><span data-t="chestFree">Free Chest</span></h1>
     <p id="tchestSub"></p>
     <div class="stats" id="tchestLoot"></div>
     <!-- Günlük ödülle aynı sıra: bedava olan düğme parmağa yakın, reklam
@@ -1106,9 +1107,9 @@
     <h1><span class="hIco" data-icon="arrow"></span><span data-t="upgrades">Upgrades</span></h1>
     <div id="upgWallet"></div>
     <div id="upgList"></div>
-    <p class="sect"><span class="sIco" data-icon="burst"></span data-t="boosters">Boosters</p>
+    <p class="sect"><span class="sIco" data-icon="burst"></span><span data-t="boosters">Boosters</span></p>
     <div id="boostShop"></div>
-    <p class="sect"><span class="sIco" data-icon="ring"></span data-t="skins">Hole skins</p>
+    <p class="sect"><span class="sIco" data-icon="ring"></span><span data-t="skins">Hole skins</span></p>
     <div id="skinShop"></div>
     <button class="btn ghost" id="upgClose" data-t="close">Close</button>
   </div>
@@ -2375,6 +2376,7 @@ const METIN = {
   stuck:     ['Stuck! 🧩', 'Sıkıştın! 🧩'],
   stuckSub:  ['the hole no longer fits — {0} fruit left',
               'delik artık sığmıyor — {0} meyve kaldı'],
+  comboFlash:['x{0} COMBO!', 'x{0} KOMBO!'],
   // Dil düğmesi
   lang:      ['EN', 'TR'],
 };
@@ -3407,6 +3409,9 @@ const sfx = {
   win()       { ensureAudio(); [523, 659, 784, 1046].forEach((f, i) => beep(f, 0.2, 'triangle', 0.18, i * 0.09)); vibrate([20, 40, 25]); },
   lose()      { ensureAudio(); [420, 320, 240].forEach((f, i) => beep(f, 0.22, 'sawtooth', 0.14, i * 0.1)); vibrate(70); },
   tick()      { ensureAudio(); beep(760, 0.05, 'square', 0.08); },
+  // Boy atlamak: yemenin sesinden daha dolgun, yukarı çıkan iki nota. Kazanma
+  // sesinin dört notasından kısa — bölüm bitmedi, yalnızca bir basamak çıkıldı.
+  grow()      { ensureAudio(); [587, 880].forEach((f, i) => beep(f, 0.12, 'triangle', 0.16, i * 0.07)); vibrate([12, 25, 18]); },
   booster()   { ensureAudio(); [660, 880, 1180].forEach((f, i) => beep(f, 0.13, 'triangle', 0.17, i * 0.06)); vibrate([15, 30]); },
   // The board landing: a run of soft thumps spreading out with the wave.
   drop()      { ensureAudio(); for (let i = 0; i < 7; i++) beep(90 + i * 9, 0.1, 'sine', 0.09, i * 0.075); },
@@ -4257,7 +4262,12 @@ addEventListener('popstate', () => {
 }
 
 function refreshPauseMute() {
-  document.getElementById('pauseMute').textContent = muted ? '🔇 Sound' : '🔊 Sound';
+  // Simge ile yazı ayrı span'lerde: textContent yazmak simgeyi siliyor ve
+  // 'Sound' kelimesini Türkçe oyunda İngilizce bırakıyordu.
+  const b = document.getElementById('pauseMute');
+  b.classList.toggle('kapali', muted);
+  const t = b.querySelector('[data-t]');
+  if (t) t.textContent = T('sound');
 }
 
 // The loop runs the whole time the app is open, but it steps back during a
@@ -24999,9 +25009,13 @@ function updateSizeTag() {
     // animasyon olsaydı dikene çarpmak ödül gibi görünürdü — ekranda kutlama
     // yapan bir rozet, sayının düştüğünü söylemiyor.
     const kuculdu = step < shownSize;
+    // Bölüm başında rozet 0'dan ilk boya geçiyor; o bir büyüme değil, dalga
+    // ve ses orada çalmamalı.
+    const buyudu = !kuculdu && shownSize > 0;
     shownSize = step;
     sizeNEl.textContent = step;
     flashSize(kuculdu ? 'drop' : 'grow');
+    if (buyudu) { startGrowWave(); rimPulse = 1; sfx.grow(); }
   }
   // bottom edge of the hole, then a little further down
   _proj.set(holeX, 0, holeZ + holeRadius + 0.35).project(camera);
@@ -25015,7 +25029,7 @@ function flash(text) {
   void comboEl.offsetWidth;
   comboEl.classList.add('show');
 }
-function showCombo(mult) { flash(`x${mult} COMBO!`); }
+function showCombo(mult) { flash(T('comboFlash', mult)); }
 
 // Yutulan şeyin ödediği sayı, yutulduğu yerde.
 //
@@ -25791,9 +25805,11 @@ function fleckMaterial(type) {
   return fleckMaterial.cache[type];
 }
 
-function burst(x, y, z, type) {
+// `adet`: büyük bir parçayı yutmak küçük bir meyveyle aynı altı damlayı
+// saçıyordu — bir karpuz bütünüyle bir çilek dilimi ekranda aynı ağırlıktaydı.
+function burst(x, y, z, type, adet = 6) {
   const mat = fleckMaterial(type);
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < adet; i++) {
     const m = FLECK_POOL.pop() || new THREE.Mesh(FLECK_GEO, mat);
     m.geometry = voxelField ? FLECK_CUBE : FLECK_GEO;
     m.material = mat;
@@ -25954,6 +25970,54 @@ function stepFlecks(dt) {
   }
 }
 
+// Büyüme dalgası: delik bir boy atladığında yerde dışa doğru açılan bir halka.
+//
+// Boy atlamak oyunun ana ödülü — bir önceki boyda yutulamayan her şey şimdi
+// yutulabiliyor — ve ekranda tek söylediği şey köşedeki rozetin şişmesiydi.
+// Oyuncunun gözü rozette değil delikte; anın orada olması lazım. Halka
+// deliğin kendi kenarından başlıyor ve yeni erişimin iki katına açılıyor,
+// yani "artık buraya kadar" diyor.
+//
+// İki halka havuzda: arka arkaya iki boy (dev yutmak) ikincisini öncekinin
+// bitmesini beklemeden açıyor. Malzeme `depthWrite` kapalı — meyvenin
+// önünü kesmesin.
+const GROW_WAVE_T = 0.55;
+const growWaves = [];
+function growWaveMesh() {
+  const m = new THREE.Mesh(
+    new THREE.RingGeometry(0.86, 1, 48),
+    new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0,
+                                  depthWrite: false, side: THREE.DoubleSide }));
+  m.rotation.x = -Math.PI / 2;
+  m.renderOrder = 3;
+  m.visible = false;
+  scene.add(m);
+  return m;
+}
+function startGrowWave() {
+  let w = growWaves.find(g => g.life >= GROW_WAVE_T);
+  if (!w) {
+    if (growWaves.length >= 2) w = growWaves[0];
+    else { w = { m: growWaveMesh(), life: GROW_WAVE_T }; growWaves.push(w); }
+  }
+  w.life = 0;
+  w.r0 = holeRadius;
+  w.m.visible = true;
+}
+function stepGrowWaves(dt) {
+  for (const w of growWaves) {
+    if (w.life >= GROW_WAVE_T) continue;
+    w.life += dt;
+    const p = Math.min(1, w.life / GROW_WAVE_T);
+    const e = 1 - (1 - p) * (1 - p);          // hızlı başlar, yavaşlayarak açılır
+    const r = w.r0 * (1.05 + 1.15 * e);
+    w.m.position.set(holeX, 0.03, holeZ);
+    w.m.scale.set(r, r, 1);
+    w.m.material.opacity = 0.75 * (1 - p);
+    if (p >= 1) w.m.visible = false;
+  }
+}
+
 // The collar swells for a moment on each swallow; repeated eats keep it up.
 let rimPulse = 0;
 
@@ -26038,7 +26102,7 @@ function eatFruit(f, now) {
     holeRadius = Math.min(holeRadius + base + earlyExtra(base), HOLE_MAX);
   }
 
-  burst(f.x, f.mesh.position.y, f.z, f.type);
+  burst(f.x, f.mesh.position.y, f.z, f.type, f.giant ? 18 : f.big ? 10 : 6);
   rimPulse = 1;
 
   // A piece high on a tower is not sucked straight down — it topples off
@@ -29048,6 +29112,7 @@ function tick(now) {
   }
 
   stepFlecks(dt);
+  stepGrowWaves(dt);
   stepAir(dt);
   stepWater(now);
 

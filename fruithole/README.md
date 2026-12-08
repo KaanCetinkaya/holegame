@@ -594,6 +594,35 @@ telefonun dilini alıyor ve Türkçe bir Windows'ta kapı İngilizceden değil
 Türkçeden başlıyordu — dil düğmesi onu İngilizceye çeviriyor ve beş
 kontrol "oyun bozuk" diye düşüyordu.
 
+### Kapanış etiketindeki işaret (8 Aralık)
+
+Yedi yerde `</span data-t="sound">Sound` yazılmıştı: işaret kapanış
+etiketinde. Tarayıcı kapanış etiketindeki özniteliği sessizce atıyor,
+yani yazı hiç işaretlenmemiş sayılıyor ve hiçbir karşılaştırma onu
+görmüyor. Türkçe oyunda duraklatma ekranı ("Sound", "Menu") ve beş menü
+başlığı (Achievements, Daily Reward, Free Chest, Boosters, Hole skins)
+İngilizceydi. Ses düğmesi ayrıca her basışta `textContent = '🔊 Sound'`
+ile hem simgesini siliyor hem İngilizceye dönüyordu.
+
+`holedil`'e 6. bölüm eklendi: kaynakta kapanış etiketinde öznitelik
+arıyor (geçerli HTML'de hiç olamaz) ve ses düğmesine iki kez basıp
+yazının "Ses" kaldığını, simgenin durduğunu ölçüyor. Hata geri konarak
+koşturuldu: üç kontrol düştü; düzeltmeyle geçti.
+
+Aynı koşuda bir ölçüm tuzağı çıktı: `scratchpad/kosu-win.mjs` (Windows
+koşucusu) www'yi derlemeden koşuyordu, yani hata geri konduğunda kapı
+eski yapımı ölçüp **geçti**. Artık önce `build-www.mjs`'i çalıştırıyor,
+`kosu.mjs` gibi.
+
+### Yeme hissi (8 Aralık)
+
+Delik büyüdüğünde artık bir halka dışarı yayılıyor (`startGrowWave`,
+0.55 sn, iki halkalık havuz), çift notalı bir ses (`sfx.grow`) ve kısa
+bir titreşim geliyor. Daha önce büyüme yalnızca boy etiketinin
+değişmesinden anlaşılıyordu. Kırıntı sayısı yenen meyvenin boyuna göre:
+küçük 6, büyük 10, dev 18. Kombo yazısı da çevrildi ("x5 KOMBO!").
+Masaüstü Chrome'da 57 kare/sn, sayfa hatası yok.
+
 ## Ölçümler
 
     npm run test:fruithole        # yükleme öncesi küme, 21 betik, ~29 dakika
