@@ -613,6 +613,66 @@
     letter-spacing: 1px; text-transform: uppercase; color: #bfe6f7; -webkit-text-stroke-width: 2px; }
   #menu .logo .lvl b { display: block; font-size: clamp(42px,14vw,64px); font-weight: 800; }
 
+  /* Peelo: deliğin kendisi. Gözler HTML, çünkü .logo zaten sahnedeki
+     deliğin tam üstüne oturacak şekilde ölçülmüş — gözler onunla birlikte
+     taşınıyor ve deliğin büyüklüğü telefona göre değişince onlar da
+     değişiyor. Bebekler zıplayan meyveye bakıyor (JS, --px/--py). */
+  #peeloEyes { position: absolute; top: 9%; left: 50%; transform: translateX(-50%);
+    display: flex; gap: clamp(8px,2.6vw,12px); }
+  #peeloEyes i { display: block; position: relative; width: clamp(18px,5.6vw,25px);
+    aspect-ratio: .84; background: #fff; border-radius: 50%;
+    box-shadow: 0 0 0 2.5px #0b2033, 0 3px 8px rgba(0,0,0,.55);
+    transform-origin: 50% 65%; animation: peeloBlink 4.6s infinite; }
+  #peeloEyes i:last-child { animation-delay: .04s; }
+  #peeloEyes b { position: absolute; width: 50%; height: 50%; left: 25%; top: 25%;
+    background: #10233a; border-radius: 50%;
+    transform: translate(var(--px,0px), var(--py,0px)); transition: transform .18s ease-out; }
+  #peeloEyes b::after { content: ''; position: absolute; width: 36%; height: 36%;
+    left: 16%; top: 14%; background: #fff; border-radius: 50%; }
+  /* Oyun içi durak kartı: yeni bir durağın ilk bölümünde bir kez, üst
+     çubuğun altında. Dokunuş almıyor (pointer-events yok): oyuncu
+     ekranın her yerinden sürüklüyor ve kart o sürüklemeyi yutmamalı.
+     Kendiliğinden kalkıyor, yani hiçbir şeyi beklemiyor — oyunu
+     durdurmayan tek tür hikaye anı. */
+  #durakKart { position: fixed; left: 50%; z-index: 6; pointer-events: none;
+    top: calc(env(safe-area-inset-top,0px) + 150px);
+    width: min(88vw, 340px); display: flex; gap: 11px; align-items: center;
+    padding: 10px 14px 11px 11px; border-radius: 18px;
+    background: #fffdf4; color: #3b2a12;
+    box-shadow: 0 5px 0 rgba(90,50,0,.25), 0 12px 24px rgba(0,0,0,.3);
+    opacity: 0; transform: translate(-50%, -24px) scale(.85);
+    transition: opacity .3s, transform .45s cubic-bezier(.3,1.6,.5,1); }
+  #durakKart.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  #durakKart .kY { flex: none; width: 50px; height: 50px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 60%, #050c16 0 55%, #1d2b3d 56% 64%, #e0720f 65%);
+    display: flex; justify-content: center; align-items: flex-start; gap: 4px; padding-top: 9px; }
+  #durakKart .kY i { display: block; position: relative; width: 13px; height: 15px;
+    background: #fff; border-radius: 50%; animation: peeloBlink 3.8s infinite; }
+  #durakKart .kY b { position: absolute; width: 7px; height: 7px; left: 3px; top: 5px;
+    background: #10233a; border-radius: 50%; }
+  #durakKart small { display: block; font-size: 10.5px; font-weight: 800;
+    letter-spacing: .08em; color: #e0720f; margin-bottom: 2px; }
+  #durakKart p { margin: 0; font-size: 13px; font-weight: 700; line-height: 1.3; text-align: left; }
+  @keyframes peeloBlink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.08); } }
+  /* Yuttuğu an: gözler kapanıp ^ ^ oluyor. */
+  #peeloEyes.mutlu i { background: transparent; box-shadow: none; animation: none;
+    border-top: 4px solid #fff; border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    filter: drop-shadow(0 0 2px #0b2033); transform: translateY(30%); }
+  #peeloEyes.mutlu b { display: none; }
+  /* Konuşma balonu. Deliğin üstünde, kuyruğu Peelo'yu gösteriyor. */
+  #peeloSay { position: absolute; bottom: calc(100% - 4px); left: 50%;
+    width: min(80vw, 300px); padding: 8px 13px 10px; border-radius: 16px;
+    background: #fffdf4; color: #3b2a12; text-align: left;
+    font-size: 13px; font-weight: 700; line-height: 1.32;
+    box-shadow: 0 4px 0 rgba(90,50,0,.22), 0 10px 20px rgba(0,0,0,.22);
+    opacity: 0; transform: translateX(-50%) scale(.6); transform-origin: 50% 100%;
+    transition: opacity .3s, transform .42s cubic-bezier(.3,1.7,.5,1); }
+  #peeloSay.show { opacity: 1; transform: translateX(-50%) scale(1); }
+  #peeloSay::after { content: ''; position: absolute; left: 50%; top: 100%;
+    margin-left: -9px; border: 9px solid transparent; border-top-color: #fffdf4; border-bottom: 0; }
+  #peeloSay small { display: block; margin-bottom: 2px; font-size: 10.5px;
+    font-weight: 800; letter-spacing: .08em; color: #e0720f; }
+
   /* The logo was white with a teal outline, chosen back when the menu stood
      on whatever dark ground the last level left behind. On the sea it is
      teal on teal and the outline disappears — the title went soft exactly
@@ -977,6 +1037,7 @@
   <div id="combo"></div>
   <div id="giantArrow">🍉</div>
   <div id="hint" data-t="dragHint">Drag anywhere to steer the hole and swallow the fruit</div>
+  <div id="durakKart"><div class="kY"><i><b></b></i><i><b></b></i></div><div><small id="durakKartT"></small><p id="durakKartM"></p></div></div>
   <div id="joyBase"></div>
   <div id="joyKnob"></div>
 
@@ -1017,6 +1078,8 @@
     <div id="menuBanner"></div>
     <div id="menuShelf"></div>
     <div class="logo">
+      <div id="peeloSay"><small id="peeloSayT"></small><span id="peeloSayM"></span></div>
+      <div id="peeloEyes"><i><b></b></i><i><b></b></i></div>
       <span class="lvl"><small data-t="levelWord">Level</small><b id="menuLvlN">1</b></span>
     </div>
     <p id="menuSub">Level 1</p>
@@ -2377,6 +2440,52 @@ const METIN = {
   stuckSub:  ['the hole no longer fits — {0} fruit left',
               'delik artık sığmıyor — {0} meyve kaldı'],
   comboFlash:['x{0} COMBO!', 'x{0} KOMBO!'],
+  // Peelo yolculuğu: her on bölüm bir durak, her durağın bir sözü.
+  stopN:     ['Stop {0}', '{0}. Durak'],
+  stT_1:  ['First bite', 'İlk lokma'],
+  st_1:   ['Hi, I\'m Peelo! A small hole with a big dream: to be the biggest hole in the world.',
+           'Merhaba, ben Peelo! Küçük bir deliğim ama hayalim büyük: dünyanın en büyük deliği olmak.'],
+  stT_2:  ['Hitting the road', 'Yola çıkış'],
+  st_2:   ['A seagull told me the sweetest fruit is on the other side of the world. I\'m off!',
+           'Bir martı fısıldadı: en tatlı meyveler dünyanın öbür ucundaymış. Yola çıkıyorum!'],
+  stT_3:  ['No luggage', 'Bavulsuz'],
+  st_3:   ['I didn\'t pack a bag. I\'m a hole — I eat everything on the way anyway.',
+           'Bavul hazırlamadım. Ben bir deliğim, yolda ne bulursam yiyorum zaten.'],
+  stT_4:  ['Big city', 'Büyük şehir'],
+  st_4:   ['Everyone in the city is in a hurry. So am I — chasing fruit.',
+           'Şehirde herkes koşturuyor. Ben de koşturuyorum: meyvenin peşinden.'],
+  stT_5:  ['The red hole', 'Kırmızı delik'],
+  st_5:   ['I saw a red hole today. It gave me a nasty look. It wants my fruit!',
+           'Bugün kırmızı bir delik gördüm. Bana ters ters baktı. Meyvelerime göz dikmiş!'],
+  stT_6:  ['Mum\'s advice', 'Annemin sözü'],
+  st_6:   ['Mum used to say: "You can\'t eat everything, Peelo." Mum was wrong.',
+           'Annem derdi ki: "Her şeyi yiyemezsin, Peelo." Annem yanılıyordu.'],
+  stT_7:  ['Giants', 'Devler'],
+  st_7:   ['Giant fruit only fit a big hole. First I grow, then I say hello. From the inside.',
+           'Dev meyveler ancak büyük bir deliğe sığıyor. Önce büyüyeceğim, sonra merhaba diyeceğim. İçeriden.'],
+  stT_8:  ['Postcards', 'Kartpostallar'],
+  st_8:   ['I keep a postcard from every stop. This one is my favourite. I say that at every stop.',
+           'Her duraktan bir kartpostal saklıyorum. En sevdiğim bu durak oldu. Bunu her durakta söylüyorum.'],
+  stT_9:  ['To the stars', 'Yıldızlara'],
+  st_9:   ['Up in space the fruit floats. Hard to catch, very easy to eat.',
+           'Uzayda meyveler süzülüyor. Yakalaması zor, yemesi çok kolay.'],
+  stT_10: ['Halfway', 'Yarı yol'],
+  st_10:  ['I think I\'m halfway. Or a quarter. How many stops does the world have?',
+           'Galiba yarı yola geldim. Ya da çeyreğine. Dünyanın kaç durağı var ki?'],
+  stT_11: ['Cup Night', 'Kupa gecesi'],
+  st_11:  ['They say Cup Night is coming. Can I eat the cup too? We\'ll see.',
+           'Kupa gecesi yaklaşıyormuş. Kupayı da yer miyim? Göreceğiz.'],
+  stT_12: ['Letter home', 'Eve mektup'],
+  st_12:  ['I wrote to Mum: "I\'m fine, I\'ve grown, I\'m still hungry."',
+           'Anneme mektup yazdım: "İyiyim, büyüdüm, hâlâ açım."'],
+  st_x1:  ['One more stop, one more bite. The trip lasts until I\'m full. So: forever.',
+           'Bir durak daha, bir lokma daha. Yolculuk karnım doyana kadar sürecek. Yani hiç bitmeyecek.'],
+  st_x2:  ['There\'s a new place on the map. Is there fruit there? There always is.',
+           'Haritada yeni bir yer var. Orada meyve var mı? Hep var.'],
+  st_x3:  ['I swallowed a giant today. Then another one. This is becoming a habit.',
+           'Bugün bir dev yuttum. Sonra bir tane daha. Bu iş alışkanlık yapıyor.'],
+  st_x4:  ['Do holes dream? I do. There is fruit in my dreams.',
+           'Delikler rüya görür mü? Ben görüyorum. Rüyamda hep meyve var.'],
   // Dil düğmesi
   lang:      ['EN', 'TR'],
 };
@@ -3707,6 +3816,7 @@ function buildMenuDiorama() {
   fieldHalfX = 4.6; fieldHalfZ = 4.2;
   fitGround();
 
+  menuMeyve = [];
   const ids = TYPES.map(t => t.id);
   const N = 14;
   for (let i = 0; i < N; i++) {
@@ -3721,10 +3831,138 @@ function buildMenuDiorama() {
     mesh.rotation.x = (Math.random() - 0.5) * 0.18;
     mesh.castShadow = true; mesh.receiveShadow = true;
     fieldGroup.add(mesh);
+    menuMeyve.push({ mesh, x: mesh.position.x, y: vis.baseY, z: mesh.position.z,
+                     sx: vis.sx, sy: vis.sy });
   }
+  menuZip = null; menuZipBekle = 1.6;
   holeX = 0; holeZ = 0;
   holeRadius = 1.35;
   camX = 0; camZ = 0;
+}
+
+// ---- Peelo: menüde yaşayan delik ----
+//
+// Menü eskiden duran bir resimdi: on dört meyve bir halkada, ortada delik,
+// tahta yavaşça dönüyor. Oyunun ne olduğunu söylüyordu ama **yapmıyordu**.
+// Artık birkaç saniyede bir halkadan bir meyve zıplayıp deliğe düşüyor,
+// delik (Peelo) onu gözleriyle takip ediyor, yutunca gözleri ^ ^ oluyor ve
+// meyve bir süre sonra yerine geri beliriyor. Ses yok: menüde oturan
+// oyuncuya her üç saniyede bir ses çalmak sıkıcı olurdu.
+let menuMeyve = [];
+let menuZip = null;        // { m, t } — zıplayan meyve ve ilerleyişi (0-1)
+let menuZipBekle = 1.6;    // bir sonraki zıplamaya kalan saniye
+const MENU_ZIP_SN = 0.62;
+const _gozV = new THREE.Vector3();
+let _gozMutluBitis = 0;
+function stepMenuHayat(dt) {
+  if (!menuMeyve.length) return;
+  // Geri belirme: yutulan meyve yerinde küçükten büyüyor, hafif taşarak.
+  for (const o of menuMeyve) {
+    if (o.donus == null) continue;
+    o.donus += dt / 0.4;
+    const t = Math.min(1, o.donus);
+    const k = t < 1 ? 1 + Math.sin(t * Math.PI) * 0.25 * t : 1;
+    const e = Math.min(1, t * 1.6) * k;
+    o.mesh.scale.set(o.sx * e, o.sy * e, o.sx * e);
+    if (t >= 1) o.donus = null;
+  }
+  if (!menuZip) {
+    menuZipBekle -= dt;
+    if (menuZipBekle <= 0) {
+      const bos = menuMeyve.filter(o => o.donus == null && o.mesh.visible);
+      if (bos.length) menuZip = { m: bos[Math.floor(Math.random() * bos.length)], t: 0 };
+      menuZipBekle = 2.4 + Math.random() * 1.6;
+    }
+  }
+  const eyes = document.getElementById('peeloEyes');
+  if (menuZip) {
+    const o = menuZip.m;
+    menuZip.t += dt / MENU_ZIP_SN;
+    const t = Math.min(1, menuZip.t);
+    // Yatayda deliğin ortasına, dikeyde bir kavis ve sonunda dibe dalış.
+    const yat = t * t * (3 - 2 * t);
+    o.mesh.position.x = o.x * (1 - yat);
+    o.mesh.position.z = o.z * (1 - yat);
+    o.mesh.position.y = o.y + Math.sin(t * Math.PI) * 1.5 - t * t * t * 1.6;
+    o.mesh.rotation.x += dt * 7;
+    const kucul = 1 - 0.55 * Math.pow(t, 3);
+    o.mesh.scale.set(o.sx * kucul, o.sy * kucul, o.sx * kucul);
+    if (t >= 1) {
+      o.mesh.visible = false;
+      menuZip = null;
+      rimPulse = 1;
+      _gozMutluBitis = performance.now() + 650;
+      setTimeout(() => {
+        if (!menuMeyve.includes(o)) return;
+        o.mesh.position.set(o.x, o.y, o.z);
+        o.mesh.scale.set(0.001, 0.001, 0.001);
+        o.mesh.visible = true;
+        o.donus = 0;
+      }, 1300);
+    }
+  }
+  if (!eyes) return;
+  const now = performance.now();
+  eyes.classList.toggle('mutlu', now < _gozMutluBitis);
+  // Bebekler: zıplayan meyve varsa ona, yoksa yavaşça etrafa.
+  let dx, dy;
+  if (menuZip) {
+    menuZip.m.mesh.getWorldPosition(_gozV).project(camera);
+    const r = eyes.getBoundingClientRect();
+    const sx = (_gozV.x + 1) / 2 * innerWidth, sy = (1 - _gozV.y) / 2 * innerHeight;
+    dx = sx - (r.left + r.width / 2); dy = sy - (r.top + r.height / 2);
+    const L = Math.hypot(dx, dy) || 1;
+    dx /= L; dy /= L;
+  } else {
+    dx = Math.sin(now / 1700) * 0.8; dy = Math.sin(now / 2300) * 0.45 + 0.25;
+  }
+  const kut = eyes.querySelector('i');
+  const R = kut ? kut.offsetWidth * 0.24 : 5;
+  for (const b of eyes.querySelectorAll('b')) {
+    b.style.setProperty('--px', (dx * R).toFixed(1) + 'px');
+    b.style.setProperty('--py', (dy * R).toFixed(1) + 'px');
+  }
+}
+
+// Durak: on bölümde bir. Her durağın bir başlığı ve Peelo'nun bir sözü
+// var; on ikiden sonra dört söz dönüyor.
+const DURAK_HIKAYE = 12, DURAK_EK = 4;
+function durakNo(n) { return Math.floor((Math.max(1, n) - 1) / BOSS_EVERY) + 1; }
+function durakBaslik(d) {
+  return T('stopN', d) + (d <= DURAK_HIKAYE ? ' · ' + T('stT_' + d) : '');
+}
+function durakSoz(d) {
+  return d <= DURAK_HIKAYE ? T('st_' + d) : T('st_x' + ((d - DURAK_HIKAYE - 1) % DURAK_EK + 1));
+}
+function peeloYaz() {
+  const d = durakNo(level);
+  const t = document.getElementById('peeloSayT'), m = document.getElementById('peeloSayM');
+  if (!t || !m) return;
+  t.textContent = buyuk(durakBaslik(d));
+  m.textContent = durakSoz(d);
+}
+// Balon her menü açılışında değil: yeni bir durağa gelince, ya da son
+// gösterilişinden bu yana bir dakika geçtiyse. Alt ekranlardan dönmek
+// (Hedefler, Bölümler…) de showMenu'den geçiyor ve her dönüşte aynı sözün
+// yeniden patlaması, sözü duvar kâğıdına çevirirdi.
+let _peeloSon = { d: 0, t: -1e9 };
+let _peeloGizle = 0;
+function peeloKonus() {
+  const el = document.getElementById('peeloSay');
+  if (!el) return;
+  peeloYaz();
+  // Önünde başka bir ekran varsa (ilk açılışta günlük ödül) söz arkada
+  // boşa harcanıyordu; o ekran kapanınca showMenu yeniden geçiyor.
+  if ([...document.querySelectorAll('.screen.show')].some(e => e !== menuEl)) return;
+  const d = durakNo(level), now = performance.now();
+  if (d === _peeloSon.d && now - _peeloSon.t < 60000) return;
+  _peeloSon = { d, t: now };
+  // Balonda anlatılan durak, oyun içi kartta bir daha anlatılmıyor.
+  if (d > fhOku('fruithole_durak', 0)) fhYaz('fruithole_durak', String(d));
+  el.classList.remove('show');
+  clearTimeout(_peeloGizle);
+  setTimeout(() => el.classList.add('show'), 450);
+  _peeloGizle = setTimeout(() => el.classList.remove('show'), 450 + 7500);
 }
 
 // Every route back to the menu goes through here, so the counts shown are
@@ -3738,6 +3976,8 @@ function showMenu() {
   refreshMenuLevel();
   refreshTchestBtn();
   menuEl.classList.add('show');
+  durakKartiKapat();
+  peeloKonus();
 }
 function bumpCurrency(id, amount) {
   currency[id] += amount;
@@ -4320,7 +4560,7 @@ function yenidenCiz() {
   for (const f of [refreshMenuLevel, refreshLevelTag, renderUpgrades, renderSkinShop,
                    renderBoostShop, renderChall, refreshChallLeaderBtn, renderGoals,
                    renderLevels, renderShop, renderCollection, refreshTchestBtn,
-                   refreshCollBtn, refreshGlNotice]) {
+                   refreshCollBtn, refreshGlNotice, peeloYaz]) {
     try { f(); } catch (e) {}
   }
 }
@@ -4377,9 +4617,11 @@ function renderLevels() {
       }
       const h = document.createElement('p');
       h.className = 'lvChapter';
+      // Durağın adı da: bölüm haritası Peelo'nun yolculuğunun haritası.
+      const ad = buyuk(durakBaslik(durakNo(from)));
       h.textContent = max
-        ? `${from}–${to}   ★ ${got}/${max}`
-        : `${from}–${to}`;
+        ? `${ad}   ${from}–${to}   ★ ${got}/${max}`
+        : `${ad}   ${from}–${to}`;
       grid.appendChild(h);
     }
     const got = stars[n] || 0;
@@ -25227,6 +25469,34 @@ function startLevel() {
   rows = rowsForLevel(level);
   buildField();
   startRun();
+  durakKarti();
+}
+
+// Hikaye menüde anlatılıyordu ama oyuncuların çoğu menüye dönmüyor: bölüm
+// sonu ekranında "Sonraki"ye basıp devam ediyor. Yani on bölümde bir gelen
+// söz, tam okunması gereken oyuncuya hiç gösterilmiyordu. Kart yeni bir
+// durağın ilk girişinde, bir kez, oyunun içinde çıkıyor. Görülen en büyük
+// durak kayıtta; ilk bölüm de bir durak (1. durak = "Merhaba, ben Peelo").
+let _durakKartGizle = 0;
+function durakKarti() {
+  const d = durakNo(level);
+  if (d <= fhOku('fruithole_durak', 0)) { durakKartiKapat(); return; }
+  fhYaz('fruithole_durak', String(d));
+  // Menüdeki balon da artık bu durağı anlatmış sayılsın: menüye dönen
+  // oyuncu aynı sözü bir kez daha patlarken görmesin.
+  _peeloSon = { d, t: performance.now() };
+  const el = document.getElementById('durakKart');
+  document.getElementById('durakKartT').textContent = buyuk(durakBaslik(d));
+  document.getElementById('durakKartM').textContent = durakSoz(d);
+  clearTimeout(_durakKartGizle);
+  el.classList.remove('show');
+  setTimeout(() => el.classList.add('show'), 700);
+  _durakKartGizle = setTimeout(() => el.classList.remove('show'), 700 + 6500);
+}
+function durakKartiKapat() {
+  clearTimeout(_durakKartGizle);
+  const el = document.getElementById('durakKart');
+  if (el) el.classList.remove('show');
 }
 
 // Everything a run needs once its field is standing. Shared, so a daily run
@@ -29156,6 +29426,7 @@ function tick(now) {
     // still and turns slowly, and the camera leans further back than in play
     // so the fruit are seen from the side and read as solid.
     if (!dioramaHeld) fieldGroup.rotation.y += dt * 0.12;
+    stepMenuHayat(dt);
     camera.position.set(0, 11, 8.5);
     camera.lookAt(0, 0, -0.4);
   } else {

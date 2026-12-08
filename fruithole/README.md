@@ -623,6 +623,34 @@ değişmesinden anlaşılıyordu. Kırıntı sayısı yenen meyvenin boyuna gör
 küçük 6, büyük 10, dev 18. Kombo yazısı da çevrildi ("x5 KOMBO!").
 Masaüstü Chrome'da 57 kare/sn, sayfa hatası yok.
 
+### Peelo yolculuğu (8 Aralık)
+
+Oyunun hikayesi yoktu; artık delik bir karakter: **Peelo**, dünyanın en
+büyük deliği olmak isteyen küçük bir delik. Her on bölüm bir **durak**
+(onuncu bölüm zaten patron bölümü, yani her durak bir devle bitiyor).
+İlk on iki durağın bir başlığı ve Peelo'nun bir sözü var (`stT_n`,
+`st_n`), sonrasında dört söz dönüyor (`st_x1-4`). Hepsi iki dilde.
+
+Üç yerde görünüyor:
+
+- **Menü.** Deliğin üstünde Peelo'nun gözleri var (HTML, `.logo`nun
+  içinde, yani deliğin üstüne oturan kutuyla birlikte taşınıyor). Birkaç
+  saniyede bir halkadan bir meyve zıplayıp deliğe düşüyor, gözler onu
+  takip ediyor, yutunca ^ ^ oluyor ve meyve bir süre sonra yerinde
+  beliriyor. Menüde ses yok. Konuşma balonu yeni bir durakta ya da bir
+  dakika geçtiyse çıkıyor, 7.5 saniye sonra kalkıyor; önünde başka bir
+  ekran varsa (ilk açılışta günlük ödül) hiç çıkmıyor.
+- **Oyun içi kart.** Oyuncuların çoğu menüye dönmüyor, bölüm sonunda
+  "Sonraki"ye basıyor. O yüzden yeni bir durağın ilk girişinde, bir kez,
+  üst çubuğun altında bir kart çıkıyor. Dokunuş almıyor ve oyunu
+  durdurmuyor. Görülen en büyük durak `fruithole_durak`ta.
+- **Bölüm haritası.** Her on bölümün başlığında durağın adı yazıyor.
+
+`holekayit` yeni anahtarı kaynaktan buldu ve vakası yazılana kadar
+düştü (tasarlandığı gibi). Aynı kapı `fruithole_lang`ı da eksik
+buluyordu: bu bilgisayarda "ortama bağlı" sanılan düşüş buydu. İkisine
+de bozuk kayıt vakası eklendi.
+
 ## Ölçümler
 
     npm run test:fruithole        # yükleme öncesi küme, 21 betik, ~29 dakika

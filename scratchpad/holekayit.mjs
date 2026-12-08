@@ -85,6 +85,11 @@ const VAKALAR = [
   ['perf kelime',        { fruithole_perf: '"hızlı"' }],
   ['rate dizi',          { fruithole_rate: '[1,2]' }],
   ['tchest sayı',        { fruithole_tchest: '9' }],
+  // Dil (19 Ekim) ve Peelo'nun durağı (8 Aralık): kapı ikisini de
+  // kaynaktan buldu ve vakası yazılana kadar düştü.
+  ['lang saçma',         { fruithole_lang: 'klingon' }],
+  ['durak nesne',        { fruithole_durak: '{"d":3}' }],
+  ['durak kelime',       { fruithole_durak: 'abc' }],
   ['hepsi birden',       { fruithole_currency: '{bozuk', fruithole_stars: 'undefined',
                            fruithole_upgrades: '"muz"', fruithole_skins: '{"a":',
                            fruithole_level: 'abc', fruithole_daily: '[]',
