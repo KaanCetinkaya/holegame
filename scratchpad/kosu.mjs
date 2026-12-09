@@ -11,9 +11,10 @@
 // koşturamıyordu.
 //
 // Görsel üreten betikler listede yok: ölçüm değiller, dosya yazıyorlar.
-import { readdirSync, mkdirSync, writeFileSync, rmSync } from 'fs';
+import { readdirSync, mkdirSync, writeFileSync, readFileSync, rmSync, existsSync } from 'fs';
 import { spawnSync } from 'child_process';
-import { dirname, join } from 'path';
+import { dirname, join, sep } from 'path';
+import { tmpdir } from 'os';
 import { fileURLToPath } from 'url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -95,11 +96,54 @@ if (!hepsi.length) {
 }
 
 console.log(`${hepsi.length} ölçüm\n`);
+// Kaan'ın makinesinde (Windows) aynı betikler.
+//
+// Betikler Linux konteyneri için yazıldı: playwright `/opt/node22`
+// altından, chromium `/opt/pw-browsers`ten, depo `/home/user/holegame`.
+// Windows'ta bu yolların hiçbiri yok ve `npm run test:fruithole` ilk
+// betikte düşüyordu. Bunun için `kosu-win.mjs` yazılmıştı, ama ne
+// package.json'da ne CLAUDE.md'de geçiyordu ve betik listesini ayrıca elle
+// tutuyordu — yani takıma eklenen bir betik Windows'ta koşmuyordu. Çeviri
+// buraya alındı: komut tek, liste tek.
+//
+// Betiklerin kendisi değiştirilmedi: konteyner koşusu onlara bağlı. Her
+// betiğin yolları çevrilmiş bir kopyası geçici klasöre yazılıp o
+// koşturuluyor (test betiklerinin hiçbiri göreli import kullanmıyor).
+const KONTEYNER = existsSync('/opt/node22/lib/node_modules/playwright/index.mjs');
+const KOK = ROOT.split(sep).join('/');
+const GECICI = join(tmpdir(), 'holegame-kosu');
+if (!KONTEYNER) {
+  mkdirSync(join(GECICI, 'tmp'), { recursive: true });
+  console.log('Windows: yolları çevrilmiş kopyalar, makinedeki Chrome\n');
+}
+function betik(ad) {
+  const asil = join(HERE, ad + '.mjs');
+  if (KONTEYNER) return asil;
+  const tmp = join(GECICI, 'tmp').split(sep).join('/');
+  const s = readFileSync(asil, 'utf8')
+    .split('/opt/node22/lib/node_modules/playwright/index.mjs').join(`file:///${KOK}/node_modules/playwright/index.mjs`)
+    .split("executablePath: '/opt/pw-browsers/chromium'").join("channel: 'chrome'")
+    .split("executablePath:'/opt/pw-browsers/chromium'").join("channel: 'chrome'")
+    .split('/home/user/holegame').join(KOK)
+    .split('/tmp/').join(tmp + '/')
+    // Betikler İngilizce bir konteynerde yazıldı; Türkçe Windows'ta oyun
+    // ilk açılışta Türkçe geliyor ve "Free" bekleyen kapı "Bedava" görüyor.
+    .split('newPage({').join("newPage({ locale: 'en-US', ")
+    .split('newContext({').join("newContext({ locale: 'en-US', ")
+    .split('newPage()').join("newPage({ locale: 'en-US' })")
+    .split('newContext()').join("newContext({ locale: 'en-US' })")
+    .split('args: [').join("args: ['--lang=en-US', ")
+    .split('args:[').join("args:['--lang=en-US', ");
+  const kopya = join(GECICI, ad + '.mjs');
+  writeFileSync(kopya, s);
+  return kopya;
+}
+
 const dusen = [];
 const bas = Date.now();
 for (const ad of hepsi) {
   const t = Date.now();
-  const r = spawnSync(process.execPath, [join(HERE, ad + '.mjs')],
+  const r = spawnSync(process.execPath, [betik(ad)],
     { cwd: ROOT, encoding: 'utf8' });
   const sn = ((Date.now() - t) / 1000).toFixed(0);
   // Betikler "geçti"yi farklı söylüyor; tek doğru ölçü çıkış kodu.

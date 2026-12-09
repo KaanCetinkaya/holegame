@@ -30,7 +30,10 @@ if (!files.length) { console.log('listing-*.md bulunamadı'); process.exit(2); }
 
 for (const f of files) {
   console.log(`\n${f}`);
-  const text = readFileSync(`${DIR}/${f}`, 'utf8');
+  // Windows'ta (core.autocrlf) dosya CRLF'li geliyor ve her satır sonu iki
+  // karakter sayılıyordu: uzun açıklama 4079/4000 diye düştü. Play satır
+  // sonunu tek karakter sayıyor.
+  const text = readFileSync(`${DIR}/${f}`, 'utf8').replace(/\r\n/g, '\n');
   const lines = text.split('\n');
 
   let found = 0;
@@ -78,7 +81,7 @@ for (const f of files) {
 // gerçek uzunluğu. İkincisi elle yazılmış bir sayı, yani bu deponun en
 // sık hatası — bir sonraki notu yazan kişi ona bakarak yer hesaplıyor.
 console.log('\nrelease-notes.md');
-const notlar = readFileSync(`${DIR}/release-notes.md`, 'utf8');
+const notlar = readFileSync(`${DIR}/release-notes.md`, 'utf8').replace(/\r\n/g, '\n');
 const nSatir = notlar.split('\n');
 const SINIR = Number((notlar.match(/\*\*(\d+) karakter\*\*/) || [])[1] || 500);
 let notSayisi = 0;

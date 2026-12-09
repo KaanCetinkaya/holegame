@@ -95,7 +95,8 @@ console.log('  blm  düzen         ekranda tür  en çok tür  kat  en çok kat 
 console.log('  ----+-------------+------------+-----------+----+-----------+-----');
 const hepsi = [];
 const LV = [];
-for (let i = 1; i <= 54; i++) LV.push(i);
+// İlk tur 55 bölüm; 55 (Walls) da ızgara tahtası ve 9 Aralık'ta motife geçti.
+for (let i = 1; i <= 55; i++) LV.push(i);
 for (const lv of LV) {
   const b = await pg.evaluate(async (l) => {
     window.fruitHoleSeedField(4200 + l);

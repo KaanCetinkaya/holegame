@@ -456,8 +456,13 @@
   #pause { background: rgba(40,22,8,.8); backdrop-filter: blur(4px); }
   /* Her ekranın üstünde duruyor: kayıp menüdeyken de oluyor ve oyuncunun
      tek ipucu bu satır. */
+  /* Sürüm yazısının (navPad + 10px) üstünde duruyor. Eskiden bottom 96px'teydi
+     ve sürüm yazısını örtüyordu: bağlam her kaybolduğunda teşhis ekranının
+     beş dokunuşluk kapısı da kapanıyordu — tam ihtiyaç duyulan anda.
+     (`holediag`: "grafik şeridi açıkken de".) */
   #glBar {
-    position: fixed; left: 12px; right: 12px; bottom: 96px; z-index: 60;
+    position: fixed; left: 12px; right: 12px; z-index: 60;
+    bottom: calc(var(--adPad) + var(--navPad) + 44px);
     display: flex; align-items: center; gap: 10px;
     padding: 12px 14px; border-radius: 14px;
     background: rgba(24,16,8,.92); color: #ffe9c9;
@@ -19355,15 +19360,6 @@ function damaTip(r, c, en, a, b) {
   return (Math.floor(r / en) + Math.floor(c / en)) % 2 ? b : a;
 }
 
-// Halka: bir merkezden hücre cinsinden eş uzaklıktaki bantlar. Ölçü hücre
-// cinsinden, normalleştirilmiş koordinatta değil — 13x33'lük bir tahtada
-// normalleştirilmiş daire uzun bir elips oluyor (`smallRingAt` bunu zaten
-// böyle yapıyor).
-function halkaTip(r, c, en, dizi) {
-  const d = Math.hypot(c - midCol(), r - midRow());
-  return dizi[Math.floor(d / en) % dizi.length];
-}
-
 // Quantising a coordinate before a shape test turns a smooth outline into
 // a staircase, which is how a dense field of boxes actually ends.
 function stepped(v, size) { return Math.floor(v / size) * size; }
@@ -19661,18 +19657,6 @@ function treeAt(r, c) {
     }
   }
   return null;
-}
-
-// Kum saati. Genişlik derinliğin fonksiyonu: iki uçta tahtanın tamamı,
-// ortada bir boğaz.
-//
-// Oynanışı ayıran şey boğaz: iki hazne arasında tek geçit var, ve hangi
-// hazneyi önce süpüreceğine karar vermek zorundasın — geri dönmek pahalı.
-const GLASS_WAIST = 1.4;              // boğazın yarı genişliği, hücre
-function glassHalf(r) {
-  const u = r / (rows - 1);
-  const k = Math.abs(u - 0.5) * 2;    // boğazda 0, uçlarda 1
-  return GLASS_WAIST + k * k * (COLS / 2 - GLASS_WAIST);
 }
 
 // Merdiven. İki kenar direği ve arasındaki basamaklar.

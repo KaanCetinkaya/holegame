@@ -7002,3 +7002,37 @@ o meyvenin yarısı desende yoktu. Kapatılınca %40'a indi.
 Şimdi `holeekran` 39/39 ve 39/39; `holemix` de geçiyor (Ladder iri payı
 %14.8). `holeekran` yükleme öncesi takımda değil — bu dört turun hiçbirini
 o yüzden yakalamadı.
+
+### Takım Windows'ta da koşuyor; koşunca üç hata çıktı (9 Aralık)
+
+`npm run test:fruithole` Kaan'ın makinesinde ilk betikte düşüyordu:
+betikler konteyner yollarıyla yazılı. Bunu yapan ayrı bir `kosu-win.mjs`
+vardı ama hiçbir yerde geçmiyordu ve listeyi kendisi tutuyordu. Çeviri
+`kosu.mjs`'e alındı ve o dosya kaldırıldı; aynı komut iki yerde de
+çalışıyor. `holeekran` yükleme öncesi listeye girdi (yukarıdaki dört turu
+hiç görmemişti) ve artık 55. bölümü de ölçüyor.
+
+Windows'ta ilk koşu 18/22 geçti. Düşen dördünden biri ölçüm hatasıydı,
+üçü oyunla ilgili:
+
+- **`holelisting` — ölçüm hatası.** `core.autocrlf` yüzünden mağaza
+  metinleri CRLF'li geliyor ve her satır sonu iki karakter sayılıyordu:
+  uzun açıklama 4079/4000. Play satır sonunu tek sayıyor. Aynı hata
+  `store-paste.mjs`'te de vardı (Windows'ta yanlış "UZUN" derdi); ikisi de
+  okurken CRLF'yi indiriyor.
+- **`holeaudit` — artık kod.** `glassHalf` ve `halkaTip` motif turlarından
+  sonra hiçbir yerde kullanılmıyordu; silindi.
+- **`holediag` — gerçek hata.** "Graphics restarting…" şeridi (`#glBar`,
+  bottom 96px) sürüm yazısının (navPad 96 + 10px) tam üstündeydi: bağlam
+  her kaybolduğunda teşhis ekranının beş dokunuşluk kapısı da kapanıyordu.
+  Konteynerde bağlam o anda düşmediği için görülmemişti; Windows'taki
+  Chrome ilk sayfada düşürdü. Şerit artık `adPad + navPad + 44px`'te, ve
+  `holediag` şeridi elle açıp ölçüyor — hata geri konunca üç kez düştü.
+- **`holetop` — gerçek hata, düzeltilmedi.** Beş ve altı haneli bakiyede
+  menünün dördüncü sayacı cüzdandan taşıyor (360 ve 412 px). Konteynerin
+  yazı tipi telefonunkinden dar olduğu için orada geçiyordu. Makinedeki
+  Roboto Light ile (rakamlar kalınlıktan bağımsız aynı genişlikte) 360 px'te
+  dördüncü sayaç 176-230, cüzdan 222'de bitiyor: 8 px taşma.
+
+`holeglback` bu makinede bağlamı düşüremiyor ve düşüyor; değişiklikten
+önce de öyleydi, yükleme öncesi takımda değil.

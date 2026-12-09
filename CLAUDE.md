@@ -57,7 +57,8 @@ Bu, geliştirilen iki oyunu koşturuyor: Motor Works (41 ölçüm, 5 dakika) ve
 Slice Rush (25, 17 dakika), toplam **66 ölçüm, ~22 dakika**. Tek tek:
 `npm run test:tycoon`,
 `npm run test:slicer`. Fruit Hole ayrı, çünkü 92 ölçümü var:
-`npm run test:fruithole` yükleme öncesi bakılacak **21 ölçüm, ~29 dakika**,
+`npm run test:fruithole` yükleme öncesi bakılacak **22 ölçüm, ~29 dakika
+(Kaan'ın makinesinde ~47)**,
 `npm run test:fruithole:tam` hepsi (saatler). Hepsi birden:
 `npm run test:all`.
 
@@ -80,6 +81,14 @@ görünmüyordu: "teşhis ekranı var" sanıldığı için oraya bakılmıyordu 
 Oyuncunun normalde görmediği bir ekran, ama bozuk bir kurulumda elimizdeki
 tek kanal — ve 35 saniye, yirmi sekiz dakikalık takımın yanında bedava.
 
+Listeye `holeekran` da eklendi (9 Aralık) ve gerekçesi yine aynı sınıftan:
+ilk turun 55 bölümündeki ızgara tahtalarının **oyuncunun ekranında** bir
+şekil gösterip göstermediğini ölçüyor — kamera penceresinde en az üç
+meyve, hiçbir meyve %60'ı, hiçbir yükseklik %75'i geçmiyor. 9 Aralık'ta
+dört tur boyunca 30 bölüm yeni motiflere geçirildi ve dokuzu bu eşikleri
+düşürdü; hiçbiri fark edilmedi, çünkü ölçüm listede değildi. Ekranda tek
+renk bir kütle ya da düz bir halı, oyuncunun hemen göreceği şey.
+
 Takımın süresinin neredeyse tamamı tek betikte: `holeboot` ~1000 saniye,
 kalan on yedisi toplam ~720. Sebebi ölçtüğü şey değil, **çizim**: altmış
 bölümü altmışar kare oynatıyor ve bu konteynerde bir kare 300-450 ms.
@@ -100,6 +109,19 @@ denemelerinin ham çıktısı.
 
 Hepsi Playwright + gerçek sayfa. Konteynerde GPU yok, SwiftShader'la
 çiziliyor ve bir kare 300-450 ms sürüyor.
+
+**Aynı komutlar Kaan'ın Windows makinesinde de çalışıyor.** Betikler
+konteyner yollarıyla yazılı (`/opt/node22/...playwright`,
+`/opt/pw-browsers/chromium`, `/home/user/holegame`, `/tmp`) ve Windows'ta
+hiçbiri yok. `kosu.mjs` konteynerde olmadığını görünce her betiğin yolları
+çevrilmiş bir kopyasını geçici klasöre yazıp onu koşturuyor: playwright
+deponun `node_modules`'undan, tarayıcı makinedeki Chrome (`channel:
+'chrome'`), dil İngilizce (Türkçe Windows'ta oyun Türkçe açılıyor ve
+İngilizce metin bekleyen kapılar düşüyordu). Yeni betik yazarken bu
+yolları aynı biçimde yaz ki çeviri onları bulsun; göreli import kullanma,
+kopya başka klasörde koşuyor. Eskiden bunu ayrı bir `kosu-win.mjs`
+yapıyordu ve betik listesini kendisi tutuyordu — takıma eklenen bir betik
+Windows'ta koşmuyordu. Kaldırıldı.
 
 **İki takım aynı anda koşturulmaz.** `kosu.mjs` başlarken
 `scratchpad/ciktilar`'ı siliyor, yani ikinci koşu birincinin bütün

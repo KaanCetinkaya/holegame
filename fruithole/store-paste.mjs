@@ -26,7 +26,10 @@ const KAYNAK = join(HERE, 'store', 'listing-en.md');
 const OUT = join(HERE, 'store', 'paste');
 mkdirSync(OUT, { recursive: true });
 
-const lines = readFileSync(KAYNAK, 'utf8').split('\n');
+// CRLF tek satır sonuna iniyor: Windows'ta (core.autocrlf) dosya CRLF'li
+// geliyor ve her satır sonu iki karakter sayılıp uzun açıklama sınırı
+// yanlışlıkla aşmış görünüyordu. Play satır sonunu tek sayıyor.
+const lines = readFileSync(KAYNAK, 'utf8').replace(/\r\n/g, '\n').split('\n');
 
 // `## Başlık (≤ N chars)` -> altındaki ilk ``` bloğu.
 const ISTENEN = [

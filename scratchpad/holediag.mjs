@@ -87,6 +87,25 @@ for (const [ad, init] of Object.entries(CASES)) {
     return document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2) === e;
   }), 'sürüm yazısı dokunmayı alıyor');
 
+  // Grafik şeridi açıkken de.
+  //
+  // 9 Aralık'ta Windows'taki Chrome'da ilk sayfanın bağlamı düştü ve yukarıdaki
+  // kapı düştü: "Graphics restarting…" şeridi (`#glBar`, bottom 96px) sürüm
+  // yazısının (navPad 96 + 10px) tam üstündeydi. Yani bağlam her
+  // kaybolduğunda — teşhis ekranına en çok ihtiyaç duyulan an — beş dokunuş
+  // şeride gidiyordu. Konteynerde bağlam bu noktada düşmediği için hiç
+  // görülmemişti. Şerit burada elle açılıyor ki ölçüm tesadüfe kalmasın.
+  check(await pg.evaluate(() => {
+    const bar = document.getElementById('glBar');
+    const once = bar.hidden;
+    bar.hidden = false;
+    const e = document.getElementById('verTag');
+    const b = e.getBoundingClientRect();
+    const ok = !!b.width && document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2) === e;
+    bar.hidden = once;
+    return ok;
+  }), 'sürüm yazısı grafik şeridi açıkken de dokunmayı alıyor');
+
   // Beş dokunuş.
   //
   // Bunlar sayfanın içinden gönderiliyor, Playwright'ın click'iyle değil.
