@@ -6909,3 +6909,18 @@ için oraya yığılmışız.
 İkincisi: donmuş bir oyun, açılmayan bir oyundan daha tehlikeli. Açılmayan
 oyun ilk denemede görülüyor; donan oyun oyuncunun elinde, yirminci saniyede,
 ve geriye "bu oyun bozuk" diye bir izlenim bırakıyor.
+
+### 19-22 birbirinden ayrıldı (9 Aralık)
+
+Kaan dört bölümü daire içine alıp "hep aynı düzen var gibi" dedi. Dördü de
+(Ladder, Stairs, Heart, Zone) oynarken aynı şeydi: dar tahtada karışık
+meyveli, yüksekliği hücreden hücreye değişen dikey kuleler. Şekiller tahta
+ölçeğindeydi, ekrana ise enine sekiz-dokuz hücre sığıyor; oyuncu şekli değil
+yerel karışıklığı görüyordu. Üstüne bir de dolgu biçimi biniyordu.
+
+Her birine **ekran ölçeğinde** bir motif verildi — her parça tek meyve, tek
+yükseklik, aralarında temiz boşluk, dolgu biçimi yok (`noFill`):
+merdivende enine raflar, basamakta zikzak kayan bloklar, kalpte üst üste
+dokuz hücrelik kalpler, bölgede tek meyveli halkalar. Heart ve Zone
+kalınlaştırmadan da çıkarıldı (`kalinlastir: false`): kalınlaştırma halka
+aralarını doldurup dört halkayı tek bir karışık kütleye çeviriyordu.

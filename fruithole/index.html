@@ -19023,6 +19023,38 @@ function clearing(r, c, seed, cut) {
 // fills the board. `empty` carves the silhouette; `type` only decides
 // which fruit sits where inside it. Edges get a noise wobble so the
 // outline is hand-drawn rather than stamped.
+// Zone düzeninin halkası: 0 merkez ada, 1-3 halkalar, -1 boşluk. Mesafe
+// hücre biriminde (tahta 13x33, normalize uzayda daire uzun bir elips olur).
+function zoneHalka(r, c) {
+  const d = Math.hypot(c - midCol(), r - midRow());
+  // Kenar dalgası 1.2'den 0.4'e: tek meyveli halkada dalga, halkayı
+  // yer yer bir hücreye indirip kesik kesik gösteriyordu.
+  const w = (blob(r, c, 0.45, 171) - 0.5) * 0.4;
+  if (d < 1.9 + w) return 0;
+  if (Math.abs(d - 4.4) < 1.1 + w) return 1;
+  if (Math.abs(d - 7.9) < 1.15 + w) return 2;
+  if (Math.abs(d - 11.6) < 1.2 + w) return 3;
+  return -1;
+}
+// Heart düzeninin kalpleri: tahta boyunca dokuz satırda bir kalp. Kalp
+// dokuz hücre geniş, çünkü oyun kamerası enine sekiz-dokuz hücre gösteriyor:
+// on iki hücrelik ilk hâli ekrana sığmadı ve kalp yine okunmadı.
+const KALP_ARA = 9;
+function kalpSira(r) { return Math.round((r - midRow()) / KALP_ARA); }
+// Hücrenin kendi kalbine göre ölçeği: 0 merkez, 1 kenar, > 1 dışarısı.
+// Kalp eğrisinin kapalı bir tersi yok, ikiye bölmeyle (12 adım).
+function kalpHucre(r, c) {
+  const rc = midRow() + kalpSira(r) * KALP_ARA;
+  const X = (c - midCol()) / 4.4, Y = -(r - rc) / 3.8 + 0.22;
+  const icinde = (k) => {
+    const x = X / k, y = Y / k, q = x * x + y * y - 1;
+    return q * q * q - x * x * y * y * y <= 0;
+  };
+  let lo = 0.001, hi = 1.6;
+  if (!icinde(hi)) return hi;
+  for (let i = 0; i < 12; i++) { const m = (lo + hi) / 2; if (icinde(m)) hi = m; else lo = m; }
+  return hi;
+}
 function shapeCoords(r, c) {
   return {
     nx: (c - midCol()) / (COLS / 2),
@@ -19642,15 +19674,23 @@ const PATTERNS = [
     // İkinci düzen: basamaklar yangın merdiveni oluyor. Happy Hour'dan
     // alındı, orada Bloom kaldı.
     name: 'Stairs', icon: '📶', theme: 'england',
-    // the mass descends across the board in broad steps
+    // 9 Aralık: basamaklar. Her basamak üç satır derinliğinde, altı sütun
+    // genişliğinde dolu bir blok; bir sonraki basamak iki sütun kayıyor ve
+    // bir sıra yükseliyor, sonra geri dönüyor (zikzak bir merdiven).
+    // Blok tek meyve ve tek yükseklikte, basamaklar arasında bir boş satır.
+    // Eskiden bir çapraz kütleydi, her hücre ayrı türde — oynarken 19 ve
+    // 21'den ayırt edilmiyordu.
+    noFill: true,
     empty: (r, c) => {
-      const stepH = 3;
-      const line = midCol() + (stepped(r, stepH) - midRow()) * 0.55;
-      return c < line - 5.5 || c > line + 5.5;
+      const b = Math.floor(r / 4);
+      if (r % 4 === 3) return true;
+      const m = b % 6, kay = m < 3 ? m : 6 - m;      // 0 1 2 3 2 1 0 …
+      const x0 = midCol() - 5 + kay * 2;
+      return c < x0 || c > x0 + 5;
     },
-    type: (r, c) => blockType(r, c, 3, 3, 83),
-    stack: (r) => 1 + (Math.floor(r / 3) % 4),
-    big: (r, c) => blob(r, c, 0.4, 47) > 0.76,
+    type: (r) => ID[Math.floor(r / 4) % ID.length],
+    stack: (r) => 1 + (Math.floor(r / 4) % 6 < 3 ? Math.floor(r / 4) % 6 : 6 - Math.floor(r / 4) % 6),
+    big: (r, c) => r % 4 === 1 && (c === Math.round(midCol())),
   },
   {
     // Merdiven. İki dikme ve aralarındaki basamaklar. Dikmeler boyunca
@@ -19664,38 +19704,40 @@ const PATTERNS = [
     // haritasında ikisi tek bir şeye benziyor.
     name: 'Ladder', icon: '🪜', theme: 'home',
     props: 0.05,
+    // 9 Aralık: raflar tahtayı enine geçen tek meyveli çizgiler, her raf
+    // bir öncekinden başka meyve; dikmeler alçak ve tek renk. Eskiden
+    // dikmeler üç katlı kuleydi ve ekranda merdiven değil iki dikey sütun
+    // okunuyordu — 20 ve 21 ile aynı şey.
+    noFill: true,
     empty: (r, c) => ladderAt(r, c) === null,
-    // Dikmeler bir meyve, raflar başka: iskeletin iki parçası ayrılsın.
-    // Dikmeler tek renk, raflar sırayla: rafların hepsi aynı renkken ekranın
-    // %58'i tek meyveydi ve merdiven bir ızgaraya dönüyordu.
     type: (r, c) => { const k = ladderAt(r, c);
-      if (!k) return ID[0];
-      // Dikmeler de iki renkli: tek renkken ekranın %60'ı onlardı.
-      return k.part === 0 ? seritTip(r, c, 4, [ID[2], ID[3 % ID.length]])
-        : seritTip(r, c, LADDER_STEP, [ID[0], ID[1 % ID.length], ID[3 % ID.length]]); },
-    // Dikmeler yüksek, raflar alçak. Eşit yükseklikte ikisi tek bir ızgara
-    // oluyor ve hangisinin taşıyıcı olduğu kayboluyor.
-    stack: (r, c) => { const k = ladderAt(r, c);
-      return k ? (k.part === 0 ? ridge(k.t, 3) : ridge(k.t, 1)) : 1; },
+      if (!k || k.part === 0) return ID[2 % ID.length];
+      const raf = Math.round(r / LADDER_STEP);
+      return [ID[0], ID[1 % ID.length], ID[3 % ID.length]][raf % 3]; },
+    stack: (r, c) => { const k = ladderAt(r, c); return k && k.part === 1 ? 2 : 1; },
     big: (r, c) => { const k = ladderAt(r, c);
-      return !!k && k.part === 1 && k.t > 0.9 && r % (LADDER_STEP * 3) === 0; },
+      return !!k && k.part === 0 && r % (LADDER_STEP * 3) === 0; },
   },
   {
     name: 'Heart', icon: '💛', theme: 'space',
+    props: 0.05,
+    // 9 Aralık: tek dev kalp yerine üst üste dizili, **ekrana sığan**
+    // kalpler — dokuz sütun, sekiz satır. Her kalbin kenarı bir meyve ve
+    // iki kat, içi başka meyve ve tek kat, ikisinin arasında boş bir yol.
+    // Eskiden kalp tahta boyundaydı ve ekranda hiç görünmüyordu: içi dört
+    // meyvenin gürültüsü, yüksekliği hücreden hücreye — 19 ve 20 gibi.
+    noFill: true,
+    kalinlastir: false,
     empty: (r, c) => {
-      const { nx, ny, wob } = shapeCoords(r, c);
-      const x = nx / 0.9, y = -ny / 0.85 + 0.28;
-      const s = x * x + y * y - 1;
-      return s * s * s - x * x * y * y * y > wob * 2;
+      const k = kalpHucre(r, c);
+      return k > 1 || (k > 0.45 && k < 0.6);
     },
-    // a mound: deepest through the body, thinning out to the point
-    stack: (r, c) => {
-      const { nx, ny } = shapeCoords(r, c);
-      return ridge(1 - Math.hypot(nx * 1.1, (ny + 0.15) * 1.5), 3);
+    stack: (r, c) => (kalpHucre(r, c) >= 0.6 ? 2 : 1),
+    type: (r, c) => {
+      const i = kalpSira(r);
+      return kalpHucre(r, c) >= 0.6 ? ID[i % ID.length] : ID[(i + 2) % ID.length];
     },
-    // Ölçek 0.22'den 0.6'ya: aynı sebep, gürültü lekesi ekrandan büyüktü.
-    type: (r, c) => typeFromNoise(r, c, 0.6, 61),
-    big: (r, c) => blob(r, c, 0.4, 12) > 0.74,
+    big: (r, c) => kalpHucre(r, c) < 0.2,
   },
   {
     // Hollywood'un iki düzeninden biri, ve adı zaten söylüyor: kaldırımdaki
@@ -20939,37 +20981,17 @@ const PATTERNS = [
     // halkadan halkaya geçerken boş yer kat ediyor. Türü anlatan şey o
     // boşluk.
     name: 'Zone', icon: '🪂', theme: 'island',
-    // Mesafe **hücre biriminde** ölçülüyor, normalize koordinatta değil.
-    //
-    // İlk yazışta `shapeCoords`un nx/ny'siyle ölçülüyordu ve harita
-    // (`holemap`) bulamaç gösterdi: tahta on üç sütun, otuz üç satır, yani
-    // normalize uzayda daire olan şey ekranda çok uzun bir elips — halkalar
-    // halka değil enine bant olarak okunuyordu. Oyunun kendi halka düzeni
-    // (`smallRingAt`) bunu zaten biliyor ve hücre uzayında ölçüyor.
-    empty: (r, c) => {
-      const d = Math.hypot(c - midCol(), r - midRow());
-      const w = (blob(r, c, 0.45, 171) - 0.5) * 1.2;
-      if (d < 1.7 + w) return false;                     // merkez ada
-      if (Math.abs(d - 4.3) < 0.95 + w) return false;    // iç halka
-      // Dış halka tahtanın eninden geniş: yanlardan kesiliyor ve üstte
-      // altta iki yay olarak çıkıyor. Bilerek — fırtına ekrandan büyük.
-      if (Math.abs(d - 7.8) < 1.0 + w) return false;
-      // Dördüncü halka tahtanın uçlarını dolduruyor.
-      //
-      // Üç halkayla tahtanın otuz üç satırının on dördü bomboş kalıyordu —
-      // ölçülmüş bir sorun: seyrek tahta "sade" okunuyor (Wave %22 doluluk).
-      // Bu halka yalnızca üstte ve altta görünüyor, yanlardan tamamen
-      // kesiliyor, yani tahtanın ucunda bir yay olarak duruyor.
-      if (Math.abs(d - 11.6) < 1.1 + w) return false;
-      return true;
-    },
-    stack: (r, c) => {
-      const d = Math.hypot(c - midCol(), r - midRow());
-      // Merkez en yüksek: daralmanın bittiği yer.
-      return ridge(1 - d / 8, 3);
-    },
-    type: (r, c) => typeFromNoise(r, c, 0.24, 167),
-    big: (r, c) => Math.hypot(shapeCoords(r, c).nx, shapeCoords(r, c).ny * 0.82) < 0.2,
+    props: 0.05,
+    // 9 Aralık: halkalar tek meyve, tek yükseklik. Şekil zaten ekran
+    // ölçeğindeydi ama halkanın içi gürültüden seçilen dört meyveydi,
+    // yüksekliği de merkezden uzaklıkla azalıyordu, ve üstüne bir de
+    // dolgu biçimi biniyordu: halka okunmuyordu. Artık her halka kendi
+    // meyvesi, merkez ada üç kat.
+    noFill: true,
+    kalinlastir: false,
+    empty: (r, c) => zoneHalka(r, c) < 0,
+    stack: (r, c) => [3, 2, 1, 1][zoneHalka(r, c)] || 1,
+    type: (r, c) => ID[Math.max(0, zoneHalka(r, c)) % ID.length],
   },
   {
     name: 'Crown', icon: '👑', theme: 'ucl',
@@ -21918,7 +21940,12 @@ function buildField() {
   //
   // Yalnızca ince olanlara uygulanıyor: zaten kütle olan bir şekli
   // şişirmek tahtayı tavana vurduruyor (`holerelease` 600 parça sınırı).
-  if (izinli.size) {
+  // Desen kendi boşluğunu düzenin parçası olarak çiziyorsa (Zone'un halka
+  // araları, Heart'ın kenar ile iç arasındaki yol) kalınlaştırma o boşluğu
+  // kapatıp halkaları tek bir kütleye çeviriyor: 9 Aralık'ta ölçüldü, Zone'un
+  // dört halkası arada kalan hücrelerle birleşip yine karışık bir alan oldu.
+  // Bu desenler kalinlastir: false ile isteyerek dışarıda.
+  if (izinli.size && currentPattern.kalinlastir !== false) {
     // Bir tur yetmedi: ölçüldü, %17 ancak %26'ya çıktı ve elli düzenin
     // yirmi dördü hâlâ çizgi. İki hücrelik bir bant bir turda dörde çıkıyor
     // ama dört hücrelik bir bandın da yalnızca ortadaki iki sırası "iç"
