@@ -6952,3 +6952,15 @@ yükseklik. Kod `scratchpad/dizilis-yama2.mjs`.
 Bunun bir yan etkisi `holemix`te çıktı: devler artık merdiveni silmediği
 için küçük parça arttı ve Ladder'ın iri payı %7.8'e indi (sınır %8).
 Dikmedeki iri parça on iki satırda birden sekizde bire indi, pay %12.2.
+
+### 27, 30, 31, 32, 34, 35 da motife geçti (9 Aralık)
+
+Üçüncü tur, aynı kurallarla (`scratchpad/dizilis-yama3.mjs`): Cubes'ta
+üçe üç tek renkli bloklar, Star'da kare çerçeveli yıldız karoları (Şöhret
+Kaldırımı), Horseshoe'da ağzı aşağıda, sağa sola kayan nallar, Ring'de iki
+sütun hedef tahtası (tek büyük halka 22'deki Zone ile aynı şeydi),
+Diamond'da iki iç içe kafeste beş hücrelik baklavalar, Maze'de iki sıra
+kalın, tek renkli duvarlar. Altısı da `motif: true`.
+
+Diamond'ın ilk hâli dörtlük dönmüş bir damaydı ve baklavalar üç hücrelik
+artılara indi — ekranda baklava değil serpinti. Beş hücreye çıkınca okundu.

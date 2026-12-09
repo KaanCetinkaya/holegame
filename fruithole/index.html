@@ -19114,6 +19114,63 @@ function yolOku(r, c) {
   if (y >= 3 && y <= 6 && Math.abs(x) <= 1) return { part: 1, sag, y, x };
   return { part: -1 };
 }
+// 9 Aralık, üçüncü tur: 27, 30, 31, 32, 34 ve 35.
+//
+// Star: Şöhret Kaldırımı'nın karoları — beş hücrelik kare çerçeve,
+// ortasında artı biçimli bir yıldız. Karolar iki sütun, biri ötekinin
+// yarım adım gerisinde. 0 yıldız, 1 çerçeve, -1 boş.
+const KARO_ARA = 6;
+function yildizKaro(r, c) {
+  const sag = c > midCol();
+  if (c === midCol()) return -1;
+  const x = c - (sag ? midCol() + 3 : midCol() - 3);
+  const y = (((r - (sag ? 3 : 0)) % KARO_ARA) + KARO_ARA) % KARO_ARA - 2;
+  const ax = Math.abs(x), ay = Math.abs(y);
+  if (ax > 2 || ay > 2) return -1;
+  if (ax === 2 || ay === 2) return 1;
+  return ax + ay <= 1 ? 0 : -1;
+}
+// Horseshoe: ekrana sığan nallar, ağzı aşağıda, sağa sola kayarak. Bant
+// iki hücre kalın; bacakların ucu ayrı. 0 kemer, 1 bacak ucu, -1 boş.
+const NAL_ARA = 9;
+function nal(r, c) {
+  const k = Math.round((r - midRow()) / NAL_ARA);
+  const x = c - (midCol() + (k % 2 ? 2 : -2)), y = r - (midRow() + k * NAL_ARA);
+  if (y <= 0) {
+    const d = Math.hypot(x, y * 1.1);
+    return d >= 1.6 && d <= 3.6 ? 0 : -1;
+  }
+  const ax = Math.abs(x);
+  if (y <= 3 && ax >= 1.6 && ax <= 3.6) return y >= 2 ? 1 : 0;
+  return -1;
+}
+// Ring: hedef tahtaları — ortada dolu bir göbek, çevresinde bir halka,
+// iki sütun, biri ötekinin yarım adım gerisinde. 0 göbek, 1 halka, -1.
+const HEDEF_ARA = 8;
+function hedef(r, c) {
+  const sag = c > midCol();
+  const x = c - (sag ? midCol() + 2.8 : midCol() - 2.8);
+  const y = (((r - (sag ? 4 : 0)) % HEDEF_ARA) + HEDEF_ARA) % HEDEF_ARA - 3.5;
+  const d = Math.hypot(x, y);
+  if (d < 1.6) return 0;
+  if (d >= 2.4 && d <= 3.5) return 1;
+  return -1;
+}
+// Diamond: baklava (argyle) — beş hücrelik baklavalar iki iç içe
+// kafeste, biri ötekinin köşegen yarım adım gerisinde; aralarında bir
+// hücrelik çapraz yol. İlk yazışta baklava dört hücrelik dönmüş bir
+// damadan çıkıyordu ve üç hücrelik artılar oldu: ekranda baklava değil
+// serpinti. k: 0 birinci kafes, 1 ikinci; d merkeze uzaklık.
+function baklava(r, c) {
+  const ra = Math.round(r / 6) * 6, ca = midCol() + Math.round((c - midCol()) / 6) * 6;
+  const da = Math.abs(r - ra) + Math.abs(c - ca);
+  if (da <= 2) return { k: 0, d: da, sira: ra / 6 };
+  const rb = Math.round((r - 3) / 6) * 6 + 3;
+  const cb = midCol() - 3 + Math.round((c - midCol() + 3) / 6) * 6;
+  const db = Math.abs(r - rb) + Math.abs(c - cb);
+  if (db <= 2) return { k: 1, d: db, sira: (rb - 3) / 6 };
+  return null;
+}
 function shapeCoords(r, c) {
   return {
     nx: (c - midCol()) / (COLS / 2),
@@ -19801,20 +19858,24 @@ const PATTERNS = [
     },
     big: (r, c) => kalpHucre(r, c) < 0.2,
   },
-  {
-    // Hollywood'un iki düzeninden biri, ve adı zaten söylüyor: kaldırımdaki
-    // yıldızın tahta boyunda hâli. Snow Day'den alındı, orada Walls kaldı.
+{
+    // Hollywood'un iki düzeninden biri: kaldırımdaki yıldız karoları.
+    // 9 Aralık'ta tahta boyunda tek yıldızdan karolara geçti — tek yıldızın
+    // kolları ekrandan büyüktü. Çerçeve bir meyve ve alçak, yıldız başka
+    // meyve ve yüksek; karodan karoya meyveler dönüyor.
     name: 'Star', icon: '⭐', theme: 'mexico',
-    empty: (r, c) => {
-      const { nx, ny, wob } = shapeCoords(r, c);
-      const d = Math.hypot(nx, ny * 0.95);
-      const a = Math.atan2(ny, nx);
-      return d > (0.55 + 0.4 * Math.cos(5 * a - Math.PI / 2)) + wob;
+    motif: true,
+    props: 0.05,
+    noFill: true,
+    kalinlastir: false,
+    empty: (r, c) => yildizKaro(r, c) < 0,
+    stack: (r, c) => (yildizKaro(r, c) === 0 ? 3 : 1),
+    type: (r, c) => {
+      const k = Math.floor((r - (c > midCol() ? 3 : 0)) / KARO_ARA) + (c > midCol() ? 1 : 0);
+      const m = ((k % 3) + 3) % 3;
+      return yildizKaro(r, c) === 0 ? ID[(m + 2) % ID.length] : ID[m % ID.length];
     },
-    // a tower where the arms meet, the points left thin
-    stack: (r, c) => ridge(1 - fromCentre(r, c) / 0.5, 4),
-    type: (r, c) => typeFromNoise(r, c, 0.34, 4),
-    big: (r, c) => blob(r, c, 0.45, 88) > 0.74,
+    big: (r, c) => yildizKaro(r, c) === 0,
   },
   {
     // Ağaç. Meyve oyununda meyvenin geldiği şekil, ve tahtadaki tek bakışımsız
@@ -19847,42 +19908,41 @@ const PATTERNS = [
     type: (r, c) => typeFromNoise(r, c, 0.2, 11),
     big: (r, c) => blob(r, c, 0.45, 3) > 0.73,
   },
-  {
+{
+    // Hedef: ortada dolu göbek, çevresinde halka — iki sütun, yarım adım
+    // kaymış. 9 Aralık'ta tahta boyunda tek halkadan buraya geçti; tek
+    // halka ekrandan büyüktü ve 22'deki Zone ile aynı şeydi. Göbek yüksek
+    // ve iri, halka alçak ve başka meyve.
     name: 'Ring', icon: '🎯', theme: 'colosseum',
-    empty: (r, c) => {
-      const { nx, ny, wob } = shapeCoords(r, c);
-      const d = Math.hypot(nx, ny * 0.95);
-      return d > 0.92 + wob || d < 0.42 + wob;
+    motif: true,
+    props: 0.05,
+    noFill: true,
+    kalinlastir: false,
+    empty: (r, c) => hedef(r, c) < 0,
+    stack: (r, c) => (hedef(r, c) === 0 ? 3 : 1),
+    type: (r, c) => {
+      const sag = c > midCol();
+      return hedef(r, c) === 0 ? ID[0] : ID[(sag ? 1 : 2) % ID.length];
     },
-    // a wall standing in a circle, tallest along its crest
-    stack: (r, c) => {
-      const { nx, ny } = shapeCoords(r, c);
-      const d = Math.hypot(nx, ny * 0.95);
-      return ridge(1 - Math.abs(d - 0.67) / 0.25, 3);
-    },
-    type: (r, c) => typeFromNoise(r, c, 0.26, 43),
-    // a band of oversized fruit around the outer rim of the ring
-    big: (r, c) => {
-      const { nx, ny } = shapeCoords(r, c);
-      const d = Math.hypot(nx, ny * 0.95);
-      return d > 0.8 && d < 0.87;
-    },
+    big: (r, c) => hedef(r, c) === 0,
   },
-  {
-    // Gold Coast'un iki düzeninden biri. Indoors'tan alındı, orada Ladder
-    // kaldı.
+{
+    // Baklava: iki iç içe kafeste beş hücrelik baklavalar; birinci kafes
+    // tek meyve ve alçak, ikincisi yüksek ve sıradan sıraya meyve değişiyor. 9 Aralık'ta tahta boyunda tek elmastan buraya
+    // geçti; tek elmasın içi dört meyvenin gürültüsüydü.
     name: 'Diamond', icon: '💎', theme: 'dubai',
-    empty: (r, c) => {
-      const { nx, ny, wob } = shapeCoords(r, c);
-      return Math.abs(nx) + Math.abs(ny) * 0.9 > 0.9 + wob;
+    motif: true,
+    props: 0.05,
+    noFill: true,
+    kalinlastir: false,
+    empty: (r, c) => baklava(r, c) === null,
+    stack: (r, c) => { const b = baklava(r, c); return b && b.k ? 2 : 1; },
+    type: (r, c) => {
+      const b = baklava(r, c);
+      if (!b || !b.k) return ID[0];
+      return ID[(((b.sira % 2) + 2) % 2 ? 1 : 2) % ID.length];
     },
-    // a faceted stone: a ridge along the middle falling away to the edges
-    stack: (r, c) => {
-      const { nx, ny } = shapeCoords(r, c);
-      return ridge(1 - (Math.abs(nx) + Math.abs(ny) * 0.9) / 0.9, 3);
-    },
-    type: (r, c) => typeFromNoise(r, c, 0.22, 31),
-    big: (r, c) => blob(r, c, 0.4, 19) > 0.75,
+    big: (r, c) => { const b = baklava(r, c); return !!b && b.k === 0 && b.d <= 1; },
   },
   {
     // Kum saati. Genişlik derinliğin fonksiyonu: iki uçta tahtanın tamamı,
@@ -20126,46 +20186,22 @@ const PATTERNS = [
       return Math.hypot(ax - 0.88, ay - 0.88) < 0.12 || blob(r, c, 0.4, 77) > 0.79;
     },
   },
-  {
-    // At nalı: açık ucu tahtanın alt kenarına, yani **deliğin doğduğu
-    // yana** bakıyor. Oyuncu nalın içinden giriyor ve süpürme kendiliğinden
-    // bir tur oluyor — açık uç yukarı baksaydı tarla oyuncunun arkasında
-    // kalır, ilk hamle boş zemine bakmak olurdu.
+{
+    // Nal: ekrana sığan nallar, ağzı aşağıda, dokuz satırda bir, sağa sola
+    // kayarak. 9 Aralık'ta tahta boyunda tek naldan buraya geçti. Kemer
+    // tek meyve, bacak uçları iri — nalın çivili topuğu.
     name: 'Horseshoe', icon: '🧲', theme: 'frontier',
-    empty: (r, c) => {
-      const { nx, ny, wob } = shapeCoords(r, c);
-      // Yay: merkezden uzaklık bir bant içinde kalıyor.
-      const d = Math.hypot(nx, (ny + 0.18) * 0.92);
-      const bant = d > 0.5 + wob && d < 0.84 + wob;
-      // Açıklık: alt tarafta, iki ucun arası.
-      const acik = ny > 0.3 && Math.abs(nx) < 0.34;
-      // Topuklar: uçların kalınlaştığı yer, nalın iki ucunu belli ediyor.
-      const topuk = Math.hypot(Math.abs(nx) - 0.6, ny - 0.52) < 0.22 + wob;
-      return !((bant && !acik) || topuk);
-    },
-    // Yay boyunca yükselen kesit: nalın kalınlığı ortada en fazla.
-    stack: (r, c) => {
-      const { nx, ny } = shapeCoords(r, c);
-      const d = Math.hypot(nx, (ny + 0.18) * 0.92);
-      return ridge(1 - Math.abs(d - 0.67) / 0.17, 3);
-    },
-    // Çivi delikleri: yay boyunca düzenli aralıklarla başka bir meyve.
-    // Nalı bir yaydan ayıran şey onlar, ve renk tek başına o işi yapıyor.
+    motif: true,
+    props: 0.05,
+    noFill: true,
+    kalinlastir: false,
+    empty: (r, c) => nal(r, c) < 0,
+    stack: (r, c) => (nal(r, c) === 0 ? 2 : 1),
     type: (r, c) => {
-      const { nx, ny } = shapeCoords(r, c);
-      const a = Math.atan2(ny + 0.18, nx);
-      const civi = Math.abs(Math.sin(a * 5)) > 0.93;
-      // Çiviler ayrı renk, yayın kendisi iki şeritli demir. Tek renkken
-      // ekranın %67'si tek meyveydi: çiviler bir ekranda ancak bir iki tane
-      // düşüyor, yani rengi tek başına onlar taşıyamıyor.
-      return civi ? ID[2 % ID.length]
-        : halkaTip(r, c, 2, [ID[1 % ID.length], ID[0]]);
+      const k = Math.round((r - midRow()) / NAL_ARA);
+      return ID[(((k % 3) + 3) % 3) % ID.length];
     },
-    big: (r, c) => {
-      const { nx, ny } = shapeCoords(r, c);
-      return Math.hypot(Math.abs(nx) - 0.6, ny - 0.52) < 0.14
-        || blob(r, c, 0.42, 53) > 0.8;
-    },
+    big: (r, c) => nal(r, c) === 1,
   },
   {
     // Çapa: halka, gövde, stok ve iki kol. Beş parça ve hepsi ayrı bir
@@ -20796,28 +20832,26 @@ const PATTERNS = [
     },
     big: (r, c) => { const k = kilcik(r, c); return !!k && k.part === 1 && k.dx === 6; },
   },
-  {
-    // Labirent: kaydırılmış duvarlar, aralarında zikzak bir koridor. Tahtanın
-    // tamamı dolu, kesilen şey yol.
-    name: 'Maze', icon: '🧭', theme: 'paris',
-    // Dolu olan **duvar**, boş olan koridor. İlk yazışta tersiydi: tahtanın
-    // üçte ikisi doluydu ve labirent yerine üstünde oluklar olan bir kütle
-    // çıkıyordu. Labirentin duvarı ince, koridoru geniştir.
+{
+    // Labirent: duvarlar iki sıra kalın, aralarında iki sıralık koridor,
+    // duvarlar dönüşümlü olarak bir uçta açık — koridor zikzak bir yol.
+    // Labirentin duvarı ince, koridoru geniştir.
     //
-    // Duvar sıraları dönüşümlü olarak bir uçta açık kalıyor, yani koridor
-    // zikzak bir yol oluyor — 57. bölümde 320 parça.
+    // 9 Aralık: her duvar tek meyve ve tek yükseklik. Eskiden duvarlar tek
+    // sıraydı, yüksekliği ve rengi 2x3'lük bloklardan geliyordu ve ekranda
+    // duvar değil karışık bir kule tarlası okunuyordu.
+    name: 'Maze', icon: '🧭', theme: 'paris',
+    motif: true,
+    props: 0.05,
+    noFill: true,
+    kalinlastir: false,
     empty: (r, c) => {
-      if (r % 3 !== 0) return true;
-      const bant = Math.floor(r / 3) % 2;
-      return bant ? c < 2 : c > COLS - 3;
+      if (r % 4 >= 2) return true;
+      return Math.floor(r / 4) % 2 ? c < 2 : c > COLS - 3;
     },
-    // Labirentin duvarları: blok blok yükseliyor. Hepsi 2 kattı ve
-    // yukarıdan bakınca duvar ile koridor aynı şeydi — ekranın %90'ı tek
-    // yükseklik. Blok ölçüsü `type` ile aynı (2x3), yani renk ve yükseklik
-    // aynı duvarı gösteriyor.
-    stack: (r, c) => 1 + ((Math.floor(r / 3) + Math.floor(c / 2)) % 3),
-    type: (r, c) => blockType(r, c, 2, 3, 79),
-    big: (r, c) => r % 6 === 2 && c % 5 === 2,
+    stack: () => 2,
+    type: (r) => ID[Math.floor(r / 4) % 3 % ID.length],
+    big: (r, c) => c % 4 === 1,
   },
 {
     // Patlama: çizgi romanın "POW" yıldızı. 9 Aralık'ta tahta boyunda tek
@@ -20859,25 +20893,25 @@ const PATTERNS = [
     type: (r, c) => ID[Math.min(2, Math.floor((c - 1) / 4)) % ID.length],
     big: (r, c) => (c - 1) % 4 === 1 && r % 8 === 3,
   },
-  {
+{
+    // Küp: üçe üç bloklar, aralarında bir hücre boşluk. Küp dünyanın
+    // tarlası bir desen değil bir **yapı**: kenarlar dik, köşeler doksan
+    // derece. Adı `Blocks` değil `Cubes`, çünkü `Blocks` zaten var ve
+    // oyun ikinci kez aynı adı görünce açılmıyor.
+    //
+    // 9 Aralık: blok dörde dörtten üçe üçe indi ve her blok tek meyve, tek
+    // yükseklik. Eskiden yükseklik ve tür gürültüden geliyordu, dama
+    // boşlukları köşe kırıntısı bırakıyordu ve ekranda blok değil karışık
+    // kuleler okunuyordu.
     name: 'Cubes', icon: '🟩', theme: 'voxel',
-    empty: (r, c) => {
-      const br = Math.floor(r / 4), bc = Math.floor(c / 4);
-      // Dama: bir blok dolu, komşusu boş. Ama tamamen boş değil —
-      // boş blokların da bir köşesi duruyor, yoksa tahta ikiye bölünüyor
-      // ve delik bir yarıda kalıyor.
-      if ((br + bc) % 2 === 0) return false;
-      return !(r % 4 < 2 && c % 4 < 2);
-    },
-    // Kat sayısı blok blok: her blok kendi yüksekliğinde, içinde düz.
-    // Küpün anlamı bu — blok bir **birim**, hücre değil.
-    stack: (r, c) => {
-      const br = Math.floor(r / 4), bc = Math.floor(c / 4);
-      return 1 + Math.round(blob(br * 4, bc * 4, 0.5, 131) * 3);
-    },
-    // Renk de blok blok: `blockType` tam bunun için var.
-    type: (r, c) => blockType(r, c, 4, 4, 137),
-    big: (r, c) => (Math.floor(r / 4) + Math.floor(c / 4)) % 5 === 0 && r % 4 === 0 && c % 4 === 0,
+    motif: true,
+    props: 0.05,
+    noFill: true,
+    kalinlastir: false,
+    empty: (r, c) => c < 1 || c > COLS - 2 || (c - 1) % 4 === 3 || r % 4 === 3,
+    stack: (r, c) => 1 + ((Math.floor(r / 4) + Math.floor((c - 1) / 4)) % 3),
+    type: (r, c) => ID[(Math.floor(r / 4) + 2 * Math.floor((c - 1) / 4)) % ID.length],
+    big: (r, c) => r % 4 === 1,
   },
   {
     // Şimşek: yukarıdan aşağı inen, iki kez kırılan kalın bir zikzak.
