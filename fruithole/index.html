@@ -19959,12 +19959,19 @@ const PATTERNS = [
     // dikmeler üç katlı kuleydi ve ekranda merdiven değil iki dikey sütun
     // okunuyordu — 20 ve 21 ile aynı şey.
     noFill: true,
+    kalinlastir: false,
     empty: (r, c) => ladderAt(r, c) === null,
     type: (r, c) => { const k = ladderAt(r, c);
-      if (!k || k.part === 0) return ID[2 % ID.length];
+      if (!k) return ID[0];
+      if (k.part === 0) {
+        const p = Math.floor(r / (LADDER_STEP * 2)) + (c > midCol() ? 1 : 0);
+        return [ID[2 % ID.length], ID[3 % ID.length]][((p % 2) + 2) % 2];
+      }
       const raf = Math.round(r / LADDER_STEP);
       return [ID[0], ID[1 % ID.length], ID[3 % ID.length]][raf % 3]; },
-    stack: (r, c) => { const k = ladderAt(r, c); return k && k.part === 1 ? 2 : 1; },
+    stack: (r, c) => { const k = ladderAt(r, c); if (k && k.part === 1) return 2;
+      const p = Math.floor(r / (LADDER_STEP * 2)) + (c > midCol() ? 1 : 0);
+      return ((p % 2) + 2) % 2 ? 3 : 1; },
     big: (r, c) => { const k = ladderAt(r, c);
       return !!k && k.part === 0 && r % (LADDER_STEP * 2) === 0; },
   },
@@ -20318,7 +20325,8 @@ const PATTERNS = [
     noFill: true,
     kalinlastir: false,
     empty: (r, c) => nal(r, c) < 0,
-    stack: (r, c) => (nal(r, c) === 0 ? 2 : 1),
+    stack: (r, c) => { if (nal(r, c) === 1) return 3;
+      return Math.round((r - midRow()) / NAL_ARA) % 2 ? 2 : 1; },
     type: (r, c) => {
       const k = Math.round((r - midRow()) / NAL_ARA);
       return ID[(((k % 3) + 3) % 3) % ID.length];
@@ -20866,7 +20874,7 @@ const PATTERNS = [
       if (r % 4 >= 2) return true;
       return Math.floor(r / 4) % 2 ? c < 2 : c > COLS - 3;
     },
-    stack: () => 2,
+    stack: (r) => [1, 2, 3][Math.floor(r / 4) % 3],
     type: (r) => ID[Math.floor(r / 4) % 3 % ID.length],
     big: (r, c) => c % 4 === 1,
   },
@@ -20882,7 +20890,8 @@ const PATTERNS = [
     noFill: true,
     kalinlastir: false,
     empty: (r, c) => patlama(r, c) < 0,
-    stack: (r, c) => (patlama(r, c) === 0 ? 3 : 1),
+    stack: (r, c) => { if (patlama(r, c) === 0) return 3;
+      return Math.round((r - midRow()) / PATLAMA_ARA) % 2 ? 2 : 1; },
     type: (r, c) => {
       const k = Math.round((r - midRow()) / PATLAMA_ARA);
       return patlama(r, c) === 0 ? ID[0] : ID[(1 + (((k % 3) + 3) % 3)) % ID.length];
@@ -20907,7 +20916,7 @@ const PATTERNS = [
     kalinlastir: false,
     empty: (r, c) => c === 0 || c === COLS - 1 || (c - 1) % 4 === 3 || r % 8 === 7,
     stack: (r, c) => [2, 1, 2][Math.floor((c - 1) / 4)] || 1,
-    type: (r, c) => ID[Math.min(2, Math.floor((c - 1) / 4)) % ID.length],
+    type: (r, c) => ID[(Math.min(2, Math.floor((c - 1) / 4)) + Math.floor(r / 8)) % 4 % ID.length],
     big: (r, c) => (c - 1) % 4 === 1 && r % 8 === 3,
   },
   {
