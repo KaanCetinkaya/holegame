@@ -7036,3 +7036,27 @@ Windows'ta ilk koşu 18/22 geçti. Düşen dördünden biri ölçüm hatasıydı
 
 `holeglback` bu makinede bağlamı düşüremiyor ve düşüyor; değişiklikten
 önce de öyleydi, yükleme öncesi takımda değil.
+
+## Yutulurken esneme (10 Aralık)
+
+Yutulan bir parça eskiden kayıp dönerek ve eşit küçülerek deliğe
+giriyordu; şekli hiç değişmiyordu. Şimdi kenarda bir an **basılıyor**
+(yassı ve geniş), sonra içe çekilirken **boyuna uzayıp inceliyor**. Süre
+aynı, yani bitişe bağlı hiçbir şey (bölüm sonu, sayaç) kaymıyor.
+
+İlk sürüm esnemeyi parçanın kendi ekseninde yapıyordu ve parça dönerken
+o eksen yatıyor: ince bir muz dilimi yutulurken kalın bir davula
+dönüşüyordu. Görüntüde hemen göründü (süre geçici olarak 15 katına
+çıkarılıp çekildi). Esneme artık **dünyanın dikeyinde**: `fruitFlush`
+matrisin satırlarını ölçekliyor, öteleme dokunulmuyor.
+
+Aynı turda iki öneri daha vardı ve ikisi de **yapılmadı**, çünkü daha önce
+denenip bilerek geri alınmışlar — gerekçeleri kodda yazılı:
+
+- **Ton eşleme (ACES):** bütün paleti soldurdu (`WebGLRenderer`ın
+  altındaki not).
+- **Kombo kamera sarsıntısı:** ekranı tam oyuncu iyi oynarken titretti
+  (`eatFruit`in üstündeki not).
+
+Yeni bir görsel öneri getirmeden önce bu iki notun bulunduğu yerlere
+bakılmalı.

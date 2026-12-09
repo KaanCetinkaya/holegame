@@ -21279,6 +21279,16 @@ function fruitFlush(f) {
   else _fs.copy(h.scale);
   _fq.setFromEuler(h.rotation);
   _fm.compose(h.position, _fq, _fs);
+  // Yutulurken esneme **dünyanın** dikeyinde: meyve dönerken kendi ekseni
+  // yatıyor ve yerel eksende uzatılan ince bir muz dilimi kalın bir davula
+  // dönüşüyordu. Satırlar dünya eksenleri, öteleme (12-14) dokunulmuyor —
+  // yani nesne kendi yerinin etrafında esniyor.
+  if (h._ws) {
+    const e = _fm.elements, xz = h._ws.xz, y = h._ws.y;
+    e[0] *= xz; e[4] *= xz; e[8] *= xz;
+    e[1] *= y;  e[5] *= y;  e[9] *= y;
+    e[2] *= xz; e[6] *= xz; e[10] *= xz;
+  }
   for (const p of h._parts) {
     // Çok parçalı olanlarda (nesneler, saplı elma) her alt parçanın kendi
     // yerel dönüşümü var ve kendi yığınında duruyor: kopyanın matrisi
@@ -27227,7 +27237,19 @@ function eatFruit(f, now) {
     mesh.rotation.x = startRotX + spin * e;
     mesh.rotation.z = startRotZ + spin * 0.6 * e;
     const k = 1 - Math.max(0, (p - 0.45)) / 0.55;
+    // Esneme: önce kenarda bir an basılıyor (yassı ve geniş), sonra içe
+    // çekilirken boyuna uzayıp inceliyor. Hacim kabaca korunuyor ki meyve
+    // şişmiş ya da büzülmüş değil, **çekilmiş** görünsün. Süre aynı;
+    // yalnızca şekil değişiyor, yani bitişe bağlı hiçbir şey kaymıyor.
+    const bas = p < 0.2 ? Math.sin(Math.PI * p / 0.2) : 0;
+    const cek = p >= 0.2 ? Math.sin(Math.PI * (p - 0.2) / 0.8) : 0;
+    const sy = 1 - 0.22 * bas + 0.45 * cek;
+    const sxz = 1 + 0.12 * bas - 0.2 * cek;
     mesh.scale.set(startScale.x * k, startScale.y * k, startScale.z * k);
+    // Yığındaki parçalarda esneme dünya ekseninde, `fruitFlush` uyguluyor.
+    // Kendi nesnesi olan nadir parçada (bomba gibi) yerel eksende kalıyor.
+    if (mesh._parts) { const w = mesh._ws || (mesh._ws = {}); w.xz = sxz; w.y = sy; }
+    else mesh.scale.set(startScale.x * k * sxz, startScale.y * k * sy, startScale.z * k * sxz);
     fruitFlush(f);
     if (p < 1) requestAnimationFrame(step);
     else {
