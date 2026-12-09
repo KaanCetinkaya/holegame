@@ -408,23 +408,27 @@ oyuncunun bakıp "bu değişmiş" diyeceği şey değil.
 İlk satır bulmaca tahtaları, çünkü oyunu açan birinin ilk fark edeceği
 görsel değişiklik o: aynı desenler, artık içi dolu.
 
-## 55 (1.13) — 443 karakter
+## 55 (1.13) — 464 karakter
 
 ```
-Levels now look like what they are called, and eating feels juicier.
+The whole game now speaks Turkish, and levels look like what they are called.
 
+- Turkish players see the game itself in Turkish, not just the menus
 - Levels 14 to 55 are laid out as shapes you can read on screen: combs, gates, hourglasses, keys and more
 - Peelo's journey: a short story every ten levels
 - New beach sand, richer grounds and remodeled props
 - The hole sends out a wave when it grows
 - All four fruit counters fit on the menu, even with big balances
-- A few labels that stayed in English are now translated
 ```
 
-54 (8 Aralık, Türkçe düzeltmesi) derlendikten sonra giren ve oyuncunun
-**göreceği** değişiklikler: bölüm dizilişleri (14-55, dört tur), Peelo'nun
-yolculuğu, kum ve zeminler, büyüme dalgası, menü sayaçları ve çevrilmemiş
-yedi etiket.
+53 ve 54 derlendi ama **hiç yüklenmedi** (Kaan, 10 Aralık). Yani Play'deki
+son sürüm 52 ve bu not 52'den beri oyuncunun göreceği her şeyi sayıyor —
+başta Türkçe: 54'ün asıl işi oydu ve hiç yayına girmedi. Reklam kampanyası
+da onu bekliyor.
+
+İlk taslak 54'ü yayında sanıp Türkçe'yi dışarıda bırakmıştı; oyuncunun
+göreceği en büyük değişiklik nottan düşmüştü. Çevrilmemiş yedi etiket ayrı
+madde değil, Türkçe maddesinin içinde.
 
 Nota girmeyen: grafik şeridinin sürüm yazısını örtmesi (oyuncu yalnızca
 grafik çöktüğünde görür ve teşhis ekranı zaten gizli bir kapı).
