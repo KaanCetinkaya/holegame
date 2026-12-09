@@ -6924,3 +6924,27 @@ merdivende enine raflar, basamakta zikzak kayan bloklar, kalpte üst üste
 dokuz hücrelik kalpler, bölgede tek meyveli halkalar. Heart ve Zone
 kalınlaştırmadan da çıkarıldı (`kalinlastir: false`): kalınlaştırma halka
 aralarını doldurup dört halkayı tek bir karışık kütleye çeviriyordu.
+
+### 14, 15, 17, 24, 25, 29 da motife geçti (9 Aralık)
+
+Aynı yol altı bölüme daha: Blast'ta sağa sola kayan patlama yıldızları,
+Flipper'da üç tampon ve iki kanatlı masa parçaları, Ribs'te omurga ve
+basamak basamak inen kaburgalar (balık kılçığı), Arrow'da iki sütun yol
+oku, Lanes'te üç tek renkli şerit ve enine geçitler. Whirl kutupsal kaldı
+(mağaza metni kutupsal desenleri sayıyor), kolları dolgusuz ve her kol tek
+yükseklik. Kod `scratchpad/dizilis-yama2.mjs`.
+
+İki ders çıktı:
+
+- **Tek hücre kalınlığında eğik çizgi ekranda serpinti.** İlk yazışta
+  patlamanın ışınları, kaburgaların yayı ve kanatlar tek hücreydi; yandan
+  bakan kamerada çapraz komşular birbirine değmiyor. Düz tek sıra okunuyor,
+  eğik olan en az iki hücre olmalı.
+- **Motifi çizen desen değil, üstüne konanlar bozuyordu.** Dev meyve, kule
+  ve simge (`placeGiants`, `placeTowers`, `placeLandmarks`) rastgele bir
+  meyveyi tohum alıp çevresini siliyordu. Sayıldı: 14'te devler 51, 29'da
+  simgeler 43 parça siliyordu — motif doğru çizilmiş ama üstü delinmişti,
+  harita da ekran da delik deşikti. Motifli desenler (`motif: true`, on
+  tane: bu altısı ve 19-22) için tohum artık boş zemin: `motifTohum` yirmi
+  dört hücre deniyor, çevresinde en az meyve olanı seçiyor, türü en yakın
+  meyveden alıyor. Öteki desenler eskisi gibi.
