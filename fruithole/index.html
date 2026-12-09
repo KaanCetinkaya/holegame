@@ -3709,7 +3709,38 @@ function buildMenuWallet() {
       `<b>${fmtCount(currency[t.id])}</b>`;
     el.appendChild(row);
   });
+  fitMenuWallet();
 }
+// Dört sayaç sığmazsa yazı yarımşar piksel küçülüyor.
+//
+// Satırın genişliği piksel piksel CSS'le ayarlanmıştı ve o ayar
+// konteynerdeki test tarayıcısının yazı tipine göre yapılmıştı. 9 Aralık'ta
+// Windows'ta ölçülünce çıktı: Roboto'yla (Android) 360 pikselde beş haneli
+// bakiyede dördüncü sayaç 8 piksel taşıyor, Segoe UI'la 17. Telefonların
+// yazı tipi de tek değil — Samsung kendi yazı tipini kullanıyor. Yani
+// sabit bir piksel ayarı bir yazı tipinde sığıp ötekinde taşıyor.
+//
+// Ölçüp küçültmek her yazı tipinde doğru: önce CSS'in ölçüsüne dönülüyor,
+// satır taşıyorsa yazı yarım piksel küçülüyor, sığana kadar. 8.5 pikselin
+// altına inilmiyor; ona kadar taşan bir satırı oyuncu okuyamaz da.
+function fitMenuWallet() {
+  const el = document.getElementById('menuWallet');
+  if (!el) return;
+  const bs = el.querySelectorAll('.mw b');
+  bs.forEach(b => b.style.removeProperty('font-size'));
+  if (!el.clientWidth || !bs.length) return;   // gizliyken ölçülemez
+  let px = parseFloat(getComputedStyle(bs[0]).fontSize) || 11.5;
+  while (el.scrollWidth > el.clientWidth + 0.5 && px > 8.5) {
+    px -= 0.5;
+    bs.forEach(b => { b.style.fontSize = px + 'px'; });
+  }
+}
+// Menü açılınca, ekran dönünce ve yazı tipi geç yüklenince yeniden ölç.
+if (typeof ResizeObserver === 'function') {
+  const mw = document.getElementById('menuWallet');
+  if (mw) new ResizeObserver(() => fitMenuWallet()).observe(mw);
+}
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitMenuWallet());
 // The level lives on the Play button, the way the level-map games do it —
 // the button says where you are going, not just what it does.
 function refreshMenuLevel() {
