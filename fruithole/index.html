@@ -3843,6 +3843,11 @@ function buildMenuDiorama() {
     ['starfish', -3.9, -2.4, 0.5, 0.6], ['shell', 3.9, 2.5, 0.42, 2.1],
     ['bucket', -4.1, 2.7, 0.5, 0.3], ['shell', 3.7, -2.9, 0.34, 4.0],
     ['starfish', 0.6, 4.1, 0.38, 1.7], ['crab', -0.9, -4.0, 0.45, 2.8],
+    // İkinci tur: şemsiye ve şezlong bir köşede, kumdan kale öbüründe —
+    // kumsalı kumsal yapan büyük üç şey.
+    ['parasol', -4.3, -3.2, 0.85, 0.4], ['lounger', -2.8, -4.4, 0.7, 1.9],
+    ['sandcastle', 4.2, 3.4, 0.62, 0.5], ['bucket', 3.2, 4.3, 0.38, 2.4],
+    ['shell', -4.6, 0.6, 0.3, 1.2], ['swimring', 4.6, -1.0, 0.5, 0.8],
   ]) {
     if (!PROPS[id]) continue;
     const g = PROPS[id].g.clone();
@@ -6193,6 +6198,61 @@ function propTemplates() {
     g.add(mesh);
     return mesh;
   };
+  // Aynı malzemeli parçaları tek bir geometride birleştiriyor.
+  //
+  // Tahtada her nesne türünün her parçası ayrı bir örnekli çizim
+  // (`yeniYigin`), yani yirmi parçalı bir araba yirmi çizim çağrısı. 9
+  // Aralık'ta en basit duran eşyalar yeniden yapılırken parça sayısı arttı;
+  // bu yardımcı onu malzeme sayısına indiriyor — tekerleklerin dördü,
+  // jantların dördü, tamponların ikisi tek parça oluyor.
+  const topla = g => {
+    g.updateMatrixWorld(true);
+    const kume = new Map();
+    for (const m of g.children) {
+      if (!m.isMesh) continue;
+      if (!kume.has(m.material)) kume.set(m.material, []);
+      kume.get(m.material).push(m);
+    }
+    const out = new THREE.Group();
+    for (const [mat, list] of kume) {
+      const parca = list.map(m => {
+        const q = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone();
+        q.applyMatrix4(m.matrix);
+        return q;
+      });
+      const n = parca.reduce((a, q) => a + q.attributes.position.count, 0);
+      const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), uv = new Float32Array(n * 2);
+      let o = 0;
+      for (const q of parca) {
+        pos.set(q.attributes.position.array, o * 3);
+        nor.set(q.attributes.normal.array, o * 3);
+        if (q.attributes.uv) uv.set(q.attributes.uv.array, o * 2);
+        o += q.attributes.position.count;
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+      geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+      geo.computeBoundingBox(); geo.computeBoundingSphere();
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.castShadow = true; mesh.receiveShadow = true;
+      out.add(mesh);
+    }
+    return out;
+  };
+  // Tuvale çizilmiş bir yüz (ekran, tabela): malzemesi bir doku.
+  const dokuMat = (w, h, ciz, rough = 0.25) => {
+    const [c, ctx] = newCanvas(w, h);
+    ciz(ctx, w, h);
+    return new THREE.MeshStandardMaterial({ map: finishTexture(c), roughness: rough, metalness: 0.02 });
+  };
+  // Yuvarlatılmış dikdörtgen yolu (tuval).
+  const yuvarlakYol = (ctx, x, y, w, h, r) => {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  };
 
   // Lay a part flat and point it outward at an angle.
   //
@@ -6216,18 +6276,51 @@ function propTemplates() {
 
   // Ice lolly — a rounded slab with a stick out of one end. The stick is
   // what makes it read; without it this is a lozenge.
+  // Ice lolly. 9 Aralık'ta yeniden: eskisi dört köşeli bir silindir ve
+  // bir çubuktu. Şimdi gerçek dondurma şekli — yuvarlak uçlu levha, uçtan
+  // bir ısırık eksik, üstü pembeye batırılmış ve batırma çizgisi akıyor.
+  // Yukarıdan bakan kameranın gördüğü yüz tam bu.
   {
     const g = new THREE.Group();
-    const body = PROP_MAT('#63d0f5');
-    const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 1.5, 4), body);
-    bar.rotation.y = Math.PI / 4;
-    put(g, bar, 0, 0.3, 0, Math.PI / 2, Math.PI / 4, 0);
-    put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.62, 8), PROP_MAT('#e2b062')),
-        0, 0.26, 1.0, Math.PI / 2, 0, 0);
-    put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.63, 0.63, 0.22, 4), PROP_MAT('#ff5f8d')),
-        0, 0.3, -0.62, Math.PI / 2, Math.PI / 4, 0);
-    T.lolly = { g, h: 0.62, currency: 'banana' };
+    const W = 0.6, ALT = -0.75, UST = 0.15;
+    const isirik = { x: 0.4, y: 0.62, r: 0.24 };
+    const kenar = (n = 90) => {
+      const pts = [];
+      for (let i = 0; i <= n; i++) {
+        const t = i / n;
+        let x, y;
+        if (t < 0.25) { x = W; y = ALT + (UST - ALT) * (t / 0.25); }
+        else if (t < 0.75) { const a = ((t - 0.25) / 0.5) * Math.PI; x = Math.cos(a) * W; y = UST + Math.sin(a) * W; }
+        else { x = -W; y = UST - (UST - ALT) * ((t - 0.75) / 0.25); }
+        const dx = x - isirik.x, dy = y - isirik.y, L = Math.hypot(dx, dy);
+        if (L < isirik.r) { x = isirik.x + dx / L * isirik.r; y = isirik.y + dy / L * isirik.r; }
+        pts.push([x, y]);
+      }
+      return pts;
+    };
+    const ekstr = (pts, derin, bev = 0.06) => {
+      const sh = new THREE.Shape();
+      pts.forEach(([x, y], i) => i ? sh.lineTo(x, y) : sh.moveTo(x, y));
+      sh.closePath();
+      return new THREE.ExtrudeGeometry(sh, { depth: derin, bevelEnabled: true,
+        bevelThickness: 0.06, bevelSize: bev, bevelSegments: 3, curveSegments: 12 });
+    };
+    // Gövde: bütün şekil, mavi.
+    put(g, new THREE.Mesh(ekstr(kenar(), 0.32), PROP_MAT('#63d0f5', 0.3)), 0, 0.08, 0, -Math.PI / 2, 0, 0);
+    // Batırma: kenarın y > akış çizgisi kısmı, alt sınırı dalgalı.
+    const akis = x => 0.02 + 0.07 * Math.sin(x * 11 + 0.6) + (Math.abs(x - 0.18) < 0.1 ? -0.16 * Math.cos((x - 0.18) / 0.1 * Math.PI / 2) : 0);
+    const ust = kenar().filter(([x, y]) => y > akis(x) + 0.001);
+    const dip = [];
+    for (let i = 0; i <= 24; i++) { const x = -W + (2 * W) * (i / 24); dip.push([x, akis(x)]); }
+    // Sıra: dalgalı çizgi soldan sağa, sonra kenar sağdan yukarı-sola.
+    // Pembe kısım bir tık geniş (pah 0.072): yan duvarlar maviyle aynı
+    // yerde olsa iki renk aynı yüzeyde titreşirdi.
+    put(g, new THREE.Mesh(ekstr(dip.concat(ust), 0.36, 0.072), PROP_MAT('#ff5f8d', 0.28)), 0, 0.08, -0.001, -Math.PI / 2, 0, 0);
+    put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.62, 10), PROP_MAT('#e2b062', 0.6)),
+        0, 0.24, 0.98, Math.PI / 2, 0, 0);
+    T.lolly = { g: topla(g), h: 0.62, currency: 'banana' };
   }
+
 
   // Donut — the one object that is unmistakable from directly above,
   // because the hole in the middle is the whole silhouette.
@@ -6276,18 +6369,39 @@ function propTemplates() {
 
   // Toy car — from above this is the outline everyone knows: a body with a
   // cabin set back and four wheels poking out of the sides.
+  // Oyuncak araba. 9 Aralık'ta yeniden: eskisi iki kutu ve dört silindirdi.
+  // Şimdi ayrı bir cam kuşağı ve tavan, krom tampon ve jantlar, önde sarı
+  // farlar arkada stop lambaları, ve gövdenin altında koyu bir etek —
+  // yukarıdan bakınca arabayı oyuncak kutusundan ayıran şeyler. İz aynı.
   {
     const g = new THREE.Group();
-    const body = PROP_MAT('#ff6b3d');
-    put(g, new THREE.Mesh(bevelBox(0.96, 0.42, 1.7), body), 0, 0.42, 0);
-    put(g, new THREE.Mesh(bevelBox(0.78, 0.4, 0.8), PROP_MAT('#7fd6ff', 0.22)),
-        0, 0.78, -0.12);
-    const tyre = new THREE.CylinderGeometry(0.26, 0.26, 0.2, 12);
+    const boya = PROP_MAT('#ff6b3d', 0.3);
+    const etek = PROP_MAT('#c9431f', 0.4);
+    const cam = PROP_MAT('#27466b', 0.1);
+    const krom = new THREE.MeshStandardMaterial({ color: '#e9eef3', roughness: 0.22, metalness: 0.55 });
+    const far = new THREE.MeshStandardMaterial({ color: '#fff2a8', roughness: 0.2, emissive: '#ffd84a', emissiveIntensity: 0.35 });
+    const stop = new THREE.MeshStandardMaterial({ color: '#ff3b3b', roughness: 0.25, emissive: '#c01818', emissiveIntensity: 0.3 });
+    put(g, new THREE.Mesh(bevelBox(0.9, 0.3, 1.66, 0.14), boya), 0, 0.42, 0);
+    put(g, new THREE.Mesh(bevelBox(0.96, 0.12, 1.56, 0.05), etek), 0, 0.27, 0);
+    put(g, new THREE.Mesh(bevelBox(0.8, 0.24, 0.86, 0.1), cam), 0, 0.7, -0.1);
+    put(g, new THREE.Mesh(bevelBox(0.84, 0.1, 0.84, 0.05), boya), 0, 0.86, -0.1);
+    for (const z of [0.88, -0.88])
+      put(g, new THREE.Mesh(bevelBox(0.92, 0.1, 0.08, 0.04), krom), 0, 0.3, z);
+    const lamba = new THREE.SphereGeometry(0.085, 10, 8);
+    for (const x of [-0.3, 0.3]) {
+      put(g, new THREE.Mesh(lamba, far), x, 0.46, 0.85);
+      put(g, new THREE.Mesh(lamba, stop), x, 0.46, -0.85);
+    }
+    const tyre = new THREE.CylinderGeometry(0.26, 0.26, 0.2, 16);
+    const jant = new THREE.CylinderGeometry(0.13, 0.13, 0.22, 12);
     const rubber = PROP_MAT('#33323a', 0.7);
-    for (const sx of [-0.52, 0.52]) for (const sz of [-0.56, 0.56])
+    for (const sx of [-0.52, 0.52]) for (const sz of [-0.56, 0.56]) {
       put(g, new THREE.Mesh(tyre, rubber), sx, 0.26, sz, 0, 0, Math.PI / 2);
-    T.car = { g, h: 0.98, currency: 'banana' };
+      put(g, new THREE.Mesh(jant, krom), sx, 0.26, sz, 0, 0, Math.PI / 2);
+    }
+    T.car = { g: topla(g), h: 0.98, currency: 'banana' };
   }
+
 
   // Rubber duck — a beak and a tail, which is more silhouette than anything
   // round on the board has.
@@ -6579,20 +6693,42 @@ function propTemplates() {
   // sığdırılınca da küre kalıyor. Şezlong küçültülünce renkli bir yumruya
   // dönüyordu, bunun kaybedecek ayrıntısı yok.
   {
+    // 9 Aralık: düz kahverengi bir küreydi. Şimdi lifli — yüzey yatay lif
+    // bantlarıyla pürüzlü ve köşeli gölgeli (`flatShading`), tepede üç göz
+    // ve açık renkli bir lif tutamı. Siluet yine küre, yani hücreye
+    // sığdırılınca da ceviz.
     const g = new THREE.Group();
-    const kil = PROP_MAT('#7d4f2c', 0.82);
-    const k = new THREE.Mesh(new THREE.SphereGeometry(0.8, 14, 10), kil);
+    const lif = new THREE.MeshStandardMaterial({ color: '#7a4a26', roughness: 0.95, flatShading: true });
+    const geo = new THREE.SphereGeometry(0.8, 26, 18);
+    const p = geo.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+      // Konumdan türeyen sapma: dikişteki çift köşeler aynı yere gidiyor,
+      // yani yüzey yırtılmıyor.
+      const d = 0.03 * Math.sin(y * 38 + Math.sin(x * 5) * 2) +
+                0.022 * Math.sin(x * 21 + z * 17) * Math.sin(y * 13 - z * 9);
+      const L = Math.hypot(x, y, z) || 1;
+      p.setXYZ(i, x + x / L * d, y + y / L * d, z + z / L * d);
+    }
+    geo.computeVertexNormals();
+    const k = new THREE.Mesh(geo, lif);
     k.scale.set(1, 0.92, 1);
     put(g, k, 0, 0.74, 0);
-    // Üstündeki üç göz. Cevizi cevizden başka bir kahverengi küreden ayıran
-    // tek şey bu ve yukarıdan bakan kameranın gördüğü tek yüz de o.
+    const goz = PROP_MAT('#3f2312', 0.9);
     for (let i = 0; i < 3; i++) {
       const a = (i / 3) * Math.PI * 2;
-      put(g, new THREE.Mesh(new THREE.SphereGeometry(0.13, 8, 6), PROP_MAT('#4a2b16', 0.9)),
-          Math.cos(a) * 0.26, 1.46, Math.sin(a) * 0.26);
+      put(g, new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 6), goz),
+          Math.cos(a) * 0.24, 1.45, Math.sin(a) * 0.24);
     }
-    T.coconut = { g, h: 1.5, currency: 'lychee' };
+    const tutam = new THREE.MeshStandardMaterial({ color: '#a8743f', roughness: 1, flatShading: true });
+    for (let i = 0; i < 7; i++) {
+      const a = (i / 7) * Math.PI * 2 + 0.4;
+      put(g, new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.26, 4), tutam),
+          Math.cos(a) * 0.46, 1.33, Math.sin(a) * 0.46, Math.sin(a) * 0.9, 0, -Math.cos(a) * 0.9);
+    }
+    T.coconut = { g: topla(g), h: 1.5, currency: 'lychee' };
   }
+
 
   // Sörf tahtası, kuma dikili.
   //
@@ -8945,26 +9081,58 @@ function propTemplates() {
   }
 
   // Papirüs tomarı.
+  // Papirüs. 9 Aralık'ta yeniden: düz bej bir levha ve kahverengi
+  // karelerdi. Şimdi yazılı bir tomar: dokulu kâğıt (lif çizgileri,
+  // kenarları kararmış), üstünde hiyeroglif sütunları ve bir Horus gözü,
+  // iki ucu sarılı rulo ve tahta çubuk.
   {
     const g = new THREE.Group();
+    const kagitMat = dokuMat(256, 160, (ctx, w, h) => {
+      ctx.fillStyle = '#ead9a4'; ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 60; i++) {
+        ctx.fillStyle = i % 2 ? 'rgba(150,120,60,.12)' : 'rgba(255,250,220,.18)';
+        ctx.fillRect(0, (i * 37) % h, w, 1.5);
+        ctx.fillRect((i * 53) % w, 0, 1.2, h);
+      }
+      const kenar = ctx.createRadialGradient(w / 2, h / 2, h * 0.3, w / 2, h / 2, w * 0.62);
+      kenar.addColorStop(0, 'rgba(0,0,0,0)'); kenar.addColorStop(1, 'rgba(120,80,30,.45)');
+      ctx.fillStyle = kenar; ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = '#3c2a14'; ctx.fillStyle = '#3c2a14'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+      // Horus gözü
+      ctx.beginPath(); ctx.ellipse(70, 70, 26, 13, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(70, 70, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(44, 54); ctx.quadraticCurveTo(70, 40, 98, 52); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(62, 84); ctx.lineTo(58, 110); ctx.quadraticCurveTo(66, 118, 74, 108); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(78, 84); ctx.lineTo(100, 104); ctx.stroke();
+      // Hiyeroglif sütunları
+      for (let k = 0; k < 4; k++) {
+        const x = 136 + k * 28;
+        ctx.fillRect(x - 1, 16, 2, h - 32);
+        for (let j = 0; j < 5; j++) {
+          const y = 26 + j * 26, t = (k * 5 + j) % 4;
+          if (t === 0) { ctx.beginPath(); ctx.arc(x + 12, y + 6, 6, 0, Math.PI * 2); ctx.stroke(); }
+          else if (t === 1) { ctx.beginPath(); ctx.moveTo(x + 5, y + 12); ctx.lineTo(x + 12, y); ctx.lineTo(x + 19, y + 12); ctx.stroke(); }
+          else if (t === 2) { ctx.beginPath(); ctx.moveTo(x + 5, y + 4); for (let q = 0; q < 4; q++) ctx.lineTo(x + 7 + q * 4, y + (q % 2 ? 4 : 10)); ctx.stroke(); }
+          else ctx.fillRect(x + 6, y + 2, 12, 9);
+        }
+      }
+    }, 0.8);
     const kagit = PROP_MAT('#e0cf9a', 0.7);
-    const koyu = PROP_MAT('#c4ae72', 0.72);
-    // Açılmış orta bölüm, iki ucu rulo: yukarıdan papirüsü bir tahtadan
-    // ayıran şey iki uçtaki silindirler.
-    put(g, new THREE.Mesh(bevelBox(1.5, 0.07, 0.95, 0.03), kagit), 0, 0.06, 0);
+    put(g, new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.95), kagitMat), 0, 0.1, 0, -Math.PI / 2, 0, 0);
+    put(g, new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.08, 0.95), kagit), 0, 0.05, 0);
     for (const sx of [-1, 1]) {
-      put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 1.0, 16), kagit),
-          sx * 0.84, 0.2, 0, 0, 0, Math.PI / 2);
-      put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1.1, 10),
-                            PROP_MAT('#8a6a3a', 0.55)), sx * 0.84, 0.2, 0, 0, 0, Math.PI / 2);
+      put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 1.0, 18), kagit),
+          sx * 0.84, 0.2, 0, Math.PI / 2, 0, 0);
+      // Rulonun sarım çizgisi: ucunda bir spiral izi gibi iki halka.
+      for (const z of [-0.5, 0.5])
+        put(g, new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.018, 6, 16), PROP_MAT('#b89c5c', 0.7)),
+            sx * 0.84, 0.2, z * 1.005);
+      put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1.16, 10),
+                            PROP_MAT('#8a5a2a', 0.55)), sx * 0.84, 0.2, 0, Math.PI / 2, 0, 0);
     }
-    // Yazı: üç sıra oyma işareti.
-    for (let sira = 0; sira < 3; sira++)
-      for (let i = 0; i < 5; i++)
-        put(g, new THREE.Mesh(bevelBox(0.1, 0.02, 0.1, 0.01), koyu),
-            -0.5 + i * 0.25, 0.1, -0.3 + sira * 0.3);
-    T.papyrus = { g, h: 0.4, currency: 'lychee', only: 'giant' };
+    T.papyrus = { g: topla(g), h: 0.4, currency: 'lychee', only: 'giant' };
   }
+
 
   // --- şato ----------------------------------------------------------
   //
@@ -10485,21 +10653,32 @@ function propTemplates() {
   }
 
   // Posta kutusu: direk, kutu, ve kalkık bayrak.
+  // Posta kutusu: direk, kutu, ve kalkık bayrak. 9 Aralık'ta yeniden:
+  // kutu artık tek parça bir D kesiti (düz taban, kubbeli üst), önünde
+  // koyu bir kapak ve kulp; direk kare ve tabanlı.
   {
     const g = new THREE.Group();
-    const kutu = PROP_MAT('#8a9099', 0.4);
-    put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.08, 1.2, 8),
-                          PROP_MAT('#5a4632', 0.66)), 0, 0.6, 0);
-    const govde = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.62, 14, 1, false, 0, Math.PI),
-                                 kutu);
-    put(g, govde, 0, 1.3, 0, 0, 0, Math.PI / 2);
-    put(g, new THREE.Mesh(bevelBox(0.62, 0.05, 0.44, 0.02), kutu), 0, 1.08, 0);
-    put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.4, 6), PROP_MAT('#c2453a', 0.4)),
-        0.24, 1.42, 0);
-    put(g, new THREE.Mesh(bevelBox(0.18, 0.14, 0.03, 0.02), PROP_MAT('#c2453a', 0.4)),
-        0.24, 1.56, 0.08);
-    T.mailbox = { g, h: 1.7, currency: 'lychee' };
+    const kutu = PROP_MAT('#8a9099', 0.32);
+    const kapak = PROP_MAT('#6b7079', 0.36);
+    const tahta = PROP_MAT('#6b5036', 0.7);
+    const bayrak = PROP_MAT('#d2412f', 0.38);
+    put(g, new THREE.Mesh(bevelBox(0.16, 1.14, 0.16, 0.03), tahta), 0, 0.57, 0);
+    put(g, new THREE.Mesh(bevelBox(0.34, 0.08, 0.34, 0.03), tahta), 0, 0.04, 0);
+    const D = new THREE.Shape();
+    D.moveTo(-0.22, 0); D.lineTo(0.22, 0); D.lineTo(0.22, 0.16);
+    D.absarc(0, 0.16, 0.22, 0, Math.PI, false); D.lineTo(-0.22, 0);
+    const kesit = new THREE.ExtrudeGeometry(D, { depth: 0.58, bevelEnabled: true,
+      bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 2, curveSegments: 14 });
+    // Şekil XY'de, Z boyunca uzuyor; Y'de 90° döndürülünce kutu X boyunca.
+    put(g, new THREE.Mesh(kesit, kutu), -0.29, 1.14, 0, 0, Math.PI / 2, 0);
+    const kap = new THREE.Mesh(new THREE.ExtrudeGeometry(D, { depth: 0.04, bevelEnabled: false, curveSegments: 14 }), kapak);
+    put(g, kap, 0.31, 1.14, 0, 0, Math.PI / 2, 0);
+    put(g, new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.05, 0.1), kapak), 0.37, 1.32, 0);
+    put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.42, 6), bayrak), 0.1, 1.54, -0.25);
+    put(g, new THREE.Mesh(bevelBox(0.03, 0.14, 0.2, 0.015), bayrak), 0.1, 1.66, -0.15);
+    T.mailbox = { g: topla(g), h: 1.7, currency: 'lychee' };
   }
+
 
   // Telsiz: anteni uzun, yani üstten bir kutu artı bir çubuk.
   {
@@ -11572,23 +11751,43 @@ function propTemplates() {
 
   // Igloo — a dome with a doorway. Giant only: at cell size the tunnel that
   // tells you what it is disappears and you are left with a white bump.
+  // İglo. 9 Aralık'ta yeniden: düz beyaz bir kubbe ve üç halkaydı. Şimdi
+  // kubbe kar bloklarından örülü (doku: sıra sıra kaydırılmış tuğla
+  // çizgileri), kapı tüneli de bloklu, girişin önünde mavi gölge ve tepede
+  // biraz taze kar.
   {
     const g = new THREE.Group();
-    const ice = PROP_MAT('#e9f3fb', 0.55);
-    put(g, new THREE.Mesh(new THREE.SphereGeometry(0.86, 20, 14, 0, Math.PI * 2, 0, Math.PI / 2), ice),
+    const blokMat = (tekrar) => {
+      const [c, ctx] = newCanvas(256, 128);
+      ctx.fillStyle = '#eef6fd'; ctx.fillRect(0, 0, 256, 128);
+      const sira = 8;
+      for (let r = 0; r < sira; r++) {
+        const y = r * 128 / sira;
+        // Her sıranın kendi tonu: blokların hepsi aynı beyaz değil.
+        for (let k = 0; k < 8; k++) {
+          const x = ((k + (r % 2) * 0.5) * 32) % 256;
+          ctx.fillStyle = (r * 7 + k * 3) % 4 ? '#f4f9fe' : '#e1edf8';
+          ctx.fillRect(x + 1, y + 1, 30, 128 / sira - 2);
+        }
+        ctx.fillStyle = '#b8cde2';
+        ctx.fillRect(0, y, 256, 1.6);
+        for (let k = 0; k < 8; k++) ctx.fillRect(((k + (r % 2) * 0.5) * 32) % 256, y, 1.6, 128 / sira);
+      }
+      const t = finishTexture(c);
+      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      t.repeat.set(tekrar, 1);
+      return new THREE.MeshStandardMaterial({ map: t, roughness: 0.6 });
+    };
+    put(g, new THREE.Mesh(new THREE.SphereGeometry(0.86, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), blokMat(3)),
         0, 0, 0);
-    // courses, so the dome is built rather than moulded
-    for (let i = 0; i < 3; i++)
-      put(g, new THREE.Mesh(new THREE.TorusGeometry(0.84 - i * 0.2, 0.025, 6, 24),
-          PROP_MAT('#c9dced', 0.6)), 0, 0.16 + i * 0.24, 0, Math.PI / 2, 0, 0);
-    // The doorway faces the camera. Pointing it away put it behind the dome,
-    // where it is invisible from overhead — and then an igloo is a white bump.
-    put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.62, 12, 1, false, 0, Math.PI), ice),
-        0, 0.3, 0.82, Math.PI / 2, 0, Math.PI);
-    put(g, new THREE.Mesh(new THREE.CircleGeometry(0.28, 12), PROP_MAT('#33465c', 0.8)),
-        0, 0.28, 1.12);
-    T.igloo = { g, h: 0.9, currency: 'lychee', only: 'giant' };
+    put(g, new THREE.Mesh(new THREE.CircleGeometry(0.26, 16), PROP_MAT('#fbfdff', 0.8)), 0, 0.865, 0, -Math.PI / 2, 0, 0);
+    put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.62, 14, 1, false, 0, Math.PI), blokMat(1)),
+        0, 0.0, 0.82, Math.PI / 2, 0, Math.PI);
+    put(g, new THREE.Mesh(new THREE.CircleGeometry(0.27, 14, 0, Math.PI), PROP_MAT('#2c4560', 0.9)),
+        0, 0.0, 1.135);
+    T.igloo = { g: topla(g), h: 0.9, currency: 'lychee', only: 'giant' };
   }
+
 
   // Toboggan.
   {
@@ -11715,23 +11914,38 @@ function propTemplates() {
   }
 
   // Gold bars, stacked in a pyramid.
+  // Altın külçeler. 9 Aralık'ta yeniden: metallik 0.8'lik düz kutulardı ve
+  // ortam haritası olmayan sahnede metal yansıtacak bir şey bulamayıp
+  // zeytin yeşili çıkıyordu. Şimdi kesik piramit külçeler (üstü dar), parlak
+  // ama az metalik bir sarı, üstlerinde damga, ve yanlara düşen kenar ışığı
+  // için bir ton açık bir pah.
   {
     const g = new THREE.Group();
-    const gold = new THREE.MeshStandardMaterial({ color: '#f2c230', roughness: 0.2, metalness: 0.8 });
-    // Boxes, not squashed four-sided cylinders. Scaling one of those along an
-    // axis and then turning it shears the square section into a rhombus, and
-    // the stack came out as a pile of flat sheared plates.
-    const bar = new THREE.BoxGeometry(0.94, 0.25, 0.44);
+    const gold = new THREE.MeshStandardMaterial({ color: '#ffc531', roughness: 0.28, metalness: 0.25,
+      emissive: '#6b4300', emissiveIntensity: 0.18 });
+    const damga = PROP_MAT('#d9951a', 0.4);
+    // Dört kenarlı, üstü dar silindir = kesik piramit. 45° döndürülünce
+    // kenarları eksenlere oturuyor; sonra en-boy ölçekleniyor.
+    const bar = new THREE.CylinderGeometry(0.5, 0.64, 0.25, 4, 1);
+    bar.rotateY(Math.PI / 4);
+    bar.scale(1.0, 1, 0.48);
+    bar.computeVertexNormals();
     const row = (n, y) => {
       for (let i = 0; i < n; i++) {
-        put(g, new THREE.Mesh(bar, gold), (i - (n - 1) / 2) * 0.5, y, 0);
+        const x = (i - (n - 1) / 2) * 0.5;
+        const m = new THREE.Mesh(bar, gold);
+        // Uzun kenar derinlikte: eski kutular 0.94 genişti ve 0.5 arayla
+        // dizildiği için iç içe geçip tek bir blok görünüyordu.
+        put(g, m, x, y, 0, 0, Math.PI / 2, 0);
+        put(g, new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.02, 0.3), damga), x, y + 0.13, 0);
       }
     };
     row(3, 0.13);
     row(2, 0.39);
     row(1, 0.65);
-    T.goldbars = { g, h: 0.78, currency: 'banana', only: 'giant' };
+    T.goldbars = { g: topla(g), h: 0.78, currency: 'banana', only: 'giant' };
   }
+
 
   // --- space ----------------------------------------------------------
 
@@ -11969,18 +12183,33 @@ function propTemplates() {
   }
 
   // Soda cup — lid, and a straw out of it at an angle.
+  // Gazoz bardağı. 9 Aralık'ta yeniden: iki düz silindirdi. Şimdi kırmızı
+  // beyaz çizgili bir karton bardak, kubbeli şeffaf kapak, kapağın içinde
+  // görünen buz ve köpük, ve bükük pipet.
   {
     const g = new THREE.Group();
-    put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.3, 0.9, 18), PROP_MAT('#e8e8ea', 0.6)),
-        0, 0.45, 0);
-    put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.5, 18), PROP_MAT('#d24b3a', 0.55)),
-        0, 0.45, 0);
-    put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.43, 0.43, 0.1, 20), PROP_MAT('#f7f7f8', 0.5)),
-        0, 0.93, 0);
-    put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.8, 8), PROP_MAT('#e0392b', 0.4)),
-        0.1, 1.2, -0.06, 0.3, 0, 0.22);
-    T.soda = { g, h: 1.5, currency: 'melon' };
+    const cizgi = (() => {
+      const [c, ctx] = newCanvas(128, 32);
+      for (let i = 0; i < 8; i++) { ctx.fillStyle = i % 2 ? '#ffffff' : '#e0392b'; ctx.fillRect(i * 16, 0, 16, 32); }
+      const t = finishTexture(c);
+      return new THREE.MeshStandardMaterial({ map: t, roughness: 0.5 });
+    })();
+    put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.3, 0.9, 24, 1, true), cizgi), 0, 0.45, 0);
+    put(g, new THREE.Mesh(new THREE.CircleGeometry(0.3, 18), PROP_MAT('#e8e8ea', 0.6)), 0, 0.005, 0, -Math.PI / 2, 0, 0);
+    put(g, new THREE.Mesh(new THREE.TorusGeometry(0.405, 0.03, 6, 24), PROP_MAT('#f7f7f8', 0.4)), 0, 0.9, 0, Math.PI / 2, 0, 0);
+    put(g, new THREE.Mesh(new THREE.CircleGeometry(0.4, 24), PROP_MAT('#5a2a14', 0.2)), 0, 0.86, 0, -Math.PI / 2, 0, 0);
+    for (const [x, z] of [[-0.12, 0.08], [0.1, 0.12], [0.02, -0.14], [0.16, -0.04]])
+      put(g, new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.1, 0.12), PROP_MAT('#dff4ff', 0.08)), x, 0.89, z, 0.3, x * 4, 0.2);
+    const kapak = new THREE.Mesh(new THREE.SphereGeometry(0.41, 20, 8, 0, Math.PI * 2, 0, Math.PI / 2),
+      new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.08, transparent: true, opacity: 0.32 }));
+    kapak.scale.set(1, 0.42, 1);
+    put(g, kapak, 0, 0.9, 0);
+    const pipet = PROP_MAT('#2ea3e0', 0.35);
+    put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.7, 8), pipet), 0.06, 1.1, 0);
+    put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.3, 8), pipet), 0.17, 1.5, 0, 0, 0, -0.9);
+    T.soda = { g: topla(g), h: 1.5, currency: 'melon' };
   }
+
 
   // Pizza slice.
   {
@@ -12001,63 +12230,116 @@ function propTemplates() {
 
   // Saloon car — giant only. The toy car covers the small end; this one has a
   // windscreen and a boot and reads as a real one.
+  // Sedan. 9 Aralık'ta yeniden: aynı boyalı iki kutu ve dört düz camdı.
+  // Şimdi kabin bir cam kuşağı ve üstünde tavan, krom tamponlar ve jantlar,
+  // yan aynalar, kaput ve bagaj çizgisi. Ölçüler aynı.
   {
     const g = new THREE.Group();
-    const paint = PROP_MAT('#2f7de0', 0.28);
-    put(g, new THREE.Mesh(bevelBox(1.5, 0.46, 3.1), paint), 0, 0.5, 0);
-    const cabin = new THREE.Mesh(bevelBox(1.32, 0.5, 1.5), paint);
-    put(g, cabin, 0, 0.96, -0.1);
-    put(g, new THREE.Mesh(bevelBox(1.2, 0.42, 0.1), PROP_MAT('#9fd8f5', 0.15)),
-        0, 0.96, 0.66);
-    put(g, new THREE.Mesh(bevelBox(1.2, 0.42, 0.1), PROP_MAT('#9fd8f5', 0.15)),
-        0, 0.96, -0.86);
-    for (const sx of [-0.67, 0.67])
-      put(g, new THREE.Mesh(bevelBox(0.1, 0.36, 1.3), PROP_MAT('#9fd8f5', 0.15)),
-          sx, 0.96, -0.1);
-    const tyre = new THREE.CylinderGeometry(0.34, 0.34, 0.24, 14);
+    const paint = PROP_MAT('#2f7de0', 0.26);
+    const cizgi = PROP_MAT('#2361b3', 0.3);
+    const krom = new THREE.MeshStandardMaterial({ color: '#e9eef3', roughness: 0.22, metalness: 0.55 });
+    const far = new THREE.MeshStandardMaterial({ color: '#fff2c4', roughness: 0.2, emissive: '#ffd84a', emissiveIntensity: 0.3 });
+    const stop = new THREE.MeshStandardMaterial({ color: '#ff3b3b', roughness: 0.25, emissive: '#c01818', emissiveIntensity: 0.3 });
+    const cam = PROP_MAT('#2a4a70', 0.1);
     const rubber = PROP_MAT('#26262c', 0.75);
-    for (const sx of [-0.78, 0.78]) for (const sz of [-1.02, 1.02])
+    put(g, new THREE.Mesh(bevelBox(1.5, 0.42, 3.1, 0.16), paint), 0, 0.52, 0);
+    put(g, new THREE.Mesh(bevelBox(1.3, 0.34, 1.5, 0.14), cam), 0, 0.96, -0.1);
+    put(g, new THREE.Mesh(bevelBox(1.32, 0.1, 1.36, 0.05), paint), 0, 1.17, -0.1);
+    // Kaput ve bagaj kapağının ek yeri: gövdenin üstünde ince koyu çizgi.
+    for (const z of [0.86, -1.04])
+      put(g, new THREE.Mesh(new THREE.BoxGeometry(1.36, 0.02, 0.03), cizgi), 0, 0.81, z);
+    for (const z of [1.62, -1.62])
+      put(g, new THREE.Mesh(bevelBox(1.4, 0.12, 0.1, 0.04), krom), 0, 0.38, z);
+    for (const sx of [-0.48, 0.48]) {
+      put(g, new THREE.Mesh(bevelBox(0.32, 0.12, 0.06, 0.03), far), sx, 0.6, 1.6);
+      put(g, new THREE.Mesh(bevelBox(0.32, 0.12, 0.06, 0.03), stop), sx, 0.6, -1.6);
+    }
+    for (const sx of [-0.8, 0.8])
+      put(g, new THREE.Mesh(bevelBox(0.14, 0.1, 0.12, 0.03), paint), sx, 0.92, 0.5);
+    const tyre = new THREE.CylinderGeometry(0.34, 0.34, 0.24, 16);
+    const jant = new THREE.CylinderGeometry(0.18, 0.18, 0.26, 12);
+    for (const sx of [-0.78, 0.78]) for (const sz of [-1.02, 1.02]) {
       put(g, new THREE.Mesh(tyre, rubber), sx, 0.34, sz, 0, 0, Math.PI / 2);
-    for (const sx of [-0.48, 0.48])
-      put(g, new THREE.Mesh(bevelBox(0.34, 0.16, 0.08), PROP_MAT('#fff3c4', 0.3)),
-          sx, 0.56, 1.56);
-    for (const sx of [-0.48, 0.48])
-      put(g, new THREE.Mesh(bevelBox(0.34, 0.16, 0.08), PROP_MAT('#e0392b', 0.35)),
-          sx, 0.56, -1.56);
-    T.sedan = { g, h: 1.24, currency: 'lychee', only: 'giant' };
+      put(g, new THREE.Mesh(jant, krom), sx, 0.34, sz, 0, 0, Math.PI / 2);
+    }
+    T.sedan = { g: topla(g), h: 1.24, currency: 'lychee', only: 'giant' };
   }
+
 
   // Pickup — same read, open bed at the back so it is not the same shape.
+  // Kamyonet. 9 Aralık'ta yeniden: kabin cam kuşağı ve tavan, kasanın
+  // içinde oluklu taban ve kenar kapakları, krom tampon, jantlar, farlar.
   {
     const g = new THREE.Group();
-    const paint = PROP_MAT('#d9483a', 0.28);
-    put(g, new THREE.Mesh(bevelBox(1.5, 0.5, 3.0), paint), 0, 0.52, 0);
-    put(g, new THREE.Mesh(bevelBox(1.3, 0.56, 1.1), paint), 0, 1.03, 0.6);
-    put(g, new THREE.Mesh(bevelBox(1.18, 0.44, 0.1), PROP_MAT('#9fd8f5', 0.15)),
-        0, 1.03, 1.14);
-    put(g, new THREE.Mesh(bevelBox(1.34, 0.3, 1.6), PROP_MAT('#a8362a', 0.4)),
-        0, 0.9, -0.68);
-    put(g, new THREE.Mesh(bevelBox(1.16, 0.26, 1.44), PROP_MAT('#5c1f18', 0.6)),
-        0, 0.94, -0.68);
-    const tyre = new THREE.CylinderGeometry(0.36, 0.36, 0.26, 14);
+    const paint = PROP_MAT('#d9483a', 0.26);
+    const koyu = PROP_MAT('#a8362a', 0.4);
+    const taban = PROP_MAT('#4a1a14', 0.7);
+    const krom = new THREE.MeshStandardMaterial({ color: '#e9eef3', roughness: 0.22, metalness: 0.55 });
+    const far = new THREE.MeshStandardMaterial({ color: '#fff2c4', roughness: 0.2, emissive: '#ffd84a', emissiveIntensity: 0.3 });
+    const stop = new THREE.MeshStandardMaterial({ color: '#ff3b3b', roughness: 0.25, emissive: '#c01818', emissiveIntensity: 0.3 });
+    const cam = PROP_MAT('#2a4a70', 0.1);
     const rubber = PROP_MAT('#26262c', 0.75);
-    for (const sx of [-0.78, 0.78]) for (const sz of [-0.96, 0.96])
+    put(g, new THREE.Mesh(bevelBox(1.5, 0.46, 3.0, 0.16), paint), 0, 0.54, 0);
+    put(g, new THREE.Mesh(bevelBox(1.3, 0.38, 1.0, 0.14), cam), 0, 1.0, 0.6);
+    put(g, new THREE.Mesh(bevelBox(1.32, 0.1, 0.9, 0.05), paint), 0, 1.23, 0.6);
+    // Kasa: dört kenar ve oluklu taban.
+    // Gövdenin üstü pahla 0.88'de: kasa tabanı onun üstünde, yoksa gömülüyor
+    // (ilk denemede kasa düz kırmızı bir levha göründü).
+    for (const sx of [-0.7, 0.7])
+      put(g, new THREE.Mesh(bevelBox(0.1, 0.26, 1.5, 0.04), koyu), sx, 1.02, -0.68);
+    put(g, new THREE.Mesh(bevelBox(1.42, 0.26, 0.1, 0.04), koyu), 0, 1.02, -1.42);
+    put(g, new THREE.Mesh(bevelBox(1.42, 0.26, 0.1, 0.04), koyu), 0, 1.02, 0.06);
+    put(g, new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.04, 1.42), taban), 0, 0.9, -0.68);
+    for (let i = 0; i < 5; i++)
+      put(g, new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.03, 1.38), koyu), -0.48 + i * 0.24, 0.93, -0.68);
+    for (const z of [1.56, -1.56])
+      put(g, new THREE.Mesh(bevelBox(1.44, 0.14, 0.1, 0.04), krom), 0, 0.4, z);
+    for (const sx of [-0.5, 0.5]) {
+      put(g, new THREE.Mesh(bevelBox(0.3, 0.14, 0.06, 0.03), far), sx, 0.64, 1.54);
+      put(g, new THREE.Mesh(bevelBox(0.2, 0.16, 0.06, 0.03), stop), sx * 1.2, 0.72, -1.54);
+    }
+    const tyre = new THREE.CylinderGeometry(0.36, 0.36, 0.26, 16);
+    const jant = new THREE.CylinderGeometry(0.19, 0.19, 0.28, 12);
+    for (const sx of [-0.78, 0.78]) for (const sz of [-0.96, 0.96]) {
       put(g, new THREE.Mesh(tyre, rubber), sx, 0.36, sz, 0, 0, Math.PI / 2);
-    T.pickup = { g, h: 1.34, currency: 'banana', only: 'giant' };
+      put(g, new THREE.Mesh(jant, krom), sx, 0.36, sz, 0, 0, Math.PI / 2);
+    }
+    T.pickup = { g: topla(g), h: 1.34, currency: 'banana', only: 'giant' };
   }
 
+
   // Fir tree — tiers, so it is rings from above and a silhouette from the side.
+  // Çam. 9 Aralık'ta yeniden: yukarıdan bakınca üç yeşil koni tek bir
+  // yeşil daireydi. Şimdi her kat bir tondan koyu-açık (alt koyu, üst açık),
+  // kenarları dişli (koninin taban köşeleri sırayla içeri çekiliyor), ve
+  // her katın ucunda kar. Tepede yıldız.
   {
     const g = new THREE.Group();
-    const green = PROP_MAT('#2f7d4f', 0.7);
-    put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 0.4, 8), PROP_MAT('#6b4326', 0.8)),
-        0, 0.2, 0);
-    put(g, new THREE.Mesh(new THREE.ConeGeometry(0.86, 0.72, 12), green), 0, 0.62, 0);
-    put(g, new THREE.Mesh(new THREE.ConeGeometry(0.66, 0.66, 12), green), 0, 1.06, 0);
-    put(g, new THREE.Mesh(new THREE.ConeGeometry(0.44, 0.6, 12), green), 0, 1.46, 0);
-    put(g, new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 6), PROP_MAT('#ffd23f')), 0, 1.78, 0);
-    T.pine = { g, h: 1.86, currency: 'melon', only: 'giant' };
+    const kat = (r, h, renk) => {
+      const geo = new THREE.ConeGeometry(r, h, 14, 1);
+      const p = geo.attributes.position;
+      for (let i = 0; i < p.count; i++) {
+        if (p.getY(i) > -h / 2 + 1e-3) continue;
+        const a = Math.atan2(p.getZ(i), p.getX(i));
+        const k = Math.round(a / (Math.PI * 2 / 14)) % 2 ? 0.8 : 1;
+        p.setX(i, p.getX(i) * k); p.setZ(i, p.getZ(i) * k);
+      }
+      geo.computeVertexNormals();
+      return new THREE.Mesh(geo, PROP_MAT(renk, 0.75));
+    };
+    const kar = PROP_MAT('#f7fbff', 0.6);
+    put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 0.4, 8), PROP_MAT('#6b4326', 0.8)), 0, 0.2, 0);
+    put(g, kat(0.86, 0.72, '#256a42'), 0, 0.62, 0);
+    put(g, kat(0.66, 0.66, '#33884f'), 0, 1.06, 0);
+    put(g, kat(0.44, 0.6, '#4aa865'), 0, 1.46, 0);
+    // Kar başlığı yalnızca tepede: alt katların tepesi üstteki katın altında
+    // kalıyor (ilk denemede iki başlık hiç görünmedi).
+    put(g, new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.18, 14), kar), 0, 1.69, 0);
+    put(g, new THREE.Mesh(new THREE.OctahedronGeometry(0.13), new THREE.MeshStandardMaterial({
+      color: '#ffd23f', roughness: 0.3, emissive: '#ffb300', emissiveIntensity: 0.5 })), 0, 1.82, 0);
+    T.pine = { g: topla(g), h: 1.86, currency: 'melon', only: 'giant' };
   }
+
 
   // --- electronics ----------------------------------------------------
   //
@@ -12072,19 +12354,38 @@ function propTemplates() {
 
   // Television. Bright shell, screen inset into the top, three coloured
   // knobs along the front edge — the knobs are what stop it being a crate.
+  // Television. 9 Aralık'ta yeniden: düz kutu, düz mavi ekran ve üç
+  // düğmeydi. Şimdi yuvarlak köşeli kasa, koyu bir çerçeve, ekranda bir
+  // çizgi film manzarası (gökyüzü, güneş, tepeler), hoparlör ızgarası ve
+  // düğmeler. İz ve yükseklik aynı.
   {
     const g = new THREE.Group();
-    const shell = PROP_MAT('#f57c1f', 0.34);
-    put(g, new THREE.Mesh(new THREE.BoxGeometry(1.34, 0.62, 1.1), shell), 0, 0.31, 0);
-    put(g, new THREE.Mesh(new THREE.BoxGeometry(1.16, 0.1, 0.8), PROP_MAT('#ffc233', 0.3)),
-        0, 0.63, -0.1);
-    put(g, new THREE.Mesh(new THREE.BoxGeometry(0.98, 0.06, 0.62), PROP_MAT('#7fc4ea', 0.12)),
-        0, 0.68, -0.1);
+    // bevelBox'un pahı kutuyu her yöne ~0.1 taşırıyor: dış ölçü 1.36 × 0.62 × 1.12,
+    // üst yüz 0.63. Ekran ve çerçeve onun üstünde durmalı; ilk denemede
+    // kasanın içinde kaldılar ve görünmediler.
+    put(g, new THREE.Mesh(bevelBox(1.16, 0.42, 0.92, 0.14), PROP_MAT('#f57c1f', 0.32)), 0, 0.32, 0);
+    put(g, new THREE.Mesh(new THREE.BoxGeometry(0.98, 0.05, 0.76), PROP_MAT('#2a2230', 0.4)), -0.08, 0.64, -0.04);
+    const ekran = dokuMat(256, 192, (ctx, w, h) => {
+      const gok = ctx.createLinearGradient(0, 0, 0, h);
+      gok.addColorStop(0, '#5ec8ff'); gok.addColorStop(1, '#bff0ff');
+      ctx.fillStyle = gok; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#ffd84a'; ctx.beginPath(); ctx.arc(w * 0.76, h * 0.28, 24, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; for (const [x, y] of [[50, 40], [80, 34], [112, 44]]) { ctx.beginPath(); ctx.arc(x, y, 16, 0, Math.PI * 2); ctx.fill(); }
+      ctx.fillStyle = '#4fbf4a'; ctx.beginPath(); ctx.ellipse(w * 0.3, h * 1.05, w * 0.5, h * 0.42, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#3a9c3a'; ctx.beginPath(); ctx.ellipse(w * 0.85, h * 1.1, w * 0.45, h * 0.36, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.18)';
+      ctx.beginPath(); ctx.ellipse(w * 0.25, h * 0.2, w * 0.3, h * 0.12, -0.3, 0, Math.PI * 2); ctx.fill();
+    }, 0.12);
+    put(g, new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.68), ekran), -0.08, 0.672, -0.04, -Math.PI / 2, 0, 0);
+    const izgara = PROP_MAT('#7a3d10', 0.6);
+    for (let i = 0; i < 5; i++)
+      put(g, new THREE.Mesh(bevelBox(0.16, 0.04, 0.05, 0.02), izgara), 0.54, 0.63, -0.3 + i * 0.1);
     ['#e0392b', '#ffd23f', '#4fae42'].forEach((c, i) =>
-      put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.07, 10), PROP_MAT(c)),
-          -0.3 + i * 0.3, 0.65, 0.4));
-    T.tv = { g, h: 0.71, currency: 'melon' };
+      put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.08, 12), PROP_MAT(c, 0.3)),
+          0.54, 0.66, 0.16 + i * 0.13));
+    T.tv = { g: topla(g), h: 0.71, currency: 'melon' };
   }
+
 
   // Toy keyboard. The white key strip with black ticks along it is the read;
   // without the ticks this is a purple slab with a white stripe.
@@ -12202,16 +12503,37 @@ function propTemplates() {
 
   // Phone. The smallest prop in the game and the only one that is nearly
   // flat — it fills a cell without adding another tower to look past.
+  // Phone. The smallest prop in the game and the only one that is nearly
+  // flat — it fills a cell without adding another tower to look past.
+  // 9 Aralık: ekranı boş mavi bir dikdörtgendi. Şimdi duvar kâğıdı,
+  // uygulama simgeleri, alt rafı ve kamera çentiği olan bir ekran; gövde
+  // yuvarlak köşeli.
   {
     const g = new THREE.Group();
-    put(g, new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.1, 1.2), PROP_MAT('#2b3140', 0.35)),
-        0, 0.05, 0);
-    put(g, new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.04, 1.0), PROP_MAT('#63d0f5', 0.12)),
-        0, 0.11, 0.02);
-    put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.05, 12),
-        PROP_MAT('#1a1d26', 0.5)), 0, 0.12, -0.5);
-    T.phone = { g, h: 0.15, currency: 'lychee' };
+    // Dış ölçü pahla 0.63 × 0.09 × 1.2; üst yüz 0.094, ekran onun üstünde.
+    put(g, new THREE.Mesh(bevelBox(0.6, 0.06, 1.2, 0.1), PROP_MAT('#20242e', 0.3)), 0, 0.05, 0);
+    const ekran = dokuMat(128, 256, (ctx, w, h) => {
+      const gr = ctx.createLinearGradient(0, 0, w, h);
+      gr.addColorStop(0, '#7b5cff'); gr.addColorStop(0.55, '#3aa3ff'); gr.addColorStop(1, '#30e0c8');
+      ctx.fillStyle = gr; ctx.fillRect(0, 0, w, h);
+      const renk = ['#ff5f6d', '#ffc94a', '#5ee07b', '#ffffff', '#ff8ad8', '#4ad7ff', '#ffa24a', '#a98bff'];
+      for (let r = 0; r < 5; r++) for (let k = 0; k < 4; k++) {
+        ctx.fillStyle = renk[(r * 4 + k * 3) % renk.length];
+        yuvarlakYol(ctx, 12 + k * 28, 30 + r * 34, 20, 20, 6); ctx.fill();
+      }
+      ctx.fillStyle = 'rgba(255,255,255,.35)';
+      yuvarlakYol(ctx, 8, h - 44, w - 16, 34, 12); ctx.fill();
+      for (let k = 0; k < 4; k++) {
+        ctx.fillStyle = renk[(k * 5 + 2) % renk.length];
+        yuvarlakYol(ctx, 14 + k * 27, h - 38, 20, 20, 6); ctx.fill();
+      }
+      ctx.fillStyle = '#0d1018';
+      yuvarlakYol(ctx, w / 2 - 18, 6, 36, 10, 5); ctx.fill();
+    }, 0.18);
+    put(g, new THREE.Mesh(new THREE.PlaneGeometry(0.54, 1.1), ekran), 0, 0.1, 0, -Math.PI / 2, 0, 0);
+    T.phone = { g: topla(g), h: 0.15, currency: 'lychee' };
   }
+
 
   // Game pad. A cross on one side and four coloured buttons on the other —
   // that asymmetry is what tells it apart from the boombox at a glance.
@@ -12676,30 +12998,60 @@ function propTemplates() {
 
   // Ekmek. Uzun bir somun, üstünde çapraz kesikler: kesikler olmadan
   // yukarıdan bakınca bu bir tomruk.
+  // Ekmek. 9 Aralık'ta yeniden: tek renk bir kapsül ve üç koyu kutuydu.
+  // Şimdi üstü daha koyu kızarmış bir somun, çizikler **açık** renkte (fırında
+  // açılan iç), ve üstünde un serpintisi. Yukarıdan bakınca ekmeği ekmek
+  // yapan tam bu üçü.
   {
     const g = new THREE.Group();
-    const crust = PROP_MAT('#c98a43', 0.95);
-    const loaf = new THREE.Mesh(new THREE.CapsuleGeometry(0.19, 0.62, 6, 12), crust);
-    put(g, loaf, 0, 0.19, 0, 0, 0, Math.PI / 2);
-    for (const x of [-0.22, 0, 0.22])
-      put(g, new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.04, 0.2), PROP_MAT('#8f5b23', 0.9)),
-          x, 0.33, 0, 0, 0.5, 0);
-    T.bread = { g, h: 0.4, currency: 'banana' };
+    const kabuk = PROP_MAT('#b8732f', 0.9);
+    const ust = PROP_MAT('#9a5a22', 0.85);
+    const ic = PROP_MAT('#f0cf8e', 0.95);
+    const un = PROP_MAT('#fbf4e4', 1);
+    const loaf = new THREE.Mesh(new THREE.CapsuleGeometry(0.2, 0.6, 6, 14), kabuk);
+    loaf.scale.set(1, 1, 1.18);
+    put(g, loaf, 0, 0.2, 0, 0, 0, Math.PI / 2);
+    const sirt = new THREE.Mesh(new THREE.CapsuleGeometry(0.15, 0.56, 6, 12), ust);
+    sirt.scale.set(1, 1, 1.2);
+    put(g, sirt, 0, 0.27, 0, 0, 0, Math.PI / 2);
+    for (const x of [-0.24, 0, 0.24])
+      put(g, new THREE.Mesh(new THREE.CapsuleGeometry(0.035, 0.18, 4, 8), ic), x, 0.41, 0, Math.PI / 2, 0.55, 0);
+    for (let i = 0; i < 14; i++) {
+      const a = i * 2.39, r = 0.05 + (i % 5) * 0.03;
+      put(g, new THREE.Mesh(new THREE.SphereGeometry(0.018, 5, 4), un),
+          -0.34 + (i / 13) * 0.68, 0.41, Math.sin(a) * r);
+    }
+    T.bread = { g: topla(g), h: 0.4, currency: 'banana' };
   }
+
 
   // Peynir. Üçgen dilim — yukarıdan üçgen olan tek nesne, ve delikleri
   // sarının hangi sarı olduğunu söylüyor.
+  // Peynir dilimi. 9 Aralık'ta yeniden: üç köşeli bir silindir ve üç top.
+  // Şimdi kalın bir dilim: kenarı yuvarlak kabuk, yüzleri delikli — delikler
+  // koyu, içe çökük daireler, bazıları kenardan taşan yarım delik.
   {
     const g = new THREE.Group();
-    const body = PROP_MAT('#f2c440', 0.85);
-    // Üç kenarlı bir silindir: dilimin kendisi.
-    const wedge = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, 0.3, 3), body);
-    put(g, wedge, 0, 0.15, 0, 0, 0.4, 0);
-    for (const [x, z, r] of [[-0.05, 0.06, 0.07], [0.12, -0.02, 0.05], [0.02, -0.14, 0.045]])
-      put(g, new THREE.Mesh(new THREE.SphereGeometry(r, 8, 6), PROP_MAT('#d9a520', 0.8)),
-          x, 0.3, z);
-    T.cheese = { g, h: 0.32, currency: 'banana' };
+    const body = PROP_MAT('#f6c94a', 0.7);
+    const kabuk = PROP_MAT('#e3a92a', 0.75);
+    const delik = PROP_MAT('#c98f1c', 0.9);
+    const sh = new THREE.Shape();
+    const R = 0.62, aci = 0.9;
+    sh.moveTo(0, 0);
+    sh.absarc(0, 0, R, -aci / 2, aci / 2, false);
+    sh.lineTo(0, 0);
+    const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.3, bevelEnabled: true,
+      bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 2, curveSegments: 14 });
+    // Şekil XY'de, Z boyunca uzuyor; X ekseninde -90° ile yere yatıyor.
+    put(g, new THREE.Mesh(geo, body), -0.3, 0.03, 0, -Math.PI / 2, 0, 0);
+    // Kabuk: yay kenarı boyunca ince bir şerit.
+    const kab = new THREE.Mesh(new THREE.CylinderGeometry(R + 0.035, R + 0.035, 0.32, 18, 1, true, Math.PI / 2 - aci / 2, aci), kabuk);
+    put(g, kab, -0.3, 0.18, 0);
+    for (const [x, z, r] of [[0.0, 0.04, 0.07], [0.16, -0.08, 0.05], [-0.1, -0.03, 0.045], [0.12, 0.1, 0.04]])
+      put(g, new THREE.Mesh(new THREE.CircleGeometry(r, 14), delik), x, 0.365, z, -Math.PI / 2, 0, 0);
+    T.cheese = { g: topla(g), h: 0.32, currency: 'banana' };
   }
+
 
   // Reçel kavanozu. Cam gövde, bez kapak: kapak olmadan bu bir bardak.
   {
@@ -12936,17 +13288,41 @@ function propTemplates() {
   }
 
   // Telefon kulübesi: kapısı kapalı, kimse girmiyor. Şehrin kendi eşyası.
+  // Telefon kulübesi: kapısı kapalı, kimse girmiyor. Şehrin kendi eşyası.
+  // 9 Aralık: kırmızı bir kutu ve iki camdı. Şimdi dört yüzde kayıtlı
+  // camlar, üstte beyaz tabela şeridi, kubbeli çatı ve tepe süsü.
   {
     const g = new THREE.Group();
-    const kirmizi = PROP_MAT('#c43a33', 0.4);
-    const cam = new THREE.MeshStandardMaterial({ color: '#bfe6ef', roughness: 0.15,
-      transparent: true, opacity: 0.6 });
-    put(g, new THREE.Mesh(bevelBox(0.5, 1.1, 0.5, 0.04), kirmizi), 0, 0.57, 0);
-    for (const [dx, dz, ry] of [[0, 0.26, 0], [0.26, 0, Math.PI / 2]])
-      put(g, new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.66), cam), dx, 0.72, dz, 0, ry, 0);
-    put(g, new THREE.Mesh(bevelBox(0.58, 0.1, 0.58, 0.03), PROP_MAT('#8f2a24', 0.45)), 0, 1.17, 0);
-    T.phonebox = { g, h: 1.25, currency: 'berry' };
+    const kirmizi = PROP_MAT('#c43a33', 0.38);
+    const koyu = PROP_MAT('#8f2a24', 0.45);
+    const cam = new THREE.MeshStandardMaterial({ color: '#cfeef5', roughness: 0.12,
+      transparent: true, opacity: 0.7 });
+    const tabela = dokuMat(128, 24, (ctx, w, h) => {
+      ctx.fillStyle = '#f4f1e6'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#1c1c1c'; ctx.font = 'bold 15px sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('TELEPHONE', w / 2, h / 2 + 1);
+    }, 0.5);
+    put(g, new THREE.Mesh(bevelBox(0.5, 1.04, 0.5, 0.04), kirmizi), 0, 0.54, 0);
+    put(g, new THREE.Mesh(bevelBox(0.56, 0.08, 0.56, 0.02), koyu), 0, 0.04, 0);
+    for (let i = 0; i < 4; i++) {
+      const a = i * Math.PI / 2, nx = Math.sin(a), nz = Math.cos(a);
+      put(g, new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.62), cam), nx * 0.284, 0.56, nz * 0.284, 0, a, 0);
+      // Gövdenin dış yüzü pahla 0.278'de; cam ve kayıtlar onun dışında.
+      // Kayıtlar: bir dikey, iki yatay.
+      put(g, new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.62, 0.02), kirmizi), nx * 0.29, 0.56, nz * 0.29, 0, a, 0);
+      for (const y of [0.4, 0.72])
+        put(g, new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.03, 0.02), kirmizi), nx * 0.29, y, nz * 0.29, 0, a, 0);
+      put(g, new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.075), tabela), nx * 0.284, 0.98, nz * 0.284, 0, a, 0);
+    }
+    put(g, new THREE.Mesh(bevelBox(0.6, 0.08, 0.6, 0.03), koyu), 0, 1.1, 0);
+    const kubbe = new THREE.Mesh(new THREE.SphereGeometry(0.3, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), kirmizi);
+    kubbe.scale.set(1, 0.32, 1);
+    put(g, kubbe, 0, 1.13, 0);
+    put(g, new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), koyu), 0, 1.24, 0);
+    T.phonebox = { g: topla(g), h: 1.25, currency: 'berry' };
   }
+
 
   // --- küp dünya -------------------------------------------------------
   //
@@ -13358,8 +13734,6 @@ const SIZE_STEP = 0.2;
 
 const ROCK_GEO = (() => {
   const g = new THREE.Group();
-  const tas = new THREE.MeshStandardMaterial({ color: '#8d9099', roughness: 0.92 });
-  const golge = new THREE.MeshStandardMaterial({ color: '#6b6e77', roughness: 0.95 });
   // Düzensiz bir kaya: tek bir küre "top" gibi duruyor, birkaç köşeli parça
   // üst üste binince taş oluyor.
   //
@@ -13368,15 +13742,49 @@ const ROCK_GEO = (() => {
   // görünen taşa değmeden duruyor, yani oyuncu görünmez bir duvara çarpıyor.
   // İlk hâlinde geometri 0.86'ya kadar gidiyordu, çarpışma 1.0'a — aradaki
   // fark tam olarak "buraya neden giremiyorum".
-  const ana = part(new THREE.DodecahedronGeometry(0.9, 0), tas, 0, 0.7, 0);
-  ana.rotation.set(0.4, 0.7, 0.2);
+  // 9 Aralık: üç düz onikiyüzlüydü — her bölümde görünen, ve en çok
+  // "basit" duran şey. Şimdi her taş pürüzlendirilmiş bir yirmiyüzlü:
+  // köşeleri konumdan türeyen bir sapmayla itilmiş, yüzleri köşeli
+  // gölgeli (`flatShading`), ve rengi yüzün yönüne göre — tepeye bakan
+  // yüzler açık, yanlar koyu, dibe yakın yerler yosunlu yeşile çalıyor.
+  // Yarım genişlik yine ~1: çarpışma yarıçapı değişmedi.
+  const taslastir = (r, tohum, yosun = 0) => {
+    const geo = new THREE.IcosahedronGeometry(r, 1).toNonIndexed();
+    const p = geo.attributes.position;
+    // Aynı köşe birden çok yüzde tekrar ediyor: sapma konumdan türüyor ki
+    // hepsi aynı yere gitsin ve yüzey açılmasın.
+    const kay = (x, y, z) => 1 + 0.16 * Math.sin(x * 7.1 + tohum) * Math.sin(y * 6.3 - tohum * 2) +
+                              0.1 * Math.sin(z * 9.7 + x * 3 + tohum * 3);
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = kay(x, y, z);
+      p.setXYZ(i, x * k, y * k * 0.86, z * k);
+    }
+    geo.computeVertexNormals();
+    const n = geo.attributes.normal, renk = new Float32Array(p.count * 3);
+    for (let i = 0; i < p.count; i++) {
+      const ust = Math.max(0, n.getY(i)), alt = Math.max(0, -n.getY(i));
+      // Tepe noktası rengi doğrusal uzayda: 0.16 → ekranda ~#6e, 0.42 → ~#ac.
+      // İlk deneme sRGB değerleri yazmıştı ve kaya beyaz çıktı.
+      let r0 = 0.15 + ust * 0.25, g0 = 0.16 + ust * 0.25, b0 = 0.18 + ust * 0.25;
+      if (yosun && n.getY(i) < 0.25) { const m = yosun * (1 - Math.max(0, n.getY(i)) * 3); r0 -= 0.05 * m; g0 += 0.03 * m; b0 -= 0.08 * m; }
+      renk[i * 3] = r0 - alt * 0.06; renk[i * 3 + 1] = g0 - alt * 0.06; renk[i * 3 + 2] = b0 - alt * 0.05;
+    }
+    geo.setAttribute('color', new THREE.BufferAttribute(renk, 3));
+    return geo;
+  };
+  const kayaMat = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.9,
+    flatShading: true, vertexColors: true });
+  const ana = part(taslastir(0.88, 1.3, 0.8), kayaMat, 0, 0.66, 0);
+  ana.rotation.set(0.3, 0.7, 0.15);
   g.add(ana);
-  const yan = part(new THREE.DodecahedronGeometry(0.46, 0), golge, 0.5, 0.34, 0.34);
-  yan.rotation.set(0.9, 0.3, 0.5);
+  const yan = part(taslastir(0.46, 4.1, 1), kayaMat, 0.55, 0.3, 0.36);
+  yan.rotation.set(0.6, 0.3, 0.4);
   g.add(yan);
-  const ust = part(new THREE.DodecahedronGeometry(0.38, 0), tas, -0.32, 1.2, -0.22);
-  ust.rotation.set(0.2, 1.1, 0.8);
+  const ust = part(taslastir(0.36, 7.7), kayaMat, -0.3, 1.16, -0.2);
+  ust.rotation.set(0.2, 1.1, 0.5);
   g.add(ust);
+  const cakil = part(taslastir(0.18, 2.2, 1), kayaMat, -0.66, 0.12, 0.5);
+  g.add(cakil);
   return g;
 })();
 
@@ -14042,7 +14450,15 @@ let forceBoss = null;
 // birimi) kadar, ve `zeminTekrar` tekrarı tahtanın boyundan hesaplıyor.
 // Sabit tekrar büyük tahtada her taneyi üç kat iri çiziyordu; dalgacıklar
 // gelince bu bir tahtada ince kum, ötekinde çakıl demek olurdu.
-function groundTexture() {
+// Aynı üretici kara kumu da yapıyor (`blackSandTexture`): renkler ve
+// dalga genliği parametre, desen aynı.
+// 9 Aralık ikinci tur: dalga 0.046 → 0.07, leke 0.045 → 0.075. İlk hâli
+// meyvenin altında sessizdi ama Kaan menüde "hâlâ çok sade" dedi: menüde
+// meyve az, kum ekranın üçte biri.
+const KUM_ACIK = { taban: [247, 207, 149], dalga: 0.07, leke: 0.075,
+  tane: ['#e0ad6c', '#fff1d2', '#d49a5c', '#f2c488'],
+  kirinti: ['#fff8ef', '#ffd8cc', '#f6c9a6', '#fff8ef', '#bba693'], kirGolge: '#b07a3e' };
+function groundTexture(K = KUM_ACIK, ek = null) {
   const S = 512, [c, ctx] = newCanvas(S);
   const img = ctx.createImageData(S, S), px = img.data;
   const TAU = Math.PI * 2;
@@ -14066,14 +14482,14 @@ function groundTexture() {
                                         0.22 * sn(2 * x + y + 205) +
                                         0.08 * sn(5 * x - 2 * y)));
       const dalga = (sn(k) + 0.38 * sn(2 * k)) * Math.max(0, 0.45 + 0.55 * n);
-      const b = 1 + 0.046 * dalga + 0.045 * n;
+      const b = 1 + K.dalga * dalga + K.leke * n;
       // Gölge tarafı biraz daha sıcak: kumun gölgesi griye değil turuncuya
       // kaçıyor.
       const sic = b < 1 ? (1 - b) * 0.9 : 0;
       const i = (y * S + x) * 4;
-      px[i]     = Math.min(255, 247 * b);
-      px[i + 1] = Math.min(255, 207 * b * (1 - sic * 0.25));
-      px[i + 2] = Math.min(255, 149 * b * (1 - sic * 0.9));
+      px[i]     = Math.min(255, K.taban[0] * b);
+      px[i + 1] = Math.min(255, K.taban[1] * b * (1 - sic * 0.25));
+      px[i + 2] = Math.min(255, K.taban[2] * b * (1 - sic * 0.9));
       px[i + 3] = 255;
     }
   }
@@ -14083,7 +14499,7 @@ function groundTexture() {
     for (const dx of [0, x < r ? S : x > S - r ? -S : 0])
       for (const dy of [0, y < r ? S : y > S - r ? -S : 0]) ciz(x + dx, y + dy);
   };
-  const TANE = ['#e0ad6c', '#fff1d2', '#d49a5c', '#f2c488'];
+  const TANE = K.tane;
   for (let i = 0; i < 6000; i++) {
     ctx.globalAlpha = 0.07 + Math.random() * 0.14;
     ctx.fillStyle = TANE[(Math.random() * TANE.length) | 0];
@@ -14091,18 +14507,19 @@ function groundTexture() {
     sar(x, y, r, (a, b) => { ctx.beginPath(); ctx.arc(a, b, r, 0, TAU); ctx.fill(); });
   }
   // Kırıntı: kabuk parçası ve çakıl. Seyrek — birkaç tanesi yeter.
-  const KIRINTI = ['#fff8ef', '#ffd8cc', '#f6c9a6', '#fff8ef', '#bba693'];
+  const KIRINTI = K.kirinti;
   for (let i = 0; i < 26; i++) {
     const x = Math.random() * S, y = Math.random() * S;
     const rx = 1.4 + Math.random() * 1.8, ry = rx * (0.55 + Math.random() * 0.3);
     const a = Math.random() * Math.PI, renk = KIRINTI[(Math.random() * KIRINTI.length) | 0];
     sar(x, y, rx + 2, (p, q) => {
-      ctx.globalAlpha = 0.28; ctx.fillStyle = '#b07a3e';
+      ctx.globalAlpha = 0.28; ctx.fillStyle = K.kirGolge;
       ctx.beginPath(); ctx.ellipse(p + 0.7, q + 0.9, rx, ry, a, 0, TAU); ctx.fill();
       ctx.globalAlpha = 0.9; ctx.fillStyle = renk;
       ctx.beginPath(); ctx.ellipse(p, q, rx, ry, a, 0, TAU); ctx.fill();
     });
   }
+  if (ek) ek(ctx, S, sar);
   ctx.globalAlpha = 1;
   const tex = finishTexture(c);
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
@@ -14112,10 +14529,59 @@ function groundTexture() {
 }
 // Birimi olan bir zeminin tekrarı tahtanın boyundan. Birimi olmayanlar
 // (bütün öteki zeminler) eskisi gibi kendi sabit tekrarında kalıyor.
+// Ölçüm kancası: zeminin dünya boyu, karonun tekrarı ve türü. Bir karonun
+// ekranda kaç birim tuttuğu bundan çıkıyor (genişlik / tekrar).
+window.fruitHoleZemin = () => ({
+  tur: currentTheme && currentTheme.ground, w: +ground.scale.x.toFixed(2), h: +ground.scale.y.toFixed(2),
+  rx: ground.material.map ? +ground.material.map.repeat.x.toFixed(2) : 0,
+  ry: ground.material.map ? +ground.material.map.repeat.y.toFixed(2) : 0,
+  gorus: typeof VIEW_HALF_X === 'number' ? VIEW_HALF_X * 2 : null,
+});
+//
+// Ötekiler için bir **tavan**: bir karo ekranda en fazla ZEMIN_TAVAN birim
+// tutuyor. 9 Aralık'ta ölçüldü (`fruitHoleZemin`, 110 bölüm): oyunun
+// görüşü 10.4 birim genişliğinde, ve elli üç zeminin otuz dördünde bir karo
+// 12-24 birimdi — ekranda bir karonun yarısı bile görünmüyordu. Desen hiç
+// seçilmiyor, 256 piksellik doku birim başına 16 piksele gerilip
+// bulanıklaşıyordu; Kaan'ın "zemin çok düz duruyor" dediği şey buydu.
+// Tekrar sayıları tahtalar küçükken seçilmişti, tahtalar büyüdü ve sayılar
+// kaldı. Tavanın altındaki zeminlere (kar, mermer, çakıl…) dokunulmuyor;
+// üstündekilerin karosu oranı korunarak küçültülüyor.
+const ZEMIN_TAVAN = 6;
+// Ölçüm kancası: eşyaları menü kamerasının önünde bir ızgaraya diziyor —
+// modellere tek tek bakmak için. Oyun bunu çağırmıyor.
+window.fruitHoleEsyaSayfa = (ids, ara = 1.75, olcek = 0.75) => {
+  ids = ids.filter(id => PROPS[id]);
+  fieldGroup.clear(); menuMeyve = []; menuZip = null;
+  fieldGroup.rotation.y = 0; dioramaHeld = true;
+  const cols = Math.ceil(Math.sqrt(ids.length * 1.4)), rows = Math.ceil(ids.length / cols);
+  const yer = [];
+  ids.forEach((id, i) => {
+    const g = PROPS[id].g.clone();
+    g.scale.setScalar(olcek);
+    g.position.set((i % cols - (cols - 1) / 2) * ara, 0, (Math.floor(i / cols) - (rows - 1) / 2) * ara);
+    g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    fieldGroup.add(g);
+    yer.push({ id, x: g.position.x, z: g.position.z });
+  });
+  return yer.map(o => { const v = new THREE.Vector3(o.x, 0, o.z + ara * 0.42).project(camera);
+    return { id: o.id, sx: (v.x + 1) / 2 * innerWidth, sy: (1 - v.y) / 2 * innerHeight }; });
+};
+window.fruitHoleTemaEsya = id => (THEMES[id] && THEMES[id].props) || [];
+window.fruitHoleTemaIds = () => Object.keys(THEMES);
 function zeminTekrar() {
   const m = ground.material.map;
-  if (m && m.userData && m.userData.birim)
+  if (!m || !m.userData) return;
+  if (m.userData.birim) {
     m.repeat.set(ground.scale.x / m.userData.birim, ground.scale.y / m.userData.birim);
+    return;
+  }
+  // Dokunun kendi seçtiği tekrar bir kez saklanıyor: `repeat` aşağıda
+  // değişiyor ve bir sonraki tahtada asıl değer gerekiyor.
+  if (!m.userData.rep0) m.userData.rep0 = m.repeat.clone();
+  const r0 = m.userData.rep0;
+  const k = Math.max(ground.scale.x / r0.x, ground.scale.y / r0.y) / ZEMIN_TAVAN;
+  m.repeat.set(r0.x * Math.max(1, k), r0.y * Math.max(1, k));
 }
 
 // Kara kum: Hawaii'nin volkanik sahili.
@@ -14135,28 +14601,23 @@ function zeminTekrar() {
 // Serpilen şey üç türlü: sönük kül, sıcak kahve, ve arada bir zeytin yeşili
 // bir tutam ot. Ot olmadan yüzey asfalta benziyor; lav sahilinde ot biter.
 function blackSandTexture() {
-  const S = 256, [c, ctx] = newCanvas(S);
-  ctx.fillStyle = '#3b352f';
-  ctx.fillRect(0, 0, S, S);
-  for (let i = 0; i < 2600; i++) {
-    ctx.globalAlpha = 0.04 + Math.random() * 0.07;
-    const r6 = Math.random();
-    ctx.fillStyle = r6 < 0.45 ? '#57503f' : r6 < 0.85 ? '#6d6153' : '#2a2620';
-    const x = Math.random() * S, y = Math.random() * S, r = 1 + Math.random() * 2.4;
-    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
-  }
-  for (let i = 0; i < 90; i++) {
-    ctx.globalAlpha = 0.16 + Math.random() * 0.2;
-    ctx.fillStyle = Math.random() < 0.5 ? '#5f7a3a' : '#7d9a4a';
-    const x = Math.random() * S, y = Math.random() * S;
-    for (let k = 0; k < 4; k++)
-      ctx.fillRect(x + k - 2, y - Math.random() * 4, 1.1, 3 + Math.random() * 3);
-  }
-  ctx.globalAlpha = 1;
-  const tex = finishTexture(c);
-  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(14, 14);
-  return tex;
+  // 9 Aralık: kumsal kumunun üreticisiyle — dalgacık, leke, tane, kırıntı —
+  // ve eskisinin zeytin yeşili ot tutamlarıyla. Düz koyu bir yüzeydi.
+  return groundTexture({
+    taban: [64, 58, 51], dalga: 0.11, leke: 0.09,
+    tane: ['#57503f', '#6d6153', '#2a2620', '#7c705f'],
+    kirinti: ['#8c8478', '#a39a8c', '#d8d2c4', '#6b6357'], kirGolge: '#15120e',
+  }, (ctx, S, sar) => {
+    for (let i = 0; i < 160; i++) {
+      ctx.globalAlpha = 0.18 + Math.random() * 0.2;
+      ctx.fillStyle = Math.random() < 0.5 ? '#5f7a3a' : '#7d9a4a';
+      const x = Math.random() * S, y = Math.random() * S;
+      sar(x, y, 6, (p, q) => {
+        for (let k = 0; k < 4; k++)
+          ctx.fillRect(p + k - 2, q - Math.random() * 4, 1.1, 3 + Math.random() * 3);
+      });
+    }
+  });
 }
 
 // Los Angeles'ın kaldırımı: Walk of Fame.
@@ -17180,6 +17641,78 @@ ground.rotation.x = -Math.PI / 2;
 ground.receiveShadow = true;
 scene.add(ground);
 
+// Islak kum: suya bakan dört kenarda, kenarda koyu ve suya doğru parlak,
+// içeri doğru sönen bir şerit.
+//
+// Kum bir kenarda dümdüz kesilip suya geçiyordu; gerçek kumsalın en çok
+// göze çarpan çizgisi tam orası — dalganın ıslattığı koyu bant. Kaan 9
+// Aralık'ta dalgacıklı kuma da "çok sade" dedi ve eksik olan büyük ölçekli
+// bir şeydi: dalgacık yakından görünen ayrıntı, ıslak bant ise kumsalın
+// şeklini çiziyor. Yalnızca dalgalı (`ripples`) ve kumlu temalarda;
+// genişliği dünya biriminde sabit, yani büyük tahtada da aynı bant.
+const ISLAK_B = 1.5;
+const islakDoku = (() => {
+  // alphaMap tuvalin saydamlığını değil **yeşil kanalını** okuyor: ilk
+  // denemede beyaz-saydam bir geçiş çizildi ve şerit her yerde tam koyu,
+  // sert kenarlı bir çerçeve çıktı. Geçiş beyazdan siyaha.
+  //
+  // Islak sınır düz değil: dalganın ulaştığı yer kıvrılıyor. Kenar boyunca
+  // iki dalganın toplamı sınırı itip çekiyor (karo boyunca tam sayı kez,
+  // yani şerit tekrar ederken dikiş yok).
+  const W = 256, H = 128;
+  const [c, ctx] = newCanvas(W, H);
+  const img = ctx.createImageData(W, H), px = img.data;
+  for (let x = 0; x < W; x++) {
+    const u = x / W;
+    // Genlik küçük, dönem uzun: ilk hâli (0.16 / 3 dalga) geniş görüntüde
+    // testere dişi gibi duruyordu.
+    const sinir = 0.55 + 0.07 * Math.sin(u * Math.PI * 2 * 2 + 0.7) + 0.035 * Math.sin(u * Math.PI * 2 * 5);
+    for (let y = 0; y < H; y++) {
+      const v = y / H;
+      // 0 = su kenarı. Kenarda tam, sınıra kadar yavaşça, sınırdan sonra
+      // hızla sönüyor.
+      let a = v < sinir ? 1 - 0.35 * (v / sinir) : Math.max(0, 0.65 * (1 - (v - sinir) / 0.3));
+      const i = (y * W + x) * 4, g = Math.round(a * 255);
+      px[i] = px[i + 1] = px[i + 2] = g; px[i + 3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = THREE.RepeatWrapping;
+  return t;
+})();
+const islakMat = new THREE.MeshStandardMaterial({ color: '#b07f45', roughness: 0.42,
+  metalness: 0.05, transparent: true, alphaMap: islakDoku, opacity: 0.62, depthWrite: false });
+const islak = [0, 1, 2, 3].map(i => {
+  const kol = new THREE.Group();
+  kol.rotation.y = i * Math.PI / 2;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), islakMat);
+  m.rotation.x = -Math.PI / 2;
+  m.position.y = 0.004;
+  m.receiveShadow = true;
+  kol.add(m);
+  scene.add(kol);
+  return { kol, m };
+});
+// Şerit rengi zeminin ıslak hâli; kumlu olmayan temalarda şerit yok.
+const ISLAK_RENK = { sand: '#b07f45', blacksand: '#16130f' };
+function islakKur() {
+  const renk = currentTheme && currentTheme.ripples ? ISLAK_RENK[currentTheme.ground] : null;
+  for (const { kol } of islak) kol.visible = !!renk;
+  if (!renk) return;
+  islakMat.color.set(renk);
+  const w = ground.scale.x, h = ground.scale.y;
+  islak.forEach(({ m }, i) => {
+    // 0 ve 2: üst/alt kenar (uzunluk w), 1 ve 3: yanlar (uzunluk h).
+    const uzun = i % 2 ? h : w, uzak = i % 2 ? w : h;
+    m.scale.set(uzun, ISLAK_B, 1);
+    // Her şerit kendi uzunluğunda; doku ortak, tekrarı uzun kenara göre.
+    // (Dört şerit aynı dokuyu paylaşıyor: tekrar ortalama bir kenarın.)
+    islakDoku.repeat.x = Math.max(1, Math.round((w + h) / 2 / 9));
+    m.position.set(0, 0.004, -uzak / 2 + ISLAK_B / 2);
+  });
+}
+
 // Called whenever the field changes size; the beach keeps a constant margin
 // so the hole always has somewhere to stand at the edge of the board.
 // ---------------------------------------------------------------------
@@ -18112,6 +18645,7 @@ function applyTheme(theme) {
   applyAir(theme);
   ground.material.map = groundTex(theme.ground);
   zeminTekrar();
+  islakKur();
   ground.material.needsUpdate = true;
   // Tarlanın dışı. Plajda dalgalanan deniz, kalan yerlerde o yerin kendi
   // zemini — önceden dokuz tema tek renk bir boyaya bakıyordu.
@@ -18134,6 +18668,7 @@ function fitGround() {
   const h = fieldHalfZ * 2 + 3.0;
   ground.scale.set(w, h, 1);
   zeminTekrar();
+  islakKur();
   shoreW = w + 1.4; shoreH = h + 1.4;
   shore.scale.set(shoreW, shoreH, 1);
   surf.scale.set(shoreW, shoreH, 1);

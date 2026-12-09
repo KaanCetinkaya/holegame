@@ -676,6 +676,52 @@ beş bant, daha çok kıvrım ve lekelerle sönen bir genlik bunu kumsala
 çevirdi. Menü dioramasına da halkanın dışına altı kumsal eşyası kondu
 (deniz yıldızı, kabuk, kova, yengeç), hepsi oyunun kendi `PROPS`'undan.
 
+İkinci tur, aynı gün (Kaan: "hâlâ çok sade"): dalga ve leke genliği
+artırıldı (0.046 → 0.07, 0.045 → 0.075), suya bakan dört kenara **ıslak
+kum** şeridi kondu (dünya biriminde sabit 1.5 genişlik, sınırı dalgalı;
+yalnızca `ripples` olan kumlu temalarda) ve menüye şemsiye, şezlong,
+kumdan kale, can simidi eklendi. Şeridin ilk hâli sert kenarlı bir
+çerçeve çıktı: `alphaMap` tuvalin saydamlığını değil yeşil kanalını
+okuyor; geçiş beyazdan siyaha çizilince düzeldi.
+
+### Zeminlerin ölçeği (9 Aralık)
+
+Bütün zeminler için ölçüldü (`fruitHoleZemin`, 110 bölüm): oyunun görüşü
+10.4 birim genişliğinde, ve 53 zeminin 34'ünde tek bir karo 12-24 birimdi.
+Ekranda bir karonun yarısı bile görünmüyordu — desen seçilmiyor, 256
+piksellik doku birim başına 16 piksele gerilip bulanıklaşıyordu. Tekrar
+sayıları tahtalar küçükken seçilmiş, tahtalar büyümüş, sayılar kalmış.
+`zeminTekrar` artık bir **tavan** uyguluyor (`ZEMIN_TAVAN` = 6 birim):
+daha büyük karolar oranı korunarak küçülüyor, altındakilere (kar, mermer,
+çakıl, kum) dokunulmuyor. Pit Lane'in kerbleri, Valley of Kings'in
+hiyeroglifleri, Pirate Cove'un kalasları ilk kez oyunda görünür oldu.
+Aloha'nın kara kumu kumsal kumunun üreticisini kullanıyor (renkler
+parametre).
+
+### Eşyalar (9 Aralık)
+
+296 eşyanın ilk otuz bölümün temalarındakilere tek tek bakıldı
+(`fruitHoleEsyaSayfa`, eşyaları menü kamerasının önüne ızgara diziyor).
+Çoğu özenliydi; en basit duranlar yeniden yapıldı: araba, hindistan
+cevizi, dondurma, telefon, televizyon, telefon kulübesi, posta kutusu, ve
+neredeyse her bölümde çıkan **kaya**. İkinci ve üçüncü partide sedan,
+kamyonet, ekmek, gazoz, peynir, altın külçe, iglo, papirüs, çam. İz, `h`
+ve para birimi aynı: oynanış değişmiyor.
+
+Altın külçelerin eski kutuları 0.94 genişti ve 0.5 arayla dizilmişti: iç
+içe geçip tek bir blok görünüyordu, metalik 0.8 de ortam haritasız sahnede
+onu zeytin yeşiline boyuyordu.
+
+Tahtada her eşya türünün her parçası ayrı bir örnekli çizim. Detay parça
+sayısını artırdığı için `topla` aynı malzemeli parçaları tek geometride
+birleştiriyor (yirmi parçalı araba yedi çizim). İki tuzak çıktı:
+
+- `bevelBox`'un pahı kutuyu her yöne ~0.1 taşırıyor. Televizyonun ve
+  telefonun ekranları kasanın içinde kaldı ve görünmedi; ölçüler pahla
+  yeniden hesaplandı.
+- Kayanın tepe noktası renkleri doğrusal uzayda yorumlanıyor: sRGB
+  değerleri yazılınca kaya beyaz çıktı.
+
 ## Ölçümler
 
     npm run test:fruithole        # yükleme öncesi küme, 21 betik, ~29 dakika
