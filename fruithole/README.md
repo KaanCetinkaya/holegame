@@ -6987,6 +6987,18 @@ sırayla iki meyve, artılar kafes başına iki meyve, kum saatinde çerçeve
 üç kat ve hazneler bir-iki kat, merceklerin gövdesi dönüşümlü bir ve iki
 kat. Şimdi 37-55'in hepsi geçiyor.
 
-Aynı ölçüm önceki turlardan beşini hâlâ düşürüyor: tür bakımından 19
-(Ladder, en çok tür %81) ve 29 (Lanes, 2.7 tür); yükseklik bakımından 35
-(Maze %89), 14 (Blast %78), 19 (%77), 31 (Horseshoe %76).
+Aynı ölçüm önceki turlardan beşini de düşürüyordu ve aynı yolla düzeldi:
+Maze'de her duvar kendi yüksekliği (bir-iki-üç), Blast'ta ve Horseshoe'da
+gövde yıldızdan yıldıza, naldan nala bir ve iki kat, Lanes'te şeritler
+sekiz satırlık parçalara bölünüp her parça bir sonraki meyveye kayıyor
+(tek renk şerit boyu ekranda iki meyveydi). Ladder'ın direkleri iki
+basamakta bir parça, sol ve sağ ayrı meyve, bir ve üç kat.
+
+Ladder'ın asıl sorunu desen değildi: motifli desenler arasında
+`kalinlastir: false` eksik olan tek oydu. Kalınlaştırma direklerin yanını
+ve raf aralarını ilk meyveyle dolduruyordu; ekranın %66'sı tek meyveydi ve
+o meyvenin yarısı desende yoktu. Kapatılınca %40'a indi.
+
+Şimdi `holeekran` 39/39 ve 39/39; `holemix` de geçiyor (Ladder iri payı
+%14.8). `holeekran` yükleme öncesi takımda değil — bu dört turun hiçbirini
+o yüzden yakalamadı.
