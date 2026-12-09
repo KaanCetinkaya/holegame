@@ -6948,3 +6948,7 @@ yükseklik. Kod `scratchpad/dizilis-yama2.mjs`.
   tane: bu altısı ve 19-22) için tohum artık boş zemin: `motifTohum` yirmi
   dört hücre deniyor, çevresinde en az meyve olanı seçiyor, türü en yakın
   meyveden alıyor. Öteki desenler eskisi gibi.
+
+Bunun bir yan etkisi `holemix`te çıktı: devler artık merdiveni silmediği
+için küçük parça arttı ve Ladder'ın iri payı %7.8'e indi (sınır %8).
+Dikmedeki iri parça on iki satırda birden sekizde bire indi, pay %12.2.
