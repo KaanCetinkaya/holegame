@@ -6964,3 +6964,29 @@ kalın, tek renkli duvarlar. Altısı da `motif: true`.
 
 Diamond'ın ilk hâli dörtlük dönmüş bir damaydı ve baklavalar üç hücrelik
 artılara indi — ekranda baklava değil serpinti. Beş hücreye çıkınca okundu.
+
+### 37-55 arası da motife geçti (9 Aralık)
+
+Dördüncü tur (`scratchpad/dizilis-yama4.mjs`), on dört bölüm: Comb'da
+taraklar, Lens'te yatay mercekler, Onion'da çizgili soğan kubbeler, Gate'te
+torii kapıları, Bolt'ta testere dişi iki yıldırım, Track'te sol-sağ
+dinozor izleri, Boomerang'da yön değiştiren kalın yaylar, Hourglass'ta kum
+saatleri, Key'de dikey anahtarlar, Cross'ta iç içe iki kafes artı, Walls'da
+mazgallı kar surları. Kutupsal üçü (Bloom, Cogs, Dial) kutupsal kaldı:
+dolgusu kapandı ve her kol ya da halka tek yükseklik oldu.
+
+Resim, şerit ve bulmaca tahtalarına (38, 43, 46, 48, 53) dokunulmadı;
+onların düzeni zaten haritanın kendisi. Böylece ilk turdaki ızgara
+bölümlerinin hepsi ekrana sığan motiflerle dizili.
+
+`holeekran` ilk ölçümde bu turdan dördünü düşürdü: Bolt ile Cross
+ekranda yalnızca iki meyve gösteriyordu, Hourglass iki meyve ve %89 tek
+kat, Lens %93 tek kat. Motif kuralı bozulmadan düzeldi — her parça yine
+tek meyve ve tek yükseklik, ama komşu parçalar ayrı: yıldırımın dişleri
+sırayla iki meyve, artılar kafes başına iki meyve, kum saatinde çerçeve
+üç kat ve hazneler bir-iki kat, merceklerin gövdesi dönüşümlü bir ve iki
+kat. Şimdi 37-55'in hepsi geçiyor.
+
+Aynı ölçüm önceki turlardan beşini hâlâ düşürüyor: tür bakımından 19
+(Ladder, en çok tür %81) ve 29 (Lanes, 2.7 tür); yükseklik bakımından 35
+(Maze %89), 14 (Blast %78), 19 (%77), 31 (Horseshoe %76).

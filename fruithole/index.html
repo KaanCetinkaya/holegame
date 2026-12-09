@@ -19171,6 +19171,129 @@ function baklava(r, c) {
   if (db <= 2) return { k: 1, d: db, sira: (rb - 3) / 6 };
   return null;
 }
+// 9 Aralık, dördüncü tur: 37-55 arasındaki ızgara bölümleri.
+//
+// Comb: taraklar — iki sıra kalın bir sırt, altında iki hücrede bir diş.
+// Sekiz satırda bir tarak. 0 sırt, 1 diş, -1 boş.
+function tarak(r, c) {
+  const y = (((r) % 8) + 8) % 8;
+  if (c < 1 || c > COLS - 2) return -1;
+  if (y < 2) return 0;
+  if (y <= 5 && (c - 1) % 2 === 0) return 1;
+  return -1;
+}
+// Lens: yatay mercekler (iki dairenin kesişimi), on bir hücre geniş, beş
+// hücre yüksek; yedi satırda bir. Ortadaki sıra ayrı meyve. 0 orta sıra,
+// 1 gövde, -1 boş.
+function mercek(r, c) {
+  const k = Math.round((r - midRow()) / 7);
+  const x = c - midCol(), y = r - (midRow() + k * 7);
+  const h = 5.775, R = 7.975;
+  if (Math.hypot(x, y - h) > R || Math.hypot(x, y + h) > R) return -1;
+  return y === 0 ? 0 : 1;
+}
+// Onion: soğan kubbeler, iki sütun, yarım adım kaymış; çizgili (iki sırada
+// bir meyve değişiyor), tepede sivri bir uç. Değer: -1 boş, yoksa
+// { y, sag } — y kubbenin tepesinden satır.
+function kubbe(r, c) {
+  const sag = c > midCol();
+  if (c === midCol()) return null;
+  const x = c - (sag ? midCol() + 3 : midCol() - 3);
+  const y = (((r - (sag ? 5 : 0)) % 11) + 11) % 11;
+  const ax = Math.abs(x);
+  if (y >= 1 && y <= 3 && ax <= (y - 1) * 0.7 + 0.3) return { y, sag };
+  if (Math.hypot(x, (y - 6) * 1.05) <= 2.9) return { y, sag };
+  return null;
+}
+// Gate: torii kapıları — üstte iki sıra kiriş, altında ince bir ara
+// kiriş, iki kalın dikme. On satırda bir. 0 kiriş, 1 dikme, -1 boş.
+function torii(r, c) {
+  const y = (((r) % 10) + 10) % 10, ax = Math.abs(c - midCol());
+  if (y === 0 && ax <= 6) return 0;
+  if ((y === 1 || y === 3) && ax <= 5) return 0;
+  if (y >= 1 && y <= 8 && ax >= 3 && ax <= 4) return 1;
+  return -1;
+}
+// Bolt: iki yıldırım, her biri altı satırlık eğik parçalardan, parça
+// sonunda geri sıçrıyor — testere dişi. Üç hücre kalın.
+function yildirim(r, c) {
+  const y = (((r) % 6) + 6) % 6;
+  for (const [i, taban, yon] of [[0, 3, 1], [1, 9, -1]]) {
+    const cx = taban + yon * (y / 6 * 3 - 1.5);
+    if (Math.abs(c - cx) <= 1.3) return { i, y };
+  }
+  return null;
+}
+// Track: üç parmaklı dinozor izleri, sol ve sağ dönüşümlü, dört satırda
+// bir adım. Taban iki kat, parmaklar tek sütun (düz çizgi okunuyor).
+// 0 taban, 1 parmak, -1 boş.
+function iz(r, c) {
+  const sag = c > midCol();
+  const merkez = sag ? 7 : 3;
+  const y = (((r - merkez) % 8) + 8) % 8 - ((((r - merkez) % 8) + 8) % 8 > 4 ? 8 : 0);
+  const x = c - (sag ? midCol() + 3 : midCol() - 3);
+  if (Math.hypot(x, y - 1) <= 1.5) return 0;
+  if (x === 0 && y >= -3 && y <= -1) return 1;
+  if (Math.abs(x) === 2 && y >= -2 && y <= -1) return 1;
+  return -1;
+}
+// Boomerang: kalın yaylar, dokuz satırda bir, ağzı dönüşümlü sağa ve
+// sola bakıyor. 0 gövde, 1 uç, -1 boş.
+function bumerang(r, c) {
+  const k = Math.round((r - midRow()) / 9);
+  const yon = k % 2 ? 1 : -1;
+  const X = (c - (midCol() + yon * 2.5)) * yon, y = r - (midRow() + k * 9);
+  const d = Math.hypot(X, y);
+  const a = Math.abs(Math.atan2(y, -X));
+  if (Math.abs(d - 4.2) > 0.9 || a > 1.13) return -1;
+  return a > 0.79 ? 1 : 0;
+}
+// Hourglass: kum saatleri, on bir satırda bir: üstte ve altta iki sıralık
+// çerçeve, arada iki üçgen hazne ve tek hücrelik boğaz. 0 çerçeve,
+// 1 üst hazne, 2 alt hazne, -1 boş.
+function kumSaati(r, c) {
+  const k = Math.round((r - midRow()) / 11);
+  const y = r - (midRow() + k * 11), x = Math.abs(c - midCol());
+  if (Math.abs(y) === 5) return x <= 4 ? 0 : -1;
+  if (Math.abs(y) > 5) return -1;
+  if (x > 0.6 + Math.abs(y) * 0.85) return -1;
+  return y < 0 ? 1 : 2;
+}
+// Key: dikey anahtarlar, iki sütun, yarım adım kaymış: halka bir baş,
+// tek sütun gövde, iki diş. 0 baş, 1 gövde, -1 boş.
+function anahtar(r, c) {
+  const sag = c > midCol();
+  if (c === midCol()) return -1;
+  const x = c - (sag ? midCol() + 3 : midCol() - 3);
+  const y = (((r - (sag ? 6 : 0)) % 12) + 12) % 12;
+  const d = Math.hypot(x, y - 2.2);
+  if (y <= 4.6 && d >= 1 && d <= 2.4) return 0;
+  if (x === 0 && y >= 5 && y <= 10) return 1;
+  if ((y === 8 || y === 10) && x >= 1 && x <= 2) return 1;
+  return -1;
+}
+// Cross: iç içe geçen artılar — iki kafes, kolları üç hücre; birinci
+// kafes iki ve on ikinci sütunlarda, ikincisi ortada, dört satır kaymış.
+// 0 birinci kafes, 1 ikinci, -1 boş; yatay kolda olup olmadığı da.
+function artilar(r, c) {
+  const ya = r - Math.round(r / 8) * 8;
+  for (const cx of [midCol() - 4, midCol() + 4]) {
+    const x = c - cx;
+    if ((ya === 0 && Math.abs(x) <= 3) || (x === 0 && Math.abs(ya) <= 3)) return { k: 0, yatay: ya === 0, b: (((Math.round(r / 8)) % 2) + 2) % 2 };
+  }
+  const yb = r - 4 - Math.round((r - 4) / 8) * 8, xb = c - midCol();
+  if ((yb === 0 && Math.abs(xb) <= 3) || (xb === 0 && Math.abs(yb) <= 3)) return { k: 1, yatay: yb === 0, b: (((Math.round((r - 4) / 8)) % 2) + 2) % 2 };
+  return null;
+}
+// Walls: mazgallı kar surları — iki sıra kalın duvar, üstünde iki hücrelik
+// mazgallar, altı satırda bir; iki uçta geçit. 0 mazgal, 1 duvar, -1 boş.
+function sur(r, c) {
+  const y = (((r) % 6) + 6) % 6;
+  if (c < 1 || c > COLS - 2) return -1;
+  if (y === 0) return (c - 1) % 3 !== 2 ? 0 : -1;
+  if (y <= 2) return 1;
+  return -1;
+}
 function shapeCoords(r, c) {
   return {
     nx: (c - midCol()) / (COLS / 2),
@@ -19763,12 +19886,21 @@ const PATTERNS = [
       return !!w && w.t > 0.75 && w.i % 2 === 0 && c === Math.round(midCol()); },
   },
   {
+    // Sur: altı satırda bir mazgallı kar suru — iki sıra duvar, üstünde
+    // iki hücrelik mazgallar, iki uçta geçit. Her sur kendi meyvesi.
+    //
+    // 9 Aralık'ta tahta boyundaki tek şekilden ekrana sığan motife geçti:
+    // tek şekil ekrandan büyüktü, içi gürültüyle boyanıyordu ve oyuncu
+    // şekli değil karışık meyve ve kule görüyordu.
     name: 'Walls', icon: '🧱', theme: 'snow',
-    // winding walls with open corridors to work along
-    empty: (r, c) => Math.abs(blob(r, c, 0.19, 77) - 0.5) > 0.11,
-    stack: (r, c) => ridge(1 - Math.abs(blob(r, c, 0.19, 77) - 0.5) / 0.11, 3),
-    type: (r, c) => typeFromNoise(r, c, 0.28, 77),
-    big: (r, c) => blob(r, c, 0.45, 9) > 0.76,
+    motif: true,
+    props: 0.05,
+    noFill: true,
+    kalinlastir: false,
+    empty: (r, c) => sur(r, c) < 0,
+    stack: (r, c) => (sur(r, c) === 0 ? 3 : 2),
+    type: (r, c) => ID[(((Math.floor(r / 6)) % 3) + 3) % 3 % ID.length],
+    big: (r, c) => sur(r, c) === 0,
   },
   {
     // The one voxel board. It goes here because the level is already called
@@ -19858,7 +19990,7 @@ const PATTERNS = [
     },
     big: (r, c) => kalpHucre(r, c) < 0.2,
   },
-{
+  {
     // Hollywood'un iki düzeninden biri: kaldırımdaki yıldız karoları.
     // 9 Aralık'ta tahta boyunda tek yıldızdan karolara geçti — tek yıldızın
     // kolları ekrandan büyüktü. Çerçeve bir meyve ve alçak, yıldız başka
@@ -19908,7 +20040,7 @@ const PATTERNS = [
     type: (r, c) => typeFromNoise(r, c, 0.2, 11),
     big: (r, c) => blob(r, c, 0.45, 3) > 0.73,
   },
-{
+  {
     // Hedef: ortada dolu göbek, çevresinde halka — iki sütun, yarım adım
     // kaymış. 9 Aralık'ta tahta boyunda tek halkadan buraya geçti; tek
     // halka ekrandan büyüktü ve 22'deki Zone ile aynı şeydi. Göbek yüksek
@@ -19926,7 +20058,7 @@ const PATTERNS = [
     },
     big: (r, c) => hedef(r, c) === 0,
   },
-{
+  {
     // Baklava: iki iç içe kafeste beş hücrelik baklavalar; birinci kafes
     // tek meyve ve alçak, ikincisi yüksek ve sıradan sıraya meyve değişiyor. 9 Aralık'ta tahta boyunda tek elmastan buraya
     // geçti; tek elmasın içi dört meyvenin gürültüsüydü.
@@ -19945,30 +20077,23 @@ const PATTERNS = [
     big: (r, c) => { const b = baklava(r, c); return !!b && b.k === 0 && b.d <= 1; },
   },
   {
-    // Kum saati. Genişlik derinliğin fonksiyonu: iki uçta tahtanın tamamı,
-    // ortada bir boğaz. Oynanışı ayıran şey o boğaz — iki hazne arasında tek
-    // geçit var ve hangisini önce süpüreceğine karar vermek gerekiyor,
-    // çünkü geri dönmek zinciri kırıyor.
+    // Kum saati: on bir satırda bir, iki sıra çerçeve ve iki üçgen hazne.
+    // Üst hazne bir meyve ve tek kat, alt başka ve iki kat, çerçeve üçüncü
+    // ve üç kat; komşu kum saatleri ayrı meyveler.
+    //
+    // 9 Aralık'ta tahta boyundaki tek şekilden ekrana sığan motife geçti:
+    // tek şekil ekrandan büyüktü, içi gürültüyle boyanıyordu ve oyuncu
+    // şekli değil karışık meyve ve kule görüyordu.
     name: 'Hourglass', icon: '⌛', theme: 'money',
+    motif: true,
     props: 0.05,
-    empty: (r, c) => {
-      const { wob } = shapeCoords(r, c);
-      return Math.abs(c - midCol()) > glassHalf(r) + wob * COLS * 0.5;
-    },
-    // Kum saatinin iki haznesi iki ayrı renk, boğazda karışıyor: şeklin
-    // kendisi deseni veriyor. Gürültü ölçeği 0.34 ile leke ekrandan
-    // büyüktü (%67 tek tür).
-    type: (r, c) => {
-      const { ny } = shapeCoords(r, c);
-      const kum = seritTip(r, c, 2, [ID[1 % ID.length], ID[2 % ID.length]]);
-      return Math.abs(ny) < 0.2 ? kum : (ny < 0 ? ID[0] : ID[3 % ID.length]);
-    },
-    // Boğaza doğru yükseliyor: tahtanın en dar yeri en yüksek yeri de olsun,
-    // yoksa darlık yalnızca bir eksiklik gibi duruyor.
-    stack: (r) => ridge(1 - Math.abs(r / (rows - 1) - 0.5) * 2, 3),
-    // İki hazneye birer dev.
-    big: (r, c) => c === Math.round(midCol()) &&
-      (r === Math.round((rows - 1) * 0.12) || r === Math.round((rows - 1) * 0.88)),
+    noFill: true,
+    kalinlastir: false,
+    empty: (r, c) => kumSaati(r, c) < 0,
+    stack: (r, c) => [3, 1, 2][kumSaati(r, c)] || 1,
+    type: (r, c) => { const k = Math.round((r - midRow()) / 11), h = kumSaati(r, c);
+      return ID[(([2, 0, 1][h] ?? 0) + (((k % 2) + 2) % 2) * 3) % ID.length]; },
+    big: (r, c) => kumSaati(r, c) === 0,
   },
   {
     // Gold Coast'un ikinci düzeni. Önce Hourglass alınmıştı ve test
@@ -19990,25 +20115,22 @@ const PATTERNS = [
     big: () => scatter(0.1),
   },
   {
-    // Orbit üç düzende birden kullanılıyordu ve üçü de keyfiydi; halkalı
-    // düzenler (Orbits, Whirl, Bloom) o temayı zaten daha iyi taşıyor.
-    // Kesişen iki kol, sürülmüş bir tarlanın karıklarının üstünde duruyor.
+    // Artı: iç içe geçen iki kafes artı; kollar üç hücre. Birinci kafes bir
+    // meyve ve iki kat, ikincisi başka meyve ve tek; her kafesin komşu
+    // artıları da ayrı meyve.
+    //
+    // 9 Aralık'ta tahta boyundaki tek şekilden ekrana sığan motife geçti:
+    // tek şekil ekrandan büyüktü, içi gürültüyle boyanıyordu ve oyuncu
+    // şekli değil karışık meyve ve kule görüyordu.
     name: 'Cross', icon: '🔀', theme: 'france',
-    // two broad bands crossing, leaving four open corners
-    empty: (r, c) => {
-      const { nx, ny, wob } = shapeCoords(r, c);
-      if (Math.abs(nx) > 0.95 || Math.abs(ny) > 0.92) return true;
-      return Math.abs(nx - ny) > 0.42 + wob && Math.abs(nx + ny) > 0.42 + wob;
-    },
-    // each band is a ridge, and they pile into a tower where they meet
-    stack: (r, c) => {
-      const { nx, ny } = shapeCoords(r, c);
-      const a = 1 - Math.abs(nx - ny) / 0.42;
-      const b = 1 - Math.abs(nx + ny) / 0.42;
-      return ridge(Math.max(a, b) * 0.6 + Math.max(0, 1 - fromCentre(r, c) / 0.4) * 0.7, 3);
-    },
-    type: (r, c) => typeFromNoise(r, c, 0.24, 97),
-    big: (r, c) => blob(r, c, 0.42, 33) > 0.74,
+    motif: true,
+    props: 0.05,
+    noFill: true,
+    kalinlastir: false,
+    empty: (r, c) => artilar(r, c) === null,
+    stack: (r, c) => { const a = artilar(r, c); return a && a.k === 0 ? 2 : 1; },
+    type: (r, c) => { const a = artilar(r, c); return ID[(a ? a.k + 2 * a.b : 0) % ID.length]; },
+    big: (r, c) => { const a = artilar(r, c); return !!a && a.k === 0 && a.yatay; },
   },
 
   {
@@ -20186,7 +20308,7 @@ const PATTERNS = [
       return Math.hypot(ax - 0.88, ay - 0.88) < 0.12 || blob(r, c, 0.4, 77) > 0.79;
     },
   },
-{
+  {
     // Nal: ekrana sığan nallar, ağzı aşağıda, dokuz satırda bir, sağa sola
     // kayarak. 9 Aralık'ta tahta boyunda tek naldan buraya geçti. Kemer
     // tek meyve, bacak uçları iri — nalın çivili topuğu.
@@ -20248,89 +20370,40 @@ const PATTERNS = [
     },
   },
   {
-    // Anıtkapı: iki direk, üstlerinde iki kiriş, en üstte kalkık köşeli
-    // saçak. Kapı olduğunu söyleyen şey **arasındaki boşluk** — dolu bir
-    // dikdörtgen duvar olurdu.
+    // Kapı: on satırda bir torii — iki sıra üst kiriş, ince ara kiriş, iki
+    // kalın dikme. Kirişler bir meyve, dikmeler başka ve yüksek.
     //
-    // Saçak tahtanın enini aşıyor ve kenarda kırpılıyor: gerçek bir paifang
-    // da çatısıyla ayaklarından geniş, ve kırpılan uç yukarıdan "devam
-    // ediyor" diye okunuyor.
+    // 9 Aralık'ta tahta boyundaki tek şekilden ekrana sığan motife geçti:
+    // tek şekil ekrandan büyüktü, içi gürültüyle boyanıyordu ve oyuncu
+    // şekli değil karışık meyve ve kule görüyordu.
     name: 'Gate', icon: '⛩️', theme: 'ming',
-    empty: (r, c) => {
-      const { nx, ny, wob } = shapeCoords(r, c);
-      const ax = Math.abs(nx);
-      const direk = Math.abs(ax - 0.52) < 0.14 + wob && ny > -0.3;
-      const kiris = Math.abs(ny + 0.36) < 0.1 + wob && ax < 0.7;
-      const sacak = Math.abs(ny + 0.66) < 0.13 + wob && ax < 0.95;
-      // Kalkık köşeler: saçağın iki ucunda yukarı dönen uç.
-      const kose = Math.hypot(ax - 0.9, ny + 0.82) < 0.19 + wob;
-      // Taban taşları.
-      const taban = ny > 0.78 && Math.abs(ax - 0.52) < 0.26 + wob;
-      return !(direk || kiris || sacak || kose || taban);
-    },
-    stack: (r, c) => {
-      const { nx, ny } = shapeCoords(r, c);
-      // Çatı yüksek, direkler orta, taban alçak: kapı yandan da bir kapı.
-      if (ny < -0.5) return 4;
-      if (ny < -0.24) return 3;
-      return ny > 0.7 ? 1 : 2;
-    },
-    type: (r, c) => {
-      // Çatı katları ve kapı kanadı. Alt katın tamamı tek renkti ve ekranın
-      // %62'siydi; kapı kanadı dikine çıtalardan oluşuyor, desen zaten orada.
-      const { ny } = shapeCoords(r, c);
-      if (ny < -0.5) return ID[2 % ID.length];
-      if (ny < -0.24) return seritTip(r, c, 2, [ID[3 % ID.length], ID[2 % ID.length]]);
-      return seritTip(r, c, 2, [ID[0], ID[1 % ID.length]], 1);
-    },
-    big: (r, c) => {
-      const { nx, ny } = shapeCoords(r, c);
-      return Math.hypot(Math.abs(nx) - 0.9, ny + 0.82) < 0.12
-        || blob(r, c, 0.4, 173) > 0.8;
-    },
+    motif: true,
+    props: 0.05,
+    noFill: true,
+    kalinlastir: false,
+    empty: (r, c) => torii(r, c) < 0,
+    stack: (r, c) => (torii(r, c) === 1 ? 3 : 1),
+    type: (r, c) => { const k = Math.floor(r / 10); return torii(r, c) === 0 ? ID[(((k) % 3) + 3) % 3 % ID.length] : ID[(((k + 1) % 3) + 3) % 3 % ID.length]; },
+    big: (r, c) => (torii(r, c) === 1 && (((r) % 10) + 10) % 10 >= 7) || (((r) % 10) + 10) % 10 === 0,
   },
   {
-    // Üç parmaklı ayak izi. Tahtaya basılmış tek bir iz, ve yukarıdan
-    // bakan biri onu başka bir şey sanmıyor — bir yerin tarihsel olduğunu
-    // söylemenin en kısa yolu.
+    // İz: üç parmaklı dinozor izleri, sol ve sağ dönüşümlü. Taban iki kat,
+    // parmaklar tek; her iz kendi meyvesi.
     //
-    // Parmaklar doğru parçasından çiziliyor (`segDist`), daire dizisinden
-    // değil: dairelerle çizilen bir parmak eklemlerinde şişiyor ve üstten
-    // zincir gibi okunuyor.
+    // 9 Aralık'ta tahta boyundaki tek şekilden ekrana sığan motife geçti:
+    // tek şekil ekrandan büyüktü, içi gürültüyle boyanıyordu ve oyuncu
+    // şekli değil karışık meyve ve kule görüyordu.
     name: 'Track', icon: '🦶', theme: 'jurassic',
-    empty: (r, c) => {
-      const { nx, ny, wob } = shapeCoords(r, c);
-      // Topuk yastığı.
-      const ped = Math.hypot(nx / 0.46, (ny - 0.44) / 0.32) < 1 + wob;
-      const orta = segDist(nx, ny, 0, 0.3, 0, -0.66) < 0.18 + wob;
-      const sol = segDist(nx, ny, -0.14, 0.32, -0.8, -0.36) < 0.15 + wob;
-      const sag = segDist(nx, ny, 0.14, 0.32, 0.8, -0.36) < 0.15 + wob;
-      return !(ped || orta || sol || sag);
-    },
-    // İz derin: ortası en çukur, yani en yüksek yığın. Ayak izini bir
-    // lekeden ayıran şey kenarının keskin, ortasının dolu olması.
-    stack: (r, c) => {
-      const { nx, ny } = shapeCoords(r, c);
-      return ridge(1 - Math.hypot(nx, (ny - 0.2) * 0.8) / 0.8, 3);
-    },
-    // Pençeler parmakların ucunda, ve ayrı bir meyve: üç uç, üç işaret.
-    type: (r, c) => {
-      const { nx, ny } = shapeCoords(r, c);
-      const pence = Math.min(
-        Math.hypot(nx, ny + 0.66),
-        Math.hypot(nx + 0.8, ny + 0.36),
-        Math.hypot(nx - 0.8, ny + 0.36)) < 0.2;
-      // Pençe izleri ayrı renk, tabanı dama. Taban tek renkti ve ekranın
-      // %76'sıydı — bu düzen gizli tahtanın altındayken hiç ölçülmemişti,
-      // `Lanes` araya girip sırayı kaydırınca ızgaraya çıktı.
-      return pence ? ID[3 % ID.length]
-        : damaTip(r, c, 2, ID[1 % ID.length], ID[0]);
-    },
-    big: (r, c) => {
-      const { nx, ny } = shapeCoords(r, c);
-      return Math.hypot(nx / 0.46, (ny - 0.44) / 0.32) < 0.45
-        || blob(r, c, 0.42, 211) > 0.82;
-    },
+    motif: true,
+    props: 0.05,
+    noFill: true,
+    kalinlastir: false,
+    empty: (r, c) => iz(r, c) < 0,
+    stack: (r, c) => (iz(r, c) === 0 ? 2 : 1),
+    type: (r, c) => ID[(((Math.floor(r / 4)) % 3) + 3) % 3 % ID.length],
+    big: (r, c) => { const sag = c > midCol();
+      const y = (((r - (sag ? 7 : 3)) % 8) + 8) % 8;
+      return iz(r, c) === 0 && y >= 1 && y <= 2; },
   },
   {
     // Top sahası: iki uzun duvar, uçlarında genişleyen alanlar, ve
@@ -20398,39 +20471,22 @@ const PATTERNS = [
     big: (r, c) => blob(r, c, 0.4, 311) > 0.79,
   },
   {
-    // Soğan kubbe: tambur, üstünde şişip sivrilen kubbe, tepesinde haç.
-    // Kubbeyi bir yarım küreden ayıran şey **bel**: aşağıda daralıp tekrar
-    // genişlemesi. Bel olmadan tahtada duran şey bir mantar oluyor.
+    // Soğan kubbe: Kızıl Meydan'ın kubbeleri, iki sütun, yarım adım
+    // kaymış, çizgili ve sivri uçlu.
+    //
+    // 9 Aralık'ta tahta boyundaki tek şekilden ekrana sığan motife geçti:
+    // tek şekil ekrandan büyüktü, içi gürültüyle boyanıyordu ve oyuncu
+    // şekli değil karışık meyve ve kule görüyordu.
     name: 'Onion', icon: '🧅', theme: 'redsquare',
-    empty: (r, c) => {
-      const { nx, ny, wob } = shapeCoords(r, c);
-      const ax = Math.abs(nx);
-      // Tambur: altta dikdörtgen gövde.
-      const tambur = ny > 0.24 && ax < 0.36 + wob;
-      // Kubbe: belden yukarı şişip tepede kapanan bir eğri.
-      const t = (0.3 - ny) / 0.95;                   // 0 belde, 1 tepede
-      const en = t < 0 ? 0 : 0.38 + 0.42 * Math.sin(t * Math.PI) - t * t * 0.5;
-      const kubbe = ny <= 0.24 && ny > -0.68 && ax < en + wob;
-      // Haç: tepede ince bir direk ve enine kol.
-      const direk = ny <= -0.62 && ny > -0.9 && ax < 0.06 + wob;
-      const kol = Math.abs(ny + 0.78) < 0.05 + wob && ax < 0.18;
-      return !(tambur || kubbe || direk || kol);
-    },
-    // Kubbe dolgun, tambur alçak: yandan da bir kubbe.
-    stack: (r, c) => {
-      const { ny } = shapeCoords(r, c);
-      if (ny > 0.24) return 2;
-      return ridge(1 - Math.abs(ny + 0.1) / 0.6, 3);
-    },
-    // Burgular: kubbeyi boydan boya geçen şeritler, ve rengi değiştiren
-    // tek şey onlar. Gerçek kubbe de böyle boyanıyor.
-    type: (r, c) => {
-      const { nx, ny } = shapeCoords(r, c);
-      if (ny > 0.24) return ID[0];
-      return Math.abs(Math.sin(nx * Math.PI * 4.5)) > 0.5
-        ? ID[2 % ID.length] : ID[3 % ID.length];
-    },
-    big: (r, c) => blob(r, c, 0.42, 401) > 0.79,
+    motif: true,
+    props: 0.05,
+    noFill: true,
+    kalinlastir: false,
+    empty: (r, c) => kubbe(r, c) === null,
+    stack: (r, c) => { const k = kubbe(r, c); return k && k.y <= 3 ? 3 : 2; },
+    type: (r, c) => { const k = kubbe(r, c); if (!k) return ID[0];
+      return k.y <= 3 ? ID[3 % ID.length] : (Math.floor(k.y / 2) % 2 ? ID[k.sag ? 1 : 0] : ID[2 % ID.length]); },
+    big: (r, c) => { const k = kubbe(r, c); return !!k && k.y === 6; },
   },
   {
     // Kondor: Nazca'daki gibi tek hatlı bir kuş — iki uzun kanat, kısa
@@ -20471,38 +20527,21 @@ const PATTERNS = [
     },
   },
   {
-    // Bumerang: iki kol, aralarında geniş bir açı, ve dıştan içe doğru
-    // incelen bir kavis. Açı dar olsaydı tahtada duran şey bir **V**
-    // olurdu; bumerangı bumerang yapan şey kollarının açıklığı.
+    // Bumerang: dokuz satırda bir kalın yay, ağzı dönüşümlü sağa ve sola.
+    // Gövde iki kat, uçlar iri.
+    //
+    // 9 Aralık'ta tahta boyundaki tek şekilden ekrana sığan motife geçti:
+    // tek şekil ekrandan büyüktü, içi gürültüyle boyanıyordu ve oyuncu
+    // şekli değil karışık meyve ve kule görüyordu.
     name: 'Boomerang', icon: '🪃', theme: 'outback',
-    empty: (r, c) => {
-      const { nx, ny, wob } = shapeCoords(r, c);
-      const ax = Math.abs(nx);
-      // İki kol: tepeden aşağı ve dışa.
-      const kol = segDist(ax, ny, 0.02, -0.5, 0.88, 0.46) < 0.19 + wob;
-      // Dirsek: kolların birleştiği yer, kalınlaşıyor.
-      const dirsek = Math.hypot(nx, (ny + 0.5) * 0.9) < 0.22 + wob;
-      return !(kol || dirsek);
-    },
-    stack: (r, c) => {
-      const { nx, ny } = shapeCoords(r, c);
-      return ridge(1 - Math.abs(segDist(Math.abs(nx), ny, 0.02, -0.5, 0.88, 0.46)) / 0.19, 3);
-    },
-    // Oyma çizgiler: kol boyunca aralıklı başka renk.
-    type: (r, c) => {
-      const { nx, ny } = shapeCoords(r, c);
-      // Bumerangın boyunca giden çentikler, aralarındaki gövde iki şeritli.
-      // Ekranda yalnızca iki tür vardı: çentik seyrek düştüğü için rengi
-      // tek başına o taşıyamıyor.
-      const t = Math.abs(nx) + ny * 0.4;
-      return Math.abs(Math.sin(t * Math.PI * 4)) > 0.75
-        ? ID[3 % ID.length]
-        : seritTip(r, c, 2, [ID[1 % ID.length], ID[0], ID[2 % ID.length]], 2);
-    },
-    big: (r, c) => {
-      const { nx, ny } = shapeCoords(r, c);
-      return Math.hypot(nx, (ny + 0.5) * 0.9) < 0.13 || blob(r, c, 0.42, 419) > 0.81;
-    },
+    motif: true,
+    props: 0.05,
+    noFill: true,
+    kalinlastir: false,
+    empty: (r, c) => bumerang(r, c) < 0,
+    stack: (r, c) => (bumerang(r, c) === 0 ? 2 : 1),
+    type: (r, c) => ID[(((Math.round((r - midRow()) / 9)) % 3) + 3) % 3 % ID.length],
+    big: (r, c) => bumerang(r, c) === 1,
   },
   {
     // Seksek: beş kare, aralarında derz, en arkada yarım daire "ev".
@@ -20648,55 +20687,29 @@ const PATTERNS = [
     big: (r, c) => blob(r, c, 0.42, 437) > 0.79,
   },
   {
-    // Anahtar: arkada halka, ortada uzun sap, önde dişler.
+    // Anahtar: dikey anahtarlar, iki sütun, yarım adım kaymış — halka baş,
+    // tek sütun gövde, iki diş. Baş iki kat, gövde tek.
     //
-    // Üç parçanın hepsi gerekli. Halkasız bir sap çubuk, dişsiz bir sap
-    // yine çubuk; anahtarı anahtar yapan şey bir ucunda delik olması,
-    // öbür ucunda da çıkıntılar. Dişler tek tarafta: iki tarafa koymak onu
-    // bir tarağa çeviriyor, ve Comb zaten var.
-    //
-    // İlk ölçüde halka 0.38 yarıçapındaydı ve dişler kısa: tahta 128 parça,
-    // eninde yalnızca 0.317 — yani `holeyamuk.mjs`'in "bir noktaya çöktü"
-    // sınırının (0.35) altında. Anahtar uzun ve ince bir şey, ama tahtası
-    // olmak için bir eni olmalı: halka büyütüldü, dişler uzatıldı.
+    // 9 Aralık'ta tahta boyundaki tek şekilden ekrana sığan motife geçti:
+    // tek şekil ekrandan büyüktü, içi gürültüyle boyanıyordu ve oyuncu
+    // şekli değil karışık meyve ve kule görüyordu.
     name: 'Key', icon: '🔑', theme: 'academy',
-    empty: (r, c) => {
-      const { nx, ny, wob } = shapeCoords(r, c);
-      // Halka: kalın bir çember, ortası boş.
-      const hr = Math.hypot(nx, (ny + 0.6) * 0.95);
-      const halka = hr < 0.52 + wob && hr > 0.24;
-      const sap = Math.abs(nx) < 0.14 + wob && ny > -0.3 && ny < 0.92;
-      // Dişler: sapın sağ yanında üç çıkıntı, boyları farklı.
-      const dis = [[0.42, 0.5], [0.6, 0.32], [0.8, 0.58]].some(([y, u]) =>
-        Math.abs(ny - y) < 0.1 + wob && nx > 0.05 && nx < 0.05 + u);
-      return !(halka || sap || dis);
-    },
-    // İki uç yüksek, arası alçak: halka ve dişler kalın, sap ince. Yalnızca
-    // halkayı yükseltmek kütleyi tahtanın bir ucuna yığıyordu (kayma 0.32);
-    // anahtarın ağırlığı zaten iki ucunda.
-    stack: (r, c) => {
-      const { nx, ny } = shapeCoords(r, c);
-      if (Math.hypot(nx, (ny + 0.6) * 0.95) < 0.55) return ridge(0.8, 3);
-      return ridge(nx > 0.14 ? 0.9 : 0.25, 3);
-    },
-    type: (r, c) => {
-      const { nx, ny } = shapeCoords(r, c);
-      // Halka tek renk, sap bantlı, dişler dama. Sap ekranın %64'üydü.
-      // Halkanın kendisi de bantlı: tek renkken ekranın %69'u oydu.
-      if (Math.hypot(nx, (ny + 0.6) * 0.95) < 0.55) {
-        return halkaTip(r, c, 2, [ID[2 % ID.length], ID[1 % ID.length]]);
-      }
-      if (nx > 0.14) return damaTip(r, c, 2, ID[3 % ID.length], ID[0]);
-      return seritTip(r, c, 2, [ID[1 % ID.length], ID[2 % ID.length]]);
-    },
-    big: (r, c) => {
-      const { nx, ny } = shapeCoords(r, c);
-      const hr = Math.hypot(nx, (ny + 0.6) * 0.95);
-      return (hr < 0.46 && hr > 0.3) || blob(r, c, 0.42, 439) > 0.83;
-    },
+    motif: true,
+    props: 0.05,
+    noFill: true,
+    kalinlastir: false,
+    empty: (r, c) => anahtar(r, c) < 0,
+    stack: (r, c) => (anahtar(r, c) === 0 ? 2 : 1),
+    type: (r, c) => { const sag = c > midCol();
+      return ID[(((Math.floor((r - (sag ? 6 : 0)) / 12) + (sag ? 1 : 0)) % 3) + 3) % 3 % ID.length]; },
+    big: (r, c) => anahtar(r, c) === 0,
   },
   {
     name: 'Bloom', icon: '🌸', polar: true, theme: 'cocktail',
+    // 9 Aralık: dolgu kapalı, eşya seyrek, her kol tek yükseklik.
+    motif: true,
+    props: 0.05,
+    noFill: true,
     // Five petals: a slot survives while its ring is still inside the petal
     // reaching out along that spoke, so the outline scallops.
     //
@@ -20736,7 +20749,7 @@ const PATTERNS = [
       const petal = Math.floor((turn + BLOOM_FAZ + 1) * 5) % 5;
       return ID[(petal + (ring > polarReach * 0.5 ? 1 : 0)) % ID.length];
     },
-    stack: (ring) => ridge(Math.min(1, ring / (polarReach * 0.6)), 3),
+    stack: (ring, turn) => [1, 2, 1, 3, 2][Math.floor((turn + BLOOM_FAZ + 1) * 5) % 5],
     big: (ring, turn) => ring > polarReach * 0.35
       && Math.abs(Math.sin((turn + BLOOM_FAZ) * Math.PI * 5)) > 0.9,
   },
@@ -20781,19 +20794,23 @@ const PATTERNS = [
     big: (r, c) => (r % 6 === 1) && (c % 6 === 1),
   },
   {
-    // Tarak: bir kenardan tahtaya doğru uzanan dişler. Diş araları koridor,
-    // yani tahta boyunca ileri geri gidiliyor.
+    // Tarak: sekiz satırda bir tarak, iki sıra kalın sırt ve altında iki
+    // hücrede bir diş. Sırt bir meyve ve iki kat, dişler başka meyve ve tek.
+    //
+    // 9 Aralık'ta tahta boyundaki tek şekilden ekrana sığan motife geçti:
+    // tek şekil ekrandan büyüktü, içi gürültüyle boyanıyordu ve oyuncu
+    // şekli değil karışık meyve ve kule görüyordu.
     name: 'Comb', icon: '🪮', theme: 'holland',
-    empty: (r, c) => {
-      const { ny } = shapeCoords(r, c);
-      const dis = c % 4 < 2;
-      return dis ? ny > 0.45 : ny < -0.7 || ny > 0.85;
-    },
-    stack: (r, c) => (c % 4 < 2 ? ridge((r % 5) / 5, 2) : 1),
-    type: (r, c) => typeFromNoise(r, c, 0.25, 59),
-    big: (r, c) => c % 4 === 0 && r % 7 === 3,
+    motif: true,
+    props: 0.05,
+    noFill: true,
+    kalinlastir: false,
+    empty: (r, c) => tarak(r, c) < 0,
+    stack: (r, c) => (tarak(r, c) === 0 ? 2 : 1),
+    type: (r, c) => { const k = Math.floor(r / 8); return tarak(r, c) === 0 ? ID[(((k) % 3) + 3) % 3 % ID.length] : ID[(((k + 1) % 3) + 3) % 3 % ID.length]; },
+    big: (r, c) => tarak(r, c) === 0 && (((r) % 8) + 8) % 8 === 1,
   },
-{
+  {
     // Ok: yolun üstüne boyanmış oklar, iki sütun, biri ötekinin yarım adım
     // gerisinde. 9 Aralık'ta tahta boyunda tek oktan buraya geçti — tek ok
     // ekrandan büyüktü ve oyuncu kamanın içinde dört meyvenin gürültüsünü
@@ -20813,7 +20830,7 @@ const PATTERNS = [
     },
     big: (r, c) => { const o = yolOku(r, c); return o.part === 0 && o.y === 0 && o.x < 0; },
   },
-{
+  {
     // Kaburga: balık kılçığı. 9 Aralık'ta düz kaburgalardan kenara doğru
     // aşağı inen, iki sıra kalın kaburgalara geçti; eskiden kaburgalar tahtayı enine geçen düz
     // çizgilerdi ve 19'daki merdivenle aynı şeyi gösteriyordu. Omurga tek
@@ -20832,7 +20849,7 @@ const PATTERNS = [
     },
     big: (r, c) => { const k = kilcik(r, c); return !!k && k.part === 1 && k.dx === 6; },
   },
-{
+  {
     // Labirent: duvarlar iki sıra kalın, aralarında iki sıralık koridor,
     // duvarlar dönüşümlü olarak bir uçta açık — koridor zikzak bir yol.
     // Labirentin duvarı ince, koridoru geniştir.
@@ -20853,7 +20870,7 @@ const PATTERNS = [
     type: (r) => ID[Math.floor(r / 4) % 3 % ID.length],
     big: (r, c) => c % 4 === 1,
   },
-{
+  {
     // Patlama: çizgi romanın "POW" yıldızı. 9 Aralık'ta tahta boyunda tek
     // yıldızdan ekrana sığan yıldız dizisine geçti — tek yıldızın ışınları
     // ekrandan büyüktü ve oyuncu yalnızca karışık bir kütle görüyordu.
@@ -20872,7 +20889,7 @@ const PATTERNS = [
     },
     big: (r, c) => patlama(r, c) === 0 && (r + c) % 3 === 0,
   },
-{
+  {
     // Koridorlar: üç şerit, her biri üç sütun geniş, aralarında bir sütun
     // boşluk; her sekiz satırda bir enine geçit. Bu bir siluet değil
     // **dizilim** — düzeni aradaki boşluk veriyor.
@@ -20893,7 +20910,7 @@ const PATTERNS = [
     type: (r, c) => ID[Math.min(2, Math.floor((c - 1) / 4)) % ID.length],
     big: (r, c) => (c - 1) % 4 === 1 && r % 8 === 3,
   },
-{
+  {
     // Küp: üçe üç bloklar, aralarında bir hücre boşluk. Küp dünyanın
     // tarlası bir desen değil bir **yapı**: kenarlar dik, köşeler doksan
     // derece. Adı `Blocks` değil `Cubes`, çünkü `Blocks` zaten var ve
@@ -20914,48 +20931,23 @@ const PATTERNS = [
     big: (r, c) => r % 4 === 1,
   },
   {
-    // Şimşek: yukarıdan aşağı inen, iki kez kırılan kalın bir zikzak.
+    // Yıldırım: iki yıldırım, testere dişi gibi eğik parçalar, üç hücre
+    // kalın. Her diş tek meyve (yıldırım başına iki meyve sırayla), biri
+    // iki kat biri tek.
     //
-    // Üçüncü düzen **sayı yüzünden** var, süs olsun diye değil. Resim,
-    // şerit ve bulmaca tahtaları bölüm numarasının onluk kalanına bakıyor
-    // (3, 6, 8), yani düzen sayısı onun katı olduğunda hangi düzenlerin o
-    // tahtaların altında kaldığı **sabitleniyor**: aynı on dört düzen her
-    // turda, sonsuza kadar görünmez olurdu. Kırk sekiz çalışıyordu çünkü
-    // 48 % 10 = 8 ve gizlenen küme her tur kayıyor. İki düzen eklemek
-    // elliyi, yani sıfır kalanı veriyordu — ve on dört düzeni gömüyordu.
-    // Üç ekleyince elli bir, kalan bir, kayma geri geliyor.
-    //
-    // Şimşek bu yüzden Rooftop'a ikinci düzen olarak girdi: yeni bir yer
-    // yaratmıyor, var olanı ikinci bir biçimde gösteriyor.
+    // 9 Aralık'ta tahta boyundaki tek şekilden ekrana sığan motife geçti:
+    // tek şekil ekrandan büyüktü, içi gürültüyle boyanıyordu ve oyuncu
+    // şekli değil karışık meyve ve kule görüyordu.
     name: 'Bolt', icon: '🌩️', theme: 'comic',
-    empty: (r, c) => {
-      const { nx, ny, wob } = shapeCoords(r, c);
-      // Zikzak: y'ye göre kayan bir orta eksen, iki kırılma noktasıyla.
-      // Kırılmalar arasında eksen doğrusal geçiyor; sert geçiş şimşeği üç
-      // ayrı çubuğa bölüyordu.
-      const t = ny < -0.33 ? (ny + 1) / 0.67 : ny < 0.33 ? (ny + 0.33) / 0.66 : (ny - 0.33) / 0.67;
-      // Yatay yolculuk 1.1'den 0.7'ye indi, bant 0.3'ten 0.46'ya çıktı.
-      //
-      // Harita ilk hâlini gösterdi ve şimşek değil **dağınık bir iz**
-      // çıkmıştı: bant yatay ölçülüyor, eğim dikleşince dikeyde incelip
-      // kopuyor. Dik bir çizgide yatay yarım genişlik 0.3, dikeyde bir
-      // hücrenin altına düşüyor. Daha yatık bir zikzak ve daha kalın bir
-      // bant, ikisi birden gerekiyordu.
-      const eksen = ny < -0.33 ? -0.35 + t * 0.7 : ny < 0.33 ? 0.35 - t * 0.7 : -0.35 + t * 0.7;
-      return Math.abs(nx - eksen) > 0.46 + wob;
-    },
-    stack: (r, c) => ridge(1 - Math.abs(shapeCoords(r, c).ny), 3),
-    // Şimşeğin boyunca ilerleyen bantlar.
-    //
-    // Tek renkti ve yorumu "şimşek bir çizgi, çizginin iki rengi olmaz"
-    // diyordu. Ölçünce ekranın **%100'ü** tek meyve çıktı — oyunun hiçbir
-    // tahtasında bu kadarı yoktu. Zikzak zaten dar, yani tek renk olunca
-    // ekranda duran şey bir şekil değil tek renk bir şerit.
-    // Bant 3'ten 2'ye: aynı sebep, seyreltilmiş tahtada geniş bant tek
-    // renge iniyor.
-    type: (r, c) => seritTip(r, c, 2, [ID[2 % ID.length], ID[1 % ID.length],
-                                       ID[3 % ID.length], ID[0]]),
-    big: (r, c) => blob(r, c, 0.3, 149) > 0.76,
+    motif: true,
+    props: 0.05,
+    noFill: true,
+    kalinlastir: false,
+    empty: (r, c) => yildirim(r, c) === null,
+    stack: (r, c) => { const y = yildirim(r, c); return y && y.i === 0 ? 2 : 1; },
+    type: (r, c) => { const y = yildirim(r, c); const p = (((Math.floor(r / 6)) % 2) + 2) % 2;
+      return ID[((y ? y.i * 2 : 0) + p) % ID.length]; },
+    big: (r, c) => { const y = yildirim(r, c); return !!y && y.y <= 1; },
   },
   {
     // Pist: tahtayı dolanan kapalı bir halka, içi ve dışı boş.
@@ -20985,7 +20977,7 @@ const PATTERNS = [
                                        ID[2 % ID.length], ID[0]], 2),
     big: (r, c) => blob(r, c, 0.3, 157) > 0.78,
   },
-{
+  {
     // Flipper: pinball masası, yukarıdan. 9 Aralık'ta tek dev masadan
     // ekrana sığan masa parçalarına geçti: her on iki satırda üç tampon ve
     // iki kanat. Tamponlar yüksek ve tek meyve, kanatlar alçak ve başka
@@ -21048,27 +21040,30 @@ const PATTERNS = [
     big: (r, c) => shapeCoords(r, c).ny > 0.4 && blob(r, c, 0.3, 89) > 0.7,
   },
   {
-    // Mercek: iki dairenin kesişimi — tahtanın ortasında badem biçimi bir
-    // ada, iki ucu sivri.
+    // Mercek: yedi satırda bir yatay mercek, ortasından geçen sıra ayrı
+    // meyve ve üç kat; gövdeler dönüşümlü bir ve iki kat.
+    //
+    // 9 Aralık'ta tahta boyundaki tek şekilden ekrana sığan motife geçti:
+    // tek şekil ekrandan büyüktü, içi gürültüyle boyanıyordu ve oyuncu
+    // şekli değil karışık meyve ve kule görüyordu.
     name: 'Lens', icon: '🥥', theme: 'reef',
-    empty: (r, c) => {
-      const { nx, ny, wob } = shapeCoords(r, c);
-      const a = Math.hypot(nx + 0.5, ny * 0.8);
-      const b = Math.hypot(nx - 0.5, ny * 0.8);
-      return a > 1.05 + wob || b > 1.05 + wob;
-    },
-    stack: (r, c) => ridge(1 - Math.abs(shapeCoords(r, c).nx) / 0.5, 3),
-    // Ölçek 0.22'den 0.6'ya. Gürültü lekesi ekrandan büyük olunca ekranda
-    // tek leke kalıyor: Lens gizli tahtanın altındayken hiç ölçülmemişti,
-    // sıra kayıp ızgaraya çıkınca %63 tek tür çıktı — Ribs ve Heart'ta da
-    // aynı sebep, aynı düzeltme.
-    type: (r, c) => typeFromNoise(r, c, 0.6, 97),
-    big: (r, c) => blob(r, c, 0.3, 101) > 0.74,
+    motif: true,
+    props: 0.05,
+    noFill: true,
+    kalinlastir: false,
+    empty: (r, c) => mercek(r, c) < 0,
+    stack: (r, c) => { if (mercek(r, c) === 0) return 3; return Math.round((r - midRow()) / 7) % 2 ? 2 : 1; },
+    type: (r, c) => { const k = Math.round((r - midRow()) / 7); return mercek(r, c) === 0 ? ID[(((k + 2) % 3) + 3) % 3 % ID.length] : ID[(((k) % 3) + 3) % 3 % ID.length]; },
+    big: (r, c) => mercek(r, c) === 0,
   },
   {
     // Çark: kutupsal, sekiz kollu ve kolların arası boş. Whirl'den farkı
     // kolların **düz** olması — orası sarmal, burası ışın.
     name: 'Cogs', icon: '⚙️', polar: true, theme: 'fair',
+    // 9 Aralık: dolgu kapalı, eşya seyrek, her kol tek yükseklik.
+    motif: true,
+    props: 0.05,
+    noFill: true,
     // Kollar ince: kalın olduklarında tahta 667 parçaya çıkıyordu — testin
     // ızgara için koyduğu 600 sınırının üstü — ve çark dolu bir daireye
     // dönüyordu. Çarkı çark yapan şey dişlerin **arası**. Şimdi 290.
@@ -21076,17 +21071,21 @@ const PATTERNS = [
       const kol = Math.abs(Math.sin(turn * Math.PI * 8));
       return ring > 1.5 && kol < 0.82;
     },
-    stack: (ring) => ridge(Math.min(1, ring / 6), 2),
+    stack: (ring, turn) => 1 + (Math.floor(turn * 16) % 2),
     // Diş sayısı sekizden on altıya: çark dişi başına bir renk ve ekranda
     // çarkın ancak bir parçası görünüyor, yani sekiz diş bir ekrana iki üç
     // renk düşürüyordu.
-    type: (ring, turn) => ID[(Math.floor(turn * 16) + (ring > 3 ? 1 : 0)) % ID.length],
+    type: (ring, turn) => ID[Math.floor(turn * 16) % ID.length],
     big: (ring, turn) => ring > 2 && Math.abs(Math.sin(turn * Math.PI * 8)) > 0.97,
   },
   {
     // Kadran: kutupsal halkalar, her halka tek renk ve aralarında boşluk.
     // Hedef tahtası gibi okunuyor ve süpürme halka halka gidiyor.
     name: 'Dial', icon: '📀', polar: true, theme: 'mars',
+    // 9 Aralık: dolgu kapalı, eşya seyrek, her kol tek yükseklik.
+    motif: true,
+    props: 0.05,
+    noFill: true,
     // Dolu olan halka, boş olan ara. Tersi yazılmıştı ve halkalar arasındaki
     // boşluk kalmıyordu — hedef tahtasının çizgileri ince, arası geniştir.
     // 67. bölümde 528 parça.
@@ -21094,7 +21093,7 @@ const PATTERNS = [
     // Kadranın halkaları: içe doğru yükseliyor, ve her üçüncü halka bir
     // basamak. Hepsi 2 kattı, yani ekranın %90'ı aynı yükseklikte — kadran
     // değil düz bir disk. Yükseklik, halkaların birbirinden ayrılma yolu.
-    stack: (ring) => 1 + (Math.floor(ring) % 3 === 0 ? 2 : Math.floor(ring) % 3),
+    stack: (ring) => 1 + (Math.floor(ring / 3) % 3),
     type: (ring) => ID[Math.floor(ring / 3) % ID.length],
     big: (ring, turn) => Math.floor(ring) % 3 === 1
       && Math.abs(Math.sin(turn * Math.PI * 6)) > 0.95,
