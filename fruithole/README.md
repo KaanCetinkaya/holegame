@@ -705,7 +705,8 @@ parametre).
 Çoğu özenliydi; en basit duranlar yeniden yapıldı: araba, hindistan
 cevizi, dondurma, telefon, televizyon, telefon kulübesi, posta kutusu, ve
 neredeyse her bölümde çıkan **kaya**. İkinci ve üçüncü partide sedan,
-kamyonet, ekmek, gazoz, peynir, altın külçe, iglo, papirüs, çam. İz, `h`
+kamyonet, ekmek, gazoz, peynir, altın külçe, iglo, papirüs, çam; dördüncüde
+dondurma külahı, buzdolabı, saç kurutma makinesi, atari kolu, kupa. İz, `h`
 ve para birimi aynı: oynanış değişmiyor.
 
 Altın külçelerin eski kutuları 0.94 genişti ve 0.5 arayla dizilmişti: iç
