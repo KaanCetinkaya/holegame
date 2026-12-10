@@ -2216,6 +2216,7 @@ const METIN = {
   dragHint:  ['Drag anywhere to steer the hole and swallow the fruit',
               'Deliği sürüklemek için ekranda herhangi bir yere bas ve meyveyi yut'],
   glRestart: ['Graphics restarting…', 'Görüntü yeniden başlıyor…'],
+  glFailed:  ['Graphics could not restart.', 'Görüntü yeniden başlatılamadı.'],
   glRetry:   ['Retry', 'Yeniden dene'],
   glBoard:   ['Graphics restarting… the board will come back.',
               'Görüntü yeniden başlıyor… tahta geri gelecek.'],
@@ -5387,11 +5388,11 @@ function refreshGlNotice() {
   const barBtn = document.getElementById('glBarBtn');
   if (bar) bar.hidden = !glLost;
   const bitti = _glTries >= glTryMax();
-  if (barText) {
-    barText.textContent = bitti
-      ? 'Graphics could not restart.'
-      : 'Graphics restarting…';
-  }
+  // Metin çeviriden. Burası elle yazılmış İngilizceydi ve `data-t`yi her
+  // çağrıda eziyordu: Türkçe oyunda şerit "Graphics restarting…" diyordu
+  // (Kaan, 10 Aralık, ekran görüntüsüyle). `holedil` göremiyordu çünkü
+  // şerit yalnızca grafik düşünce açılıyor.
+  if (barText) barText.textContent = T(bitti ? 'glFailed' : 'glRestart');
   // Denemeler tükendiğinde düğme "Restart" oluyor ve sayfayı yeniden
   // yüklüyor.
   //

@@ -301,6 +301,30 @@ console.log(`     ses düğmesi: "${ses.bir.yazi}" (simge ${ses.bir.simge}) → 
 ok(ses.bir.yazi === 'Ses' && ses.iki.yazi === 'Ses', 'ses düğmesi basınca da Türkçe', ses.bir.yazi);
 ok(ses.bir.simge && ses.iki.simge, 'ses düğmesi basınca simgesini kaybetmiyor');
 
+// Grafik şeridi. Yalnızca WebGL bağlamı düşünce açılıyor, yani yukarıdaki
+// taramalar onu hiç görmüyor — ve 10 Aralık'a kadar metni elle yazılmış
+// İngilizceydi: Türkçe oyunda "Graphics restarting…" (Kaan'ın ekran
+// görüntüsü). Bağlam bilerek düşürülüyor. Okumadan önce yazı boşaltılıyor:
+// şeridin HTML'deki ilk metni zaten çevrilmiş olabilir, ve ölçüm kendi
+// bıraktığı artığı okumamalı.
+console.log('\n5) Grafik şeridi Türkçe oyunda');
+const gl = await pg.evaluate(async () => {
+  document.getElementById('glBarText').textContent = '';
+  const dustu = window.fruitHoleLoseGl();
+  for (let i = 0; i < 40; i++) {
+    await new Promise(r => setTimeout(r, 100));
+    const b = document.getElementById('glBar');
+    if (b && !b.hidden) break;
+  }
+  return { dustu, acik: !document.getElementById('glBar').hidden,
+           yazi: document.getElementById('glBarText').textContent.trim(),
+           beklenen: window.fruitHoleDil().tablo.glRestart };
+});
+console.log(`     bağlam düştü: ${gl.dustu} · şerit açık: ${gl.acik} · "${gl.yazi}"`);
+ok(gl.dustu && gl.acik, 'grafik şeridi açıldı', JSON.stringify(gl));
+ok(gl.yazi === gl.beklenen[1] || gl.yazi === 'Görüntü yeniden başlatılamadı.',
+   'grafik şeridi Türkçe', gl.yazi);
+
 ok(hata.length === 0, 'sayfa hatası yok', hata[0] || '');
 console.log(fail ? `\n${fail} kontrol düştü` : '\nhepsi geçti');
 process.exitCode = fail ? 1 : 0;
