@@ -7099,3 +7099,52 @@ Ortalama ton aynı bırakıldı, ışık ve nesneler zemine göre ayarlıydı.
 Doku 256'dan 512 piksele çıktı ve rastgelelik tohumlu (her açılışta aynı).
 `holeperf`, `holetheme`, `holediag` geçti. Önce/sonra:
 `scratchpad/zemin-hiyeroglif-once-sonra.png`.
+
+## Menü sıradaki bölümün yerinde (10 Aralık)
+
+Kaan: "her yerde kum zemin var gibi". Ölçüldü ve bölümler değildi — ilk 55
+bölümün ~12'sinin zemini bej, kalanı yeşil, gri, koyu, kırmızı, mor
+(`fruitHoleZemin().renk`). Kum **menüydü**: her bölümden sonra dönülen
+ekran ve hep kumsal (`MENU_THEME`), rozet "Valley of Kings" derken bile.
+
+Menünün kumsala sabitlenmesinin sebebi duruyor ve korundu: son bölümün
+temasını aldığı zaman koyu temalarda ilk ekran neredeyse siyaha dönmüştü.
+Artık menü **sıradaki** bölümün temasında, ama yalnızca zemini açıksa
+(`menuTemaId`): zemin dokusunun ortalama parlaklığı (Rec. 709, 0-255)
+`MENU_ACIKLIK = 140`ın üstündeyse. Koyu bir yer gelirse kumsal.
+
+Eşik dağılıma bakılarak kondu (`fruitHoleMenuTema()` hepsini sıralıyor):
+kar 244 … Mısır 178 … Frontier 150, İspanya 144, ev 144 | Suburb 135, Drop
+Zone 133, Tikal 120 … Arcade 19. Doğal bir boşluk yok; 140, yeşil sahaları
+ve ahşap güverteyi içeride, gece temalarını ve fırtınalı adayı dışarıda
+bırakan yer. 53 temanın 20'si menüye geliyor. Görüntüler:
+`scratchpad/menu-temalar.png`.
+
+Eşyalar da temadan: kumsalın on iki yeri aynı, iki büyük yere temanın
+`hero`su, kalanlara eşya havuzu.
+
+Aynı bakışta eski bir hata görüldü: rozet `themeForLevel()` okuyordu, o da
+`currentPattern`e bakıyor — menüde son oynanan bölüm. 1. bölüm bitince 2.
+bölüm için rozet "Valley of Kings" diyordu (2. bölüm Neon Night). Rozet ve
+sahne artık aynı satırdan, `themeIdForLevel(level)`.
+
+Mağaza görselindeki menü 12. bölümden çekiliyor (Playground, açıklık 85):
+kumsal kalıyor, görsel değişmiyor.
+
+## Bitiş perdesinde yıldızlar (10 Aralık)
+
+Kazanılan yıldızlar perdede küçük bir "★★☆" hapıydı, meyve sayısı ve
+süreyle aynı boyda — bölümün karnesi istatistiklerin arasında. Şimdi
+başlığın altında üç büyük yıldız (`#winStars`): ortadaki büyük ve yukarıda,
+kazanılanlar 0.38 saniye sonra başlayıp 0.32 arayla, birer zıplamayla ve
+her biri bir ton yukarıda (`sfx.star`) doluyor. Boşlar koyu duruyor ki
+kaçırılan yıldız da görünsün. Sıfır yıldızda (kayıp, günlük) satır yok.
+
+"Next"e yıldızlar dolmadan basılırsa ses yeni bölüme sızmasın diye her
+yıldız perde açıksa doluyor. Ölçerken bir yıldız yine dolmuş göründü;
+gözlemciyle bakıldı ve doğruydu: kanca tahtayı tek karede yediği için perde
+583. ms'de açılıyor, yıldız 662'de, tıklama 712'de — yıldız perde açıkken
+dolmuş. Görüntü: `scratchpad/bitis-yildizlar.png`.
+
+`holedil`, `holediag`, `holechest`, `holeawards`, `holeaudit`,
+`holegeri` geçti.

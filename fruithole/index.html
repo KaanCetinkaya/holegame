@@ -1001,6 +1001,24 @@
   #overlay .stats { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 4px; }
   #overlay .pill { background: rgba(255,255,255,.16); border-radius: 999px; padding: 6px 14px;
     color: #fff; font-weight: 700; font-size: 14px; }
+  /* Kazanılan yıldızlar. Küçük bir "★★☆" hapıydı ve meyve sayısıyla süreyle
+     aynı boydaydı — bölümün asıl karnesi, istatistiklerin arasında. Şimdi
+     başlığın altında üç büyük yıldız; ortadaki daha büyük ve yukarıda, ve
+     kazanılanlar sırayla, birer sesle doluyor. Boşlar orada duruyor ki
+     kaçırılan yıldız da görünsün: bir sonraki denemenin sebebi o. */
+  #winStars { display: flex; justify-content: center; align-items: flex-end; gap: 4px;
+    margin: 2px 0 2px; height: 74px; }
+  #winStars[hidden] { display: none; }
+  #winStars span { font-size: 52px; line-height: 1; color: #4b3c96;
+    -webkit-text-stroke: 3px #2a1d6e; paint-order: stroke fill;
+    text-shadow: 0 4px 0 #2a1d6e; transform: scale(.92); }
+  #winStars span:nth-child(2) { font-size: 66px; transform: translateY(-8px) scale(.92); }
+  #winStars span::before { content: '★'; }
+  #winStars span.on { color: #ffc82e; animation: yildizDol .42s cubic-bezier(.3,1.6,.5,1) both; }
+  #winStars span:nth-child(2).on { animation-name: yildizDolOrta; }
+  @keyframes yildizDol { 0% { transform: scale(.3); } 100% { transform: scale(1); } }
+  @keyframes yildizDolOrta { 0% { transform: translateY(-8px) scale(.3); }
+                             100% { transform: translateY(-8px) scale(1); } }
 </style>
 </head>
 <body>
@@ -1200,6 +1218,7 @@
 
   <div id="overlay" class="screen">
     <h1 id="overlayTitle" data-t="complete">Level Complete!</h1>
+    <div id="winStars" hidden><span></span><span></span><span></span></div>
     <p id="overlaySub"></p>
     <div class="stats" id="overlayStats"></div>
     <div id="reward" hidden>
@@ -2896,6 +2915,7 @@ const overlayEl = document.getElementById('overlay');
 const overlayTitleEl = document.getElementById('overlayTitle');
 const overlaySubEl = document.getElementById('overlaySub');
 const overlayStatsEl = document.getElementById('overlayStats');
+const winStarsEl = document.getElementById('winStars');
 const actionBtnEl = document.getElementById('actionBtn');
 const reviveBtnEl = document.getElementById('reviveBtn');
 const progFillEl = document.getElementById('progFill');
@@ -3523,6 +3543,9 @@ const sfx = {
   win()       { ensureAudio(); [523, 659, 784, 1046].forEach((f, i) => beep(f, 0.2, 'triangle', 0.18, i * 0.09)); vibrate([20, 40, 25]); },
   lose()      { ensureAudio(); [420, 320, 240].forEach((f, i) => beep(f, 0.22, 'sawtooth', 0.14, i * 0.1)); vibrate(70); },
   tick()      { ensureAudio(); beep(760, 0.05, 'square', 0.08); },
+  // Bitiş perdesinde bir yıldız doldu. Her biri bir öncekinden yukarıda:
+  // üçüncüsü en tiz, yani üç yıldız kulağa da "tam" geliyor.
+  star(i)     { ensureAudio(); beep([784, 988, 1175][i] || 1175, 0.16, 'triangle', 0.16); vibrate(12); },
   // Boy atlamak: yemenin sesinden daha dolgun, yukarı çıkan iki nota. Kazanma
   // sesinin dört notasından kısa — bölüm bitmedi, yalnızca bir basamak çıkıldı.
   grow()      { ensureAudio(); [587, 880].forEach((f, i) => beep(f, 0.12, 'triangle', 0.16, i * 0.07)); vibrate([12, 25, 18]); },
@@ -3774,7 +3797,12 @@ function refreshMenuLevel() {
     // aşağıda tanımlı, yani o an henüz yok ve oyun hiç açılmıyor. Bu dosyada
     // tam olarak bu hata **yedinci** kez oldu; `holeboot.mjs` yedisini de
     // yakaladı. Bayrak da bunun için var.
-    const t = _patternsReady ? themeForLevel() : null;
+    // `themeForLevel()` değil: o `currentPattern`e bakıyor ve menüde
+    // `currentPattern` **son oynanan** bölüm. 1. bölüm bitince rozet 2. bölüm
+    // için hâlâ "Valley of Kings" diyordu (2. bölüm Neon Night). 10 Aralık'ta
+    // menü sahnesi sıradaki bölüme bağlanınca yan yana göründü: arkada bir
+    // yer, rozette başka bir yer. İkisi artık aynı satırdan okuyor.
+    const t = _patternsReady && !dailyRun ? THEMES[themeIdForLevel(level)] : null;
     banner.innerHTML = `<span class="bi">${(t && t.icon) || '🗺️'}</span>` +
       `<span class="bt">${(t && t.name) || T('places')}</span>`;
   } else if (next) {
@@ -3822,8 +3850,41 @@ function refreshMenuLevel() {
 // last field was.
 const MENU_THEME = 'beach';
 
+// Menü sıradaki bölümün yerinde duruyor — zemini **açıksa**.
+//
+// 10 Aralık: Kaan "her yerde kum zemin var" dedi. Bölümlerin içi değildi
+// (ilk 55 bölümün ~12'si bej), menüydü: her bölümden sonra dönülen ekran
+// ve hep kumsal. Rozet "Valley of Kings" yazarken arkada deniz duruyordu.
+//
+// Yukarıdaki dersi bozmadan: menü yalnızca zemini açık olan bir temaya
+// geçiyor. Koyu bir yer (neon, arcade, uzay) gelirse kumsal kalıyor, yani
+// ilk ekran yine kararmıyor. Açıklık zemin dokusunun ortalama renginden
+// ölçülüyor (Rec. 709 parlaklık, 0-255); eşiğin nereden geldiği
+// `MENU_ACIKLIK`in yanında.
+const _zeminAcik = {};
+function zeminAcikligi(kind) {
+  if (kind in _zeminAcik) return _zeminAcik[kind];
+  const im = groundTex(kind).image;
+  if (!im || !im.width) return (_zeminAcik[kind] = 0);
+  const [, cx] = newCanvas(1);
+  cx.drawImage(im, 0, 0, 1, 1);
+  const d = cx.getImageData(0, 0, 1, 1).data;
+  return (_zeminAcik[kind] = 0.2126 * d[0] + 0.7152 * d[1] + 0.0722 * d[2]);
+}
+const MENU_ACIKLIK = 140;
+function menuTemaId() {
+  // `_patternsReady`: menü modül kurulurken de kuruluyor ve desen tablosu
+  // o an yok — bu dosyada bu hata yedi kez oldu (bkz. `refreshMenuLevel`).
+  if (!_patternsReady || dailyRun) return MENU_THEME;
+  const id = themeIdForLevel(level);
+  const th = THEMES[id];
+  if (!th || id === 'mixed' || !th.ground) return MENU_THEME;
+  return zeminAcikligi(th.ground) >= MENU_ACIKLIK ? id : MENU_THEME;
+}
+
 function buildMenuDiorama() {
-  applyTheme(THEMES[MENU_THEME]);
+  const menuId = menuTemaId();
+  applyTheme(THEMES[menuId]);
   // Same reason as the theme: the voxel flag is left set by whatever level
   // was built last, so stopping on level 9 turned the menu's fruit into
   // pixels. One level in nineteen is voxel — the menu showing them is the
@@ -3875,7 +3936,7 @@ function buildMenuDiorama() {
   // halkasıydı; birkaç eşya burayı bir **yer** yapıyor — oyunda her bölümün
   // bir yer olması gibi. Hepsi oyunun kendi eşyaları (`PROPS`), yalnızca
   // kumsalınkiler.
-  for (const [id, x, z, r, ry] of [
+  const KUMSAL_ESYA = [
     ['starfish', -3.9, -2.4, 0.5, 0.6], ['shell', 3.9, 2.5, 0.42, 2.1],
     ['bucket', -4.1, 2.7, 0.5, 0.3], ['shell', 3.7, -2.9, 0.34, 4.0],
     ['starfish', 0.6, 4.1, 0.38, 1.7], ['crab', -0.9, -4.0, 0.45, 2.8],
@@ -3884,7 +3945,28 @@ function buildMenuDiorama() {
     ['parasol', -4.3, -3.2, 0.85, 0.4], ['lounger', -2.8, -4.4, 0.7, 1.9],
     ['sandcastle', 4.2, 3.4, 0.62, 0.5], ['bucket', 3.2, 4.3, 0.38, 2.4],
     ['shell', -4.6, 0.6, 0.3, 1.2], ['swimring', 4.6, -1.0, 0.5, 0.8],
-  ]) {
+  ];
+  // Başka bir temada aynı on iki yer, o temanın eşyalarıyla. Kumsalın iki
+  // büyük yeri (şemsiye ve kale) temanın imzası olan `hero`ya, kalanlar
+  // eşya havuzuna sırayla gidiyor. Boyları kumsalınkiyle aynı, yani menünün
+  // dengesi değişmiyor; değişen yalnızca ne olduğu.
+  let esyalar = KUMSAL_ESYA;
+  if (menuId !== MENU_THEME) {
+    const th = THEMES[menuId];
+    const kahraman = (th.hero || []).filter(id => PROPS[id]);
+    const havuz = (th.props || []).filter(id => PROPS[id] && !kahraman.includes(id));
+    if (kahraman.length || havuz.length) {
+      const sira = havuz.length ? havuz : kahraman;
+      let h = 0, k = 0;
+      esyalar = KUMSAL_ESYA.map(([eski, x, z, r, ry]) => {
+        const buyuk = eski === 'parasol' || eski === 'sandcastle';
+        const id = buyuk && kahraman.length ? kahraman[k++ % kahraman.length]
+                                            : sira[h++ % sira.length];
+        return [id, x, z, buyuk ? 0.75 : Math.max(0.42, r), ry];
+      });
+    }
+  }
+  for (const [id, x, z, r, ry] of esyalar) {
     if (!PROPS[id]) continue;
     const g = PROPS[id].g.clone();
     g.scale.setScalar(r);
@@ -14640,11 +14722,29 @@ function groundTexture(K = KUM_ACIK, ek = null) {
 // (bütün öteki zeminler) eskisi gibi kendi sabit tekrarında kalıyor.
 // Ölçüm kancası: zeminin dünya boyu, karonun tekrarı ve türü. Bir karonun
 // ekranda kaç birim tuttuğu bundan çıkıyor (genişlik / tekrar).
+// Menünün seçtiği tema ve her temanın zemin açıklığı: eşik bu tablodan
+// okunarak kondu. Oyun bunu çağırmıyor.
+window.fruitHoleMenuTema = () => ({
+  secilen: menuTemaId(), sahne: currentTheme && currentTheme.name,
+  esik: MENU_ACIKLIK,
+  temalar: Object.entries(THEMES).filter(([, t]) => t.ground)
+    .map(([id, t]) => [id, t.ground, Math.round(zeminAcikligi(t.ground))]),
+});
 window.fruitHoleZemin = () => ({
   tur: currentTheme && currentTheme.ground, w: +ground.scale.x.toFixed(2), h: +ground.scale.y.toFixed(2),
   rx: ground.material.map ? +ground.material.map.repeat.x.toFixed(2) : 0,
   ry: ground.material.map ? +ground.material.map.repeat.y.toFixed(2) : 0,
   gorus: typeof VIEW_HALF_X === 'number' ? VIEW_HALF_X * 2 : null,
+  // Dokunun ortalama rengi: "her yer kum gibi" sorusu ada değil renge
+  // bakılarak cevaplanabiliyor. Oyun bunu çağırmıyor.
+  renk: (() => {
+    const im = ground.material.map && ground.material.map.image;
+    if (!im || !im.width) return '#' + ground.material.color.getHexString();
+    const [, cx] = newCanvas(1);
+    cx.drawImage(im, 0, 0, 1, 1);
+    const d = cx.getImageData(0, 0, 1, 1).data;
+    return '#' + [d[0], d[1], d[2]].map(v => v.toString(16).padStart(2, '0')).join('');
+  })(),
 });
 //
 // Ötekiler için bir **tavan**: bir karo ekranda en fazla ZEMIN_TAVAN birim
@@ -26721,18 +26821,37 @@ function nextLevel() {
   startLevel();
 }
 
+// Yıldızlar sırayla doluyor: perde açıldıktan kısa bir süre sonra birincisi,
+// sonra 0.32 saniye arayla ötekiler, her biri bir öncekinden bir ton yüksek
+// sesle. Sıfır yıldızda (kayıp, günlük koşu) satır hiç görünmüyor.
+//
+// Hızlı bir oyuncu "Next"e yıldızlar dolmadan basarsa eski perdenin sesi
+// yeni bölümün üstünde çalmamalı: her yıldız perde hâlâ açıksa doluyor, ve
+// bir sonraki perde eskisinin zamanlayıcılarını iptal ediyor.
+let _yildizZaman = [];
+function yildizlariDoldur(n) {
+  _yildizZaman.forEach(clearTimeout); _yildizZaman = [];
+  const el = winStarsEl.children;
+  for (const s of el) s.classList.remove('on');
+  winStarsEl.hidden = !n;
+  for (let i = 0; i < n; i++) {
+    _yildizZaman.push(setTimeout(() => {
+      if (!overlayEl.classList.contains('show')) return;
+      el[i].classList.add('on');
+      sfx.star(i);
+    }, 380 + i * 320));
+  }
+}
 function fillStats(earnedStars) {
   const secs = Math.round((performance.now() - runStart) / 1000);
-  const starLine = earnedStars
-    ? `<span class="pill">${'★'.repeat(earnedStars)}${'☆'.repeat(3 - earnedStars)}</span>`
-    : '';
+  yildizlariDoldur(earnedStars || 0);
   // Siparişte iki sayı var ve ikisi de anlamlı: görev ne kadar tamamlandı, ve
   // yolda toplam ne yendi. Yalnızca toplamı göstermek, bölümü bitiren işi
   // görünmez bırakırdı.
   const ordLine = missionKind
     ? `<span class="pill">${MISSION_ICON[missionKind]} ${missionEaten}/${missionGoal} ${kucuk(missionNouns(missionGoal))}</span>`
     : '';
-  overlayStatsEl.innerHTML = starLine + ordLine +
+  overlayStatsEl.innerHTML = ordLine +
     `<span class="pill">🍇 ${T('nFruit', eatenCount)}</span>` +
     `<span class="pill">⏱ ${T('nSecs', secs)}</span>`;
 }
@@ -26873,6 +26992,9 @@ setInterval(() => {
 // yüklemekti; altmış bölümü taramak altmış açılış demekti ve her
 // açılış bu oyunda saniyeler sürüyor.
 window.fruitHoleSetLevel = n => { level = n; return level; };
+// Menüyü yeniden kur: sahne sıradaki bölüme göre seçildiği için bölüm
+// değiştikten sonra menüye bakan ölçüm bunu çağırıyor. Oyun çağırmıyor.
+window.fruitHoleShowMenu = () => { showMenu(); return menuTemaId(); };
 // `true` izlendi, `false` açılmadı, `null` oyunun kendi yoluna bırak.
 window.fruitHoleAdSim = v => { adSim = v; return adSim; };
 // Günlük ödül ekranını alınmamış hâlde aç. Ekranı açan tek dış yol
