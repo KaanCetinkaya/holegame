@@ -434,3 +434,20 @@ Nota girmeyen: grafik şeridinin sürüm yazısını örtmesi (oyuncu yalnızca
 grafik çöktüğünde görür ve teşhis ekranı zaten gizli bir kapı).
 
 Sürüm adı (yalnızca panoda görünür): `55 (1.13)`
+
+Play bu uygulamada iki dil istiyor (en-US ve tr-TR) ve dosyada Türkçe not
+yoktu. 10 Aralık'ta Console'a girilen Türkçe metin:
+
+```
+Oyun artık baştan sona Türkçe, bölümler de adlarına benziyor.
+
+- Yalnızca menüler değil, oyunun kendisi de Türkçe
+- 14-55. bölümler ekranda okunan şekillerle dizildi: taraklar, kapılar, kum saatleri, anahtarlar ve dahası
+- Peelo'nun yolculuğu: her on bölümde kısa bir hikâye
+- Yeni kumsal kumu, daha zengin zeminler ve yenilenen nesneler
+- Delik büyüdüğünde bir dalga yayıyor
+- Dört meyve sayacı da menüye sığıyor, bakiye büyük olsa bile
+```
+
+55, 10 Aralık'ta üretime %100 olarak incelemeye gönderildi. Kanalda 1
+Aralık'tan kalma boş bir taslak vardı; 55 onun içine kondu.
