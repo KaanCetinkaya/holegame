@@ -25149,7 +25149,28 @@ function buildHole() {
   contact.rotation.x = -Math.PI / 2;
   contact.position.y = 0.012;
 
-  holeGroup.add(contact, edge, band, arcTrack, sizeArc, inner);
+  // Ağzın iç kenarı: yakanın kuyuya düştüğü yerde, kaplamanın kendi
+  // renginde ince bir halka.
+  //
+  // İki iş görüyor. Birincisi kenar: yaka ile kuyu arasında bir çizgi
+  // yoktu, açık bant birden karanlığa düşüyordu ve ağız bir **kenar**
+  // değil iki rengin sınırı gibi okunuyordu. İkincisi kaplama: rengi
+  // yalnızca boyut yayında duruyordu ve yay bölüm başında boş, yani
+  // satın alınan kaplama ilk saniyelerde hiç görünmüyordu (README,
+  // "Görülen ama düzeltilmeyen"). Halka her boyda orada.
+  //
+  // Düz bir halka değil, ince bir simit. Düz bant büyük delikte yakanın
+  // içinde üçüncü bir renk şeridi oldu ve bu yaka tam o yüzden
+  // değiştirilmişti ("basılmış bir hedef tahtası"). Simit ışığı alıyor:
+  // sol üstü parlıyor, sağ altı kararıyor, ve göz onu boyanmış bir çizgi
+  // değil yuvarlanan bir kenar olarak okuyor.
+  const mouth = new THREE.Mesh(
+    new THREE.TorusGeometry(BASE_HOLE_R * 0.705, BASE_HOLE_R * 0.03, 10, 48), HOLE_RIM_MAT);
+  mouth.rotation.x = Math.PI / 2;
+  mouth.position.y = 0.04;
+  mouth.receiveShadow = true;
+
+  holeGroup.add(contact, edge, band, arcTrack, sizeArc, inner, mouth);
   scene.add(holeGroup);
 
   // Super magnet's reach, drawn on the ground while it is running.

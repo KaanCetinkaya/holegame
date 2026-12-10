@@ -1527,6 +1527,8 @@ görünmüyor**: boyut yayı henüz boş ve geriye siyah çember ile ince krem �
 kalıyor. Yani satın alınan kaplama, bölümün ilk saniyelerinde görünmüyor.
 Ayrı bir iş; burada not olarak duruyor.
 
+**10 Aralık'ta düzeltildi** — aşağıda, "Ağzın iç kenarı".
+
 ## Depo ne yüklediğimizi bilmiyordu
 
 İki sürüm kodu boşa gitti — 25 ve 27 — ve ikisi de aynı şekilde: paket
@@ -7060,3 +7062,23 @@ denenip bilerek geri alınmışlar — gerekçeleri kodda yazılı:
 
 Yeni bir görsel öneri getirmeden önce bu iki notun bulunduğu yerlere
 bakılmalı.
+
+## Ağzın iç kenarı (10 Aralık)
+
+Yakanın kuyuya düştüğü yere, kaplamanın kendi renginde **ince bir simit**
+kondu. İki eksiği birden kapatıyor:
+
+- **Kenar yoktu.** Açık yaka birden karanlığa düşüyordu; ağız bir kenar
+  değil iki rengin sınırı gibi okunuyordu.
+- **Kaplama bölüm başında görünmüyordu** ("Görülen ama düzeltilmeyen"):
+  rengi yalnızca boyut yayındaydı ve yay bölüm başında boş. Halka her boyda
+  orada, yani satın alınan renk ilk saniyeden görünüyor.
+
+İlk deneme düz bir halkaydı (`RingGeometry`) ve büyük delikte yakanın
+içinde üçüncü bir renk şeridi oldu — bu yaka tam o yüzden değiştirilmişti
+("basılmış bir hedef tahtası"). Simit ve inceltme (`BASE_HOLE_R * 0.03`)
+onu bir şerit değil bir kenar yaptı. Önce/sonra görüntüsü:
+`scratchpad/delik-ici-once-sonra.png` (klasik ve okyanus küçükken,
+klasik büyükken).
+
+Bir nesne, bir çizim çağrısı. `holeperf`, `holediag`, `holetop` geçti.
