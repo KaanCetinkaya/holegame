@@ -7082,3 +7082,20 @@ onu bir şerit değil bir kenar yaptı. Önce/sonra görüntüsü:
 klasik büyükken).
 
 Bir nesne, bir çizim çağrısı. `holeperf`, `holediag`, `holetop` geçti.
+
+## Kralların Vadisi zemini (10 Aralık)
+
+1. bölümün zemini, yani oyunun en çok görülen yüzeyi. Düz bir kum rengiydi,
+eşit derzler ve her blokta aynı dört işaret (kutu, daire, çubuk, üçgen);
+Kaan "bu zeminden sıkıldım" dedi. Baştan çizildi (`hieroglyphTexture`):
+
+- blokların her biri kendi tonunda ve kenarları **pahlı**, ışık sol üstten;
+- yarısında oyulmuş bir pano, içinde ankh, göz, kuş, su, güneş, yılan,
+  kamış. Oyma iki katman (koyu dolgu, sağ altında açık kenar), yani işaret
+  boyanmış değil kazınmış görünüyor;
+- çatlaklar, derzlere birikmiş kum, tane.
+
+Ortalama ton aynı bırakıldı, ışık ve nesneler zemine göre ayarlıydı.
+Doku 256'dan 512 piksele çıktı ve rastgelelik tohumlu (her açılışta aynı).
+`holeperf`, `holetheme`, `holediag` geçti. Önce/sonra:
+`scratchpad/zemin-hiyeroglif-once-sonra.png`.

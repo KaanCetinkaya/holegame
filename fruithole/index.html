@@ -16035,45 +16035,163 @@ function flagstoneTexture() {
   return tex;
 }
 
+// Kralların Vadisi: oyulmuş kumtaşı.
+//
+// 10 Aralık'ta baştan çizildi. Eskisi düz bir kum rengiydi, eşit derzler
+// ve her blokta aynı dört işaret (kutu, daire, çubuk, üçgen) — 1. bölümün
+// zemini olduğu için oyunun en çok görülen yüzeyi ve Kaan "bu zeminden
+// sıkıldım" dedi. Ortalama ton aynı (#d8c08a civarı), yani ışık, gölge ve
+// nesnelerin zeminle ilişkisi değişmiyor; değişen yüzeyin kendisi:
+//
+// - her blok kendi tonunda, ve kenarları **pahlı** (ışık sol üstten,
+//   oyunun her yerindeki gibi): taşlar düz bir kâğıda çizilmiş çizgiler
+//   değil, yan yana dizilmiş bloklar olarak okunuyor;
+// - blokların yarısında oyulmuş bir pano ve içinde gerçek işaretler —
+//   ankh, göz, kuş, su, güneş, yılan, kamış. Oyma iki katman: koyu dolgu
+//   ve sağ altında ince bir açık kenar, ki işaret boyanmış değil **kazınmış**
+//   görünsün;
+// - çatlaklar ve derzlere birikmiş kum.
+//
+// Rastgelelik tohumlu: doku her açılışta aynı, ve iki ekran görüntüsü
+// arasındaki fark zeminden gelmiyor.
 function hieroglyphTexture() {
-  const S = 256, [c, ctx] = newCanvas(S);
+  const S = 512, [c, ctx] = newCanvas(S);
+  let t = 0x5eed1e;
+  const rnd = () => { t |= 0; t = t + 0x6D2B79F5 | 0; let r = Math.imul(t ^ t >>> 15, 1 | t);
+    r = r + Math.imul(r ^ r >>> 7, 61 | r) ^ r; return ((r ^ r >>> 14) >>> 0) / 4294967296; };
+  const TONLAR = ['#d9c18c', '#d2b67f', '#e0c994', '#cfb27b', '#d6bc86', '#dcc591'];
+  const SIRA = 128, BLOK = 256;
   ctx.fillStyle = '#d8c08a';
   ctx.fillRect(0, 0, S, S);
-  for (let i = 0; i < 1800; i++) {
-    ctx.globalAlpha = 0.05 + Math.random() * 0.07;
-    ctx.fillStyle = Math.random() < 0.5 ? '#bda472' : '#eeddb0';
-    const x = Math.random() * S, y = Math.random() * S;
-    ctx.beginPath(); ctx.arc(x, y, 1 + Math.random() * 2.4, 0, Math.PI * 2); ctx.fill();
-  }
-  // Taş blokların derzleri.
-  ctx.globalAlpha = 0.3;
-  ctx.strokeStyle = '#9c845a'; ctx.lineWidth = 3;
-  for (let y = 0; y <= S; y += 64) {
-    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(S, y); ctx.stroke();
-  }
-  for (let y = 0; y < S; y += 64) {
-    const x = (y / 64) % 2 ? 128 : 0;
-    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + 64); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(x + 128, y); ctx.lineTo(x + 128, y + 64); ctx.stroke();
-  }
-  // Oymalar: her blokta bir dikey sıra, kutu ve çizgilerden.
-  ctx.globalAlpha = 0.55;
-  ctx.fillStyle = '#8a6f42';
-  for (let b = 0; b < 4; b++) {
-    const x0 = 18 + b * 64, y0 = 12 + (b % 2) * 22;
-    for (let i = 0; i < 5; i++) {
-      const y = y0 + i * 46;
-      const tip = (b + i) % 4;
-      if (tip === 0) ctx.fillRect(x0, y, 16, 6);
-      else if (tip === 1) { ctx.beginPath(); ctx.arc(x0 + 8, y + 6, 7, 0, Math.PI * 2); ctx.fill(); }
-      else if (tip === 2) ctx.fillRect(x0 + 4, y, 6, 20);
-      else { ctx.beginPath(); ctx.moveTo(x0, y + 14); ctx.lineTo(x0 + 16, y + 14);
-             ctx.lineTo(x0 + 8, y); ctx.closePath(); ctx.fill(); }
+
+  // Bir dikdörtgeni karonun kenarından taşarsa öbür yanına da çiz: doku
+  // tekrarlanıyor ve ikiye bölünen blok dikiş yerinde tek parça kalmalı.
+  const sar = (x, w, fn) => { fn(x); if (x + w > S) fn(x - S); if (x < 0) fn(x + S); };
+
+  // İşaretler. Her biri (x, y) merkezli, k birimlik bir kutuya çiziliyor.
+  const isaretler = [
+    (x, y, k) => { // ankh
+      ctx.beginPath(); ctx.ellipse(x, y - k * 0.42, k * 0.22, k * 0.28, 0, 0, Math.PI * 2);
+      ctx.lineWidth = k * 0.13; ctx.stroke();
+      ctx.fillRect(x - k * 0.07, y - k * 0.15, k * 0.14, k * 0.72);
+      ctx.fillRect(x - k * 0.38, y - k * 0.1, k * 0.76, k * 0.13);
+    },
+    (x, y, k) => { // göz
+      ctx.beginPath(); ctx.ellipse(x, y - k * 0.1, k * 0.45, k * 0.2, 0, 0, Math.PI * 2);
+      ctx.lineWidth = k * 0.1; ctx.stroke();
+      ctx.beginPath(); ctx.arc(x, y - k * 0.1, k * 0.12, 0, Math.PI * 2); ctx.fill();
+      ctx.fillRect(x - k * 0.08, y + k * 0.1, k * 0.09, k * 0.38);
+      ctx.beginPath(); ctx.moveTo(x + k * 0.05, y + k * 0.1);
+      ctx.quadraticCurveTo(x + k * 0.35, y + k * 0.25, x + k * 0.2, y + k * 0.48);
+      ctx.lineWidth = k * 0.08; ctx.stroke();
+    },
+    (x, y, k) => { // kuş
+      ctx.beginPath();
+      ctx.moveTo(x - k * 0.4, y + k * 0.1);
+      ctx.quadraticCurveTo(x - k * 0.1, y - k * 0.35, x + k * 0.2, y - k * 0.3);
+      ctx.lineTo(x + k * 0.42, y - k * 0.38);
+      ctx.lineTo(x + k * 0.28, y - k * 0.18);
+      ctx.quadraticCurveTo(x + k * 0.25, y + k * 0.2, x - k * 0.05, y + k * 0.22);
+      ctx.closePath(); ctx.fill();
+      ctx.fillRect(x - k * 0.05, y + k * 0.2, k * 0.06, k * 0.28);
+      ctx.fillRect(x + k * 0.08, y + k * 0.2, k * 0.06, k * 0.28);
+    },
+    (x, y, k) => { // su: üç dalga
+      ctx.lineWidth = k * 0.09;
+      for (let i = 0; i < 3; i++) {
+        const yy = y - k * 0.3 + i * k * 0.3;
+        ctx.beginPath(); ctx.moveTo(x - k * 0.45, yy);
+        for (let j = 0; j < 4; j++) ctx.lineTo(x - k * 0.45 + (j + 0.5) * k * 0.225, yy + (j % 2 ? k * 0.1 : -k * 0.1));
+        ctx.lineTo(x + k * 0.45, yy); ctx.stroke();
+      }
+    },
+    (x, y, k) => { // güneş: halka ve nokta
+      ctx.beginPath(); ctx.arc(x, y, k * 0.36, 0, Math.PI * 2);
+      ctx.lineWidth = k * 0.12; ctx.stroke();
+      ctx.beginPath(); ctx.arc(x, y, k * 0.1, 0, Math.PI * 2); ctx.fill();
+    },
+    (x, y, k) => { // yılan
+      ctx.beginPath(); ctx.moveTo(x - k * 0.45, y + k * 0.3);
+      ctx.bezierCurveTo(x - k * 0.2, y - k * 0.4, x + k * 0.05, y + k * 0.5, x + k * 0.3, y - k * 0.2);
+      ctx.lineWidth = k * 0.13; ctx.stroke();
+      ctx.beginPath(); ctx.arc(x + k * 0.33, y - k * 0.28, k * 0.11, 0, Math.PI * 2); ctx.fill();
+    },
+    (x, y, k) => { // kamış
+      ctx.beginPath(); ctx.moveTo(x, y + k * 0.48);
+      ctx.quadraticCurveTo(x - k * 0.05, y - k * 0.1, x + k * 0.08, y - k * 0.5);
+      ctx.quadraticCurveTo(x + k * 0.3, y - k * 0.1, x + k * 0.06, y + k * 0.2);
+      ctx.closePath(); ctx.fill();
+    },
+  ];
+  // Oyma: önce sağ alta kayık açık kenar, sonra koyu dolgu. Göz, ışığın sol
+  // üstten geldiği bir yüzeyde bunu "içeri kazınmış" diye okuyor.
+  const oy = (fn, x, y, k) => {
+    ctx.save();
+    ctx.globalAlpha = 0.5; ctx.fillStyle = ctx.strokeStyle = '#f3e4bd';
+    fn(x + 1.6, y + 1.6, k);
+    ctx.globalAlpha = 0.62; ctx.fillStyle = ctx.strokeStyle = '#7d633a';
+    fn(x, y, k);
+    ctx.restore();
+  };
+
+  for (let r = 0; r < S / SIRA; r++) {
+    const y0 = r * SIRA, kay = (r % 2) * (BLOK / 2);
+    for (let b = 0; b < S / BLOK; b++) {
+      const x0 = b * BLOK + kay;
+      const ton = TONLAR[Math.floor(rnd() * TONLAR.length)];
+      const pano = rnd() < 0.55, catlak = rnd() < 0.35;
+      const tipler = [0, 1, 2, 3, 4, 5, 6].sort(() => rnd() - 0.5);
+      sar(x0, BLOK, x => {
+        // Blok yüzü.
+        ctx.globalAlpha = 1; ctx.fillStyle = ton;
+        ctx.fillRect(x, y0, BLOK, SIRA);
+        // Pah: üst ve sol aydınlık, alt ve sağ koyu.
+        ctx.globalAlpha = 0.45; ctx.fillStyle = '#f4e6c2';
+        ctx.fillRect(x, y0, BLOK, 5); ctx.fillRect(x, y0, 5, SIRA);
+        ctx.globalAlpha = 0.4; ctx.fillStyle = '#8f7548';
+        ctx.fillRect(x, y0 + SIRA - 6, BLOK, 6); ctx.fillRect(x + BLOK - 6, y0, 6, SIRA);
+        // Pano: oyulmuş, kenarı içe basık bir dikdörtgen ve içinde işaretler.
+        if (pano) {
+          const px = x + 26, py = y0 + 22, pw = BLOK - 52, ph = SIRA - 44;
+          ctx.globalAlpha = 0.16; ctx.fillStyle = '#9c8152';
+          ctx.fillRect(px, py, pw, ph);
+          ctx.globalAlpha = 0.55; ctx.fillStyle = '#7d633a';
+          ctx.fillRect(px, py, pw, 3); ctx.fillRect(px, py, 3, ph);
+          ctx.globalAlpha = 0.5; ctx.fillStyle = '#f3e4bd';
+          ctx.fillRect(px, py + ph - 3, pw, 3); ctx.fillRect(px + pw - 3, py, 3, ph);
+          const n = 4, k = 30;
+          for (let i = 0; i < n; i++) oy(isaretler[tipler[i]], px + pw * (i + 0.5) / n, py + ph / 2 + 2, k);
+        }
+        // Çatlak: kırık bir çizgi, koyu ve yanında ince açık iz.
+        if (catlak) {
+          let cx = x + 40 + (tipler[0] * 23) % (BLOK - 80), cy = y0 + SIRA - 6;
+          ctx.globalAlpha = 0.5; ctx.strokeStyle = '#7a6038'; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(cx, cy);
+          for (let i = 0; i < 5; i++) { cx += (tipler[i] - 3) * 4; cy -= 9 + tipler[i]; ctx.lineTo(cx, cy); }
+          ctx.stroke();
+        }
+      });
     }
+  }
+  // Toz ve tane: yüzeyi kâğıttan taşa çeviren şey.
+  for (let i = 0; i < 5200; i++) {
+    ctx.globalAlpha = 0.04 + rnd() * 0.07;
+    ctx.fillStyle = rnd() < 0.5 ? '#a98e5e' : '#f1e2bb';
+    ctx.beginPath(); ctx.arc(rnd() * S, rnd() * S, 0.8 + rnd() * 2.2, 0, Math.PI * 2); ctx.fill();
+  }
+  // Derzlere birikmiş kum: derz çizgileri boyunca yumuşak açık lekeler.
+  for (let i = 0; i < 70; i++) {
+    const r = Math.floor(rnd() * 4), x = rnd() * S, y = r * SIRA + (rnd() < 0.5 ? 2 : SIRA - 2);
+    const g = ctx.createRadialGradient(x, y, 0, x, y, 10 + rnd() * 18);
+    g.addColorStop(0, 'rgba(236,214,160,.55)'); g.addColorStop(1, 'rgba(236,214,160,0)');
+    ctx.globalAlpha = 1; ctx.fillStyle = g;
+    ctx.fillRect(x - 30, y - 30, 60, 60);
   }
   ctx.globalAlpha = 1;
   const tex = finishTexture(c);
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  // Eskisi 4×4'tü ve karoda dört sıra blok vardı; bu karoda da dört sıra
+  // var, yani blokların ekrandaki boyu aynı.
   tex.repeat.set(4, 4);
   return tex;
 }
