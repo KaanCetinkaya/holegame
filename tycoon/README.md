@@ -732,8 +732,9 @@ Oyunun kendisinde değil, Play tarafında duranlar:
   `motorworks_skip12`. Açılana kadar mağaza satırları "KAPALI" görünüyor
 - **Kapalı test**: 12 test kullanıcısı, 14 gün. Üretime başvurmanın
   şartı bu
-- **Ad araması yapılmadı**: "Motor Works" adı Play'de aranmadı. Fruit
-  Hole bu adım atlandığı için 13 bin yorumlu bir rakiple çarpıştı
+- **Ad araması** 10 Aralık 2026'da yapıldı: "Motor Works" adlı bir oyun
+  yok (yalnızca "Jocsoft motor works" diye bir uygulama ve motor tamir
+  uygulamaları). Gizlilik sayfası da aynı gün yayında doğrulandı
 
 Ve Play tarafında değil, **karar bekleyen** bir tane:
 

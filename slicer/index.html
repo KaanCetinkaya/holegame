@@ -293,99 +293,100 @@
   </div>
   <div id="barWrap"><div id="bar"></div></div>
   <div id="combo"></div>
-  <div id="hint">Slide your finger up and down</div>
+  <div id="hint" data-t="hintSlide">Slide your finger up and down</div>
 
   <div class="screen show" id="menu">
     <h1>🔪 Slice Rush</h1>
-    <p>The blade flies itself. You only set its height —<br>cut everything, miss the bars.</p>
+    <p data-t="tagline">The blade flies itself. You only set its height —<br>cut everything, miss the bars.</p>
     <div class="card">
-      <div class="row"><span>Level</span><span id="mLevel">1</span></div>
-      <div class="row"><span>Total stars</span><span id="mStars">0</span></div>
-      <div class="row"><span>Best combo</span><span id="mCombo">0</span></div>
-      <div class="row"><span>Coins</span><span id="mCoins">🪙 0</span></div>
+      <div class="row"><span data-t="mLevel">Level</span><span id="mLevel">1</span></div>
+      <div class="row"><span data-t="mStars">Total stars</span><span id="mStars">0</span></div>
+      <div class="row"><span data-t="mCombo">Best combo</span><span id="mCombo">0</span></div>
+      <div class="row"><span data-t="mCoins">Coins</span><span id="mCoins">🪙 0</span></div>
     </div>
     <div class="stack">
-      <button class="btn" id="playBtn">PLAY</button>
-      <button class="btn alt" id="mapBtn">LEVELS</button>
-      <button class="btn alt" id="shopBtn">BLADES</button>
-      <button class="btn alt" id="goalsBtn">GOALS</button>
+      <button class="btn" id="playBtn" data-t="play">PLAY</button>
+      <button class="btn alt" id="mapBtn" data-t="levelsBtn">LEVELS</button>
+      <button class="btn alt" id="shopBtn" data-t="bladesBtn">BLADES</button>
+      <button class="btn alt" id="goalsBtn" data-t="goalsBtn">GOALS</button>
     </div>
-    <div id="kayitUyari">Progress is not saving — the phone's storage is full.</div>
+    <div id="kayitUyari" data-t="noSave">Progress is not saving — the phone's storage is full.</div>
     <span id="verTag">dev</span>
     <div class="pill" id="muteBtn">🔊</div>
   </div>
 
   <div class="screen" id="map">
-    <h2>Levels</h2>
-    <p>Replay a level you have cleared to raise its stars.</p>
+    <h2 data-t="levelsH">Levels</h2>
+    <p data-t="levelsP">Replay a level you have cleared to raise its stars.</p>
     <div id="mapGrid"></div>
     <div class="stack">
-      <button class="btn alt" id="mapClose">CLOSE</button>
+      <button class="btn alt" id="mapClose" data-t="close">CLOSE</button>
     </div>
   </div>
 
   <div class="screen" id="daily">
-    <h2>Daily reward 🎁</h2>
+    <h2 data-t="dailyH">Daily reward 🎁</h2>
     <p id="dStreak">Day 1</p>
     <div id="dayRow"></div>
     <div class="stack">
-      <button class="btn" id="dOk">🪙 <span id="dCoins">0</span> COLLECT</button>
+      <button class="btn" id="dOk">🪙 <span id="dCoins">0</span> <span data-t="collect">COLLECT</span></button>
     </div>
   </div>
 
   <div class="screen" id="goals">
-    <h2>Goals</h2>
-    <p>Every one of them pays. Take the coins when it lights up.</p>
+    <h2 data-t="goalsH">Goals</h2>
+    <p data-t="goalsP">Every one of them pays. Take the coins when it lights up.</p>
     <div id="goalList"></div>
     <div class="stack">
-      <button class="btn alt" id="goalsClose">CLOSE</button>
+      <button class="btn alt" id="goalsClose" data-t="close">CLOSE</button>
     </div>
   </div>
 
   <div class="screen" id="shop">
-    <h2>Blades</h2>
-    <p>A longer blade reaches fruit sooner — and mines sooner too.</p>
+    <h2 data-t="bladesH">Blades</h2>
+    <p data-t="bladesP">A longer blade reaches fruit sooner — and mines sooner too.</p>
     <div id="blades"></div>
     <div class="stack">
-      <button class="btn alt" id="shopClose">CLOSE</button>
+      <button class="btn alt" id="shopClose" data-t="close">CLOSE</button>
     </div>
   </div>
 
   <div class="screen" id="pause">
-    <h2>Paused</h2>
+    <h2 data-t="pausedH">Paused</h2>
     <div class="stack">
-      <button class="btn" id="resumeBtn">RESUME</button>
+      <button class="btn" id="resumeBtn" data-t="resume">RESUME</button>
       <button class="btn alt" id="pauseMute">SOUND: ON</button>
-      <button class="btn alt" id="quitBtn">MAIN MENU</button>
+      <button class="btn alt" id="langBtn">LANGUAGE: EN</button>
+      <button class="btn alt" id="quitBtn" data-t="mainMenu">MAIN MENU</button>
     </div>
   </div>
 
   <div class="screen" id="over">
     <h2 id="overTitle">You hit a bar!</h2>
-    <p id="overSub">Start the level again.</p>
+    <p id="overSub" data-t="overSub">Start the level again.</p>
     <div class="stack">
       <button class="btn" id="reviveBtn">📺 WATCH AD, CARRY ON</button>
-      <button class="btn alt" id="retryBtn">TRY AGAIN</button>
-      <button class="btn alt" id="overQuitBtn">MAIN MENU</button>
+      <button class="btn alt" id="retryBtn" data-t="retry">TRY AGAIN</button>
+      <button class="btn alt" id="overQuitBtn" data-t="mainMenu">MAIN MENU</button>
     </div>
   </div>
 
   <div class="screen" id="clear">
-    <h2>Level clear! 🎉</h2>
+    <h2 data-t="clearH">Level clear! 🎉</h2>
     <div class="stars" id="clearStars"></div>
     <div class="card">
-      <div class="row"><span>Cut</span><span id="cCut">0 / 0</span></div>
-      <div class="row"><span>Longest combo</span><span id="cCombo">0</span></div>
-      <div class="row"><span>Collected</span><span id="cCoins">🪙 0</span></div>
+      <div class="row"><span data-t="cCut">Cut</span><span id="cCut">0 / 0</span></div>
+      <div class="row"><span data-t="cCombo">Longest combo</span><span id="cCombo">0</span></div>
+      <div class="row"><span data-t="cCoins">Collected</span><span id="cCoins">🪙 0</span></div>
     </div>
     <button id="siradaki" type="button">
       <span class="ust"><span id="sAd"></span><span id="sSayi"></span></span>
       <span class="yol"><span id="sDolu"></span></span>
     </button>
     <div class="stack">
-      <button class="btn" id="nextBtn">NEXT LEVEL</button>
+      <button class="btn" id="nextBtn" data-t="next">NEXT LEVEL</button>
       <button class="btn alt" id="dblBtn">📺 WATCH AD, TAKE ×2</button>
-      <button class="btn alt" id="clearQuitBtn">MAIN MENU</button>
+      <button class="btn alt" id="clearQuitBtn" data-t="mainMenu">MAIN MENU</button>
     </div>
   </div>
 </div>
@@ -428,6 +429,120 @@ import * as THREE from 'three';
 
 const app = document.getElementById('app');
 const $ = id => document.getElementById(id);
+
+// ---------------------------------------------------------------------
+// Dil
+// ---------------------------------------------------------------------
+// Arayüz Eylül 2026'da Türkçeden İngilizceye çevrilmişti: mağaza metni
+// İngilizce ve hedef ABD/Avrupa (README, "Arayüz İngilizce"). Ama oyunun
+// geldiği yer TikTok ve oradan gelenlerin neredeyse hepsi Türkçe konuşuyor;
+// Fruit Hole ve Motor Works'te Türkçe vardı, bunda yoktu. Şimdi dil
+// cihazdan geliyor — Türkçe telefonda Türkçe, ötekilerde İngilizce — ve
+// duraklatma ekranından değiştirilebiliyor. Yani İngilizce oyuncunun
+// gördüğü hiçbir şey değişmedi.
+//
+// Eksik bir anahtar İngilizceye düşüyor: çevrilmemiş bir satır ekranı boş
+// bırakmıyor. Teşhis perdesi çevrilmiyor; o oyuncu için değil bizim için.
+const METIN = {
+  hintSlide: ['Slide your finger up and down', 'Parmağını yukarı aşağı kaydır'],
+  tagline:   ['The blade flies itself. You only set its height —<br>cut everything, miss the bars.',
+              'Bıçak kendi uçar, sen yüksekliğini ayarla —<br>her şeyi kes, demirlere çarpma.'],
+  mLevel:   ['Level', 'Bölüm'],
+  mStars:   ['Total stars', 'Toplam yıldız'],
+  mCombo:   ['Best combo', 'En iyi kombo'],
+  mCoins:   ['Coins', 'Altın'],
+  play:     ['PLAY', 'OYNA'],
+  levelsBtn: ['LEVELS', 'BÖLÜMLER'],
+  bladesBtn: ['BLADES', 'BIÇAKLAR'],
+  goalsBtn:  ['GOALS', 'HEDEFLER'],
+  noSave:   ["Progress is not saving — the phone's storage is full.",
+             'İlerleme kaydedilmiyor — telefonun depolaması dolu.'],
+  levelsH:  ['Levels', 'Bölümler'],
+  levelsP:  ['Replay a level you have cleared to raise its stars.',
+             'Geçtiğin bir bölümü yeniden oynayıp yıldızlarını artır.'],
+  close:    ['CLOSE', 'KAPAT'],
+  dailyH:   ['Daily reward 🎁', 'Günlük ödül 🎁'],
+  collect:  ['COLLECT', 'TOPLA'],
+  day:      ['Day {0}', '{0}. gün'],
+  highest:  [' — highest', ' — en yüksek'],
+  goalsH:   ['Goals', 'Hedefler'],
+  goalsP:   ['Every one of them pays. Take the coins when it lights up.',
+             'Hepsi ödüllü. Işığı yanınca altınını al.'],
+  bladesH:  ['Blades', 'Bıçaklar'],
+  bladesP:  ['A longer blade reaches fruit sooner — and mines sooner too.',
+             'Uzun bıçak meyveye daha erken uzanır — mayına da.'],
+  equipped: ['EQUIPPED', 'TAKILI'],
+  equip:    ['EQUIP', 'TAK'],
+  pausedH:  ['Paused', 'Duraklatıldı'],
+  resume:   ['RESUME', 'DEVAM'],
+  soundOn:  ['SOUND: ON', 'SES: AÇIK'],
+  soundOff: ['SOUND: OFF', 'SES: KAPALI'],
+  lang:     ['LANGUAGE: EN', 'DİL: TR'],
+  mainMenu: ['MAIN MENU', 'ANA MENÜ'],
+  hitBar:   ['You hit a bar!', 'Demire çarptın!'],
+  hitMine:  ['You cut a mine!', 'Mayını kestin!'],
+  overSub:  ['Start the level again.', 'Bölümü baştan başlat.'],
+  overCut:  ['{0} / {1} cut · 🪙 {2}', '{0} / {1} kesildi · 🪙 {2}'],
+  revive:   ['📺 WATCH AD, CARRY ON', '📺 REKLAM İZLE, DEVAM ET'],
+  retry:    ['TRY AGAIN', 'TEKRAR DENE'],
+  clearH:   ['Level clear! 🎉', 'Bölüm tamam! 🎉'],
+  cCut:     ['Cut', 'Kesilen'],
+  cCombo:   ['Longest combo', 'En uzun kombo'],
+  cCoins:   ['Collected', 'Toplanan'],
+  next:     ['NEXT LEVEL', 'SONRAKİ BÖLÜM'],
+  double:   ['📺 WATCH AD, TAKE ×2', '📺 REKLAM İZLE, ×2 AL'],
+  opening:  ['OPENING AD…', 'REKLAM AÇILIYOR…'],
+  doubled:  ['×2 TAKEN ✓', '×2 ALINDI ✓'],
+  adFailed: ['AD DID NOT OPEN', 'REKLAM AÇILMADI'],
+  levelTag: ['LEVEL {0}', 'BÖLÜM {0}'],
+  bladeNext: ['{0} blade', '{0} bıçak'],
+  getIt:    ['GET IT ›', 'AL ›'],
+  notifT:   ['Your daily reward is ready', 'Günlük ödülün hazır'],
+  notifB:   ['Day {0}: {1} coins are waiting.', '{0}. gün: {1} altın seni bekliyor.'],
+  // Yeni parçaların tanıtımı
+  t_mine:     ['Do not cut the mines', 'Mayınları kesme'],
+  t_squeeze:  ['Two bars, one gap — find the height', 'İki demir, bir boşluk — yüksekliği bul'],
+  t_sweep:    ['Gates from the roof and the floor, in turn', 'Sırayla tavandan ve yerden kapılar'],
+  t_weave:    ['Two gaps in a row, at different heights', 'Art arda iki boşluk, farklı yükseklikte'],
+  t_gauntlet: ['A mine waits right behind the gap', 'Boşluğun hemen arkasında bir mayın var'],
+  t_drift:    ['This window will not hold still', 'Bu pencere yerinde durmuyor'],
+  // Bıçaklar
+  b0: ['Steel', 'Çelik'], b1: ['Copper', 'Bakır'], b2: ['Emerald', 'Zümrüt'],
+  b3: ['Sapphire', 'Safir'], b4: ['Gold', 'Altın'], b5: ['Obsidian', 'Obsidyen'],
+  // Hedefler
+  g_cut100:  ['First hundred', 'İlk yüz'],      gd_cut100:  ['Cut 100 things', '100 şey kes'],
+  g_cut1000: ['Thousand cuts', 'Bin kesik'],    gd_cut1000: ['Cut 1000 things', '1000 şey kes'],
+  g_combo10: ['Chain of ten', 'Onluk zincir'],  gd_combo10: ['Hit an x10 combo', 'x10 kombo yap'],
+  g_combo25: ['Unbroken', 'Kesintisiz'],        gd_combo25: ['Hit an x25 combo', 'x25 kombo yap'],
+  g_lvl10:   ['Tenth level', 'Onuncu bölüm'],   gd_lvl10:   ['Reach level 10', '10. bölüme ulaş'],
+  g_lvl25:   ['Deep runner', 'Uzun yolcu'],     gd_lvl25:   ['Reach level 25', '25. bölüme ulaş'],
+  g_stars30: ['Star hunter', 'Yıldız avcısı'],  gd_stars30: ['Earn 30 stars', '30 yıldız kazan'],
+  g_blades3: ['Collector', 'Koleksiyoncu'],     gd_blades3: ['Own 3 blades', '3 bıçağın olsun'],
+  g_day7:    ['Seven days', 'Yedi gün'],        gd_day7:    ['Reach a 7 day streak', '7 gün üst üste gir'],
+};
+// Varsayılan cihazdan; seçilen dil kayda yazılıyor.
+let dil = (() => {
+  try {
+    const k = localStorage.getItem('slicerush_lang');
+    if (k === '0' || k === '1') return +k;
+  } catch (e) {}
+  return /^tr\b/i.test(navigator.language || '') ? 1 : 0;
+})();
+const T = (k, ...a) => {
+  const g = METIN[k];
+  if (!g) return k;
+  let s = g[dil] || g[0];
+  a.forEach((v, i) => { s = s.split('{' + i + '}').join(v); });
+  return s;
+};
+// Statik yazılar `data-t` ile işaretli ve dil değişince hepsi birden
+// yeniden yazılıyor.
+function dilUygula() {
+  for (const el of document.querySelectorAll('[data-t]')) el.innerHTML = T(el.dataset.t);
+  document.documentElement.lang = dil === 1 ? 'tr' : 'en';
+  const b = document.getElementById('langBtn');
+  if (b) b.textContent = T('lang');
+}
 
 // ---------------------------------------------------------------------
 // Save
@@ -1437,7 +1552,7 @@ const audio = () => (actx ||= new (window.AudioContext || window.webkitAudioCont
 let muted = store.get('slicerush_muted', false);
 function sesYaz() {
   const m = $('muteBtn'); if (m) m.textContent = muted ? '🔇' : '🔊';
-  const p = $('pauseMute'); if (p) p.textContent = muted ? 'SOUND: OFF' : 'SOUND: ON';
+  const p = $('pauseMute'); if (p) p.textContent = T(muted ? 'soundOff' : 'soundOn');
 }
 function sesCevir() {
   muted = !muted;
@@ -2234,8 +2349,8 @@ function renderGoals() {
     el.innerHTML = `
       <div class="ic">${g.icon}</div>
       <div class="tx">
-        <div class="nm">${g.name}</div>
-        <div class="ds">${g.desc}</div>
+        <div class="nm">${T('g_' + g.id)}</div>
+        <div class="ds">${T('gd_' + g.id)}</div>
         <div class="bar"><i style="width:${(simdi / g.goal * 100).toFixed(0)}%"></i></div>
       </div>
       <div class="pv">${alindi ? '✓' : hazir ? '🪙 ' + g.pay : simdi + ' / ' + g.goal}</div>`;
@@ -2273,8 +2388,8 @@ function renderShop() {
     el.className = 'blade' + (i === activeBlade ? ' on' : '') + (owned ? '' : ' locked');
     el.innerHTML = `
       <div class="sw" style="background:linear-gradient(90deg, ${b.grip} 0 14%, ${b.steel} 14% 82%, ${b.edge})"></div>
-      <div class="nm">${b.name}</div>
-      <div class="pr">${owned ? (i === activeBlade ? 'EQUIPPED' : 'EQUIP') : '🪙 ' + b.price}</div>`;
+      <div class="nm">${T('b' + i)}</div>
+      <div class="pr">${owned ? T(i === activeBlade ? 'equipped' : 'equip') : '🪙 ' + b.price}</div>`;
     el.onclick = () => {
       if (owned) {
         activeBlade = i;
@@ -2395,7 +2510,7 @@ function checkDaily() {
   const d = dayNumber();
   if (dayLast === d) return;
   dayPending = (d - dayLast === 1) ? Math.min(7, dayStreak + 1) : 1;
-  $('dStreak').textContent = 'Day ' + dayPending + (dayPending >= 7 ? ' — highest' : '');
+  $('dStreak').textContent = T('day', dayPending) + (dayPending >= 7 ? T('highest') : '');
   $('dCoins').textContent = DAILY[dayPending - 1];
   $('dayRow').innerHTML = DAILY.map((c, i) =>
     `<div class="day${i < dayPending ? ' done' : ''}"><div class="d">${i + 1}</div><div class="c">${c}</div></div>`
@@ -2439,8 +2554,8 @@ function hatirlatNe(simdiki = new Date()) {
   if (dayLast === dayNumber(simdiki) || at <= simdiki) at.setDate(at.getDate() + 1);
   // O gün gerçekten verilecek ödül: seri kırılmışsa ilk günden başlıyor.
   const gun = dayNumber(at) - dayLast === 1 ? Math.min(7, dayStreak + 1) : 1;
-  return { at, title: 'Your daily reward is ready',
-           body: 'Day ' + gun + ': ' + DAILY[gun - 1] + ' coins are waiting.' };
+  return { at, title: T('notifT'),
+           body: T('notifB', gun, DAILY[gun - 1]) };
 }
 async function hatirlatKur() {
   if (!HATIRLAT_ON || !hatirlatIzinli) return;
@@ -2502,12 +2617,12 @@ function ipucuSec(n) {
   if (yeni) {
     ipucuGoruldu[yeni.id] = 1;
     store.set('slicerush_hints', ipucuGoruldu);
-    return TANITIM[yeni.id];
+    return T('t_' + yeni.id);
   }
   // Kontrol satırı, oyuncu üçüncü bölümü geçene kadar. `level`e değil
   // `maxLevel`e bakıyor: birinci bölümü sonradan tekrar oynayan birine
   // parmağını nasıl kaydıracağını anlatmak gerekmiyor.
-  if (maxLevel <= 3) return 'Slide your finger up and down';
+  if (maxLevel <= 3) return T('hintSlide');
   return null;
 }
 
@@ -2527,7 +2642,7 @@ function startLevel() {
     for (const gg of s.geos) gg.dispose();
   }
   shards.length = 0;
-  $('levelTag').textContent = 'LEVEL ' + level;
+  $('levelTag').textContent = T('levelTag', level);
   $('scoreTag').textContent = '🔪 0';
   $('coinTag').textContent = '🪙 0';
   $('bar').style.width = '0%';
@@ -2569,13 +2684,13 @@ function bankCoins(mult) {
 // yazıyor), o yüzden banka edilmemişse üstüne ekleniyor.
 function siradakiNe() {
   const g = GOALS.find(goalClaimable);
-  if (g) return { tur: 'goals', ad: g.icon + ' ' + g.name, sayi: '🪙 ' + g.pay + ' ›', oran: 1, hazir: true };
+  if (g) return { tur: 'goals', ad: g.icon + ' ' + T('g_' + g.id), sayi: '🪙 ' + g.pay + ' ›', oran: 1, hazir: true };
   const i = BLADES.findIndex((b, k) => !ownedBlades.includes(k));
   if (i < 0) return null;
   const kasa = coins + (paidOut ? 0 : runCoins), p = BLADES[i].price;
   const hazir = kasa >= p;
-  return { tur: 'shop', ad: BLADES[i].name + ' blade',
-           sayi: hazir ? 'GET IT ›' : '🪙 ' + kasa + ' / ' + p,
+  return { tur: 'shop', ad: T('bladeNext', T('b' + i)),
+           sayi: hazir ? T('getIt') : '🪙 ' + kasa + ' / ' + p,
            oran: Math.min(1, kasa / p), hazir };
 }
 function siradakiYaz() {
@@ -2612,7 +2727,7 @@ function endRun(ok) {
     $('cCombo').textContent = runBest;
     $('cCoins').textContent = '🪙 ' + runCoins;
     $('dblBtn').disabled = false;
-    $('dblBtn').textContent = '📺 WATCH AD, TAKE ×2';
+    $('dblBtn').textContent = T('double');
     siradakiYaz();
     state = 'clear';
     showScreen('clear');
@@ -2623,13 +2738,13 @@ function endRun(ok) {
     // basmak, oyuncuya yanlış şeyi öğretirdi: bir daha aynı hatayı yapmamak
     // için önce ne olduğunu bilmesi gerek.
     $('overTitle').textContent =
-      hitItem && hitItem.kind === 'mine' ? 'You cut a mine!' : 'You hit a bar!';
-    $('overSub').textContent = `${cutCount} / ${totalCuts} cut · 🪙 ${runCoins}`;
+      T(hitItem && hitItem.kind === 'mine' ? 'hitMine' : 'hitBar');
+    $('overSub').textContent = T('overCut', cutCount, totalCuts, runCoins);
     // One continue per run. Two would turn any level into a matter of
     // patience rather than steering.
     $('reviveBtn').style.display = revived ? 'none' : '';
     $('reviveBtn').disabled = false;
-    $('reviveBtn').textContent = '📺 WATCH AD, CARRY ON';
+    $('reviveBtn').textContent = T('revive');
     state = 'over';
     showScreen('over');
     sfx.crash();
@@ -2715,9 +2830,9 @@ $('reviveBtn').onclick = async () => {
   const b = $('reviveBtn');
   if (b.disabled || revived) return;
   b.disabled = true;
-  b.textContent = 'OPENING AD…';
+  b.textContent = T('opening');
   const ok = await showRewarded();
-  if (!ok) { b.disabled = false; b.textContent = '📺 WATCH AD, CARRY ON'; return; }
+  if (!ok) { b.disabled = false; b.textContent = T('revive'); return; }
   revived = true;
   if (hitItem) {
     scene.remove(hitItem.mesh);
@@ -2737,15 +2852,22 @@ $('dblBtn').onclick = async () => {
   const b = $('dblBtn');
   if (b.disabled) return;
   b.disabled = true;
-  b.textContent = 'OPENING AD…';
+  b.textContent = T('opening');
   const ok = await showRewarded();
   const got = bankCoins(ok ? 2 : 1);
   $('cCoins').textContent = '🪙 ' + got;
-  b.textContent = ok ? '×2 TAKEN ✓' : 'AD DID NOT OPEN';
+  b.textContent = T(ok ? 'doubled' : 'adFailed');
   siradakiYaz();
 };
 $('muteBtn').onclick      = () => { audio(); sesCevir(); };
 $('pauseMute').onclick    = () => sesCevir();
+$('langBtn').onclick      = () => {
+  dil = dil === 1 ? 0 : 1;
+  store.set('slicerush_lang', dil);
+  dilUygula();
+  sesYaz();
+  refreshMenu();
+};
 sesYaz();
 $('pauseBtn').onclick     = () => { if (state === 'playing') { state = 'paused'; showScreen('pause'); } };
 $('resumeBtn').onclick    = () => { state = 'playing'; showScreen(null); last = performance.now(); };
@@ -2760,7 +2882,7 @@ $('nextBtn').onclick      = () => { leaveRun(); level = Math.min(level + 1, maxL
 $('siradaki').onclick = () => {
   const s = siradakiNe();
   // Reklam açılırken çıkmak turun parasını iki kat yerine bir kat yazardı.
-  if (!s || !s.hazir || $('dblBtn').textContent === 'OPENING AD…') return;
+  if (!s || !s.hazir || $('dblBtn').textContent === T('opening')) return;
   leaveRun(); state = 'menu'; refreshMenu();
   if (s.tur === 'goals') { renderGoals(); showScreen('goals'); }
   else { renderShop(); showScreen('shop'); }
@@ -3465,6 +3587,8 @@ window.sliceReset = () => {
   location.reload();
 };
 
+dilUygula();
+sesYaz();
 buildCourse(level);
 refreshMenu();
 checkDaily();

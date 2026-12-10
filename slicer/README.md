@@ -871,6 +871,25 @@ kişi ilk saniyede anladığı şeyin yanlış dilde olduğunu görüyordu.
 Değişen yalnızca oyuncunun okuduğu satırlar. Kod yorumları ve bu belgeler
 Türkçe kalıyor.
 
+### Türkçe geri geldi, ama cihaza göre (11 Aralık 2026)
+
+İngilizceye geçiş doğruydu ama yarımdı: oyunun geldiği yer TikTok ve
+oradan gelenlerin neredeyse hepsi Türkçe konuşuyor, Fruit Hole ve Motor
+Works'te Türkçe var, bunda yoktu. Şimdi `METIN` tablosu (Motor Works'ünkiyle
+aynı biçim, `T(anahtar, ...)`) ve dil **telefonun dilinden** geliyor:
+Türkçe telefonda Türkçe, ötekilerde İngilizce. Yani ABD/Avrupa oyuncusunun
+gördüğü hiçbir şey değişmedi. Duraklatma ekranında "DİL: TR" düğmesi var,
+seçim `slicerush_lang` anahtarına yazılıyor.
+
+Çevrilenler: bütün ekranlar, HUD, ipuçları, yeni parça tanıtımları, bıçak
+ve hedef adları, reklam düğmelerinin durumları, günlük ödül bildirimi.
+Çevrilmeyen: teşhis perdesi (oyuncu için değil). Eksik anahtar İngilizceye
+düşüyor.
+
+Kapı: `slbelge` ve takımın geri kalanı İngilizce yerelle koşuyor, yani
+İngilizce yol aynen ölçülüyor. Türkçe yol elle bakıldı (tr-TR yerelle
+menü, hedefler, bıçaklar, bölümler, HUD; sayfa hatası yok).
+
 ## Mağazaya derleme
 
     npm run release:slicer
@@ -997,22 +1016,14 @@ Oyunun kendisinde değil, Play tarafında duranlar:
 
 - **Kapalı test**: 12 test kullanıcısı, 14 gün. Üretime başvurmanın şartı
   bu ve şu an kayıtlı testçi sayısı sıfır
-- Gizlilik politikası sayfasının yayında olduğu **doğrulanmadı**
-  (`docs/privacy-slicerush.html`); konteynerden GitHub Pages'e çıkış
-  kapalı — `kaancetinkaya.github.io` adı bu makinede çözülmüyor bile.
-
-  18 Ekim 2026'da bakılan ve not edilmeye değer olan: depoda **`main`
-  diye bir dal yok**. Uzakta üç dal var, üçü de `claude/…`, ve `docs/`
-  klasörü yalnızca birinde — üstünde çalışılan dalda
-  (`claude/game-development-continue-awblv7`). Yani Pages'in kaynağı
-  "main /docs" olarak kurulmuşsa üç sayfa da yayında değil. Fruit
-  Hole'un aynı klasördeki `privacy.html` adresiyle incelemeden geçmiş
-  olması, o gün yayında olduğunun kanıtı; bugün olduğunun değil.
-
-  Kaan'ın telefondan tek bakışla kapatabileceği bir madde: adresi aç,
-  gizlilik metni çıkıyorsa tamam; 404 çıkıyorsa Pages'in kaynak dalı
-  GitHub → Settings → Pages'ten o dala çevrilecek.
-- "Slice Rush" adı Play'de aratılmadı
+- Gizlilik politikası sayfası **yayında**: 10 Aralık 2026'da
+  `kaancetinkaya.github.io/holegame/privacy-slicerush.html` açıldı ve metin
+  doğru oyunu anlatıyor.
+- "Slice Rush" adı 11 Aralık'ta Play'de arandı: **aynı adla iki uygulama
+  var** (`com.techpassion.slicerush`, `com.mohamedzedan.khtbrdhkk`), ikisi
+  de puansız, yani küçük; ayrıca "Slice Rush: Ninja Panic" ve "Fruits Cut :
+  Slice Rush". Fruit Hole'un çarpıştığı 13 bin yorumlu rakip gibi değil,
+  ama aramada tek başına çıkmayacak. Ad değiştirmek Kaan'ın kararı.
 
 AdMob tarafı tamam: kendi ödüllü birimi ve uygulama kimliği 7 Ekim 2026'da
 girildi, sürüm 1 ve 2 `release:slicer` ile derlenip yüklendi.

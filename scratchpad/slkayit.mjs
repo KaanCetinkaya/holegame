@@ -89,6 +89,10 @@ const VAKALAR = [
   ['son gün kelime',      { slicerush_dayLast: '"dün"' }],
   ['ipuçları dizi',       { slicerush_hints: '[]' }],
   ['bildirim izni nesne',  { slicerush_notifAsked: '{}' }],
+  // Dil 11 Aralık'ta eklendi; yalnızca '0' ve '1' kabul ediliyor, gerisi
+  // telefonun diline düşmeli.
+  ['dil kelime',          { slicerush_lang: '"klingon"' }],
+  ['dil aralık dışı',     { slicerush_lang: '7' }],
   ['hepsi birden',        { slicerush_blade: '99', slicerush_level: '-5',
                             slicerush_coins: '"muz"', slicerush_blades: 'null',
                             slicerush_stars: '7', slicerush_stats: '[]',
