@@ -15083,29 +15083,68 @@ function neonStreetTexture() {
 // Paris'in zemini: taranmış çakıl (Tuileries).
 //
 // Paris'in havadan tanınan yeri bulvarları değil bahçeleri: açık bej çakıl,
-// tırmıkla taranmış çizgiler, ve aralarında budanmış koyu yeşil şimşirler.
-// Tırmık izi bu kamerada dokunun tamamı — düz çakıl kumdan ayırt edilmiyor.
+// tırmıkla taranmış. İlk çizimde tırmık izi 0.3 saydamlıkta tek renk ince
+// bir çizgiydi ve bu kameradan görünmüyordu — tahta düz bej bir halıydı
+// (Kaan, 10 Aralık: "zemin heryerde kum zemin gibi").
+//
+// Şimdi karo dört pafta: taş bordürle ayrılmış, ve komşu paftalar ters
+// yöne taranmış (yatay / dikey, dama gibi). Yön değişimi bu uzaklıktan da
+// okunuyor, çünkü bir çizginin kendisi değil **ışığın düştüğü yön**
+// değişiyor: her oluk koyu bir iz ve hemen yanında açık bir sırt.
+// Çakıl da tek tek taş: açık bir tepe ve altında gölge.
 function gravelTexture() {
-  const S = 256, [c, ctx] = newCanvas(S);
+  const S = 512, [c, ctx] = newCanvas(S);
+  let t = 0x7a2d1e;
+  const rnd = () => { t |= 0; t = t + 0x6D2B79F5 | 0; let r = Math.imul(t ^ t >>> 15, 1 | t);
+    r = r + Math.imul(r ^ r >>> 7, 61 | r) ^ r; return ((r ^ r >>> 14) >>> 0) / 4294967296; };
+  const P = S / 2, BORDUR = 10;
   ctx.fillStyle = '#ddd0b4';
   ctx.fillRect(0, 0, S, S);
-  for (let i = 0; i < 2600; i++) {
-    ctx.globalAlpha = 0.05 + Math.random() * 0.08;
-    ctx.fillStyle = Math.random() < 0.5 ? '#c3b596' : '#f0e6cf';
-    const x = Math.random() * S, y = Math.random() * S, r = 0.8 + Math.random() * 2.2;
-    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  // Çakıl: gölge, sonra taşın kendisi, sonra tepesindeki ışık.
+  for (let i = 0; i < 7000; i++) {
+    const x = rnd() * S, y = rnd() * S, r = 0.9 + rnd() * 1.9, ton = rnd();
+    ctx.fillStyle = 'rgba(120,100,70,.28)';
+    ctx.beginPath(); ctx.ellipse(x + 0.7, y + 0.9, r, r * 0.8, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = ton < 0.33 ? '#cfc09f' : ton < 0.66 ? '#e6dbc2' : '#d7c9aa';
+    ctx.beginPath(); ctx.ellipse(x, y, r, r * 0.8, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,250,235,.5)';
+    ctx.beginPath(); ctx.arc(x - r * 0.3, y - r * 0.3, r * 0.35, 0, Math.PI * 2); ctx.fill();
   }
-  // Tırmık izleri: karo kenarında kesilmiyorlar.
-  ctx.globalAlpha = 0.3;
-  ctx.strokeStyle = '#b5a888';
-  ctx.lineWidth = 2;
-  for (let y = 0; y < S; y += 11) {
-    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(S, y); ctx.stroke();
+  // Tırmık: her paftada bir yön, oluk koyu, sırt açık.
+  for (let px = 0; px < 2; px++) for (let py = 0; py < 2; py++) {
+    const yatay = (px + py) % 2 === 0;
+    ctx.save();
+    ctx.beginPath(); ctx.rect(px * P, py * P, P, P); ctx.clip();
+    for (let k = 6; k < P; k += 11) {
+      for (const [d, renk] of [[0, 'rgba(150,130,95,.55)'], [3, 'rgba(250,243,225,.6)']]) {
+        ctx.strokeStyle = renk; ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        if (yatay) { ctx.moveTo(px * P, py * P + k + d); ctx.lineTo(px * P + P, py * P + k + d); }
+        else { ctx.moveTo(px * P + k + d, py * P); ctx.lineTo(px * P + k + d, py * P + P); }
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
   }
-  ctx.globalAlpha = 1;
+  // Taş bordür: paftaların arasında, karo kenarında yarısı bu karoda yarısı
+  // komşusunda — döşenince tek parça bir yol ızgarası oluyor.
+  const bordur = (x, y, w, h) => {
+    ctx.fillStyle = 'rgba(90,75,50,.35)'; ctx.fillRect(x + 1.5, y + 2, w, h);
+    ctx.fillStyle = '#efe8d8'; ctx.fillRect(x, y, w, h);
+    ctx.fillStyle = 'rgba(255,255,255,.55)';
+    if (w > h) ctx.fillRect(x, y, w, 2); else ctx.fillRect(x, y, 2, h);
+    // Derzler: bordür tek bir şerit değil, sıra sıra kesme taş.
+    ctx.fillStyle = 'rgba(120,105,80,.6)';
+    if (w > h) for (let i = x + 30; i < x + w; i += 32) ctx.fillRect(i, y, 1.5, h);
+    else for (let i = y + 30; i < y + h; i += 32) ctx.fillRect(x, i, w, 1.5);
+  };
+  for (const v of [0, P, S]) {
+    bordur(0, v - BORDUR / 2, S, BORDUR);
+    bordur(v - BORDUR / 2, 0, BORDUR, S);
+  }
   const tex = finishTexture(c);
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(9, 9);
+  tex.repeat.set(2, 2);
   return tex;
 }
 
@@ -15209,33 +15248,83 @@ function reefTexture() {
 
 // Arena kumu.
 //
-// Kolezyumun zemini dövülmüş kum ve üstünde iki şey var: dövüşenlerin
-// açtığı izler, ve arenanın çizili halkası. İkisi de yerde, yani ikisi de
-// bu kameranın gördüğü şeyler.
+// Kolezyumun zemini dövülmüş kum. İlk çizimde üstünde 0.18 saydamlıkta eğik
+// tırmık izleri ve her karoda soluk bir halka vardı; bu kameradan geriye
+// yalnızca düz bir kum ve tekrar eden ovaller kalıyordu (Kaan, 10 Aralık).
+//
+// Şimdi kumda olanın kendisi var: arabaların açtığı **tekerlek izleri**
+// (iki paralel oluk, karonun bir kenarından girip öbüründen çıkıyor ve
+// komşu karoda devam ediyor), yürüyenlerin sandal izleri, kumun ıslak ve
+// dövülmüş koyu lekeleri, ve taşlar. Her oluk koyu bir iz ve yanında
+// açık bir sırt, yani kum gerçekten **kazılmış** görünüyor.
 function arenaTexture() {
-  const S = 256, [c, ctx] = newCanvas(S);
+  const S = 512, [c, ctx] = newCanvas(S);
+  let t = 0xa7e4a1;
+  const rnd = () => { t |= 0; t = t + 0x6D2B79F5 | 0; let r = Math.imul(t ^ t >>> 15, 1 | t);
+    r = r + Math.imul(r ^ r >>> 7, 61 | r) ^ r; return ((r ^ r >>> 14) >>> 0) / 4294967296; };
   ctx.fillStyle = '#c9a877';
   ctx.fillRect(0, 0, S, S);
-  for (let i = 0; i < 2400; i++) {
-    ctx.globalAlpha = 0.04 + Math.random() * 0.07;
-    ctx.fillStyle = Math.random() < 0.5 ? '#ab8c5e' : '#e0c496';
-    const x = Math.random() * S, y = Math.random() * S;
-    ctx.beginPath(); ctx.arc(x, y, 0.9 + Math.random() * 2.4, 0, Math.PI * 2); ctx.fill();
+  // Dövülmüş lekeler: büyük, yumuşak, koyu. Karo kenarında sarıyor.
+  for (let i = 0; i < 14; i++) {
+    const x = rnd() * S, y = rnd() * S, r = 30 + rnd() * 60;
+    for (const ox of [-S, 0, S]) for (const oy of [-S, 0, S]) {
+      const g = ctx.createRadialGradient(x + ox, y + oy, 0, x + ox, y + oy, r);
+      const koyu = rnd() < 0.6;
+      g.addColorStop(0, koyu ? 'rgba(150,115,70,.32)' : 'rgba(232,206,160,.35)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g; ctx.fillRect(x + ox - r, y + oy - r, r * 2, r * 2);
+    }
   }
-  // Tırmık izleri: eğik, ve karo kenarında devam ediyor.
-  ctx.globalAlpha = 0.18;
-  ctx.strokeStyle = '#8f7346'; ctx.lineWidth = 2.5;
-  for (let i = -S; i < S * 2; i += 14) {
-    ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + S, S); ctx.stroke();
+  // Kum tanesi.
+  for (let i = 0; i < 6000; i++) {
+    ctx.globalAlpha = 0.12 + rnd() * 0.18;
+    ctx.fillStyle = rnd() < 0.5 ? '#a4845a' : '#e3c899';
+    const x = rnd() * S, y = rnd() * S;
+    ctx.beginPath(); ctx.arc(x, y, 0.8 + rnd() * 1.8, 0, Math.PI * 2); ctx.fill();
   }
-  // Arenanın çizgisi.
-  ctx.globalAlpha = 0.5;
-  ctx.strokeStyle = '#e8dcc0'; ctx.lineWidth = 6;
-  ctx.beginPath(); ctx.arc(S / 2, S / 2, 92, 0, Math.PI * 2); ctx.stroke();
   ctx.globalAlpha = 1;
+  // Tekerlek izi: dalgalı bir yol, iki tekerlek. Dalga karonun tam katı
+  // olduğu için x=0 ile x=S'de aynı yükseklikte — iz dikişte kırılmıyor.
+  const iz = (y0, gen, faz, dikey) => {
+    for (const ofs of [-gen / 2, gen / 2]) {
+      for (const [d, renk, w] of [[0, 'rgba(110,80,45,.55)', 5], [4, 'rgba(240,220,180,.55)', 2.5]]) {
+        ctx.strokeStyle = renk; ctx.lineWidth = w;
+        ctx.beginPath();
+        for (let u = 0; u <= S; u += 8) {
+          const v = y0 + ofs + d + 26 * Math.sin((u / S) * Math.PI * 2 + faz);
+          if (dikey) u ? ctx.lineTo(v, u) : ctx.moveTo(v, u);
+          else u ? ctx.lineTo(u, v) : ctx.moveTo(u, v);
+        }
+        ctx.stroke();
+      }
+    }
+  };
+  iz(150, 34, 0.4, false);
+  iz(380, 34, 2.1, true);
+  // Sandal izleri: sıra sıra, sol-sağ.
+  ctx.fillStyle = 'rgba(120,90,55,.45)';
+  for (let k = 0; k < 3; k++) {
+    let x = rnd() * S, y = rnd() * S; const a = rnd() * Math.PI * 2;
+    for (let j = 0; j < 9; j++) {
+      const yan = j % 2 ? 5 : -5;
+      const fx = x + Math.cos(a + Math.PI / 2) * yan, fy = y + Math.sin(a + Math.PI / 2) * yan;
+      for (const ox of [-S, 0, S]) for (const oy of [-S, 0, S]) {
+        ctx.beginPath(); ctx.ellipse(fx + ox, fy + oy, 6, 3, a, 0, Math.PI * 2); ctx.fill();
+      }
+      x += Math.cos(a) * 16; y += Math.sin(a) * 16;
+    }
+  }
+  // Taşlar.
+  for (let i = 0; i < 40; i++) {
+    const x = rnd() * S, y = rnd() * S, r = 2 + rnd() * 4;
+    ctx.fillStyle = 'rgba(90,65,40,.4)';
+    ctx.beginPath(); ctx.ellipse(x + 1.2, y + 1.5, r, r * 0.8, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = rnd() < 0.5 ? '#b9a07a' : '#d8c4a0';
+    ctx.beginPath(); ctx.ellipse(x, y, r, r * 0.8, 0, 0, Math.PI * 2); ctx.fill();
+  }
   const tex = finishTexture(c);
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(4, 4);
+  tex.repeat.set(2, 2);
   return tex;
 }
 

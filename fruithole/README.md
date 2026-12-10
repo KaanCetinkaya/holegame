@@ -7148,3 +7148,23 @@ dolmuş. Görüntü: `scratchpad/bitis-yildizlar.png`.
 
 `holedil`, `holediag`, `holechest`, `holeawards`, `holeaudit`,
 `holegeri` geçti.
+
+## Le Jardin ve Arena zeminleri (10 Aralık)
+
+Bej zeminler yan yana konunca en düz duran ikisi bunlardı (öteki bejlerin
+— Frontier, Savanna, Nazca, Outback, Gold Coast — kendi deseni var ve
+dokunulmadı). İkisinde de sebep aynıydı: desen 0.18-0.3 saydamlıkta tek
+renk ince çizgilerdi ve bu kameradan görünmüyordu.
+
+- **Le Jardin (çakıl):** karo dört pafta, aralarında derzli kesme taş
+  bordür; komşu paftalar ters yöne taranmış ve her oluk koyu iz + açık
+  sırt. Çakıl tek tek taş, gölgeli.
+- **Arena (kum):** her karoda tekrar eden soluk halka kalktı. Yerine
+  tekerlek izleri (karo dikişinde kesilmeyen dalgalı çift oluk), sandal
+  izleri, dövülmüş koyu lekeler ve taşlar.
+
+İkisi de tohumlu (`Math.random` değil), yani her açılışta aynı desen.
+Görüntü: `scratchpad/jardin-arena-once-sonra.png`. `holeekran`,
+`holediag`, `holedil`, `holeperf`, `holefirst`, `holetop` geçti. Slice
+Rush ve Motor Works gizlilik sayfaları aynı gün yayında doğrulandı;
+"Motor Works" Play'de arandı, aynı adlı oyun yok.
