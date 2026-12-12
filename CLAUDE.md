@@ -9,7 +9,7 @@ geri dönüp bir tur kaybettiriyor. Tek satırlık komutlarda da geçerli.
 
 ```
 cd C:\Users\HP\holegame
-npm run aab:fruithole
+npm run release:fruithole
 ```
 
 Makinesi Windows, kabuk PowerShell. JDK:
@@ -34,8 +34,21 @@ derler, Fruit Hole'u değil. Doğrusu:
 
 ```
 cd C:\Users\HP\holegame
-npm run aab:fruithole      # build-www + cap sync + patch-manifest + imzalı .aab
+npm run release:fruithole  # Play'e gidecek paket: GERÇEK reklamlar
+npm run aab:fruithole      # aynısı ama TEST reklamlarıyla, yalnızca deneme için
 ```
+
+**Play'e yüklenecek paket her zaman `release:<uygulama>` ile derlenir.**
+`aab:` de imzalı, yüklenebilir bir .aab üretiyor ve Play onu itirazsız kabul
+ediyor — ama içinde test reklamları var: oyuncu "Test Ad" görür, gelir sıfır.
+Fark yalnızca derleme çıktısının ilk satırında: `REKLAMLAR GERÇEK` mi,
+`reklamlar test` mi. 13 Aralık'ta Fruit Hole 56 `aab:` ile derlenip üretime
+taslak olarak yüklendi; incelemeye gitmeden fark edildi ve 57 ile
+değiştirildi. Bu dosya o gün `aab:` diyordu.
+
+`release:` sonrası `node build-www.mjs` çalıştır: `www-fruithole` gerçek
+reklamlı kalırsa tarayıcıda denerken kendi reklamına tıklamak hesabı
+kapattırır.
 
 `git pull` sonrası **`npm install`**. Capacitor eklentileri `node_modules`'tan
 okunuyor, `package.json`'dan değil — kurulmamış bir eklenti sessizce

@@ -452,7 +452,7 @@ Oyun artık baştan sona Türkçe, bölümler de adlarına benziyor.
 55, 10 Aralık'ta üretime %100 olarak incelemeye gönderildi. Kanalda 1
 Aralık'tan kalma boş bir taslak vardı; 55 onun içine kondu.
 
-## 56 (1.13) — 361 karakter (Türkçe 346)
+## 57 (1.13) — 361 karakter (Türkçe 346)
 
 ```
 A polish update: new grounds and a livelier hole.
@@ -479,4 +479,9 @@ Cila güncellemesi: yeni zeminler, daha canlı bir delik.
 55'ten sonra gelen her oyuncuya görünen değişiklik. Nota girmeyen: grafik
 şeridinin Türkçe konuşması (yalnızca grafik çöktüğünde görünüyor).
 
-Sürüm adı (yalnızca panoda görünür): `56 (1.13)`
+Sürüm adı (yalnızca panoda görünür): `57 (1.13)`
+
+56 da derlendi ve Play'e taslak olarak yüklendi, ama `npm run aab:fruithole`
+ile, yani **test reklamlarıyla**: üretimdeki oyuncu test reklamı görür ve
+gelir sıfır olur. İncelemeye gönderilmeden fark edildi, taslakta 57 ile
+değiştirildi. Üretime giden derleme `npm run release:fruithole`.

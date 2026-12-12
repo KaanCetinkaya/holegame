@@ -10,7 +10,7 @@ ve çözümlerini tutuyor. Çoğu artık otomatik hallediliyor; kalanlar burada.
 ```bash
 git pull
 # app-version.json içindeki versionCode'u 1 artır
-npm run aab:fruithole
+npm run release:fruithole   # gerçek reklam; aab: test reklamı koyar, Play'e o gitmez
 ```
 
 Bu tek komut şunları yapıyor:
@@ -294,7 +294,8 @@ söylemiyor. İkisi farklı iş için:
 
 | ne | ne için | komut |
 |---|---|---|
-| `.aab` | Play'e yüklemek | `npm run aab:fruithole` |
+| `.aab` | Play'e yüklemek | `npm run release:fruithole` (gerçek reklam) |
+| `.aab` (test reklamı) | yalnızca deneme | `npm run aab:fruithole` |
 | `.apk` (release) | mağaza imzasıyla elle kurmak | `npm run apk:fruithole` |
 | `.apk` (dev) | telefondakinin **yanına** kurmak | `npm run dev:fruithole` |
 
