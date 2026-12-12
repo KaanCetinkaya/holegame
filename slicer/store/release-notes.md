@@ -9,7 +9,25 @@ beri değişti, ve kapalı testteki kişinin neye bakacağını söyleyen tek
 
 ---
 
-## Bu sürüm (sürüm kodu 5)
+## Bu sürüm (sürüm kodu 6)
+
+### İngilizce — `en-US` (94 karakter)
+
+```
+• The game now speaks Turkish on Turkish phones
+• Switch language any time from the pause menu
+```
+
+### Türkçe — `tr-TR` (108 karakter)
+
+```
+• Oyun artık Türkçe telefonlarda Türkçe açılıyor
+• Dili duraklatma menüsünden istediğin an değiştirebilirsin
+```
+
+---
+
+## Sürüm kodu 5
 
 ### İngilizce — `en-US` (120 karakter)
 
