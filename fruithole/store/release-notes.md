@@ -451,3 +451,32 @@ Oyun artık baştan sona Türkçe, bölümler de adlarına benziyor.
 
 55, 10 Aralık'ta üretime %100 olarak incelemeye gönderildi. Kanalda 1
 Aralık'tan kalma boş bir taslak vardı; 55 onun içine kondu.
+
+## 56 (1.13) — 361 karakter (Türkçe 346)
+
+```
+A polish update: new grounds and a livelier hole.
+
+- Swallowed fruit squashes and stretches as it drops in
+- The hole has a thin rim around its mouth
+- New grounds: carved sandstone in the Valley of Kings, fresh gravel in Le Jardin, sand in the Arena
+- The menu shows the ground of your next level and names the right place
+- Stars fill up big on the win screen
+```
+
+Türkçe (tr-TR):
+
+```
+Cila güncellemesi: yeni zeminler, daha canlı bir delik.
+
+- Yutulan meyve deliğe düşerken esneyip yayvanlaşıyor
+- Deliğin ağzında ince bir kenar var
+- Yeni zeminler: Krallar Vadisi'nde oyma kumtaşı, Le Jardin'de yeni çakıl, Arena'da kum
+- Menü sıradaki bölümün zeminini gösteriyor ve yerin adını doğru yazıyor
+- Kazanınca yıldızlar kocaman doluyor
+```
+
+55'ten sonra gelen her oyuncuya görünen değişiklik. Nota girmeyen: grafik
+şeridinin Türkçe konuşması (yalnızca grafik çöktüğünde görünüyor).
+
+Sürüm adı (yalnızca panoda görünür): `56 (1.13)`
