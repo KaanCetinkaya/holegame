@@ -102,12 +102,17 @@ console.log('\n2. yeniden açılınca hatırlıyor');
 console.log('\n3. ekran');
 {
   const pg = await open(['bucket', 'donut', 'penguin', 'lolly', 'car']);
+  // Mevsim kapalı: aşağıdaki sayımlar yılın her günü aynı olsun. Yılbaşı
+  // bölümü ayrıca, "4. mevsimlik" altında.
+  await pg.evaluate(() => { window.fhYilbasi = false; });
   await ekraniAc(pg);
   check(await pg.evaluate(() => document.getElementById('collection').classList.contains('show')),
     'Goals üzerinden açılıyor');
 
   const d = await durum(pg);
-  check(d.thumbs === d.total, 'her nesnenin küçük resmi üretildi', `${d.thumbs}/${d.total}`);
+  // Mevsimliklerin resmi de üretiliyor (mevsimde gösterilecekler), yani
+  // resim sayısı koleksiyon sayısından değil nesnelerin tamamından.
+  check(d.thumbs === d.tumu, 'her nesnenin küçük resmi üretildi', `${d.thumbs}/${d.tumu}`);
   check(d.groups.length > 3 && d.groups.every(g => g.n > 0),
     'temalara bölünmüş', d.groups.map(g => `${g.name}:${g.n}`).join(' '));
 
@@ -121,6 +126,19 @@ console.log('\n3. ekran');
   check(say.hucre === d.total, 'her nesne için bir hücre', String(say.hucre));
   check(say.bulunan === 5, 'bulunanlar işaretli', String(say.bulunan));
   check(say.resim === d.total, 'her hücrede resim var', String(say.resim));
+
+  // 4. mevsimlik: yılbaşı bölümü mevsimde görünüyor, dışında görünmüyor,
+  // ve ikisinde de koleksiyonun sayısı aynı.
+  const mevsim = await pg.evaluate(() => {
+    const bak = v => { window.fhYilbasi = v; const c = window.fruitHoleCollection(); return { total: c.total, xmas: c.groups.find(g => g.name === 'Holiday Lights') }; };
+    const r = { acik: bak(true), kapali: bak(false) };
+    window.fhYilbasi = false;
+    return r;
+  });
+  check(!!mevsim.acik.xmas && mevsim.acik.xmas.n >= 5, 'yılbaşında Holiday Lights bölümü var', mevsim.acik.xmas && mevsim.acik.xmas.n);
+  check(!mevsim.kapali.xmas, 'mevsim dışında Holiday Lights bölümü yok');
+  check(mevsim.acik.total === mevsim.kapali.total && mevsim.acik.total === d.total,
+    'mevsimlikler koleksiyon sayısına girmiyor', `${mevsim.acik.total} / ${mevsim.kapali.total}`);
 
   // Kapat: geldiği yere dönüyor.
   await pg.click('#collClose');

@@ -1366,8 +1366,29 @@ function themeIdForLevel(n) {
     if (n === s.dogal) return hamThemeId(s.final);
     if (n === s.final) return FINAL_THEME;
   }
-  return hamThemeId(n);
+  const ham = hamThemeId(n);
+  // Yılbaşında dört bölümden biri Holiday Lights. Final hiç kaymıyor: onun
+  // yeri yukarıda ayrıca seçiliyor ve kupa o yere bağlı.
+  if (ham !== FINAL_THEME && yilbasiBolumu(n)) return 'xmas';
+  return ham;
 }
+// Yılbaşı mevsimi: 1 Aralık – 7 Ocak, telefonun kendi takvimiyle.
+//
+// Tarih telefondan okunuyor ve bu bilerek: sunucu yok, ve saati ileri alan
+// birinin kazandığı tek şey bir zemin.
+//
+// `window.fhYilbasi` ölçümler için: true/false verilirse tarihin yerine o
+// geçer, yani bir betik mevsimi Temmuz'da da açabilir, Aralık'ta da
+// kapatabilir.
+function yilbasiMi(d = new Date()) {
+  if (typeof window !== 'undefined' && typeof window.fhYilbasi === 'boolean') return window.fhYilbasi;
+  const ay = d.getMonth(), gun = d.getDate();
+  return ay === 11 || (ay === 0 && gun <= 7);
+}
+// Hangi bölümler: 4'e bölününce 3 kalanlar — 3, 7, 11 … Yeni oyuncu üçüncü
+// bölümde görüyor, yani ilk oturumda; doksanıncı bölümdeki oyuncu da ilk
+// açtığı dört bölümün içinde.
+function yilbasiBolumu(n) { return n > 0 && n % 4 === 3 && yilbasiMi(); }
 // İki şart daha, ve ikisi de ölçülerek eklendi.
 //
 // **Tahta ızgara olmalı.** `buildField`, bulmaca/resim/şerit tahtalarında
@@ -4156,7 +4177,11 @@ function refreshLevelTag() {
   const best = '';
   // Both halves of what makes this level itself: where you are, and what
   // shape the field is in.
-  const th = p && THEMES[p.theme];
+  //
+  // `p.theme` değil: o desenin **ilk turdaki** yeri. İkinci turdan sonra
+  // tahta `themeIdForLevel`in verdiği yerde kuruluyor (yılbaşında da
+  // Holiday Lights'ta), ve etiket başka bir yerin adını yazıyordu.
+  const th = p && (currentTheme || THEMES[p.theme]);
   // Turu söylemek, tekrar eden bir düzeni tekrar olmaktan çıkarıyor: aynı
   // ismi ikinci kez gören oyuncu "hata mı" diye değil "ikinci tur" diye
   // okuyor. Tahta zaten çevrilmiş olarak geliyor (bkz. TIER_TWISTS).
@@ -13708,6 +13733,115 @@ function propTemplates() {
     T.supplybox = { g, h: 0.85, currency: 'berry' };
   }
 
+  // --- yılbaşı (mevsimlik) -------------------------------------------
+  //
+  // Bu beşi yalnızca Holiday Lights'ta çıkıyor ve o yer yalnızca Aralık ile
+  // 7 Ocak arasında açık (bkz. `yilbasiMi`). `mevsim` işareti onları karışık
+  // havuzdan ve koleksiyonun sayısından dışarıda tutuyor: Temmuz'da bir
+  // tahtaya hediye paketi düşmesin, "hepsini bul" başarımı da yılın on bir
+  // ayında bulunamayacak bir şeyi istemesin.
+
+  // Hediye paketi. Yukarıdan bakınca kutuyu kutu yapan şey kurdelenin artısı
+  // ve tepedeki fiyonk — onlarsız kırmızı bir kare.
+  {
+    const g = new THREE.Group();
+    const kutu = PROP_MAT('#d63a3a', 0.45);
+    const kurdele = PROP_MAT('#ffd04a', 0.3);
+    put(g, new THREE.Mesh(bevelBox(0.82, 0.62, 0.82, 0.05), kutu), 0, 0.31, 0);
+    put(g, new THREE.Mesh(bevelBox(0.18, 0.64, 0.84, 0.02), kurdele), 0, 0.31, 0);
+    put(g, new THREE.Mesh(bevelBox(0.84, 0.64, 0.18, 0.02), kurdele), 0, 0.31, 0);
+    for (const s of [-1, 1]) {
+      const kanat = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.06, 8, 14), kurdele);
+      put(g, kanat, s * 0.15, 0.7, 0, 0, s * 0.5, 0);
+    }
+    put(g, new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 8), kurdele), 0, 0.68, 0);
+    T.gift = { g: topla(g), h: 0.86, currency: 'berry', mevsim: 'xmas' };
+  }
+
+  // Yılbaşı topu, yatık: parlak küre, altın şapka ve askı halkası. Şapka
+  // olmasa bir kiraz ya da top; şapka onu süs yapıyor.
+  {
+    const g = new THREE.Group();
+    const top = new THREE.MeshStandardMaterial({ color: '#2f6fd6', roughness: 0.18, metalness: 0.35 });
+    const altin = PROP_MAT('#e8b23a', 0.3);
+    put(g, new THREE.Mesh(new THREE.SphereGeometry(0.42, 20, 14), top), 0, 0.42, 0.06);
+    // Ortadan geçen beyaz bant: yukarıdan bakınca kürenin süs olduğunu
+    // söyleyen ikinci şey.
+    put(g, new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.045, 8, 28), PROP_MAT('#f6f8ff', 0.4)),
+        0, 0.42, 0.06, 0, 0, 0);
+    put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.14, 12), altin),
+        0, 0.42, -0.4, Math.PI / 2, 0, 0);
+    put(g, new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.025, 6, 12), altin),
+        0, 0.42, -0.53, 0, Math.PI / 2, 0);
+    T.bauble = { g, h: 0.84, currency: 'lychee', mevsim: 'xmas' };
+  }
+
+  // Zencefilli kurabiye adam, sırtüstü. Düz bir kurabiye yukarıdan
+  // bakan kameranın en iyi okuduğu şey: bütün şekli silueti.
+  {
+    const g = new THREE.Group();
+    const hamur = PROP_MAT('#b8733a', 0.75);
+    const krema = PROP_MAT('#fffaf2', 0.5);
+    const yassi = (r, x, z, sx = 1, sz = 1) => {
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.16, 16), hamur);
+      m.scale.set(sx, 1, sz);
+      return put(g, m, x, 0.08, z);
+    };
+    yassi(0.26, 0, -0.42);                 // baş
+    yassi(0.28, 0, 0.04, 1, 1.3);          // gövde
+    for (const s of [-1, 1]) {
+      const kol = new THREE.Mesh(new THREE.CapsuleGeometry(0.1, 0.32, 4, 8), hamur);
+      put(g, kol, s * 0.34, 0.08, -0.08, Math.PI / 2, 0, s * 1.1);
+      const bacak = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.3, 4, 8), hamur);
+      put(g, bacak, s * 0.18, 0.08, 0.48, Math.PI / 2, 0, s * -0.35);
+    }
+    // Krema: iki göz, üç düğme. Beyaz noktalar kahverengi üstünde uzaktan
+    // da okunuyor.
+    for (const s of [-1, 1])
+      put(g, new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 6), krema), s * 0.09, 0.17, -0.46);
+    for (const z of [-0.12, 0.04, 0.2])
+      put(g, new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), PROP_MAT('#e0392b', 0.4)), 0, 0.17, z);
+    T.gingerbread = { g: topla(g), h: 0.22, currency: 'banana', mevsim: 'xmas' };
+  }
+
+  // Yılbaşı çorabı, yere bırakılmış: kırmızı L ve beyaz yaka. L'nin topuğu
+  // olmasa bir kalpak; topuk onu çorap yapıyor.
+  {
+    const g = new THREE.Group();
+    const yun = PROP_MAT('#c8283a', 0.8);
+    const beyaz = PROP_MAT('#f7f9fc', 0.85);
+    put(g, new THREE.Mesh(bevelBox(0.42, 0.2, 0.8, 0.08), yun), 0, 0.1, -0.06);
+    put(g, new THREE.Mesh(bevelBox(0.6, 0.2, 0.36, 0.1), yun), 0.12, 0.1, 0.42);
+    put(g, new THREE.Mesh(bevelBox(0.5, 0.24, 0.24, 0.06), beyaz), 0, 0.12, -0.52);
+    put(g, new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), PROP_MAT('#2f9a4a', 0.5)), 0, 0.24, 0.04);
+    T.stocking = { g: topla(g), h: 0.26, currency: 'melon', mevsim: 'xmas' };
+  }
+
+  // Süslü çam: yerin dev nesnesi. Kar Günü'nün çamıyla aynı kat yapısı,
+  // ama üstünde toplar ve tepede büyük bir yıldız — yukarıdan bakınca yeşil
+  // halkaların içinde renkli noktalar. Çam düz yeşil bir daire olarak
+  // okunuyordu (bkz. `T.pine`); süslü olanı bu yüzden ayrı.
+  {
+    const g = new THREE.Group();
+    const kat = (r, h, renk) => new THREE.Mesh(new THREE.ConeGeometry(r, h, 16, 1), PROP_MAT(renk, 0.75));
+    put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, 0.42, 8), PROP_MAT('#6b4326', 0.8)), 0, 0.21, 0);
+    put(g, kat(0.95, 0.8, '#1f6a3c'), 0, 0.72, 0);
+    put(g, kat(0.74, 0.74, '#2b8049'), 0, 1.2, 0);
+    put(g, kat(0.5, 0.66, '#3d9c5a'), 0, 1.64, 0);
+    const renkler = ['#e0392b', '#ffd04a', '#2f6fd6', '#f7f9fc', '#c43cd0'];
+    let i = 0;
+    for (const [r, y, n] of [[0.8, 0.5, 9], [0.6, 1.0, 7], [0.38, 1.44, 5]]) {
+      for (let k = 0; k < n; k++) {
+        const a = (k / n) * Math.PI * 2 + r;
+        put(g, new THREE.Mesh(new THREE.SphereGeometry(0.085, 10, 8), PROP_MAT(renkler[i++ % renkler.length], 0.25)),
+            Math.cos(a) * r, y, Math.sin(a) * r);
+      }
+    }
+    put(g, new THREE.Mesh(new THREE.OctahedronGeometry(0.22), new THREE.MeshStandardMaterial({
+      color: '#ffd23f', roughness: 0.3, emissive: '#ffb300', emissiveIntensity: 0.6 })), 0, 2.08, 0);
+    T.xmastree = { g, h: 2.3, currency: 'melon', only: 'giant', mevsim: 'xmas' };
+  }
+
   return T;
 }
 
@@ -14393,6 +14527,12 @@ const BOMB_GEO = (() => {
 // at that size. They are marked so they only ever turn up as giants.
 const SMALL_PROPS = Object.keys(PROPS).filter(k => PROPS[k].only !== 'giant');
 const GIANT_PROPS = Object.keys(PROPS).filter(k => PROPS[k].only !== 'small');
+// Teması olmayan tahtanın (Everything) havuzu: mevsimlikler hariç. İki liste
+// ayrı, çünkü yukarıdaki ikisi "bu nesne küçük/dev olabilir mi" sorusunun
+// cevabı ve Holiday Lights kendi havuzunu onlarla süzüyor — mevsimlikleri
+// oradan çıkarmak, yılbaşı tahtasını kendi nesnelerinden boşaltırdı.
+const SMALL_HAVUZ = SMALL_PROPS.filter(k => !PROPS[k].mevsim);
+const GIANT_HAVUZ = GIANT_PROPS.filter(k => !PROPS[k].mevsim);
 
 // ---------------------------------------------------------------------
 // Koleksiyon
@@ -14424,7 +14564,7 @@ function refreshCollBtn() {
   if (b) b.textContent = T('collCount', ALL_PROPS.filter(id => found.has(id)).length, ALL_PROPS.length);
 }
 
-const ALL_PROPS = Object.keys(PROPS);
+const ALL_PROPS = Object.keys(PROPS).filter(k => !PROPS[k].mevsim);
 
 // "Hepsini bul" hedefi nesne sayısından türetiliyor, elle yazılmıyor.
 //
@@ -14442,6 +14582,10 @@ function propGroups() {
   const seen = new Set();
   const out = [];
   for (const [key, th] of Object.entries(THEMES)) {
+    // Mevsimlik yer, mevsimi dışında yalnızca oyuncu ondan bir şey bulduysa
+    // görünüyor: bulunamayacak siluetlerle dolu bir bölüm aramaya davet
+    // değil, kapalı bir kapı.
+    if (th.mevsim && !yilbasiMi() && !(th.props || []).some(id => PROPS[id] && PROPS[id].mevsim && found.has(id))) continue;
     const list = (th.props || []).filter(id => PROPS[id] && !seen.has(id));
     list.forEach(id => seen.add(id));
     if (list.length) out.push({ name: th.name, icon: th.icon || '', ids: list });
@@ -14458,7 +14602,7 @@ function propGroups() {
 // sınırlı ve oyunun kendi bağlamını riske atmaya değmez.
 const _thumbs = {};
 function buildThumbs() {
-  const eksik = ALL_PROPS.filter(id => !_thumbs[id]);
+  const eksik = Object.keys(PROPS).filter(id => !_thumbs[id]);
   if (!eksik.length) return;
   let r;
   try {
@@ -14545,8 +14689,8 @@ function seedFromKey(key) {
 }
 
 const pick = list => list[Math.floor(rnd() * list.length)];
-const pickProp = () => pick(SMALL_PROPS);
-const pickGiantProp = () => pick(GIANT_PROPS);
+const pickProp = () => pick(SMALL_HAVUZ);
+const pickGiantProp = () => pick(GIANT_HAVUZ);
 
 // Props are authored at half-width 1 sitting on the ground, so they scale
 // uniformly and never need the baseY offset a centred cylinder does.
@@ -18851,6 +18995,27 @@ const THEMES = {
     // ışığın tamamı mavi tarafta.
     light: { sky: '#dceeff', bounce: '#eaf5ff', hemi: 1.75, amb: '#eaf4ff', ambI: 0.55, sun: '#eaf4ff', sunI: 0.62 },
   },
+  // Yılbaşı: Kar Günü'nün akşamı. Aynı kar, aynı donmuş göl — ama ışık
+  // mavi öğle değil sıcak akşam, havada kar değil yaldız, ve tahtada hediye.
+  //
+  // Mevsimlik: `THEME_IDS` onu almıyor (aşağıda), yani turların tema
+  // dönüşüne hiç girmiyor ve oradaki hiçbir bölümün yeri kaymıyor. Bölümlere
+  // `themeIdForLevel` koyuyor, yalnızca `yilbasiMi()` doğruyken.
+  xmas: {
+    name: 'Holiday Lights', icon: '🎄', mevsim: 'xmas',
+    ground: 'snow', surround: '#5f8fc0', ripples: false,
+    edge: '#f4fafe', surf: null,
+    props: ['gift', 'bauble', 'gingerbread', 'stocking', 'xmastree',
+            'snowman', 'candycane', 'pine', 'mug'],
+    hero: ['xmastree', 'gift'],
+    // Altın yaldız. Kar Günü'nde kar mavimsi gölge rengindeydi, çünkü beyaz
+    // kar beyaz zeminde kayboluyordu; altın aynı sorunu yaşamıyor.
+    air: { n: 90, size: 9, colour: '#ffcf5a', opacity: 0.8, fall: 1.2, drift: 0.8, top: 9 },
+    beyond: 'ice',
+    // Akşam ışığı: gökyüzü hâlâ karın soğuğu ama anahtar ışık sıcak — evlerin
+    // pencerelerinden gelen sarı.
+    light: { sky: '#e4ecff', bounce: '#f4efe6', hemi: 1.6, amb: '#fff1dc', ambI: 0.55, sun: '#ffe2b4', sunI: 0.66 },
+  },
   money: {
     name: 'Payday', icon: '💰',
     ground: 'marble', surround: '#1e2a2c', ripples: false,
@@ -18995,7 +19160,9 @@ const THEMES = {
 //
 // Günlük meydan okuma bunun dışında: orada tarla tarihten üretiliyor ve
 // herkeste aynı olması gerekiyor, o yüzden yazıldığı temada kalıyor.
-const THEME_IDS = Object.keys(THEMES);
+// Mevsimlik yerler dönüşe girmiyor: girseydi tema sayısı değişir ve ikinci
+// turdan sonraki her bölümün yeri — finalin nereye düştüğü dahil — kayardı.
+const THEME_IDS = Object.keys(THEMES).filter(id => !THEMES[id].mevsim);
 
 function themeForLevel() {
   // Günlük koşu her zaman deseninin kendi temasında.
@@ -21838,7 +22005,7 @@ function ribbonLandmarks(noktalar) {
   // kopyanın yığını kimseyle paylaşılmıyor) — üç nesneyle 19'a iniyor. İkincisi
   // gözle ilgili: on ayrı nesne tahtayı hurdalığa çeviriyor, üçü tekrar edince
   // düzen oluyor.
-  const havuz = (currentTheme.props || GIANT_PROPS)
+  const havuz = (currentTheme.props || GIANT_HAVUZ)
     .filter(id => GIANT_PROPS.includes(id));
   const nesneHavuz = [];
   const kalan = havuz.slice();
@@ -22251,7 +22418,7 @@ function buildField() {
   // Latched before a single fruit is built, because fruitVisual() reads it.
   setVoxelField(!!currentPattern.voxel);
   applyTheme(themeForLevel());
-  const pool = currentTheme.props || SMALL_PROPS;
+  const pool = currentTheme.props || SMALL_HAVUZ;
   const themePool = pool.filter(id => SMALL_PROPS.includes(id));
   // Turun çevirmesi burada uygulanıyor: hücre yerinde kalıyor, desene
   // sorulan indis çevriliyor. Dünya konumu (x, z) hücrenin kendi konumu —
@@ -24515,7 +24682,7 @@ function placeGiants() {
     // A third of them are an object rather than an outsized fruit. At this
     // scale the silhouette is the strongest thing on the board, which is
     // exactly what a landmark you steer towards should be.
-    const giantPool = (currentTheme.props || GIANT_PROPS).filter(id => GIANT_PROPS.includes(id));
+    const giantPool = (currentTheme.props || GIANT_HAVUZ).filter(id => GIANT_PROPS.includes(id));
     // Temanın imzası: dev seçilirken havuzun tamamı yerine önce buna bakılıyor.
     //
     // Kumsal teması on altı nesnelik bir havuz ve palmiye onlardan biri, yani
@@ -24610,7 +24777,7 @@ function placeLandmarks() {
   // ikinci bir dev olur ve kapı diye bir şey kalmaz.
   const r = Math.min(LANDMARK_MAX, uc);
   if (r < GIANT_R * 1.2) return;
-  const havuz = (currentTheme.props || GIANT_PROPS).filter(id => GIANT_PROPS.includes(id));
+  const havuz = (currentTheme.props || GIANT_HAVUZ).filter(id => GIANT_PROPS.includes(id));
   const kac = 1 + (rows >= 28 && rnd() < 0.5 ? 1 : 0);
   const kondu = [];
   const BOSLUK = r + NORMAL_R * 2.2;
@@ -24664,7 +24831,7 @@ function placeLandmarks() {
 // yerde durmuyor.
 function placeRingCores() {
   if (currentPattern.polar) return;
-  const havuz = (currentTheme.props || GIANT_PROPS).filter(id => GIANT_PROPS.includes(id));
+  const havuz = (currentTheme.props || GIANT_HAVUZ).filter(id => GIANT_PROPS.includes(id));
   const r = Math.min(GIANT_R, BIG_R * 1.6);
   for (let rr = 3; rr < rows; rr += 7) {
     for (let cc = 3; cc < COLS; cc += 7) {
@@ -24734,7 +24901,7 @@ function placeTowers() {
   const kac = Math.min(3, 1 + Math.floor(rows / 16) + (rnd() < 0.4 ? 1 : 0));
   const kuleler = [];
   const BOSLUK = TOWER_R + NORMAL_R * 1.6;
-  const havuz = (currentTheme.props || GIANT_PROPS).filter(id => GIANT_PROPS.includes(id));
+  const havuz = (currentTheme.props || GIANT_HAVUZ).filter(id => GIANT_PROPS.includes(id));
   for (let deneme = 0; deneme < kac * 40 && kuleler.length < kac; deneme++) {
     const tohum = motifTohum(aday, BOSLUK, 3.4);
     if (tohum.eaten) continue;
@@ -27125,6 +27292,8 @@ window.fruitHoleCollection = () => ({
   total: ALL_PROPS.length, found: ALL_PROPS.filter(id => found.has(id)).length,
   groups: propGroups().map(g => ({ name: g.name, n: g.ids.length })),
   thumbs: Object.keys(_thumbs).length,
+  // Küçük resmi üretilen her şey: koleksiyon sayısı + mevsimlikler.
+  tumu: Object.keys(PROPS).length,
 });
 // Mağazadaki ürünler: yazan ne, veren ne.
 //

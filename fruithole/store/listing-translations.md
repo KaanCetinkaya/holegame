@@ -19,7 +19,7 @@ Kurallar:
 
 Sınırlar: ad 30, kısa açıklama 80, uzun açıklama 4000 karakter.
 
-## en-US kısa açıklama (yeni)
+## en-US kısa açıklama, yeni (≤ 80 chars)
 
 ```
 Swallow fruit, grow your black hole, clear the field. Offline one-finger game.
@@ -33,17 +33,17 @@ metinde yoktu; "beat the clock" kimsenin aradığı bir şey değil.
 
 ## es-419 (İspanyolca, Latin Amerika) ve es-ES (İspanya)
 
-Ad:
+### es-419 · Ad (≤ 30 chars)
 ```
 Peelo: Agujero de Frutas
 ```
 
-Kısa:
+### es-419 · Kısa (≤ 80 chars)
 ```
 Traga frutas, haz crecer tu agujero negro y limpia el campo. Sin internet.
 ```
 
-Uzun:
+### es-419 · Uzun (≤ 4000 chars)
 ```
 ¡Eres el agujero en medio de un campo de frutas y el reloj corre! 🕳️🍇
 
@@ -78,17 +78,17 @@ Juega en cualquier lugar, sin conexión. El juego está en inglés y turco.
 
 ## pt-BR (Portekizce, Brezilya)
 
-Ad:
+### pt-BR · Ad (≤ 30 chars)
 ```
 Peelo: Buraco de Frutas
 ```
 
-Kısa:
+### pt-BR · Kısa (≤ 80 chars)
 ```
 Engula frutas, faça seu buraco negro crescer e limpe o campo. Jogue offline.
 ```
 
-Uzun:
+### pt-BR · Uzun (≤ 4000 chars)
 ```
 Você é o buraco no meio de um campo de frutas, e o relógio está correndo! 🕳️🍇
 
@@ -123,17 +123,17 @@ Pronto para limpar o campo?
 
 ## id (Endonezce)
 
-Ad:
+### id · Ad (≤ 30 chars)
 ```
 Peelo: Lubang Buah
 ```
 
-Kısa:
+### id · Kısa (≤ 80 chars)
 ```
 Telan buah, besarkan lubang hitammu, bersihkan lapangan. Main tanpa internet.
 ```
 
-Uzun:
+### id · Uzun (≤ 4000 chars)
 ```
 Kamu adalah lubang di tengah ladang buah, dan waktu terus berjalan! 🕳️🍇
 
@@ -168,17 +168,17 @@ Siap membersihkan ladang?
 
 ## ru-RU (Rusça)
 
-Ad:
+### ru-RU · Ad (≤ 30 chars)
 ```
 Peelo: Фруктовая дыра
 ```
 
-Kısa:
+### ru-RU · Kısa (≤ 80 chars)
 ```
 Глотай фрукты, расти свою черную дыру и очищай поле. Игра без интернета.
 ```
 
-Uzun:
+### ru-RU · Uzun (≤ 4000 chars)
 ```
 Ты — дыра посреди фруктового поля, и время идет! 🕳️🍇
 
@@ -213,17 +213,17 @@ Peelo: Фруктовая дыра — офлайн-игра про дыру, в
 
 ## hi-IN (Hintçe)
 
-Ad:
+### hi-IN · Ad (≤ 30 chars)
 ```
 Peelo: Fruit Hole
 ```
 
-Kısa:
+### hi-IN · Kısa (≤ 80 chars)
 ```
 फल निगलो, अपना ब्लैक होल बड़ा करो और मैदान साफ करो। बिना इंटरनेट खेलो।
 ```
 
-Uzun:
+### hi-IN · Uzun (≤ 4000 chars)
 ```
 तुम फलों के खेत के बीच एक छेद हो, और घड़ी चल रही है! 🕳️🍇
 
@@ -258,17 +258,17 @@ Peelo: Fruit Hole एक ऑफलाइन होल गेम है जिस
 
 ## de-DE (Almanca)
 
-Ad:
+### de-DE · Ad (≤ 30 chars)
 ```
 Peelo: Obst-Loch
 ```
 
-Kısa:
+### de-DE · Kısa (≤ 80 chars)
 ```
 Schluck Obst, lass dein schwarzes Loch wachsen, räum das Feld. Offline spielbar.
 ```
 
-Uzun:
+### de-DE · Uzun (≤ 4000 chars)
 ```
 Du bist das Loch mitten in einem Obstfeld, und die Zeit läuft! 🕳️🍇
 
@@ -303,17 +303,17 @@ Bereit, das Feld zu räumen?
 
 ## fr-FR (Fransızca)
 
-Ad:
+### fr-FR · Ad (≤ 30 chars)
 ```
 Peelo : Trou à Fruits
 ```
 
-Kısa:
+### fr-FR · Kısa (≤ 80 chars)
 ```
 Avale les fruits, fais grandir ton trou noir et vide le terrain. Sans internet.
 ```
 
-Uzun:
+### fr-FR · Uzun (≤ 4000 chars)
 ```
 Tu es le trou au milieu d'un champ de fruits, et le chrono tourne ! 🕳️🍇
 

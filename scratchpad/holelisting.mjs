@@ -38,16 +38,17 @@ for (const f of files) {
 
   let found = 0;
   for (let i = 0; i < lines.length; i++) {
-    // "## App name (≤ 30 chars)" ya da "English (172 chars):" gibi bir başlık,
+    // "## App name (≤ 30 chars)", "### de-DE · Kısa (≤ 80 chars)" ya da
+    // "English (172 chars):" gibi bir başlık,
     // ardından gelen ilk ``` bloğunun sınırını belirliyor.
-    const m = lines[i].match(/^##\s+(.+?)\s*\(≤\s*(\d+)\s*chars?/);
+    const m = lines[i].match(/^#{2,}\s+(.+?)\s*\(≤\s*(\d+)\s*chars?/);
     if (!m) continue;
     const [, name, lim] = m;
     const limit = Number(lim);
 
     // Bu başlıktan sonraki ``` bloklarının hepsi aynı sınıra tabi: "What's
     // new" altında dil başına bir blok var ve sınır her biri için ayrı.
-    const end = lines.findIndex((l, n) => n > i && /^##\s/.test(l));
+    const end = lines.findIndex((l, n) => n > i && /^#{2,}\s/.test(l));
     const stop = end === -1 ? lines.length : end;
     let n = i + 1;
     while (n < stop) {

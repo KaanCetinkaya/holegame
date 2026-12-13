@@ -485,3 +485,31 @@ Sürüm adı (yalnızca panoda görünür): `57 (1.13)`
 ile, yani **test reklamlarıyla**: üretimdeki oyuncu test reklamı görür ve
 gelir sıfır olur. İncelemeye gönderilmeden fark edildi, taslakta 57 ile
 değiştirildi. Üretime giden derleme `npm run release:fruithole`.
+
+## 58 (1.14) — 343 karakter (Türkçe 323)
+
+```
+Holiday Lights is here! 🎄
+
+- Until January 7, every fourth level is a snowy holiday field with golden sparkles in the air
+- New things to swallow: gift boxes, baubles, gingerbread men, stockings and a giant decorated tree
+- Find them all: they get their own page in your collection
+- The level tag now always names the place you are really in
+```
+
+Türkçe (tr-TR):
+
+```
+Yılbaşı geldi! 🎄
+
+- 7 Ocak'a kadar her dört bölümden biri karlı, altın yaldızlı bir yılbaşı tahtası
+- Yutacak yeni şeyler: hediye paketi, yılbaşı topu, zencefilli kurabiye, çorap ve dev bir süslü çam
+- Hepsini bul: koleksiyonunda kendi sayfaları var
+- Bölüm etiketi artık her zaman gerçekten bulunduğun yerin adını yazıyor
+```
+
+Mevsim telefonun tarihiyle açılıyor: 1 Aralık – 7 Ocak (`yilbasiMi`). Sonra
+kendiliğinden kapanıyor; turların tema dönüşü ve finaller hiç kaymıyor.
+Yılbaşı nesneleri koleksiyonun sayısına (298) ve "hepsini bul"a girmiyor.
+
+Sürüm adı (yalnızca panoda görünür): `58 (1.14)`

@@ -101,8 +101,15 @@ check(hi <= 700, `en dolu ızgara bölümü 700'ü aşmıyor (${hi})`);
 // --- eşya sayısı ---
 // Metinde "elli iki nesne" yazıyordu; sayıyı elle takip etmek yerine
 // oyundan okuyoruz.
-const propIds = (await pg.evaluate(() => window.fruitHolePropSheet())).split(', ');
-console.log(`\n  ${propIds.length} eşya`);
+//
+// Mevsimlik eşyalar (yılbaşı) sayılmıyor: mağaza metni yıl boyunca duruyor
+// ve onun "N things to collect" dediği şey koleksiyonun sayacı — oyun da o
+// sayacı mevsimlikler hariç tutuyor. Tabaka hepsini diziyor, o yüzden fark
+// ayrıca yazılıyor ki biri mevsimliği unutursa görünsün.
+const tabaka = (await pg.evaluate(() => window.fruitHolePropSheet())).split(', ');
+const koleksiyon = await pg.evaluate(() => window.fruitHoleCollection().total);
+const propIds = { length: koleksiyon };
+console.log(`\n  ${koleksiyon} eşya (koleksiyon) · ${tabaka.length - koleksiyon} mevsimlik`);
 
 // --- mağaza metnindeki sayılar ---
 //
