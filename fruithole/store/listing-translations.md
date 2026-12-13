@@ -7,9 +7,12 @@ görmüyordu. Çeviri kod değişikliği istemiyor, yeni sürüm istemiyor.
 
 Kurallar:
 
-- **Oyunun dili yalan söylenmez.** Oyun İngilizce ve Türkçe; her çevirinin
-  son paragrafı bunu kendi dilinde söylüyor. Sayfası İspanyolca olup oyunu
-  İngilizce açılan bir uygulama bir yıldızlık yorum toplar.
+- **Oyunun dili yalan söylenmez.** Her çevirinin son paragrafı oyunun
+  dilini kendi dilinde söylüyor. 13 Aralık'ta oyun yalnızca İngilizce ve
+  Türkçeydi ve paragraf öyle diyordu; 14 Aralık'ta oyun bu yedi dile de
+  çevrildi (sürüm 59, `CEVIRI`) ve paragraf "oyun <bu dilde>" oldu. Sayfası
+  İspanyolca olup oyunu İngilizce açılan bir uygulama bir yıldızlık yorum
+  toplar.
 - Başlık yerelleştiriliyor ("Peelo:" hep başta), çünkü arama ağırlığının en
   büyüğü başlıkta. Hintçe'de başlık İngilizce kaldı: Hindistan'da Play
   aramalarının çoğu Latin harfle yazılıyor.
@@ -71,7 +74,7 @@ Un rover en Marte, un canguro en el desierto, un oso polar en la nieve. Todo lo 
 Un desafío diario igual para todos, misiones diarias, premio por entrar y un cofre gratis cada cuatro horas.
 
 ✈️ SIN WIFI
-Juega en cualquier lugar, sin conexión. El juego está en inglés y turco.
+Juega en cualquier lugar, sin conexión. El juego está en español.
 
 ¿Listo para limpiar el campo?
 ```
@@ -116,7 +119,7 @@ Um jipe em Marte, um canguru no deserto, um urso polar na neve. Tudo o que você
 Um desafio diário igual para todos, missões diárias, prêmio por entrar e um baú grátis a cada quatro horas.
 
 ✈️ SEM WI-FI
-Jogue em qualquer lugar, sem internet. O jogo está em inglês e turco.
+Jogue em qualquer lugar, sem internet. O jogo está em português.
 
 Pronto para limpar o campo?
 ```
@@ -161,7 +164,7 @@ Rover di Mars, kanguru di gurun, beruang kutub di salju. Semua yang kamu telan t
 Tantangan harian yang sama untuk semua pemain, misi harian, hadiah login dan peti gratis setiap empat jam.
 
 ✈️ TANPA WIFI
-Main di mana saja, tanpa koneksi. Game ini dalam bahasa Inggris dan Turki.
+Main di mana saja, tanpa koneksi. Game ini dalam bahasa Indonesia.
 
 Siap membersihkan ladang?
 ```
@@ -206,7 +209,7 @@ Peelo: Фруктовая дыра — офлайн-игра про дыру, в
 Ежедневное испытание, одно для всех игроков, ежедневные задания, награда за вход и бесплатный сундук каждые четыре часа.
 
 ✈️ БЕЗ WI-FI
-Играй где угодно, без интернета. Игра на английском и турецком языках.
+Играй где угодно, без интернета. Игра на русском языке.
 
 Готов очистить поле?
 ```
@@ -251,7 +254,7 @@ Peelo: Fruit Hole एक ऑफलाइन होल गेम है जिस
 सभी खिलाड़ियों के लिए एक जैसा डेली चैलेंज, रोज़ के मिशन, लॉगिन इनाम और हर चार घंटे में एक मुफ्त संदूक।
 
 ✈️ वाईफाई की ज़रूरत नहीं
-कहीं भी खेलो, बिना इंटरनेट के। गेम अंग्रेज़ी और तुर्की में है।
+कहीं भी खेलो, बिना इंटरनेट के। गेम हिंदी में है।
 
 मैदान साफ करने के लिए तैयार हो?
 ```
@@ -296,7 +299,7 @@ Ein Rover auf dem Mars, ein Känguru im Outback, ein Eisbär im Schnee. Alles, w
 Eine tägliche Herausforderung für alle Spieler, tägliche Missionen, eine Login-Belohnung und alle vier Stunden eine Gratis-Truhe.
 
 ✈️ KEIN WLAN NÖTIG
-Spiel überall, ohne Verbindung. Das Spiel ist auf Englisch und Türkisch.
+Spiel überall, ohne Verbindung. Das Spiel ist auf Deutsch.
 
 Bereit, das Feld zu räumen?
 ```
@@ -341,7 +344,7 @@ Un rover sur Mars, un kangourou dans le désert, un ours polaire dans la neige. 
 Un défi quotidien identique pour tous, des missions du jour, une récompense de connexion et un coffre gratuit toutes les quatre heures.
 
 ✈️ PAS BESOIN DE WIFI
-Joue partout, sans connexion. Le jeu est en anglais et en turc.
+Joue partout, sans connexion. Le jeu est en français.
 
 Prêt à vider le terrain ?
 ```

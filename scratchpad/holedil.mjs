@@ -325,6 +325,81 @@ ok(gl.dustu && gl.acik, 'grafik şeridi açıldı', JSON.stringify(gl));
 ok(gl.yazi === gl.beklenen[1] || gl.yazi === 'Görüntü yeniden başlatılamadı.',
    'grafik şeridi Türkçe', gl.yazi);
 
+// --- 7) Öteki yedi dil -------------------------------------------------
+//
+// 13 Aralık'ta mağaza sayfası yedi dilde daha yayına girdi ve oyun hâlâ
+// yalnızca İngilizce/Türkçe konuşuyordu; 14 Aralık'ta `CEVIRI` eklendi. Bu
+// bölüm onun bütün olduğunu ölçüyor, Türkçe için yukarıda yapılanın aynısı:
+// tablo dolu mu, ve **ekranda** İngilizce kalan yazı var mı.
+//
+// Bir fark: bu dillerde bazı kelimeler İngilizceyle aynı yazılıyor ve
+// bu doğru — Almancada "Level", "Shop", Fransızcada "Collection". Onlar
+// tablodan okunuyor: çevirisi İngilizcesiyle **bilerek aynı** yazılmış
+// anahtarlar serbest, gerisi şüpheli. Elle bir liste yazılsaydı, unutulmuş
+// bir çeviri de o listeye girip geçebilirdi.
+console.log('\n7) Öteki yedi dil');
+const yedi = await pg.evaluate(() => {
+  const t = window.fruitHoleDil();
+  return { tablo: t.tablo, ceviri: t.ceviri, diller: t.diller };
+});
+const yerTutucu = x => (String(x).match(/\{\d\}/g) || []).sort().join();
+const tabloSorun = [];
+for (const k of Object.keys(yedi.tablo)) {
+  const c = yedi.ceviri[k];
+  if (!c || c.length !== yedi.diller.length - 2) { tabloSorun.push(k + ' (yok/eksik)'); continue; }
+  c.forEach((x, i) => {
+    if (!x || !String(x).trim()) tabloSorun.push(`${k} ${yedi.diller[i + 2]} boş`);
+    else if (yerTutucu(x) !== yerTutucu(yedi.tablo[k][0])) tabloSorun.push(`${k} ${yedi.diller[i + 2]} yer tutucu`);
+  });
+}
+console.log(`     ${Object.keys(yedi.ceviri).length} anahtar × ${yedi.diller.length - 2} dil · sorun ${tabloSorun.length}`);
+ok(tabloSorun.length === 0, 'her anahtarın yedi karşılığı da dolu ve yer tutucuları aynı', tabloSorun.slice(0, 5).join(', '));
+
+// Düğme sırayla geziyor: şu an Türkçe (1), yedi basış es…fr.
+const kacak = {};
+for (let i = 2; i < yedi.diller.length; i++) {
+  await pg.evaluate(() => document.getElementById('menuLang').click());
+  await pg.waitForTimeout(300);
+  const d = await pg.evaluate(() => window.fruitHoleDil().dil);
+  const kod = yedi.diller[i];
+  ok(d === i, `dil düğmesi ${kod}'ye geçti`, `${d}`);
+  const ekran = await topla();
+  // Bu dilde İngilizcesiyle bilerek aynı yazılmış metinler, sayılar
+  // yerine herhangi bir şey gelebilecek biçimde.
+  const bilerek = Object.keys(yedi.tablo)
+    .filter(k => yedi.ceviri[k][i - 2] === yedi.tablo[k][0])
+    .map(k => new RegExp('^' + yedi.tablo[k][0].replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{\d\}/g, '.+') + '$'));
+  const liste = [];
+  for (const [id] of EKRANLAR) {
+    const b = new Set(ekran[id]);
+    for (const yazi of new Set(en[id])) {
+      if (!b.has(yazi) || serbest(yazi) || bilerek.some(r => r.test(yazi))) continue;
+      liste.push(`${id}: "${yazi.slice(0, 40)}"`);
+    }
+  }
+  kacak[kod] = liste;
+  console.log(`     ${kod}  İngilizce kalan: ${liste.length ? liste.join(' · ') : '(yok)'}`);
+}
+const kacakSay = Object.values(kacak).reduce((a, l) => a + l.length, 0);
+ok(kacakSay === 0, 'yedi dilin hiçbirinde İngilizce kalan yazı yok', `${kacakSay} tane`);
+
+// Telefonun dili: Almanca bir telefonda oyun ilk açılışta Almanca.
+{
+  const p2 = await br.newPage({ viewport: { width: 412, height: 915 }, locale: 'de-DE' });
+  await p2.goto('http://localhost:8669/', { waitUntil: 'load' });
+  await p2.waitForFunction(() => typeof window.fruitHoleDil === 'function', null, { timeout: 60000 });
+  const r = await p2.evaluate(() => ({ dil: window.fruitHoleDil().dil, kayitli: localStorage.getItem('fruithole_lang'),
+    oyna: document.getElementById('playBtn').textContent.trim() }));
+  // Bu sayfa ölçümün kendi kaydını paylaşıyor (aynı köken): kayıtta bir
+  // seçim varsa cihaz dili okunmaz, ve doğrusu da bu.
+  if (r.kayitli == null) {
+    ok(r.dil === yedi.diller.indexOf('de'), 'Almanca telefonda Almanca açılıyor', `${r.dil} · "${r.oyna}"`);
+  } else {
+    console.log(`     (kayıtta seçim var: ${r.kayitli} — cihaz dili ayrı sayfada ölçülemedi)`);
+  }
+  await p2.close();
+}
+
 ok(hata.length === 0, 'sayfa hatası yok', hata[0] || '');
 console.log(fail ? `\n${fail} kontrol düştü` : '\nhepsi geçti');
 process.exitCode = fail ? 1 : 0;

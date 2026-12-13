@@ -513,3 +513,30 @@ kendiliğinden kapanıyor; turların tema dönüşü ve finaller hiç kaymıyor.
 Yılbaşı nesneleri koleksiyonun sayısına (298) ve "hepsini bul"a girmiyor.
 
 Sürüm adı (yalnızca panoda görünür): `58 (1.14)`
+
+## 59 (1.15) — 289 karakter (Türkçe 281)
+
+```
+Peelo now speaks your language!
+
+- The whole game is now in Spanish, Portuguese, Indonesian, Russian, Hindi, German and French, as well as English and Turkish
+- It opens in your phone's language; tap the language button on the menu to switch
+- Holiday Lights is still on until January 7 🎄
+```
+
+Türkçe (tr-TR):
+
+```
+Peelo artık senin dilini konuşuyor!
+
+- Oyunun tamamı artık İspanyolca, Portekizce, Endonezce, Rusça, Hintçe, Almanca ve Fransızca; İngilizce ve Türkçe de duruyor
+- Telefonunun dilinde açılıyor; menüdeki dil düğmesiyle değiştirebilirsin
+- Yılbaşı tahtaları 7 Ocak'a kadar sürüyor 🎄
+```
+
+Çeviri `CEVIRI` tablosunda (239 anahtar × 7 dil), `holedil` "7) Öteki yedi
+dil" ölçüyor. Mağaza sayfalarının son paragrafı da "oyun <bu dilde>" oldu
+(`listing-translations.md`) — sürümle birlikte Play'de güncellenmeli, yoksa
+sayfa hâlâ "oyun İngilizce ve Türkçe" der.
+
+Sürüm adı (yalnızca panoda görünür): `59 (1.15)`

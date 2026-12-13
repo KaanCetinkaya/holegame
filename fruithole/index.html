@@ -1517,13 +1517,17 @@ function plural(w) {
     const u = (String(w).match(/[aeıioöuüAEIİOÖUÜ](?=[^aeıioöuüAEIİOÖUÜ]*$)/) || ['e'])[0];
     return w + (/[aıouAIOU]/.test(u) ? 'lar' : 'ler');
   }
+  // Öteki diller çoğul eklemiyor: Rusçada, Hintçede, Almancada ek kelimeye
+  // ve sayıya göre değişiyor ve tek kural hepsinde yanlış yazardı. Çeviriler
+  // tekil adla doğru okunacak biçimde yazıldı ("cada {0}", "{0} — …").
+  if (dil !== 0) return w;
   return /[^aeiou]y$/i.test(w) ? w.slice(0, -1) + 'ies' : w + 's';
 }
 function missionNouns(n) {
   const w = missionNoun();
-  return n === 1 || dil === 1 ? w : plural(w);
+  return n === 1 || dil !== 0 ? w : plural(w);
 }
-const kucuk = s => String(s).toLocaleLowerCase(dil === 1 ? 'tr-TR' : 'en-US');
+const kucuk = s => String(s).toLocaleLowerCase(YEREL[dil] || 'en-US');
 function missionRule() {
   if (missionKind === 'order') {
     return T('r_order', kucuk(missionNoun()));
@@ -2535,22 +2539,472 @@ const METIN = {
   // Dil düğmesi
   lang:      ['EN', 'TR'],
 };
+// ---------------------------------------------------------------------
+// Öteki yedi dil
+//
+// 13 Aralık'ta mağaza sayfası İspanyolca, Portekizce, Endonezce, Rusça,
+// Hintçe, Almanca ve Fransızca yayına girdi; oyun ise yalnızca İngilizce
+// ve Türkçe konuşuyordu. O sayfalardan gelen oyuncu, kendi dilinde okuduğu
+// bir oyunu açıp İngilizce buluyordu.
+//
+// Ayrı tablo, `METIN`in sütunları değil: o tablonun her satırı iki
+// sütunlu ve `holedil` onu öyle okuyor; dokuz sütuna çevirmek 239 satırı
+// birden değiştirmek demekti. Sıra `DILLER`deki gibi, 2'den başlıyor.
+// Eksik bir karşılık İngilizceye düşer — `holedil` bunu ölçüyor.
+const CEVIRI = {
+  loading:   ['Cargando…', 'Carregando…', 'Memuat…', 'Загрузка…', 'लोड हो रहा है…', 'Lädt…', 'Chargement…'],
+  levelCap:  ['NIVEL', 'NÍVEL', 'LEVEL', 'УРОВЕНЬ', 'लेवल', 'LEVEL', 'NIVEAU'],
+  size:      ['Tamaño', 'Tamanho', 'Ukuran', 'Размер', 'आकार', 'Größe', 'Taille'],
+  dragHint:  ['Arrastra en cualquier parte para mover el agujero y tragar la fruta',
+              'Arraste em qualquer lugar para mover o buraco e engolir as frutas',
+              'Geser di mana saja untuk menggerakkan lubang dan menelan buah',
+              'Веди пальцем по экрану, чтобы двигать дыру и глотать фрукты',
+              'छेद को चलाने और फल निगलने के लिए स्क्रीन पर कहीं भी खींचें',
+              'Zieh irgendwo, um das Loch zu steuern und Obst zu schlucken',
+              'Glisse n’importe où pour diriger le trou et avaler les fruits'],
+  glRestart: ['Reiniciando gráficos…', 'Reiniciando gráficos…', 'Grafis dimulai ulang…', 'Перезапуск графики…', 'ग्राफ़िक्स फिर से शुरू हो रहे हैं…', 'Grafik startet neu…', 'Redémarrage des graphismes…'],
+  glFailed:  ['No se pudieron reiniciar los gráficos.', 'Não foi possível reiniciar os gráficos.', 'Grafis gagal dimulai ulang.', 'Не удалось перезапустить графику.', 'ग्राफ़िक्स फिर से शुरू नहीं हो सके।', 'Grafik konnte nicht neu starten.', 'Impossible de redémarrer les graphismes.'],
+  glRetry:   ['Reintentar', 'Tentar de novo', 'Coba lagi', 'Повторить', 'फिर कोशिश करें', 'Erneut', 'Réessayer'],
+  glBoard:   ['Reiniciando gráficos… el tablero volverá.', 'Reiniciando gráficos… o tabuleiro vai voltar.', 'Grafis dimulai ulang… papan akan kembali.', 'Перезапуск графики… поле вернётся.', 'ग्राफ़िक्स फिर से शुरू हो रहे हैं… बोर्ड वापस आएगा।', 'Grafik startet neu… das Feld kommt zurück.', 'Redémarrage des graphismes… le plateau va revenir.'],
+  paused:    ['Pausa', 'Pausado', 'Dijeda', 'Пауза', 'रुका हुआ', 'Pause', 'Pause'],
+  resume:    ['Continuar', 'Continuar', 'Lanjut', 'Продолжить', 'जारी रखें', 'Weiter', 'Reprendre'],
+  sound:     ['Sonido', 'Som', 'Suara', 'Звук', 'आवाज़', 'Ton', 'Son'],
+  menu:      ['Menú', 'Menu', 'Menu', 'Меню', 'मेन्यू', 'Menü', 'Menu'],
+  levelWord: ['Nivel', 'Nível', 'Level', 'Уровень', 'लेवल', 'Level', 'Niveau'],
+  play:      ['Jugar', 'Jogar', 'Main', 'Играть', 'खेलें', 'Spielen', 'Jouer'],
+  freeChest: ['Gratis', 'Grátis', 'Gratis', 'Бесплатно', 'मुफ़्त', 'Gratis', 'Gratuit'],
+  navLevels: ['Niveles', 'Níveis', 'Level', 'Уровни', 'लेवल', 'Level', 'Niveaux'],
+  navUpg:    ['Mejoras', 'Melhorias', 'Upgrade', 'Улучшения', 'अपग्रेड', 'Upgrades', 'Améliorations'],
+  navHome:   ['Inicio', 'Início', 'Beranda', 'Главная', 'होम', 'Start', 'Accueil'],
+  navGoals:  ['Metas', 'Metas', 'Target', 'Цели', 'लक्ष्य', 'Ziele', 'Objectifs'],
+  navAwards: ['Premios', 'Prêmios', 'Hadiah', 'Награды', 'इनाम', 'Preise', 'Récompenses'],
+  shop:      ['Tienda', 'Loja', 'Toko', 'Магазин', 'दुकान', 'Shop', 'Boutique'],
+  restore:   ['Restaurar compras', 'Restaurar compras', 'Pulihkan pembelian', 'Восстановить покупки', 'खरीदारी वापस लाएँ', 'Käufe wiederherstellen', 'Restaurer les achats'],
+  close:     ['Cerrar', 'Fechar', 'Tutup', 'Закрыть', 'बंद करें', 'Schließen', 'Fermer'],
+  goals:     ['Metas', 'Metas', 'Target', 'Цели', 'लक्ष्य', 'Ziele', 'Objectifs'],
+  todayChal: ['📅 Desafío de hoy', '📅 Desafio de hoje', '📅 Tantangan hari ini', '📅 Задание дня', '📅 आज की चुनौती', '📅 Heutige Challenge', '📅 Défi du jour'],
+  playToday: ['Jugar el campo de hoy', 'Jogar o campo de hoje', 'Main papan hari ini', 'Играть сегодняшнее поле', 'आज का मैदान खेलें', 'Heutiges Feld spielen', 'Jouer le terrain du jour'],
+  board:     ['🏆 Clasificación', '🏆 Ranking', '🏆 Papan peringkat', '🏆 Таблица лидеров', '🏆 लीडरबोर्ड', '🏆 Bestenliste', '🏆 Classement'],
+  boardSign: ['🏆 Inicia sesión para la clasificación', '🏆 Entre para ver o ranking', '🏆 Masuk untuk papan peringkat', '🏆 Войди, чтобы попасть в таблицу', '🏆 लीडरबोर्ड के लिए साइन इन करें', '🏆 Für die Bestenliste anmelden', '🏆 Connecte-toi pour le classement'],
+  signingIn: ['Iniciando sesión…', 'Entrando…', 'Sedang masuk…', 'Вход…', 'साइन इन हो रहा है…', 'Anmeldung…', 'Connexion…'],
+  dailyMiss: ['Misiones diarias', 'Missões diárias', 'Misi harian', 'Ежедневные задания', 'रोज़ के मिशन', 'Tägliche Aufgaben', 'Missions du jour'],
+  achieve:   ['Logros', 'Conquistas', 'Pencapaian', 'Достижения', 'उपलब्धियाँ', 'Erfolge', 'Succès'],
+  collBtn:   ['🧺 Colección', '🧺 Coleção', '🧺 Koleksi', '🧺 Коллекция', '🧺 संग्रह', '🧺 Sammlung', '🧺 Collection'],
+  collection:['Colección', 'Coleção', 'Koleksi', 'Коллекция', 'संग्रह', 'Sammlung', 'Collection'],
+  levels:    ['Niveles', 'Níveis', 'Level', 'Уровни', 'लेवल', 'Level', 'Niveaux'],
+  dailyRew:  ['Premio diario', 'Prêmio diário', 'Hadiah harian', 'Ежедневная награда', 'रोज़ का इनाम', 'Tagesbelohnung', 'Récompense du jour'],
+  claim:     ['Recoger', 'Pegar', 'Ambil', 'Забрать', 'लें', 'Abholen', 'Récupérer'],
+  claimDbl:  ['📺 Recoger el doble', '📺 Pegar em dobro', '📺 Ambil dua kali lipat', '📺 Забрать вдвое', '📺 दोगुना लें', '📺 Doppelt abholen', '📺 Récupérer le double'],
+  chestFree: ['Cofre gratis', 'Baú grátis', 'Peti gratis', 'Бесплатный сундук', 'मुफ़्त संदूक', 'Gratis-Truhe', 'Coffre gratuit'],
+  open:      ['Abrir', 'Abrir', 'Buka', 'Открыть', 'खोलें', 'Öffnen', 'Ouvrir'],
+  openDbl:   ['📺 Abrir el doble', '📺 Abrir em dobro', '📺 Buka dua kali lipat', '📺 Открыть вдвое', '📺 दोगुना खोलें', '📺 Doppelt öffnen', '📺 Ouvrir le double'],
+  tapChest:  ['Toca el cofre', 'Toque no baú', 'Ketuk petinya', 'Нажми на сундук', 'संदूक पर टैप करें', 'Tippe auf die Truhe', 'Touche le coffre'],
+  upgrades:  ['Mejoras', 'Melhorias', 'Upgrade', 'Улучшения', 'अपग्रेड', 'Upgrades', 'Améliorations'],
+  boosters:  ['Potenciadores', 'Bônus', 'Booster', 'Бонусы', 'बूस्टर', 'Booster', 'Bonus'],
+  skins:     ['Aspectos del agujero', 'Visuais do buraco', 'Skin lubang', 'Скины дыры', 'छेद की स्किन', 'Loch-Skins', 'Apparences du trou'],
+  wear:      ['Usar', 'Usar', 'Pakai', 'Надеть', 'पहनें', 'Anlegen', 'Porter'],
+  owned:     ['✓ Tuyo', '✓ Seu', '✓ Dimiliki', '✓ Есть', '✓ आपका', '✓ Gehört dir', '✓ Acquis'],
+  max:       ['MÁX', 'MÁX', 'MAKS', 'МАКС', 'MAX', 'MAX', 'MAX'],
+  rateTitle: ['¿Te gusta Peelo?', 'Está curtindo o Peelo?', 'Suka Peelo?', 'Нравится Peelo?', 'Peelo पसंद आ रहा है?', 'Gefällt dir Peelo?', 'Tu aimes Peelo ?'],
+  rateBody:  ['Una valoración en Google Play ayuda más de lo que crees.', 'Uma avaliação no Google Play ajuda mais do que você imagina.', 'Rating di Google Play sangat membantu, lebih dari yang kamu kira.', 'Оценка в Google Play помогает больше, чем кажется.', 'Google Play पर रेटिंग आपकी सोच से ज़्यादा मदद करती है।', 'Eine Bewertung bei Google Play hilft mehr, als du denkst.', 'Une note sur Google Play aide plus que tu ne le crois.'],
+  rateGo:    ['⭐ Valorar', '⭐ Avaliar', '⭐ Beri rating', '⭐ Оценить', '⭐ रेट करें', '⭐ Bewerten', '⭐ Noter'],
+  rateLater: ['Más tarde', 'Depois', 'Nanti', 'Позже', 'बाद में', 'Später', 'Plus tard'],
+  complete:  ['¡Nivel superado!', 'Nível concluído!', 'Level selesai!', 'Уровень пройден!', 'लेवल पूरा!', 'Level geschafft!', 'Niveau terminé !'],
+  dblIt:     ['📺 Duplicar', '📺 Dobrar', '📺 Lipat gandakan', '📺 Удвоить', '📺 दोगुना करें', '📺 Verdoppeln', '📺 Doubler'],
+  plus15:    ['📺 +15 segundos', '📺 +15 segundos', '📺 +15 detik', '📺 +15 секунд', '📺 +15 सेकंड', '📺 +15 Sekunden', '📺 +15 secondes'],
+  next:      ['Siguiente', 'Próximo', 'Lanjut', 'Дальше', 'अगला', 'Weiter', 'Suivant'],
+  homeMenu:  ['🏠 Menú', '🏠 Menu', '🏠 Menu', '🏠 Меню', '🏠 मेन्यू', '🏠 Menü', '🏠 Menu'],
+  f_berry:   ['Fresa', 'Morango', 'Stroberi', 'Клубника', 'स्ट्रॉबेरी', 'Erdbeere', 'Fraise'],
+  f_lychee:  ['Manzana', 'Maçã', 'Apel', 'Яблоко', 'सेब', 'Apfel', 'Pomme'],
+  f_banana:  ['Plátano', 'Banana', 'Pisang', 'Банан', 'केला', 'Banane', 'Banane'],
+  f_melon:   ['Sandía', 'Melancia', 'Semangka', 'Арбуз', 'तरबूज़', 'Wassermelone', 'Pastèque'],
+  m_eat:     ['Come {0} frutas', 'Coma {0} frutas', 'Makan {0} buah', 'Съешь фруктов: {0}', '{0} फल खाएँ', 'Iss {0} Obst', 'Mange {0} fruits'],
+  m_lvl:     ['Supera {0} niveles', 'Conclua {0} níveis', 'Selesaikan {0} level', 'Пройди уровней: {0}', '{0} लेवल पूरे करें', 'Schaffe {0} Level', 'Termine {0} niveaux'],
+  m_star:    ['Gana {0} estrellas', 'Ganhe {0} estrelas', 'Dapatkan {0} bintang', 'Собери звёзд: {0}', '{0} सितारे पाएँ', 'Hol {0} Sterne', 'Gagne {0} étoiles'],
+  m_combo:   ['Haz un combo x{0}', 'Faça um combo x{0}', 'Buat kombo x{0}', 'Сделай комбо x{0}', 'x{0} कॉम्बो बनाएँ', 'Schaff eine x{0}-Kombo', 'Fais un combo x{0}'],
+  mReward:   ['Premio: {0} frutas', 'Prêmio: {0} frutas', 'Hadiah: {0} buah', 'Награда: {0} фруктов', 'इनाम: {0} फल', 'Belohnung: {0} Obst', 'Récompense : {0} fruits'],
+  a_eat100:  ['Cien bocados', 'Cem mordidas', 'Seratus gigitan', 'Сто укусов', 'सौ निवाले', 'Hundert Bissen', 'Cent bouchées'],
+  a_eat100d: ['Come 100 frutas en total', 'Coma 100 frutas no total', 'Makan total 100 buah', 'Съешь всего 100 фруктов', 'कुल 100 फल खाएँ', 'Iss insgesamt 100 Obst', 'Mange 100 fruits au total'],
+  a_eat1000: ['Nunca lleno', 'Nunca satisfeito', 'Tak pernah kenyang', 'Вечно голодный', 'कभी पेट नहीं भरता', 'Nie satt', 'Jamais rassasié'],
+  a_eat1000d:['Come 1000 frutas en total', 'Coma 1000 frutas no total', 'Makan total 1000 buah', 'Съешь всего 1000 фруктов', 'कुल 1000 फल खाएँ', 'Iss insgesamt 1000 Obst', 'Mange 1000 fruits au total'],
+  a_lvl10:   ['Décimo nivel', 'Décimo nível', 'Level kesepuluh', 'Десятый уровень', 'दसवाँ लेवल', 'Zehntes Level', 'Dixième niveau'],
+  a_lvl10d:  ['Llega al nivel 10', 'Chegue ao nível 10', 'Capai level 10', 'Дойди до 10 уровня', 'लेवल 10 तक पहुँचें', 'Erreiche Level 10', 'Atteins le niveau 10'],
+  a_star15:  ['Cazaestrellas', 'Caçador de estrelas', 'Pemburu bintang', 'Охотник за звёздами', 'सितारा शिकारी', 'Sternenjäger', 'Chasseur d’étoiles'],
+  a_star15d: ['Gana 15 estrellas', 'Ganhe 15 estrelas', 'Dapatkan 15 bintang', 'Собери 15 звёзд', '15 सितारे पाएँ', 'Hol 15 Sterne', 'Gagne 15 étoiles'],
+  a_combo5:  ['Comilón en cadena', 'Comilão em série', 'Pemakan beruntun', 'Цепной обжора', 'लगातार खाने वाला', 'Kettenfresser', 'Glouton en série'],
+  a_combo5d: ['Haz un combo x5', 'Faça um combo x5', 'Buat kombo x5', 'Сделай комбо x5', 'x5 कॉम्बो बनाएँ', 'Schaff eine x5-Kombo', 'Fais un combo x5'],
+  a_eat5000: ['Sin fondo', 'Sem fundo', 'Tanpa dasar', 'Бездонный', 'अथाह', 'Bodenlos', 'Sans fond'],
+  a_eat5000d:['Come 5000 frutas en total', 'Coma 5000 frutas no total', 'Makan total 5000 buah', 'Съешь всего 5000 фруктов', 'कुल 5000 फल खाएँ', 'Iss insgesamt 5000 Obst', 'Mange 5000 fruits au total'],
+  a_lvl25:   ['Un cuarto del camino', 'Um quarto do caminho', 'Seperempat jalan', 'Четверть пути', 'चौथाई रास्ता', 'Ein Viertel geschafft', 'Un quart du chemin'],
+  a_lvl25d:  ['Llega al nivel 25', 'Chegue ao nível 25', 'Capai level 25', 'Дойди до 25 уровня', 'लेवल 25 तक पहुँचें', 'Erreiche Level 25', 'Atteins le niveau 25'],
+  a_lvl50:   ['Cincuenta campos', 'Cinquenta campos', 'Lima puluh papan', 'Пятьдесят полей', 'पचास मैदान', 'Fünfzig Felder', 'Cinquante terrains'],
+  a_lvl50d:  ['Llega al nivel 50', 'Chegue ao nível 50', 'Capai level 50', 'Дойди до 50 уровня', 'लेवल 50 तक पहुँचें', 'Erreiche Level 50', 'Atteins le niveau 50'],
+  a_star60:  ['Coleccionista de estrellas', 'Colecionador de estrelas', 'Kolektor bintang', 'Коллекционер звёзд', 'सितारा संग्राहक', 'Sternensammler', 'Collectionneur d’étoiles'],
+  a_star60d: ['Gana 60 estrellas', 'Ganhe 60 estrelas', 'Dapatkan 60 bintang', 'Собери 60 звёзд', '60 सितारे पाएँ', 'Hol 60 Sterne', 'Gagne 60 étoiles'],
+  a_star120: ['Tesoro de estrellas', 'Tesouro de estrelas', 'Timbunan bintang', 'Звёздный клад', 'सितारों का खज़ाना', 'Sternenschatz', 'Trésor d’étoiles'],
+  a_star120d:['Gana 120 estrellas', 'Ganhe 120 estrelas', 'Dapatkan 120 bintang', 'Собери 120 звёзд', '120 सितारे पाएँ', 'Hol 120 Sterne', 'Gagne 120 étoiles'],
+  a_chain50: ['Sin pausa', 'Sem parar', 'Tanpa putus', 'Без перерыва', 'बिना रुके', 'Ohne Pause', 'Sans interruption'],
+  a_chain50d:['Come 50 frutas en una cadena', 'Coma 50 frutas em uma sequência', 'Makan 50 buah dalam satu rantai', 'Съешь 50 фруктов одной цепочкой', 'एक सिलसिले में 50 फल खाएँ', 'Iss 50 Obst in einer Kette', 'Mange 50 fruits d’affilée'],
+  a_chain100:['De un tirón', 'De uma vez só', 'Sekali napas', 'На одном дыхании', 'एक साँस में', 'In einem Zug', 'D’une traite'],
+  a_chain100d:['Come 100 frutas en una cadena', 'Coma 100 frutas em uma sequência', 'Makan 100 buah dalam satu rantai', 'Съешь 100 фруктов одной цепочкой', 'एक सिलसिले में 100 फल खाएँ', 'Iss 100 Obst in einer Kette', 'Mange 100 fruits d’affilée'],
+  a_find20:  ['Buscatesoros', 'Caçador de tesouros', 'Pemburu harta', 'Искатель', 'खोजी', 'Strandgutsammler', 'Fouineur'],
+  a_find20d: ['Encuentra 20 objetos', 'Encontre 20 objetos', 'Temukan 20 benda', 'Найди 20 предметов', '20 चीज़ें खोजें', 'Finde 20 Dinge', 'Trouve 20 objets'],
+  a_find40:  ['Curador', 'Curador', 'Kurator', 'Хранитель', 'संग्रहकर्ता', 'Kurator', 'Conservateur'],
+  a_find40d: ['Encuentra 40 objetos', 'Encontre 40 objetos', 'Temukan 40 benda', 'Найди 40 предметов', '40 चीज़ें खोजें', 'Finde 40 Dinge', 'Trouve 40 objets'],
+  a_findall: ['No queda nada', 'Não sobrou nada', 'Tak tersisa', 'Ничего не осталось', 'कुछ नहीं बचा', 'Nichts mehr übrig', 'Plus rien'],
+  a_findalld:['Encuentra todos los objetos', 'Encontre todos os objetos', 'Temukan semua benda', 'Найди все предметы', 'हर चीज़ खोजें', 'Finde alle Dinge', 'Trouve tous les objets'],
+  a_streak7: ['Siete días', 'Sete dias', 'Tujuh hari', 'Семь дней', 'सात दिन', 'Sieben Tage', 'Sept jours'],
+  a_streak7d:['Logra una racha de 7 días', 'Faça uma sequência de 7 dias', 'Capai 7 hari beruntun', 'Играй 7 дней подряд', '7 दिन का सिलसिला बनाएँ', 'Schaff 7 Tage in Folge', 'Atteins une série de 7 jours'],
+  a_msn1:    ['¡Pedido listo!', 'Pedido pronto!', 'Pesanan siap', 'Заказ готов', 'ऑर्डर तैयार', 'Bestellung fertig', 'Commande prête'],
+  a_msn1d:   ['Supera un nivel de misión', 'Conclua um nível de missão', 'Selesaikan satu level misi', 'Пройди уровень с заданием', 'एक मिशन लेवल पूरा करें', 'Schaff ein Missionslevel', 'Termine un niveau de mission'],
+  a_msn10:   ['Habitual', 'Freguês', 'Pelanggan setia', 'Завсегдатай', 'पक्का ग्राहक', 'Stammgast', 'Habitué'],
+  a_msn10d:  ['Supera 10 niveles de misión', 'Conclua 10 níveis de missão', 'Selesaikan 10 level misi', 'Пройди 10 уровней с заданием', '10 मिशन लेवल पूरे करें', 'Schaff 10 Missionslevel', 'Termine 10 niveaux de mission'],
+  a_giant5:  ['Trabajo pesado', 'Trabalho pesado', 'Kerja berat', 'Тяжёлая работа', 'भारी काम', 'Schwerarbeit', 'Poids lourd'],
+  a_giant5d: ['Traga los gigantes en 5 niveles', 'Engula os gigantes em 5 níveis', 'Telan raksasa di 5 level', 'Проглоти гигантов на 5 уровнях', '5 लेवल में सारे विशाल फल निगलें', 'Schluck die Riesen in 5 Leveln', 'Avale les géants sur 5 niveaux'],
+  b_time:    ['Tiempo', 'Tempo', 'Waktu', 'Время', 'समय', 'Zeit', 'Temps'],
+  b_grow:    ['Crecer', 'Crescer', 'Membesar', 'Рост', 'बढ़ो', 'Wachsen', 'Grandir'],
+  b_growd:   ['El agujero crece al instante', 'O buraco cresce na hora', 'Lubang langsung membesar', 'Дыра сразу растёт', 'छेद तुरंत बड़ा होता है', 'Das Loch wächst sofort', 'Le trou grandit d’un coup'],
+  b_magnet:  ['Superimán', 'Superímã', 'Magnet super', 'Супермагнит', 'सुपर चुंबक', 'Supermagnet', 'Super-aimant'],
+  b_twister: ['Tornado', 'Tornado', 'Puting beliung', 'Смерч', 'बवंडर', 'Wirbelsturm', 'Tornade'],
+  b_twisterd:['Barre todo a tu alrededor', 'Varre tudo ao seu redor', 'Menyapu semua di sekitarmu', 'Сметает всё вокруг', 'आसपास सब कुछ समेट लेता है', 'Fegt alles um dich herum weg', 'Balaie tout autour de toi'],
+  s_classic: ['Clásico', 'Clássico', 'Klasik', 'Классика', 'क्लासिक', 'Klassisch', 'Classique'],
+  s_mint:    ['Menta', 'Menta', 'Mint', 'Мята', 'पुदीना', 'Minze', 'Menthe'],
+  s_grape:   ['Uva', 'Uva', 'Anggur', 'Виноград', 'अंगूर', 'Traube', 'Raisin'],
+  s_coral:   ['Coral', 'Coral', 'Koral', 'Коралл', 'मूँगा', 'Koralle', 'Corail'],
+  s_ink:     ['Tinta', 'Tinta', 'Tinta', 'Чернила', 'स्याही', 'Tinte', 'Encre'],
+  s_lime:    ['Lima', 'Limão', 'Jeruk nipis', 'Лайм', 'नींबू', 'Limette', 'Citron vert'],
+  s_candy:   ['Caramelo', 'Doce', 'Permen', 'Конфета', 'कैंडी', 'Bonbon', 'Bonbon'],
+  s_ocean:   ['Océano', 'Oceano', 'Samudra', 'Океан', 'सागर', 'Ozean', 'Océan'],
+  s_gold:    ['Oro', 'Ouro', 'Emas', 'Золото', 'सोना', 'Gold', 'Or'],
+  s_chrome:  ['Cromo', 'Cromo', 'Krom', 'Хром', 'क्रोम', 'Chrom', 'Chrome'],
+  u_speed:   ['Velocidad', 'Velocidade', 'Kecepatan', 'Скорость', 'रफ़्तार', 'Tempo', 'Vitesse'],
+  u_speedd:  ['El agujero va un {0}% más rápido', 'O buraco anda {0}% mais rápido', 'Lubang bergerak {0}% lebih cepat', 'Дыра быстрее на {0}%', 'छेद {0}% तेज़ चलता है', 'Loch ist {0}% schneller', 'Le trou va {0} % plus vite'],
+  u_size:    ['Tamaño inicial', 'Tamanho inicial', 'Ukuran awal', 'Начальный размер', 'शुरुआती आकार', 'Startgröße', 'Taille de départ'],
+  u_sized:   ['El agujero empieza {0} más ancho', 'O buraco começa {0} mais largo', 'Lubang mulai {0} lebih lebar', 'Дыра шире на старте: {0}', 'छेद {0} ज़्यादा चौड़ा शुरू होता है', 'Loch startet {0} breiter', 'Le trou démarre {0} plus large'],
+  u_time:    ['Tiempo extra', 'Tempo extra', 'Waktu tambahan', 'Доп. время', 'अतिरिक्त समय', 'Extrazeit', 'Temps bonus'],
+  u_timed:   ['+{0} segundos en cada nivel', '+{0} segundos em cada nível', '+{0} detik di setiap level', '+{0} секунд на каждом уровне', 'हर लेवल में +{0} सेकंड', '+{0} Sekunden pro Level', '+{0} secondes à chaque niveau'],
+  u_magnet:  ['Imán', 'Ímã', 'Magnet', 'Магнит', 'चुंबक', 'Magnet', 'Aimant'],
+  u_magnetd: ['Atrae fruta desde {0} más lejos', 'Puxa frutas de {0} mais longe', 'Menarik buah dari {0} lebih jauh', 'Тянет фрукты на {0} дальше', '{0} और दूर से फल खींचता है', 'Zieht Obst aus {0} weiter weg an', 'Attire les fruits de {0} plus loin'],
+  notUpg:    ['Aún sin mejorar', 'Ainda sem melhoria', 'Belum di-upgrade', 'Ещё не улучшено', 'अभी अपग्रेड नहीं', 'Noch nicht verbessert', 'Pas encore amélioré'],
+  inUse:     ['En uso', 'Em uso', 'Dipakai', 'Используется', 'इस्तेमाल में', 'Aktiv', 'Utilisé'],
+  tapWear:   ['Toca para usar', 'Toque para usar', 'Ketuk untuk pakai', 'Нажми, чтобы надеть', 'पहनने के लिए टैप करें', 'Tippen zum Anlegen', 'Touche pour porter'],
+  reachLvl:  ['Llega al nivel {0}', 'Chegue ao nível {0}', 'Capai level {0}', 'Дойди до {0} уровня', 'लेवल {0} तक पहुँचें', 'Erreiche Level {0}', 'Atteins le niveau {0}'],
+  notYours:  ['Aún no es tuyo', 'Ainda não é seu', 'Belum milikmu', 'Пока не твой', 'अभी आपका नहीं', 'Noch nicht deins', 'Pas encore à toi'],
+  unlockAt:  ['Se desbloquea en el nivel {0}', 'Desbloqueia no nível {0}', 'Terbuka di level {0}', 'Откроется на {0} уровне', 'लेवल {0} पर खुलेगा', 'Ab Level {0}', 'Débloqué au niveau {0}'],
+  ownedN:    ['Tienes: {0}', 'Você tem: {0}', 'Dimiliki: {0}', 'Есть: {0}', 'आपके पास: {0}', 'Besitz: {0}', 'Possédés : {0}'],
+  nextBoost: ['Potenciador {0} en el nivel {1}', 'Bônus {0} no nível {1}', 'Booster {0} terbuka di level {1}', 'Бонус «{0}» откроется на {1} уровне', '{0} बूस्टर लेवल {1} पर खुलेगा', 'Booster {0} ab Level {1}', 'Bonus {0} débloqué au niveau {1}'],
+  boostLoot: ['{0} potenciador {1}', '{0} bônus {1}', '{0} booster {1}', '{0} × бонус «{1}»', '{0} {1} बूस्टर', '{0} × {1}-Booster', '{0} bonus {1}'],
+  p_remove_ads: ['Quitar anuncios', 'Remover anúncios', 'Hapus iklan', 'Убрать рекламу', 'विज्ञापन हटाएँ', 'Werbung entfernen', 'Supprimer les pubs'],
+  p_remove_adsd:['Sin banners ni anuncios entre niveles', 'Sem banners nem anúncios entre níveis', 'Tanpa banner atau iklan antar level', 'Без баннеров и рекламы между уровнями', 'न बैनर, न लेवल के बीच विज्ञापन', 'Keine Banner und keine Werbung zwischen Leveln', 'Plus de bannières ni de pubs entre les niveaux'],
+  p_starter: ['Pack inicial', 'Pacote inicial', 'Paket pemula', 'Стартовый набор', 'स्टार्टर पैक', 'Starterpaket', 'Pack de départ'],
+  p_pack_small: ['Cesta de frutas', 'Cesta de frutas', 'Keranjang buah', 'Корзина фруктов', 'फलों की टोकरी', 'Obstkorb', 'Panier de fruits'],
+  p_pack_large: ['Camión de frutas', 'Caminhão de frutas', 'Truk buah', 'Грузовик фруктов', 'फलों का ट्रक', 'Obstlaster', 'Camion de fruits'],
+  pFruitAll: ['{0} de cada fruta', '{0} de cada fruta', '{0} tiap jenis buah', 'По {0} каждого фрукта', 'हर फल के {0}', '{0} von jedem Obst', '{0} de chaque fruit'],
+  pStarterAdd: [', {0} de cada potenciador y sin anuncios', ', {0} de cada bônus e sem anúncios', ', {0} tiap booster, dan tanpa iklan', ', по {0} каждого бонуса и без рекламы', ', हर बूस्टर के {0}, और कोई विज्ञापन नहीं', ', {0} von jedem Booster und keine Werbung', ', {0} de chaque bonus, et sans pubs'],
+  shopBrowser: ['Versión de navegador: no se cobra nada y los artículos se entregan directamente para probar el proceso. Las compras reales solo funcionan en la app.',
+                'Versão de navegador: nada é cobrado e os itens são entregues direto para testar o fluxo. Compras reais só funcionam no app.',
+                'Versi browser: tidak ada biaya dan item langsung diberikan untuk mencoba alurnya. Pembelian sungguhan hanya berfungsi di aplikasi.',
+                'Версия для браузера: ничего не списывается, товары выдаются сразу, чтобы проверить процесс. Настоящие покупки работают только в приложении.',
+                'ब्राउज़र वर्ज़न: कोई शुल्क नहीं लगता और चीज़ें सीधे मिल जाती हैं ताकि आप तरीका आज़मा सकें। असली खरीदारी सिर्फ़ ऐप में होती है।',
+                'Browser-Version: Es wird nichts berechnet, die Artikel werden direkt vergeben, damit du den Ablauf testen kannst. Echte Käufe gehen nur in der App.',
+                'Version navigateur : rien n’est facturé et les articles sont donnés directement pour tester. Les vrais achats ne marchent que dans l’appli.'],
+  shopMissing: ['Google Play no pudo poner precio a algunos artículos ahora. Revisa tu conexión y vuelve a abrir la tienda.',
+                'O Google Play não conseguiu mostrar o preço de alguns itens agora. Verifique sua conexão e abra a loja de novo.',
+                'Google Play belum bisa menampilkan harga beberapa item. Periksa koneksimu lalu buka toko lagi.',
+                'Google Play сейчас не смог показать цены некоторых товаров. Проверь соединение и открой магазин снова.',
+                'Google Play अभी कुछ चीज़ों की कीमत नहीं दिखा सका। अपना कनेक्शन जाँचें और दुकान फिर से खोलें।',
+                'Google Play konnte für einige Artikel gerade keinen Preis laden. Prüf deine Verbindung und öffne den Shop erneut.',
+                'Google Play n’a pas pu afficher le prix de certains articles. Vérifie ta connexion et rouvre la boutique.'],
+  shopPrices: ['Los precios vienen de la tienda; las compras se cobran en tu cuenta de Google Play.',
+               'Os preços vêm da loja; as compras são cobradas na sua conta do Google Play.',
+               'Harga berasal dari toko; pembelian ditagihkan ke akun Google Play-mu.',
+               'Цены берутся из магазина; покупки оплачиваются через твой аккаунт Google Play.',
+               'कीमतें स्टोर से आती हैं; खरीदारी का बिल आपके Google Play खाते में जाता है।',
+               'Die Preise kommen aus dem Store; Käufe laufen über dein Google-Play-Konto.',
+               'Les prix viennent du store ; les achats sont facturés sur ton compte Google Play.'],
+  bestToday: ['Mejor de hoy: {0} frutas', 'Melhor de hoje: {0} frutas', 'Terbaik hari ini: {0} buah', 'Лучшее сегодня: {0} фруктов', 'आज का सबसे अच्छा: {0} फल', 'Heute bestes: {0} Obst', 'Meilleur du jour : {0} fruits'],
+  notPlayed: ['Aún no jugado', 'Ainda não jogado', 'Belum dimainkan', 'Ещё не сыграно', 'अभी नहीं खेला', 'Noch nicht gespielt', 'Pas encore joué'],
+  dayStreak: ['Racha de {0} días', 'Sequência de {0} dias', '{0} hari beruntun', 'Серия: {0} дн.', '{0} दिन का सिलसिला', '{0} Tage in Folge', 'Série de {0} jours'],
+  noUpg:     ['Sin mejoras: el mismo agujero para todos', 'Sem melhorias: o mesmo buraco para todos', 'Tanpa upgrade: lubang yang sama untuk semua', 'Без улучшений: у всех одинаковая дыра', 'कोई अपग्रेड नहीं: सबके लिए एक जैसा छेद', 'Keine Upgrades: gleiches Loch für alle', 'Sans améliorations : le même trou pour tous'],
+  playAgain: ['Jugar de nuevo', 'Jogar de novo', 'Main lagi', 'Играть снова', 'फिर से खेलें', 'Nochmal spielen', 'Rejouer'],
+  newLevel:  ['Nivel nuevo', 'Nível novo', 'Level baru', 'Новый уровень', 'नया लेवल', 'Neues Level', 'Nouveau niveau'],
+  collCount: ['🧺 Colección {0}/{1}', '🧺 Coleção {0}/{1}', '🧺 Koleksi {0}/{1}', '🧺 Коллекция {0}/{1}', '🧺 संग्रह {0}/{1}', '🧺 Sammlung {0}/{1}', '🧺 Collection {0}/{1}'],
+  lvlSummary:['{0} superados · {1} estrellas', '{0} concluídos · {1} estrelas', '{0} selesai · {1} bintang', 'Пройдено: {0} · звёзд: {1}', '{0} पूरे · {1} सितारे', '{0} geschafft · {1} Sterne', '{0} terminés · {1} étoiles'],
+  dailyCap:  ['DIARIO', 'DIÁRIO', 'HARIAN', 'ДЕНЬ', 'रोज़ाना', 'TÄGLICH', 'DÉFI'],
+  loop:      ['VUELTA {0}', 'VOLTA {0}', 'PUTARAN {0}', 'КРУГ {0}', 'चक्कर {0}', 'RUNDE {0}', 'TOUR {0}'],
+  finalTag:  ['FINAL', 'FINAL', 'FINAL', 'ФИНАЛ', 'फ़ाइनल', 'FINALE', 'FINALE'],
+  bossTag:   ['JEFE', 'CHEFE', 'BOS', 'БОСС', 'बॉस', 'BOSS', 'BOSS'],
+  n_giant:   ['Gigante', 'Gigante', 'Raksasa', 'Гигант', 'विशाल फल', 'Riese', 'Géant'],
+  n_fruit:   ['Fruta', 'Fruta', 'Buah', 'Фрукт', 'फल', 'Obst', 'Fruit'],
+  mn_order:  ['PEDIDO', 'PEDIDO', 'PESANAN', 'ЗАКАЗ', 'ऑर्डर', 'BESTELLUNG', 'COMMANDE'],
+  mn_giants: ['GIGANTES', 'GIGANTES', 'RAKSASA', 'ГИГАНТЫ', 'विशाल फल', 'RIESEN', 'GÉANTS'],
+  mn_rush:   ['CONTRARRELOJ', 'CONTRA O TEMPO', 'BALAPAN', 'СПЕШКА', 'जल्दी', 'EILE', 'RUÉE'],
+  mn_mines:  ['MINAS', 'MINAS', 'LADANG RANJAU', 'МИНЫ', 'माइनफ़ील्ड', 'MINENFELD', 'MINES'],
+  mn_puzzle: ['PUZLE', 'QUEBRA-CABEÇA', 'TEKA-TEKI', 'ГОЛОВОЛОМКА', 'पहेली', 'RÄTSEL', 'PUZZLE'],
+  r_order:   ['PEDIDO: traga cada {0} antes de que se acabe el tiempo',
+              'PEDIDO: engula cada {0} antes que o tempo acabe',
+              'PESANAN: telan semua {0} sebelum waktu habis',
+              'ЗАКАЗ: {0} — проглоти всё до конца времени',
+              'ऑर्डर: समय ख़त्म होने से पहले हर {0} निगल लें',
+              'BESTELLUNG: {0} — schluck alles, bevor die Zeit abläuft',
+              'COMMANDE : avale chaque {0} avant la fin du temps'],
+  r_giants:  ['GIGANTES: come hasta crecer y luego traga cada gigante',
+              'GIGANTES: coma até crescer e depois engula cada gigante',
+              'RAKSASA: makan sampai cukup besar, lalu telan semua raksasa',
+              'ГИГАНТЫ: ешь, пока не вырастешь, потом проглоти всех гигантов',
+              'विशाल फल: खा-खाकर बड़े बनें, फिर हर विशाल फल निगलें',
+              'RIESEN: friss dich groß und schluck dann jeden Riesen',
+              'GÉANTS : mange pour grandir, puis avale chaque géant'],
+  r_rush:    ['CONTRARRELOJ: hay poco tiempo — cada fruta que tragas lo aumenta',
+              'CONTRA O TEMPO: o tempo é curto — cada fruta engolida aumenta o relógio',
+              'BALAPAN: waktunya singkat — setiap buah yang ditelan menambah waktu',
+              'СПЕШКА: времени мало — каждый проглоченный фрукт добавляет его',
+              'जल्दी: समय कम है — हर निगला फल समय बढ़ाता है',
+              'EILE: die Zeit ist knapp — jedes Obst gibt dir mehr',
+              'RUÉE : le temps est court — chaque fruit avalé en rajoute'],
+  r_mines:   ['MINAS: el campo está lleno de bombas — cada una te quita {0} segundos',
+              'MINAS: o campo está cheio de bombas — cada uma tira {0} segundos',
+              'LADANG RANJAU: penuh bom — tiap bom memotong {0} detik',
+              'МИНЫ: на поле полно бомб — каждая отнимает {0} секунд',
+              'माइनफ़ील्ड: खेत बमों से भरा है — हर बम {0} सेकंड कम करता है',
+              'MINENFELD: überall Bomben — jede kostet dich {0} Sekunden',
+              'MINES : le champ est plein de bombes — chacune te coûte {0} secondes'],
+  r_puzzle:  ['PUZLE: sin reloj. El agujero solo crece — pasa primero por las puertas estrechas',
+              'QUEBRA-CABEÇA: sem relógio. O buraco só cresce — passe primeiro pelas portas estreitas',
+              'TEKA-TEKI: tanpa waktu. Lubang hanya membesar — lewati pintu sempit dulu',
+              'ГОЛОВОЛОМКА: без таймера. Дыра только растёт — сначала пройди узкие проходы',
+              'पहेली: कोई घड़ी नहीं। छेद सिर्फ़ बढ़ता है — पहले तंग दरवाज़ों से निकलें',
+              'RÄTSEL: keine Uhr. Das Loch wächst nur — erst durch die engen Türen',
+              'PUZZLE : pas de chrono. Le trou ne fait que grandir — passe d’abord les portes étroites'],
+  r_spikes:  ['PINCHOS: no te paran, pero pasar por uno te encoge',
+              'ESPINHOS: não te param, mas passar por um te encolhe',
+              'DURI: tidak menghentikanmu, tapi melewatinya membuatmu mengecil',
+              'ШИПЫ: не остановят, но наезд на шип уменьшает дыру',
+              'काँटे: रोकते नहीं, पर उन पर से गुज़रने से आकार घटता है',
+              'STACHELN: sie halten dich nicht auf, aber jeder kostet eine Größe',
+              'PICS : ils ne t’arrêtent pas, mais rouler dessus te fait rétrécir'],
+  r_catap:   ['CATAPULTAS: un círculo rojo es donde cae una bomba — sigue moviéndote',
+              'CATAPULTAS: um círculo vermelho é onde cai uma bomba — continue se movendo',
+              'KATAPEL: lingkaran merah tanda bom akan jatuh — terus bergerak',
+              'КАТАПУЛЬТЫ: красный круг — туда упадёт бомба, не стой на месте',
+              'गुलेल: लाल घेरे में बम गिरने वाला है — चलते रहें',
+              'KATAPULTE: ein roter Ring heißt, dort landet eine Bombe — bleib in Bewegung',
+              'CATAPULTES : un cercle rouge, c’est une bombe qui tombe — bouge !'],
+  r_roller:  ['RODILLOS: el carril vacío no está vacío — elige bien cuándo cruzar',
+              'ROLOS: a faixa vazia não está vazia — escolha a hora de atravessar',
+              'PENGGILING: jalur kosong tidak benar-benar kosong — atur waktumu menyeberang',
+              'КАТКИ: пустая полоса не пуста — выбери момент, чтобы пересечь',
+              'रोलर: खाली रास्ता खाली नहीं है — पार करने का सही समय चुनें',
+              'WALZEN: die leere Spur ist nicht leer — pass den Moment ab',
+              'ROULEAUX : la voie vide ne l’est pas — choisis bien quand traverser'],
+  r_mud:     ['BARRO: puedes cruzarlo, pero a mitad de velocidad — rodearlo puede ser más rápido',
+              'LAMA: dá para atravessar, mas na metade da velocidade — contornar pode ser mais rápido',
+              'LUMPUR: bisa dilewati, tapi setengah kecepatan — memutar bisa lebih cepat',
+              'ГРЯЗЬ: пройти можно, но вдвое медленнее — в обход может быть быстрее',
+              'कीचड़: पार कर सकते हैं, पर आधी रफ़्तार से — घूमकर जाना तेज़ हो सकता है',
+              'SCHLAMM: du kommst durch, aber nur halb so schnell — drumherum geht’s oft schneller',
+              'BOUE : tu peux la traverser, mais à mi-vitesse — la contourner peut être plus rapide'],
+  r_rival:   ['UN AGUJERO RIVAL: el rojo también come la cosecha — llega primero',
+              'UM BURACO RIVAL: o vermelho também come a colheita — chegue antes',
+              'LUBANG SAINGAN: yang merah juga memakan buah — duluan sampai',
+              'ДЫРА-СОПЕРНИК: красная тоже ест урожай — успей первым',
+              'प्रतिद्वंद्वी छेद: लाल छेद भी फल खाता है — पहले पहुँचें',
+              'EIN RIVALE: das rote Loch frisst auch — sei schneller',
+              'UN TROU RIVAL : le rouge mange aussi la récolte — arrive le premier'],
+  r_wind:    ['VIENTO: dentro de la franja marcada te desvías — compensa al moverte',
+              'VENTO: dentro da faixa marcada você é empurrado — compense ao mover',
+              'ANGIN: di dalam jalur bertanda kamu terdorong — arahkan melawannya',
+              'ВЕТЕР: в отмеченной полосе тебя сносит — рули против ветра',
+              'हवा: निशान वाली पट्टी में आप बहते हैं — उसकी उल्टी ओर चलाएँ',
+              'WIND: im markierten Streifen treibst du ab — steuer dagegen',
+              'VENT : dans la bande marquée tu dérives — corrige ta trajectoire'],
+  places:    ['Un lugar nuevo en cada nivel', 'Um lugar novo a cada nível', 'Tempat baru di setiap level', 'Новое место на каждом уровне', 'हर लेवल में नई जगह', 'Jedes Level ein neuer Ort', 'Un nouveau lieu à chaque niveau'],
+  allStars:  ['{0} estrellas: todo desbloqueado', '{0} estrelas: tudo desbloqueado', '{0} bintang: semua terbuka', 'Звёзд: {0} — всё открыто', '{0} सितारे: सब कुछ खुल गया', '{0} Sterne: alles freigeschaltet', '{0} étoiles : tout est débloqué'],
+  lvlShort:  ['Niv. {0}', 'Nív. {0}', 'Lv {0}', 'Ур. {0}', 'लेवल {0}', 'Lvl {0}', 'Niv. {0}'],
+  upgrade:   ['Mejorar', 'Melhorar', 'Upgrade', 'Улучшить', 'अपग्रेड', 'Verbessern', 'Améliorer'],
+  buy:       ['Comprar', 'Comprar', 'Beli', 'Купить', 'खरीदें', 'Kaufen', 'Acheter'],
+  freeLow:   ['gratis', 'grátis', 'gratis', 'бесплатно', 'मुफ़्त', 'gratis', 'gratuit'],
+  restored:  ['Compras restauradas.', 'Compras restauradas.', 'Pembelian dipulihkan.', 'Покупки восстановлены.', 'खरीदारी वापस आ गई।', 'Käufe wiederhergestellt.', 'Achats restaurés.'],
+  restoreApp:['Restaurar solo funciona en la app.', 'Restaurar só funciona no app.', 'Pemulihan hanya berfungsi di aplikasi.', 'Восстановление работает только в приложении.', 'वापस लाना सिर्फ़ ऐप में होता है।', 'Wiederherstellen geht nur in der App.', 'La restauration ne marche que dans l’appli.'],
+  streakDay: ['Racha de {0} días', 'Sequência de {0} dias', '{0} hari beruntun', 'Серия: {0} дн.', '{0} दिन का सिलसिला', '{0} Tage in Folge', 'Série de {0} jours'],
+  streakBack:['Racha de {0} días: vuelve mañana', 'Sequência de {0} dias: volte amanhã', '{0} hari beruntun: kembali besok', 'Серия: {0} дн. — возвращайся завтра', '{0} दिन का सिलसिला — कल फिर आएँ', '{0} Tage in Folge: komm morgen wieder', 'Série de {0} jours : reviens demain'],
+  tReady:    ['Listo: uno cada 4 horas', 'Pronto: um a cada 4 horas', 'Siap: satu tiap 4 jam', 'Готово: один раз в 4 часа', 'तैयार: हर 4 घंटे में एक', 'Bereit: alle 4 Stunden eine', 'Prêt : un toutes les 4 heures'],
+  tNext:     ['Próximo cofre en {0}', 'Próximo baú em {0}', 'Peti berikutnya dalam {0}', 'Следующий сундук через {0}', 'अगला संदूक {0} में', 'Nächste Truhe in {0}', 'Prochain coffre dans {0}'],
+  restart:   ['Reiniciar', 'Reiniciar', 'Ulangi', 'Заново', 'फिर से शुरू', 'Neu starten', 'Recommencer'],
+  retry:     ['Reintentar', 'Tentar de novo', 'Coba lagi', 'Ещё раз', 'फिर कोशिश करें', 'Nochmal', 'Réessayer'],
+  tryAgain:  ['Intentar de nuevo', 'Tentar de novo', 'Coba lagi', 'Попробовать снова', 'फिर से कोशिश करें', 'Nochmal versuchen', 'Réessayer'],
+  nBody1:    ['El campo de hoy te espera. Mantén la racha.', 'O campo de hoje está esperando. Mantenha a sequência.', 'Papan hari ini menunggumu. Jaga rekor beruntunmu.', 'Сегодняшнее поле ждёт. Не прерывай серию.', 'आज का मैदान इंतज़ार कर रहा है। सिलसिला बनाए रखें।', 'Das heutige Feld wartet. Halte deine Serie.', 'Le terrain du jour t’attend. Garde ta série.'],
+  nTitle2:   ['Ya está el campo de hoy', 'O campo de hoje chegou', 'Papan hari ini sudah ada', 'Новое поле дня', 'आज का मैदान आ गया', 'Das Feld von heute ist da', 'Le terrain du jour est là'],
+  nBody2:    ['Un nuevo desafío diario: el mismo tablero para todos.', 'Um novo desafio diário: o mesmo tabuleiro para todos.', 'Tantangan harian baru: papan yang sama untuk semua.', 'Новое задание дня: одно поле для всех.', 'नई रोज़ की चुनौती: सबके लिए एक ही बोर्ड।', 'Eine neue Tages-Challenge: das gleiche Feld für alle.', 'Un nouveau défi du jour : le même plateau pour tous.'],
+  newSkin:   ['¡Nuevo aspecto: {0}!', 'Novo visual: {0}!', 'Skin baru: {0}!', 'Новый скин: {0}!', 'नई स्किन: {0}!', 'Neuer Skin: {0}!', 'Nouvelle apparence : {0} !'],
+  bestNew:   ['¡Nuevo récord!', 'Novo recorde!', 'Rekor baru!', 'Новый рекорд!', 'नया रिकॉर्ड!', 'Neuer Rekord!', 'Nouveau record !'],
+  nextLvl:   ['Siguiente: nivel {0}', 'Próximo: nível {0}', 'Berikutnya: level {0}', 'Дальше: {0} уровень', 'अगला: लेवल {0}', 'Weiter: Level {0}', 'Suivant : niveau {0}'],
+  bestDay:   ['¡Nuevo récord de hoy!', 'Novo recorde de hoje!', 'Rekor baru hari ini!', 'Новый рекорд дня!', 'आज का नया रिकॉर्ड!', 'Neuer Tagesrekord!', 'Nouveau record du jour !'],
+  swept:     ['¡Limpiaste todo el campo!', 'Você limpou o campo inteiro!', 'Seluruh papan bersih!', 'Всё поле очищено!', 'पूरा मैदान साफ़!', 'Das ganze Feld leer gefegt!', 'Tout le terrain est nettoyé !'],
+  bestTodayN:['Mejor de hoy: {0}', 'Melhor de hoje: {0}', 'Terbaik hari ini: {0}', 'Лучшее сегодня: {0}', 'आज का सबसे अच्छा: {0}', 'Heute bestes: {0}', 'Meilleur du jour : {0}'],
+  dailyDone: ['¡Desafío diario superado! 📅', 'Desafio diário concluído! 📅', 'Tantangan harian selesai! 📅', 'Задание дня выполнено! 📅', 'रोज़ की चुनौती पूरी! 📅', 'Tages-Challenge geschafft! 📅', 'Défi du jour réussi ! 📅'],
+  nFruit:    ['{0} frutas', '{0} frutas', '{0} buah', 'Фруктов: {0}', '{0} फल', '{0} Obst', '{0} fruits'],
+  nSecs:     ['{0} s', '{0} s', '{0} dtk', '{0} с', '{0} से.', '{0} s', '{0} s'],
+  nLeft:     ['quedan {0}', 'faltam {0}', 'sisa {0}', 'осталось {0}', '{0} बाकी', 'noch {0}', 'encore {0}'],
+  soClose:   ['¡casi!', 'quase!', 'hampir!', 'почти!', 'बस थोड़ा सा!', 'so knapp!', 'presque !'],
+  timeUp:    ['¡Se acabó el tiempo! ⏱', 'O tempo acabou! ⏱', 'Waktu habis! ⏱', 'Время вышло! ⏱', 'समय ख़त्म! ⏱', 'Zeit um! ⏱', 'Temps écoulé ! ⏱'],
+  stuck:     ['¡Atascado! 🧩', 'Travado! 🧩', 'Buntu! 🧩', 'Тупик! 🧩', 'फँस गए! 🧩', 'Festgefahren! 🧩', 'Coincé ! 🧩'],
+  stuckSub:  ['el agujero ya no cabe — quedan {0} frutas', 'o buraco não cabe mais — faltam {0} frutas', 'lubang tak muat lagi — sisa {0} buah', 'дыра больше не проходит — осталось {0} фруктов', 'छेद अब नहीं समाता — {0} फल बाकी', 'das Loch passt nicht mehr durch — noch {0} Obst', 'le trou ne passe plus — encore {0} fruits'],
+  comboFlash:['¡COMBO x{0}!', 'COMBO x{0}!', 'KOMBO x{0}!', 'КОМБО x{0}!', 'x{0} कॉम्बो!', 'x{0} KOMBO!', 'COMBO x{0} !'],
+  stopN:     ['Parada {0}', 'Parada {0}', 'Perhentian {0}', 'Остановка {0}', 'पड़ाव {0}', 'Station {0}', 'Étape {0}'],
+  stT_1:  ['Primer bocado', 'Primeira mordida', 'Gigitan pertama', 'Первый укус', 'पहला निवाला', 'Der erste Bissen', 'Première bouchée'],
+  st_1:   ['¡Hola, soy Peelo! Un agujero pequeño con un gran sueño: ser el agujero más grande del mundo.',
+           'Oi, eu sou o Peelo! Um buraco pequeno com um sonho grande: ser o maior buraco do mundo.',
+           'Hai, aku Peelo! Lubang kecil dengan mimpi besar: jadi lubang terbesar di dunia.',
+           'Привет, я Peelo! Маленькая дыра с большой мечтой: стать самой большой дырой в мире.',
+           'नमस्ते, मैं Peelo हूँ! एक छोटा छेद, बड़ा सपना: दुनिया का सबसे बड़ा छेद बनना।',
+           'Hallo, ich bin Peelo! Ein kleines Loch mit einem großen Traum: das größte Loch der Welt zu werden.',
+           'Salut, moi c’est Peelo ! Un petit trou avec un grand rêve : devenir le plus grand trou du monde.'],
+  stT_2:  ['En marcha', 'Pé na estrada', 'Berangkat', 'В путь', 'सफ़र शुरू', 'Auf geht’s', 'En route'],
+  st_2:   ['Una gaviota me dijo que la fruta más dulce está al otro lado del mundo. ¡Allá voy!',
+           'Uma gaivota me contou que a fruta mais doce fica do outro lado do mundo. Lá vou eu!',
+           'Seekor camar bilang buah termanis ada di ujung dunia. Aku berangkat!',
+           'Чайка сказала, что самые сладкие фрукты — на другом конце света. Я в пути!',
+           'एक समुद्री पक्षी ने बताया कि सबसे मीठे फल दुनिया के दूसरे छोर पर हैं। मैं चला!',
+           'Eine Möwe hat mir verraten: Das süßeste Obst liegt am anderen Ende der Welt. Ich bin unterwegs!',
+           'Une mouette m’a dit que les fruits les plus sucrés sont à l’autre bout du monde. J’y vais !'],
+  stT_3:  ['Sin maleta', 'Sem mala', 'Tanpa koper', 'Без чемодана', 'बिना सामान', 'Ohne Koffer', 'Sans valise'],
+  st_3:   ['No hice la maleta. Soy un agujero: de todos modos me como todo por el camino.',
+           'Não fiz as malas. Sou um buraco: como tudo pelo caminho mesmo.',
+           'Aku tidak bawa koper. Aku lubang, semua yang ada di jalan pasti kumakan.',
+           'Я не собирал чемодан. Я же дыра — всё равно съем всё по дороге.',
+           'मैंने सामान नहीं बाँधा। मैं छेद हूँ — रास्ते में सब कुछ वैसे भी खा जाता हूँ।',
+           'Ich habe keinen Koffer gepackt. Ich bin ein Loch — ich esse unterwegs sowieso alles.',
+           'Je n’ai pas fait de valise. Je suis un trou : je mange tout en chemin de toute façon.'],
+  stT_4:  ['Gran ciudad', 'Cidade grande', 'Kota besar', 'Большой город', 'बड़ा शहर', 'Großstadt', 'La grande ville'],
+  st_4:   ['En la ciudad todos tienen prisa. Yo también: voy tras la fruta.',
+           'Na cidade todo mundo tem pressa. Eu também: atrás das frutas.',
+           'Di kota semua orang terburu-buru. Aku juga, mengejar buah.',
+           'В городе все спешат. Я тоже — за фруктами.',
+           'शहर में सब जल्दी में हैं। मैं भी — फलों के पीछे।',
+           'In der Stadt haben alle es eilig. Ich auch: hinter dem Obst her.',
+           'En ville, tout le monde est pressé. Moi aussi : je cours après les fruits.'],
+  stT_5:  ['El agujero rojo', 'O buraco vermelho', 'Lubang merah', 'Красная дыра', 'लाल छेद', 'Das rote Loch', 'Le trou rouge'],
+  st_5:   ['Hoy vi un agujero rojo. Me miró feo. ¡Quiere mi fruta!',
+           'Hoje vi um buraco vermelho. Ele me olhou feio. Quer minhas frutas!',
+           'Hari ini aku lihat lubang merah. Dia melotot padaku. Dia mau buahku!',
+           'Сегодня я видел красную дыру. Она злобно на меня посмотрела. Ей нужны мои фрукты!',
+           'आज मैंने एक लाल छेद देखा। उसने मुझे घूरकर देखा। उसे मेरे फल चाहिए!',
+           'Heute habe ich ein rotes Loch gesehen. Es hat mich böse angeschaut. Es will mein Obst!',
+           'J’ai vu un trou rouge aujourd’hui. Il m’a lancé un sale regard. Il veut mes fruits !'],
+  stT_6:  ['El consejo de mamá', 'O conselho da mamãe', 'Nasihat Ibu', 'Мамин совет', 'माँ की सलाह', 'Mamas Rat', 'Le conseil de maman'],
+  st_6:   ['Mamá decía: "No puedes comértelo todo, Peelo". Mamá se equivocaba.',
+           'Mamãe dizia: "Você não pode comer tudo, Peelo". Mamãe estava errada.',
+           'Ibu dulu bilang: "Kamu tidak bisa makan semuanya, Peelo." Ibu salah.',
+           'Мама говорила: «Всё не съешь, Peelo». Мама ошибалась.',
+           'माँ कहती थीं: "सब कुछ नहीं खा सकते, Peelo।" माँ ग़लत थीं।',
+           'Mama sagte immer: „Du kannst nicht alles essen, Peelo.“ Mama hatte unrecht.',
+           'Maman disait : « Tu ne peux pas tout manger, Peelo. » Maman avait tort.'],
+  stT_7:  ['Gigantes', 'Gigantes', 'Raksasa', 'Гиганты', 'विशाल फल', 'Riesen', 'Les géants'],
+  st_7:   ['La fruta gigante solo cabe en un agujero grande. Primero crezco, luego saludo. Desde dentro.',
+           'Fruta gigante só cabe num buraco grande. Primeiro eu cresço, depois digo oi. Por dentro.',
+           'Buah raksasa hanya muat di lubang besar. Aku membesar dulu, lalu menyapa. Dari dalam.',
+           'Гигантские фрукты влезают только в большую дыру. Сначала вырасту, потом поздороваюсь. Изнутри.',
+           'विशाल फल सिर्फ़ बड़े छेद में समाते हैं। पहले मैं बड़ा होऊँगा, फिर नमस्ते कहूँगा। अंदर से।',
+           'Riesenobst passt nur in ein großes Loch. Erst wachse ich, dann sage ich Hallo. Von innen.',
+           'Les fruits géants ne rentrent que dans un grand trou. D’abord je grandis, ensuite je dis bonjour. De l’intérieur.'],
+  stT_8:  ['Postales', 'Cartões-postais', 'Kartu pos', 'Открытки', 'पोस्टकार्ड', 'Postkarten', 'Cartes postales'],
+  st_8:   ['Guardo una postal de cada parada. Esta es mi favorita. Lo digo en cada parada.',
+           'Guardo um cartão-postal de cada parada. Este é o meu favorito. Digo isso em toda parada.',
+           'Aku simpan kartu pos dari setiap perhentian. Yang ini favoritku. Aku bilang begitu di setiap perhentian.',
+           'Я храню открытку с каждой остановки. Эта — моя любимая. Я так говорю на каждой остановке.',
+           'मैं हर पड़ाव से एक पोस्टकार्ड रखता हूँ। यह मेरा पसंदीदा है। यह मैं हर पड़ाव पर कहता हूँ।',
+           'Ich behalte von jeder Station eine Postkarte. Diese ist meine liebste. Das sage ich an jeder Station.',
+           'Je garde une carte postale de chaque étape. Celle-ci est ma préférée. Je dis ça à chaque étape.'],
+  stT_9:  ['Hacia las estrellas', 'Rumo às estrelas', 'Menuju bintang', 'К звёздам', 'सितारों की ओर', 'Zu den Sternen', 'Vers les étoiles'],
+  st_9:   ['En el espacio la fruta flota. Difícil de atrapar, muy fácil de comer.',
+           'No espaço as frutas flutuam. Difíceis de pegar, muito fáceis de comer.',
+           'Di luar angkasa buah melayang. Susah ditangkap, gampang sekali dimakan.',
+           'В космосе фрукты парят. Поймать трудно, съесть очень легко.',
+           'अंतरिक्ष में फल तैरते हैं। पकड़ना मुश्किल, खाना बहुत आसान।',
+           'Im Weltall schwebt das Obst. Schwer zu fangen, sehr leicht zu essen.',
+           'Dans l’espace, les fruits flottent. Durs à attraper, très faciles à manger.'],
+  stT_10: ['A mitad de camino', 'Metade do caminho', 'Setengah jalan', 'Полпути', 'आधा रास्ता', 'Halbzeit', 'À mi-chemin'],
+  st_10:  ['Creo que voy por la mitad. O por un cuarto. ¿Cuántas paradas tiene el mundo?',
+           'Acho que estou na metade. Ou num quarto. Quantas paradas tem o mundo?',
+           'Kayaknya aku sudah setengah jalan. Atau seperempat. Dunia punya berapa perhentian sih?',
+           'Кажется, я на полпути. Или на четверти. Сколько у мира остановок?',
+           'शायद मैं आधे रास्ते पर हूँ। या चौथाई पर। दुनिया में कितने पड़ाव हैं?',
+           'Ich glaube, ich bin auf halbem Weg. Oder bei einem Viertel. Wie viele Stationen hat die Welt?',
+           'Je crois que je suis à mi-chemin. Ou au quart. Combien d’étapes compte le monde ?'],
+  stT_11: ['Noche de copa', 'Noite da taça', 'Malam piala', 'Ночь кубка', 'कप की रात', 'Pokalnacht', 'Nuit de la coupe'],
+  st_11:  ['Dicen que llega la Noche de copa. ¿Me puedo comer la copa también? Ya veremos.',
+           'Dizem que a Noite da taça está chegando. Posso comer a taça também? Vamos ver.',
+           'Katanya malam piala sudah dekat. Pialanya boleh kumakan juga? Kita lihat nanti.',
+           'Говорят, скоро Ночь кубка. А кубок тоже можно съесть? Посмотрим.',
+           'सुना है कप की रात आने वाली है। क्या मैं कप भी खा सकता हूँ? देखते हैं।',
+           'Es heißt, die Pokalnacht kommt. Darf ich den Pokal auch essen? Mal sehen.',
+           'On dit que la Nuit de la coupe arrive. Je peux manger la coupe aussi ? On verra.'],
+  stT_12: ['Carta a casa', 'Carta para casa', 'Surat ke rumah', 'Письмо домой', 'घर को चिट्ठी', 'Brief nach Hause', 'Lettre à la maison'],
+  st_12:  ['Le escribí a mamá: "Estoy bien, he crecido, sigo con hambre".',
+           'Escrevi para a mamãe: "Estou bem, cresci, continuo com fome".',
+           'Aku menulis untuk Ibu: "Aku baik, aku sudah besar, aku masih lapar."',
+           'Я написал маме: «У меня всё хорошо, я вырос, я всё ещё голоден».',
+           'मैंने माँ को लिखा: "मैं ठीक हूँ, बड़ा हो गया हूँ, अब भी भूखा हूँ।"',
+           'Ich habe Mama geschrieben: „Mir geht’s gut, ich bin gewachsen, ich habe immer noch Hunger.“',
+           'J’ai écrit à maman : « Je vais bien, j’ai grandi, j’ai toujours faim. »'],
+  st_x1:  ['Una parada más, un bocado más. El viaje dura hasta que me llene. O sea: para siempre.',
+           'Mais uma parada, mais uma mordida. A viagem dura até eu ficar cheio. Ou seja: para sempre.',
+           'Satu perhentian lagi, satu gigitan lagi. Perjalanan ini berlangsung sampai aku kenyang. Jadi: selamanya.',
+           'Ещё одна остановка, ещё один укус. Путешествие продлится, пока я не наемся. То есть вечно.',
+           'एक और पड़ाव, एक और निवाला। सफ़र तब तक चलेगा जब तक पेट न भरे। यानी हमेशा।',
+           'Noch eine Station, noch ein Bissen. Die Reise dauert, bis ich satt bin. Also: für immer.',
+           'Encore une étape, encore une bouchée. Le voyage dure jusqu’à ce que je sois rassasié. Donc : pour toujours.'],
+  st_x2:  ['Hay un lugar nuevo en el mapa. ¿Hay fruta allí? Siempre hay.',
+           'Tem um lugar novo no mapa. Tem fruta lá? Sempre tem.',
+           'Ada tempat baru di peta. Ada buah di sana? Selalu ada.',
+           'На карте новое место. Есть ли там фрукты? Всегда есть.',
+           'नक्शे पर एक नई जगह है। वहाँ फल हैं? हमेशा होते हैं।',
+           'Auf der Karte ist ein neuer Ort. Gibt es da Obst? Immer.',
+           'Il y a un nouveau lieu sur la carte. Il y a des fruits là-bas ? Il y en a toujours.'],
+  st_x3:  ['Hoy me tragué un gigante. Luego otro. Esto se está volviendo costumbre.',
+           'Hoje engoli um gigante. Depois outro. Isso está virando hábito.',
+           'Hari ini aku menelan raksasa. Lalu satu lagi. Ini mulai jadi kebiasaan.',
+           'Сегодня я проглотил гиганта. Потом ещё одного. Это входит в привычку.',
+           'आज मैंने एक विशाल फल निगला। फिर एक और। यह आदत बनती जा रही है।',
+           'Heute habe ich einen Riesen verschluckt. Dann noch einen. Das wird langsam zur Gewohnheit.',
+           'Aujourd’hui j’ai avalé un géant. Puis un autre. Ça devient une habitude.'],
+  st_x4:  ['¿Los agujeros sueñan? Yo sí. En mis sueños hay fruta.',
+           'Buracos sonham? Eu sonho. Nos meus sonhos tem fruta.',
+           'Apakah lubang bermimpi? Aku iya. Di mimpiku selalu ada buah.',
+           'Снятся ли дырам сны? Мне снятся. В моих снах есть фрукты.',
+           'क्या छेद सपने देखते हैं? मैं देखता हूँ। मेरे सपनों में फल होते हैं।',
+           'Träumen Löcher? Ich schon. In meinen Träumen gibt es Obst.',
+           'Les trous rêvent-ils ? Moi oui. Il y a des fruits dans mes rêves.'],
+  lang:   ['ES', 'PT', 'ID', 'RU', 'HI', 'DE', 'FR'],
+};
+
+// Dil kodları, `dil` sayısının sırasıyla. 0 ve 1 eskisi gibi (kayıtta
+// duran "0"/"1" aynı dili açsın), yenileri arkada.
+const DILLER = ['en', 'tr', 'es', 'pt', 'id', 'ru', 'hi', 'de', 'fr'];
+// Büyük/küçük harf ve sayı biçimi için yerel. Türkçenin İ'si ve Almancanın
+// ß'si yerele bağlı; sayılarda binlik ayıracı da.
+const YEREL = ['en-US', 'tr-TR', 'es-ES', 'pt-BR', 'id-ID', 'ru-RU', 'hi-IN', 'de-DE', 'fr-FR'];
 // Varsayılan cihazdan geliyor; oyuncu menüden değiştirirse seçimi
 // kayda yazılıyor ve bir daha cihaza bakılmıyor — bir kere Türkçeye
 // alan oyuncu, telefonunu İngilizceye çevirince oyunu İngilizce
 // bulmamalı.
 let dil = (() => {
   const k = fhHam('fruithole_lang');
-  if (k === '0' || k === '1') return Number(k);
-  return (navigator.language || '').toLowerCase().startsWith('tr') ? 1 : 0;
+  if (k != null && /^[0-8]$/.test(k)) return Number(k);
+  const cihaz = (navigator.language || '').toLowerCase().slice(0, 2);
+  const i = DILLER.indexOf(cihaz);
+  // Endonezcanın eski kodu "in" (bazı Android sürümleri hâlâ onu veriyor).
+  if (cihaz === 'in') return DILLER.indexOf('id');
+  return i < 0 ? 0 : i;
 })();
 // Türkçede 'i' harfinin büyüğü 'İ'. Varsayılan yerelle büyütmek
 // "BÖLÜM" yazarken sorun çıkarmıyor ama "İKİ" yerine "IKI" yazıyor.
-const buyuk = s => String(s).toLocaleUpperCase(dil === 1 ? 'tr-TR' : 'en-US');
+const buyuk = s => String(s).toLocaleUpperCase(YEREL[dil] || 'en-US');
 const T = (k, ...a) => {
   const g = METIN[k];
   if (!g) return k;
-  let s = g[dil] || g[0];
+  let s = dil >= 2 ? ((CEVIRI[k] && CEVIRI[k][dil - 2]) || g[0]) : (g[dil] || g[0]);
   a.forEach((v, i) => { s = s.split('{' + i + '}').join(v); });
   return s;
 };
@@ -2559,7 +3013,7 @@ const T = (k, ...a) => {
 const fruitAd = id => T('f_' + id);
 function dilUygula() {
   for (const el of document.querySelectorAll('[data-t]')) el.textContent = T(el.dataset.t);
-  document.documentElement.lang = dil === 1 ? 'tr' : 'en';
+  document.documentElement.lang = DILLER[dil] || 'en';
 }
 
 const START_LEVEL = 0;
@@ -4731,7 +5185,8 @@ function yenidenCiz() {
   }
 }
 document.getElementById('menuLang').addEventListener('click', () => {
-  dil = dil === 1 ? 0 : 1;
+  // Dokuz dil sırayla: EN → TR → ES → … → FR → EN.
+  dil = (dil + 1) % DILLER.length;
   fhYaz('fruithole_lang', String(dil));
   dilUygula();
   dilYaz();
@@ -4936,7 +5391,7 @@ for (const p of PRODUCTS) {
   if (p.desc || !p.fruit) continue;
   // Açıklama dil değişince yeniden kurulmalı, o yüzden alan değil
   // **işlev**: sabit bir metin, ilk dilde donup kalırdı.
-  p.descFn = () => T('pFruitAll', p.fruit.toLocaleString(dil === 1 ? 'tr-TR' : 'en-US')) +
+  p.descFn = () => T('pFruitAll', p.fruit.toLocaleString(YEREL[dil] || 'en-US')) +
     (p.id === 'fruithole_starter' ? T('pStarterAdd', STARTER_BOOSTERS) : '');
 }
 const PRODUCT_BY_ID = Object.fromEntries(PRODUCTS.map(p => [p.id, p]));
@@ -27340,7 +27795,7 @@ function onTimeUp() {
   let mesaj;
   if (cards.length) {
     const eksik = cards.filter(k => k.got < k.need)
-      .map(k => `${k.need - k.got} ${fruitAd(k.type).toLocaleLowerCase(dil === 1 ? 'tr-TR' : 'en-US')}`);
+      .map(k => `${k.need - k.got} ${fruitAd(k.type).toLocaleLowerCase(YEREL[dil] || 'en-US')}`);
     mesaj = eksik.length ? T('nLeft', eksik.join(', ')) : T('soClose');
   } else {
     const left = missionKind
@@ -28288,6 +28743,8 @@ window.fruitHoleDil = () => ({
   dil,
   tablo: METIN,
   anahtar: Object.keys(METIN),
+  // Öteki yedi dil: `ceviri[anahtar][dil - 2]`.
+  ceviri: CEVIRI, diller: DILLER,
   isaretli: [...document.querySelectorAll('[data-t]')].map(e => e.dataset.t),
 });
 // Yazmayı bozmanın yolu: kotayı gerçekten doldurmak yerine `setItem`i
