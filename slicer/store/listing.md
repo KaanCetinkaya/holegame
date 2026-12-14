@@ -2,6 +2,10 @@
 
 > Bunları Play Console'a yapıştır. Karakter sınırları yazılı.
 
+**15 Aralık 2026 güncellemesi:** oyun artık dokuz dilde (sürüm 7) ve mağaza
+sayfası da öyle — çeviriler `listing-translations.md` içinde, Türkçe dahil.
+Aşağıdaki paragraf o günden önceki durumu anlatıyor.
+
 **Oyunun arayüzü İngilizce.** Eylül 2026'da Türkçeden çevrildi: mağaza metni
 İngilizceydi ama oyun açılınca "BÖLÜM 1" yazıyordu. Hedef ülke ABD ve Avrupa
 (sebebi `fruithole/store/social.md` → "Neden burası": Türkiye'de eCPM beşte
@@ -83,7 +87,7 @@ it is a blade's worth of coins.
 
 ⚡ ONE FINGER, FULLY OFFLINE
 One axis, one motion. No connection needed, no account, and your save lives
-on your phone.
+on your phone. In nine languages.
 
 Pick up the blade.
 ```

@@ -193,7 +193,7 @@ Ready to start the line?
 - Etiketler: idle, fabrika, tycoon, simülasyon, araba, üretim, offline, boş zaman
 - Diller: oyun 15 Aralık 2026'dan beri **dokuz dilde** (İngilizce, Türkçe,
   İspanyolca, Portekizce, Endonezce, Rusça, Hintçe, Almanca, Fransızca).
-  Mağaza kaydı şimdilik **tr-TR ve en-US**. Oyun telefonun dilini
+  Mağaza kaydı da dokuz dilde (`listing-translations.md`, 15 Aralık). Oyun telefonun dilini
   kendi seçiyor, menüden değiştirilebiliyor. Türkçe mağaza kaydı
   eklenmezse Türk oyuncu İngilizce kareleri görüyor — görseller
   `store/tr/` altında hazır.
