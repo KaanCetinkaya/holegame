@@ -18,6 +18,8 @@
 //   6. Dil değişince açık ekranlar da değişiyor
 //   7. Oyunun iç kimlikleri çevrilmiyor — `jeProbe().neck` hâlâ İngilizce,
 //      yoksa bütün ölçümler ve kayıt uyumu kırılır
+//   8. Öteki yedi dil: tablo tam, ekranda İngilizce kalmıyor, taşma yok
+//   9. Cihazın dili öteki dillerde de seçiliyor
 import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';
 import { createServer } from 'http';
 import { readFileSync } from 'fs';
@@ -173,6 +175,86 @@ const ic = await tr.evaluate(() => {
 console.log(`     dil ${ic.dil} iken darboğaz "${ic.neck}" · ürün "${ic.product}"`);
 ok(['Foundry', 'Stamping', 'Assembly', 'Dispatch'].includes(ic.neck),
    'darboğaz kimliği İngilizce kaldı', ic.neck);
+
+console.log('\n8) Öteki yedi dil');
+// İspanyolca, Portekizce, Endonezce, Rusça, Hintçe, Almanca, Fransızca
+// `CEVIRI` tablosunda. Türkçe için kurulan İngilizce sözcük süzgeci
+// burada işe yaramıyor — Fransızcada "total", Almancada "Shop" doğru —
+// o yüzden aranan şey ekranda **İngilizce karşılığıyla birebir aynı**
+// kalan yazı. Bilerek aynı yazılanlar açıkça listede.
+const AYNI7 = new Set(('perSec:es perSec:pt perSec:de perSec:fr u1:es u1:id points:fr shopBtn:de ' +
+  'backupBtn:pt shop:de uH:es uH:pt uH:de uH:fr uM:id uS:es uS:pt uS:de uS:fr backup:pt res6:es ' +
+  'res6:pt res6:id res6:de res6:fr res6s:es res6s:pt yer2:es yer2:pt yer2:id yer2:de yer6:fr ' +
+  'pr1:id tier3:fr res3s:de res4s:de').split(' '));
+const t7 = await tr.evaluate(() => { const d = window.jeDil(); return { diller: d.diller, ceviri: d.ceviri }; });
+const DIL = t7.diller;
+const yt = s => (s.match(/\{\w+\}/g) || []).sort().join();
+const et = s => (s.match(/<\/?\w+>/g) || []).sort().join();
+const sorun = { eksik: [], yer: [], etiket: [], ayni: [] };
+for (const [k, v] of Object.entries(tablo)) {
+  const c = t7.ceviri[k];
+  if (!c || c.length !== 7 || c.some(x => typeof x !== 'string' || !x.trim())) { sorun.eksik.push(k); continue; }
+  c.forEach((x, i) => {
+    const ad = `${k}:${DIL[i + 2]}`;
+    if (yt(x) !== yt(v.en)) sorun.yer.push(ad);
+    if (et(x) !== et(v.en)) sorun.etiket.push(ad);
+    if (x === v.en && !AYNI7.has(ad)) sorun.ayni.push(ad);
+  });
+}
+console.log(`     ${Object.keys(tablo).length} anahtar × 7 · eksik ${sorun.eksik.length} · yer tutucu ${sorun.yer.length} · etiket ${sorun.etiket.length} · İngilizceyle aynı ${sorun.ayni.length}`);
+ok(DIL.length === 9 && DIL[0] === 'en' && DIL[1] === 'tr', 'dokuz dil, ilk ikisi İngilizce ve Türkçe', DIL.join(' '));
+ok(sorun.eksik.length === 0, 'her anahtarın yedi karşılığı var', sorun.eksik.slice(0, 8).join(' '));
+ok(sorun.yer.length === 0, 'yer tutucular İngilizcedekiyle aynı', sorun.yer.slice(0, 8).join(' '));
+ok(sorun.etiket.length === 0, '<b>, <i>, <br> etiketleri yerinde', sorun.etiket.slice(0, 8).join(' '));
+ok(sorun.ayni.length === 0, 'tabloda İngilizce kalmamış', sorun.ayni.slice(0, 8).join(' '));
+
+// Ekranda İngilizcesiyle birebir aynı kalan yazı: tablodaki İngilizce
+// metinlerden, etiketleri ve yer tutucuları çıkarılmış hâlleri.
+const ingMetin = new Map();
+for (const [k, v] of Object.entries(tablo)) {
+  const d = v.en.replace(/<[^>]+>/g, '').trim();
+  if (d.length >= 4 && !/\{/.test(d)) ingMetin.set(d.toLowerCase(), k);
+}
+const p7 = await ac('en-US');
+await p7.evaluate(() => { window.jeGive(1e9); for (let i = 0; i < 4; i++) { window.jeSetLevel(i, 30); window.jeGiveManager(i); } window.jeSetEarned(1e12); });
+for (let d = 2; d < DIL.length; d++) {
+  const r = await p7.evaluate(({ d, ekr }) => {
+    let n = 0;
+    while (window.jeDil().dil !== d && n++ < 12) document.getElementById('langBtn').click();
+    const yazi = [], tasan = [];
+    for (const f of ekr) {
+      for (const s of document.querySelectorAll('.screen')) s.classList.remove('show');
+      eval('(' + f + ')()');
+      for (const el of document.querySelectorAll('.screen.show *')) {
+        if (el.children.length) continue;
+        const t = (el.textContent || '').trim();
+        if (t) yazi.push(t);
+      }
+      for (const el of document.querySelectorAll('.btn, .buy, .rb, .gb, button')) {
+        const r = el.getBoundingClientRect();
+        if (r.width && el.scrollWidth > el.clientWidth + 2) tasan.push((el.id || el.className) + ': ' + el.textContent.trim().slice(0, 28));
+      }
+    }
+    for (const s of document.querySelectorAll('.screen')) s.classList.remove('show');
+    return { dil: window.jeDil().dil, lang: document.documentElement.lang, yazi, tasan: [...new Set(tasan)] };
+  }, { d, ekr: EKRANLAR.map(([, f]) => f.toString()) });
+  const kalan = [...new Set(r.yazi.filter(t => {
+    const k = ingMetin.get(t.toLowerCase());
+    return k && !AYNI7.has(`${k}:${DIL[d]}`);
+  }))];
+  console.log(`     ${DIL[d]} · html lang ${r.lang} · ${r.yazi.length} yazı · İngilizce kalan ${kalan.length} · taşan ${r.tasan.length}`);
+  ok(r.dil === d && r.lang === DIL[d], `${DIL[d]}: dil açıldı`, `${r.dil} ${r.lang}`);
+  ok(kalan.length === 0, `${DIL[d]}: ekranda İngilizce kalmadı`, kalan.slice(0, 5).join(' | '));
+  ok(r.tasan.length === 0, `${DIL[d]}: taşan düğme yok`, r.tasan.slice(0, 4).join(' | '));
+}
+
+console.log('\n9) Cihazın dili, öteki diller');
+for (const [loc, bek] of [['fr-FR', 'fr'], ['de-DE', 'de'], ['es-MX', 'es'], ['ja-JP', 'en']]) {
+  const p = await ac(loc);
+  const d = await p.evaluate(() => window.jeDil().dil);
+  ok(DIL[d] === bek, `${loc} telefonda ${bek}`, DIL[d]);
+  await p.context().close();
+}
 
 console.log(fail ? `\n${fail} kontrol düştü` : '\nhepsi geçti');
 process.exitCode = fail ? 1 : 0;

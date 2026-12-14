@@ -9,7 +9,25 @@ beri değişti, ve kapalı testteki kişinin neye bakacağını söyleyen tek
 
 ---
 
-## Bu sürüm (sürüm kodu 6)
+## Bu sürüm (sürüm kodu 7)
+
+### İngilizce — `en-US` (210 karakter)
+
+```
+• Holiday Lights: until January 7, every third set of levels is a snowy night with baubles, gifts and candy to cut 🎄
+• The game now speaks Spanish, Portuguese, Indonesian, Russian, Hindi, German and French too
+```
+
+### Türkçe — `tr-TR` (214 karakter)
+
+```
+• Yılbaşı: 7 Ocak'a kadar her üç bölüm grubundan biri karlı bir gece; kesilecek süs topları, hediyeler ve şekerler 🎄
+• Oyun artık İspanyolca, Portekizce, Endonezce, Rusça, Hintçe, Almanca ve Fransızca da konuşuyor
+```
+
+---
+
+## Sürüm kodu 6
 
 ### İngilizce — `en-US` (94 karakter)
 
@@ -102,4 +120,4 @@ Kapalı testte bakılacak şeyler (4'te çıkanlar; 5'in yenileri 8-10):
 10. **Hatırlatma** — üçüncü bölüm geçilince izin bir kez soruluyor, 19:00'a
     tek bildirim kuruluyor. Telefonda henüz denenmedi (1 Aralık).
 
-Ölçümler: `npm run test:slicer` (25 ölçüm betiği).
+Ölçümler: `npm run test:slicer` (26 ölçüm betiği).

@@ -66,7 +66,7 @@
     ]
   },
   "slicer": {
-    "versionCode": 7,
+    "versionCode": 8,
     "versionName": "1.0",
     "uploaded": [
       1,
@@ -76,18 +76,19 @@
       5,
       6
     ],
-    "built": 6,
+    "built": 7,
     "builtCodes": [
       1,
       2,
       3,
       4,
       5,
-      6
+      6,
+      7
     ]
   },
   "tycoon": {
-    "versionCode": 10,
+    "versionCode": 11,
     "versionName": "1.0",
     "uploaded": [
       2,
@@ -98,7 +99,7 @@
       8,
       9
     ],
-    "built": 9,
+    "built": 10,
     "builtCodes": [
       1,
       2,
@@ -108,7 +109,8 @@
       6,
       7,
       8,
-      9
+      9,
+      10
     ]
   }
 }

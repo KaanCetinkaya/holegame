@@ -839,6 +839,234 @@ const METIN = {
                'Oyun şu an kaydedemiyor — telefonun depolaması dolu olabilir. Bundan sonrası kaybolabilir.'],
 };
 
+// Öteki yedi dil: Fruit Hole ve Slice Rush'takiyle aynı düzen. Her anahtar
+// için sırayla İspanyolca, Portekizce, Endonezce, Rusça, Hintçe, Almanca,
+// Fransızca. `METIN` yerinde kaldı, yani İngilizce ve Türkçe oyuncu hiçbir
+// şeyin değiştiğini görmüyor. Eksik bir çeviri İngilizceye düşüyor;
+// `tydil` tablonun tam olduğunu ölçüyor. Müdürlerin adları çevrilmiyor.
+const CEVIRI = {
+  buy: ["Comprar:","Comprar:","Beli:","Купить:","खरीदो:","Kaufen:","Acheter :"],
+  perSec: ["/s","/s","/dtk","/с","/से","/s","/s"],
+  bottleneck: ["CUELLO DE BOTELLA","GARGALO","HAMBATAN","УЗКОЕ МЕСТО","रुकावट","ENGPASS","GOULOT"],
+  nezaret: ["<i>TÚ ×{0}</i>","<i>VOCÊ ×{0}</i>","<i>KAMU ×{0}</i>","<i>ТЫ ×{0}</i>","<i>तुम ×{0}</i>","<i>DU ×{0}</i>","<i>TOI ×{0}</i>"],
+  x2at: ["<b>×2</b> en {0}","<b>×2</b> no {0}","<b>×2</b> di {0}","<b>×2</b> на {0}","{0} पर <b>×2</b>","<b>×2</b> bei {0}","<b>×2</b> au {0}"],
+  full: ["LLENO — mejora {0}","CHEIO — melhore {0}","PENUH — tingkatkan {0}","ПОЛНО — улучши {0}","भरा — {0} अपग्रेड करो","VOLL — {0} verbessern","PLEIN — améliore {0}"],
+  levels: ["NIVELES","NÍVEIS","LEVEL","УРОВНИ","लेवल","STUFEN","NIVEAUX"],
+  maxBtn: ["MÁX","MÁX","MAKS","МАКС","अधिकतम","MAXI","MAXI"],
+  hire: ["CONTRATAR","CONTRATAR","REKRUT","НАНЯТЬ","रखो","EINSTELLEN","EMBAUCHER"],
+  st0: ["Fundición","Fundição","Pengecoran","Литейная","ढलाई","Gießerei","Fonderie"],
+  st1: ["Estampado","Estamparia","Pencetakan","Штамповка","प्रेस","Presswerk","Emboutissage"],
+  st2: ["Montaje","Montagem","Perakitan","Сборка","असेंबली","Montage","Assemblage"],
+  st3: ["Envíos","Expedição","Pengiriman","Отгрузка","डिस्पैच","Versand","Expédition"],
+  u0: ["lingote","lingote","batangan","слиток","सिल्ली","Barren","lingot"],
+  u1: ["panel","painel","panel","панель","पैनल","Blech","panneau"],
+  u2: ["coche","carro","mobil","машина","कार","Auto","voiture"],
+  u3: ["envío","remessa","kiriman","отгрузка","खेप","Lieferung","livraison"],
+  welcomeSub: ["La fábrica siguió funcionando mientras no estabas.","A fábrica continuou funcionando enquanto você estava fora.","Pabrik tetap berjalan saat kamu pergi.","Завод работал, пока тебя не было.","तुम्हारे जाने के बाद भी फ़ैक्टरी चलती रही।","Die Fabrik lief weiter, während du weg warst.","L'usine a continué de tourner pendant ton absence."],
+  welcomeFull: ["El patio guarda {0} de producción y se llenó — después se perdió <b>{1}</b> de producción. La investigación amplía el patio.","O pátio guarda {0} de produção e encheu — depois disso, <b>{1}</b> de produção foi perdido. A pesquisa aumenta o pátio.","Halaman menampung {0} stok dan sudah penuh — setelah itu <b>{1}</b> produksi hilang. Riset memperluas halaman.","Площадка вмещает запас на {0}, и она заполнилась — после этого пропало <b>{1}</b> производства. Исследования расширяют площадку.","आँगन में {0} का माल रखा जा सकता है और वह भर गया — उसके बाद <b>{1}</b> का उत्पादन बेकार गया। रिसर्च आँगन बड़ा करती है।","Der Hof fasst {0} Vorrat und war voll — danach gingen <b>{1}</b> Produktion verloren. Forschung vergrößert den Hof.","La cour contient {0} de stock et elle s’est remplie — ensuite, <b>{1}</b> de production a été perdu. La recherche agrandit la cour."],
+  welcomeT: ["¡Bienvenido de nuevo! 👋","Bem-vindo de volta! 👋","Selamat datang kembali! 👋","С возвращением! 👋","वापसी पर स्वागत है! 👋","Willkommen zurück! 👋","Bon retour ! 👋"],
+  welcomeStopT: ["La línea se detuvo 🛑","A linha parou 🛑","Jalur berhenti 🛑","Линия остановилась 🛑","लाइन रुक गई 🛑","Die Linie stand still 🛑","La ligne s’est arrêtée 🛑"],
+  welcomeStop: ["No se produjo nada mientras no estabas. <b>{0}</b> aún necesitan gerentes — una estación sin gerente no tiene quien mueva su producción, así que la línea se para en cuanto cierras la app.","Nada foi produzido enquanto você estava fora. <b>{0}</b> ainda precisam de gerentes — uma estação sem gerente não tem quem mova a produção, então a linha para assim que você fecha o app.","Tidak ada yang dibuat saat kamu pergi. <b>{0}</b> masih butuh manajer — stasiun tanpa manajer tidak punya siapa pun untuk memindahkan hasilnya, jadi jalur berhenti begitu aplikasi ditutup.","Пока тебя не было, ничего не произвели. <b>{0}</b> всё ещё нужны менеджеры — без менеджера некому передавать продукцию дальше, и линия встаёт, как только ты закрываешь приложение.","तुम्हारे जाने पर कुछ नहीं बना। <b>{0}</b> को अभी भी मैनेजर चाहिए — बिना मैनेजर के स्टेशन का माल आगे ले जाने वाला कोई नहीं, इसलिए ऐप बंद होते ही लाइन रुक जाती है।","Während du weg warst, wurde nichts hergestellt. <b>{0}</b> brauchen noch Manager — ohne Manager bringt niemand die Ware weiter, also steht die Linie, sobald du die App schließt.","Rien n’a été produit pendant ton absence. <b>{0}</b> ont encore besoin de gérants — sans gérant, personne ne déplace la production, donc la ligne s’arrête dès que tu fermes l’appli."],
+  welcomeStop1: ["No se produjo nada mientras no estabas. <b>{0}</b> aún necesita un gerente — una estación sin gerente no tiene quien mueva su producción, así que la línea se para en cuanto cierras la app.","Nada foi produzido enquanto você estava fora. <b>{0}</b> ainda precisa de um gerente — uma estação sem gerente não tem quem mova a produção, então a linha para assim que você fecha o app.","Tidak ada yang dibuat saat kamu pergi. <b>{0}</b> masih butuh manajer — stasiun tanpa manajer tidak punya siapa pun untuk memindahkan hasilnya, jadi jalur berhenti begitu aplikasi ditutup.","Пока тебя не было, ничего не произвели. <b>{0}</b> всё ещё нужен менеджер — без менеджера некому передавать продукцию дальше, и линия встаёт, как только ты закрываешь приложение.","तुम्हारे जाने पर कुछ नहीं बना। <b>{0}</b> को अभी भी मैनेजर चाहिए — बिना मैनेजर के स्टेशन का माल आगे ले जाने वाला कोई नहीं, इसलिए ऐप बंद होते ही लाइन रुक जाती है।","Während du weg warst, wurde nichts hergestellt. <b>{0}</b> braucht noch einen Manager — ohne Manager bringt niemand die Ware weiter, also steht die Linie, sobald du die App schließt.","Rien n’a été produit pendant ton absence. <b>{0}</b> a encore besoin d’un gérant — sans gérant, personne ne déplace la production, donc la ligne s’arrête dès que tu fermes l’appli."],
+  gotIt: ["ENTENDIDO","ENTENDI","MENGERTI","ПОНЯТНО","समझ गया","VERSTANDEN","COMPRIS"],
+  takeAll: ["TOMAR TODO ({0})","PEGAR TUDO ({0})","AMBIL SEMUA ({0})","ЗАБРАТЬ ВСЁ ({0})","सब लो ({0})","ALLES NEHMEN ({0})","TOUT PRENDRE ({0})"],
+  timeAway: ["Tiempo fuera","Tempo fora","Waktu pergi","Время отсутствия","दूर रहने का समय","Abwesend","Temps d’absence"],
+  earned: ["Ganado","Ganho","Diperoleh","Заработано","कमाई","Verdient","Gagné"],
+  watchDouble: ["📺 MIRA UN ANUNCIO, TOMA ×2","📺 VEJA UM ANÚNCIO, LEVE ×2","📺 TONTON IKLAN, AMBIL ×2","📺 РЕКЛАМА — ЗАБРАТЬ ×2","📺 विज्ञापन देखो, ×2 लो","📺 WERBUNG ANSEHEN, ×2 NEHMEN","📺 PUB ET PRENDS ×2"],
+  collect: ["RECOGER","PEGAR","AMBIL","ЗАБРАТЬ","लो","EINSAMMELN","RÉCUPÉRER"],
+  daily: ["Premio diario 🎁","Prêmio diário 🎁","Hadiah harian 🎁","Ежедневная награда 🎁","रोज़ का इनाम 🎁","Tägliche Belohnung 🎁","Récompense du jour 🎁"],
+  dailySub: ["Cada día seguido hace el premio más grande.","Cada dia seguido aumenta o prêmio.","Setiap hari berturut-turut membuat hadiah makin besar.","Каждый день подряд увеличивает награду.","हर लगातार दिन इनाम बढ़ाता है।","Jeder Tag in Folge macht die Belohnung größer.","Chaque jour d’affilée fait grossir la récompense."],
+  day: ["Día","Dia","Hari","День","दिन","Tag","Jour"],
+  topRun: [" (mejor racha)"," (melhor sequência)"," (rekor beruntun)"," (лучшая серия)"," (सबसे लंबी लड़ी)"," (beste Serie)"," (meilleure série)"],
+  reward: ["Premio","Prêmio","Hadiah","Награда","इनाम","Belohnung","Récompense"],
+  claim: ["RECLAMAR","RESGATAR","KLAIM","ПОЛУЧИТЬ","लो","ABHOLEN","RÉCLAMER"],
+  goals: ["Metas","Metas","Target","Цели","लक्ष्य","Ziele","Objectifs"],
+  goalsBtn: ["METAS","METAS","TARGET","ЦЕЛИ","लक्ष्य","ZIELE","OBJECTIFS"],
+  missions: ["Hoy","Hoje","Hari ini","Сегодня","आज","Heute","Aujourd’hui"],
+  milestones: ["Hitos","Marcos","Pencapaian","Вехи","पड़ाव","Meilensteine","Étapes"],
+  taken: ["TOMADO","PEGO","DIAMBIL","ПОЛУЧЕНО","ले लिया","GENOMMEN","PRIS"],
+  take: ["TOMAR","PEGAR","AMBIL","ВЗЯТЬ","लो","NEHMEN","PRENDRE"],
+  close: ["CERRAR","FECHAR","TUTUP","ЗАКРЫТЬ","बंद करो","SCHLIESSEN","FERMER"],
+  research: ["Investigación 🔬","Pesquisa 🔬","Riset 🔬","Исследования 🔬","रिसर्च 🔬","Forschung 🔬","Recherche 🔬"],
+  researchBtn: ["INVESTIGAR","PESQUISA","RISET","ИССЛЕДОВАНИЯ","रिसर्च","FORSCHUNG","RECHERCHE"],
+  researchSub: ["Los puntos de sucursal son permanentes. Tú decides en qué gastarlos —<br>un punto sin gastar no hace nada.","Os pontos de filial são permanentes. Você decide onde gastá-los —<br>um ponto não gasto não faz nada.","Poin cabang bersifat permanen. Kamu yang menentukan ke mana dipakai —<br>poin yang tidak dipakai tidak berguna.","Очки филиала остаются навсегда. Куда их тратить — решать тебе;<br>непотраченное очко ничего не даёт.","ब्रांच पॉइंट हमेशा रहते हैं। उन्हें कहाँ खर्च करना है, तुम तय करो —<br>बिना खर्च किया पॉइंट कुछ नहीं करता।","Filialpunkte bleiben für immer. Wofür du sie ausgibst, entscheidest du —<br>ein nicht ausgegebener Punkt bringt nichts.","Les points de filiale sont permanents. À toi de choisir où les dépenser —<br>un point non dépensé ne sert à rien."],
+  toSpend: ["Puntos por gastar","Pontos para gastar","Poin untuk dipakai","Очки на трату","खर्च करने के पॉइंट","Punkte zum Ausgeben","Points à dépenser"],
+  points: ["puntos","pontos","poin","очков","पॉइंट","Punkte","points"],
+  pointsBtn: ["puntos","pontos","poin","очков","पॉइंट","Punkte","pts"],
+  factory: ["Fábrica","Fábrica","Pabrik","Завод","फ़ैक्टरी","Fabrik","Usine"],
+  branch: ["Sucursal","Filial","Cabang","Филиал","ब्रांच","Filiale","Filiale"],
+  branchBon: ["Bono de sucursal","Bônus de filial","Bonus cabang","Бонус филиала","ब्रांच बोनस","Filialbonus","Bonus de filiale"],
+  totalEarn: ["Total ganado","Total ganho","Total pendapatan","Всего заработано","कुल कमाई","Insgesamt verdient","Total gagné"],
+  perSecond: ["Ingresos por segundo","Renda por segundo","Pendapatan per detik","Доход в секунду","हर सेकंड की कमाई","Einkommen pro Sekunde","Revenu par seconde"],
+  neck: ["Cuello de botella","Gargalo","Hambatan","Узкое место","रुकावट","Engpass","Goulot"],
+  product: ["Producto","Produto","Produk","Продукт","उत्पाद","Produkt","Produit"],
+  perVeh: ["Por vehículo","Por veículo","Per kendaraan","За машину","हर गाड़ी पर","Pro Fahrzeug","Par véhicule"],
+  unspent: ["{0} puntos sin gastar","{0} pontos não gastos","{0} poin belum dipakai","Не потрачено очков: {0}","{0} पॉइंट बचे हैं","{0} Punkte nicht ausgegeben","{0} points non dépensés"],
+  board: ["🏆 CLASIFICACIÓN","🏆 RANKING","🏆 PAPAN PERINGKAT","🏆 РЕЙТИНГ","🏆 लीडरबोर्ड","🏆 BESTENLISTE","🏆 CLASSEMENT"],
+  shopBtn: ["🛒 TIENDA","🛒 LOJA","🛒 TOKO","🛒 МАГАЗИН","🛒 दुकान","🛒 SHOP","🛒 BOUTIQUE"],
+  newBranch: ["ABRIR NUEVA SUCURSAL","ABRIR NOVA FILIAL","BUKA CABANG BARU","ОТКРЫТЬ ФИЛИАЛ","नई ब्रांच खोलो","NEUE FILIALE ÖFFNEN","OUVRIR UNE FILIALE"],
+  backupBtn: ["💾 COPIA","💾 BACKUP","💾 CADANGAN","💾 РЕЗЕРВ","💾 बैकअप","💾 SICHERUNG","💾 SAUVEGARDE"],
+  sound: ["SONIDO: {0}","SOM: {0}","SUARA: {0}","ЗВУК: {0}","आवाज़: {0}","TON: {0}","SON : {0}"],
+  on: ["SÍ","LIGADO","NYALA","ВКЛ","चालू","AN","OUI"],
+  off: ["NO","DESLIGADO","MATI","ВЫКЛ","बंद","AUS","NON"],
+  lang: ["IDIOMA: {0}","IDIOMA: {0}","BAHASA: {0}","ЯЗЫК: {0}","भाषा: {0}","SPRACHE: {0}","LANGUE : {0}"],
+  boardIn: ["🏆 CLASIFICACIÓN","🏆 RANKING","🏆 PAPAN PERINGKAT","🏆 РЕЙТИНГ","🏆 लीडरबोर्ड","🏆 BESTENLISTE","🏆 CLASSEMENT"],
+  boardOut: ["🏆 INICIA SESIÓN PARA LA CLASIFICACIÓN","🏆 ENTRE PARA VER O RANKING","🏆 MASUK UNTUK PAPAN PERINGKAT","🏆 ВОЙДИ ДЛЯ РЕЙТИНГА","🏆 लीडरबोर्ड के लिए साइन इन करो","🏆 FÜR DIE BESTENLISTE ANMELDEN","🏆 CONNECTE-TOI AU CLASSEMENT"],
+  resWith: ["INVESTIGAR  ● {0} PUNTOS","PESQUISA  ● {0} PONTOS","RISET  ● {0} POIN","ИССЛЕДОВАНИЯ  ● {0} ОЧК.","रिसर्च  ● {0} पॉइंट","FORSCHUNG  ● {0} PUNKTE","RECHERCHE  ● {0} POINTS"],
+  newBranchP: ["ABRIR NUEVA SUCURSAL  (+{0} puntos)","ABRIR NOVA FILIAL  (+{0} pontos)","BUKA CABANG BARU  (+{0} poin)","ОТКРЫТЬ ФИЛИАЛ  (+{0} очк.)","नई ब्रांच खोलो  (+{0} पॉइंट)","NEUE FILIALE ÖFFNEN  (+{0} Punkte)","OUVRIR UNE FILIALE  (+{0} points)"],
+  newBranchN: ["NUEVA SUCURSAL: gana {0} más","NOVA FILIAL: ganhe mais {0}","CABANG BARU: dapatkan {0} lagi","НОВЫЙ ФИЛИАЛ: заработай ещё {0}","नई ब्रांच: {0} और कमाओ","NEUE FILIALE: verdiene noch {0}","NOUVELLE FILIALE : gagne encore {0}"],
+  shop: ["Tienda 🛒","Loja 🛒","Toko 🛒","Магазин 🛒","दुकान 🛒","Shop 🛒","Boutique 🛒"],
+  restore: ["RESTAURAR COMPRAS","RESTAURAR COMPRAS","PULIHKAN PEMBELIAN","ВОССТАНОВИТЬ ПОКУПКИ","खरीदारी वापस लाओ","KÄUFE WIEDERHERSTELLEN","RESTAURER LES ACHATS"],
+  restoring: ["RESTAURANDO…","RESTAURANDO…","MEMULIHKAN…","ВОССТАНАВЛИВАЕМ…","वापस ला रहे हैं…","WIRD WIEDERHERGESTELLT…","RESTAURATION…"],
+  restored: ["RESTAURADO","RESTAURADO","DIPULIHKAN","ВОССТАНОВЛЕНО","वापस आ गया","WIEDERHERGESTELLT","RESTAURÉ"],
+  nothingToRestore: ["NADA QUE RESTAURAR","NADA PARA RESTAURAR","TIDAK ADA YANG DIPULIHKAN","НЕЧЕГО ВОССТАНАВЛИВАТЬ","वापस लाने को कुछ नहीं","NICHTS WIEDERHERZUSTELLEN","RIEN À RESTAURER"],
+  owned: ["TUYO","SEU","DIMILIKI","КУПЛЕНО","तुम्हारा","GEKAUFT","ACQUIS"],
+  todayHdr: ["<b>Hoy</b> — se reinicia a medianoche","<b>Hoje</b> — reinicia à meia-noite","<b>Hari ini</b> — direset tengah malam","<b>Сегодня</b> — обновится в полночь","<b>आज</b> — आधी रात को रीसेट","<b>Heute</b> — wird um Mitternacht zurückgesetzt","<b>Aujourd’hui</b> — remis à zéro à minuit"],
+  milesHdr: ["<b>Hitos</b>","<b>Marcos</b>","<b>Pencapaian</b>","<b>Вехи</b>","<b>पड़ाव</b>","<b>Meilensteine</b>","<b>Étapes</b>"],
+  openingAd: ["ABRIENDO ANUNCIO…","ABRINDO ANÚNCIO…","MEMBUKA IKLAN…","ОТКРЫВАЕМ РЕКЛАМУ…","विज्ञापन खुल रहा है…","WERBUNG WIRD GEÖFFNET…","OUVERTURE DE LA PUB…"],
+  adFailed: ["EL ANUNCIO NO SE ABRIÓ","O ANÚNCIO NÃO ABRIU","IKLAN TIDAK TERBUKA","РЕКЛАМА НЕ ОТКРЫЛАСЬ","विज्ञापन नहीं खुला","WERBUNG NICHT GEÖFFNET","LA PUB NE S'EST PAS OUVERTE"],
+  uH: ["h","h","j","ч","घं","h","h"],
+  uM: ["min","min","m","м","मि","min","min"],
+  uS: ["s","s","d","с","से","s","s"],
+  skuOff: ["NO DISPONIBLE","INDISPONÍVEL","TIDAK TERSEDIA","НЕДОСТУПНО","उपलब्ध नहीं","NICHT VERFÜGBAR","INDISPONIBLE"],
+  alreadyYours: ["YA ES TUYO","JÁ É SEU","SUDAH MILIKMU","УЖЕ ТВОЁ","पहले से तुम्हारा","GEHÖRT DIR SCHON","DÉJÀ À TOI"],
+  shopOff: ["No se pudo conectar con la tienda. Revisa tu conexión e inténtalo más tarde — no se cobró nada.","Não foi possível acessar a loja. Verifique sua conexão e tente mais tarde — nada foi cobrado.","Toko tidak bisa dihubungi. Periksa koneksimu dan coba lagi nanti — tidak ada biaya yang ditagih.","Не удалось связаться с магазином. Проверь подключение и попробуй позже — деньги не списаны.","दुकान से संपर्क नहीं हो पाया। अपना कनेक्शन जाँचो और बाद में फिर कोशिश करो — कोई पैसा नहीं कटा।","Der Shop war nicht erreichbar. Prüfe deine Verbindung und versuch es später noch mal — es wurde nichts berechnet.","Impossible de joindre la boutique. Vérifie ta connexion et réessaie plus tard — rien n’a été facturé."],
+  prestige: ["Nueva sucursal 🏭","Nova filial 🏭","Cabang baru 🏭","Новый филиал 🏭","नई ब्रांच 🏭","Neue Filiale 🏭","Nouvelle filiale 🏭"],
+  prestigeP: ["Entregas esta fábrica: todas las estaciones y el dinero vuelven a cero. A cambio ganas <b>puntos de sucursal</b> — son permanentes y se gastan en la pantalla de <b>Investigación</b>.","Você passa esta fábrica adiante: todas as estações e o dinheiro zeram. Em troca, ganha <b>pontos de filial</b> — eles são permanentes e são gastos na tela de <b>Pesquisa</b>.","Kamu menyerahkan pabrik ini: semua stasiun dan uang kembali ke nol. Sebagai gantinya kamu dapat <b>poin cabang</b> — permanen dan dipakai di layar <b>Riset</b>.","Ты передаёшь этот завод: все станции и деньги обнуляются. Взамен ты получаешь <b>очки филиала</b> — они остаются навсегда и тратятся на экране <b>Исследования</b>.","तुम यह फ़ैक्टरी आगे सौंप देते हो: हर स्टेशन और पैसा शून्य हो जाता है। बदले में तुम्हें <b>ब्रांच पॉइंट</b> मिलते हैं — ये हमेशा रहते हैं और <b>रिसर्च</b> स्क्रीन पर खर्च होते हैं।","Du gibst diese Fabrik ab: Alle Stationen und das Geld fangen bei null an. Dafür bekommst du <b>Filialpunkte</b> — sie bleiben für immer und werden im Bildschirm <b>Forschung</b> ausgegeben.","Tu cèdes cette usine : toutes les stations et l’argent repartent de zéro. En échange, tu gagnes des <b>points de filiale</b> — ils sont permanents et se dépensent dans l’écran <b>Recherche</b>."],
+  rightNow: ["Ahora mismo","Agora","Saat ini","Сейчас","अभी","Jetzt","En ce moment"],
+  keepRow: ["Conservas","Você mantém","Tetap kamu miliki","Останется","तुम्हारे पास रहेगा","Du behältst","Tu gardes"],
+  keepVal: ["{0} gerentes · investigación · empiezas en nv {1}","{0} gerentes · pesquisa · começa no nv {1}","{0} manajer · riset · mulai di lv {1}","менеджеров: {0} · исследования · старт с ур. {1}","{0} मैनेजर · रिसर्च · लेवल {1} से शुरू","{0} Manager · Forschung · Start auf St. {1}","{0} gérants · recherche · départ au niv {1}"],
+  fromReset: ["Por este reinicio","Deste recomeço","Dari reset ini","За этот сброс","इस रीसेट से","Aus diesem Neustart","Grâce à ce reset"],
+  handOn: ["ENTREGAR Y EMPEZAR","PASSAR ADIANTE E COMEÇAR","SERAHKAN DAN MULAI","ПЕРЕДАТЬ И НАЧАТЬ","सौंपो और शुरू करो","ABGEBEN UND STARTEN","CÉDER ET COMMENCER"],
+  cancel: ["CANCELAR","CANCELAR","BATAL","ОТМЕНА","रद्द करो","ABBRECHEN","ANNULER"],
+  backup: ["Copia de seguridad 💾","Backup 💾","Cadangan 💾","Резервная копия 💾","बैकअप 💾","Sicherung 💾","Sauvegarde 💾"],
+  backupP1: ["Tu fábrica solo vive en este dispositivo. Guarda este código en un lugar seguro — reconstruye la fábrica en un teléfono nuevo o tras reinstalar.","Sua fábrica existe só neste aparelho. Guarde este código num lugar seguro — ele reconstrói a fábrica num celular novo ou depois de reinstalar.","Pabrikmu hanya ada di perangkat ini. Simpan kode ini di tempat aman — kode ini membangun ulang pabrik di ponsel baru atau setelah instal ulang.","Твой завод хранится только на этом устройстве. Сохрани этот код в надёжном месте — он восстановит завод на новом телефоне или после переустановки.","तुम्हारी फ़ैक्टरी सिर्फ़ इसी डिवाइस पर है। यह कोड कहीं सुरक्षित रखो — इससे नए फ़ोन पर या दोबारा इंस्टॉल करने के बाद फ़ैक्टरी फिर बन जाती है।","Deine Fabrik existiert nur auf diesem Gerät. Bewahr diesen Code sicher auf — damit baust du die Fabrik auf einem neuen Handy oder nach einer Neuinstallation wieder auf.","Ton usine n’existe que sur cet appareil. Garde ce code en lieu sûr — il reconstruit l’usine sur un nouveau téléphone ou après une réinstallation."],
+  backupP2: ["Pega aquí un código para cargarlo. Esto reemplaza todo lo que tienes ahora.","Cole um código aqui para carregá-lo. Isso substitui tudo o que você tem agora.","Tempel kode di sini untuk memuatnya. Ini menggantikan semua yang kamu punya sekarang.","Вставь сюда код, чтобы загрузить его. Это заменит всё, что у тебя есть сейчас.","लोड करने के लिए यहाँ कोड चिपकाओ। इससे अभी का सब कुछ बदल जाएगा।","Füge hier einen Code ein, um ihn zu laden. Das ersetzt alles, was du jetzt hast.","Colle un code ici pour le charger. Cela remplace tout ce que tu as maintenant."],
+  copyCode: ["COPIAR CÓDIGO","COPIAR CÓDIGO","SALIN KODE","КОПИРОВАТЬ КОД","कोड कॉपी करो","CODE KOPIEREN","COPIER LE CODE"],
+  loadCode: ["CARGAR CÓDIGO","CARREGAR CÓDIGO","MUAT KODE","ЗАГРУЗИТЬ КОД","कोड लोड करो","CODE LADEN","CHARGER LE CODE"],
+  copied: ["Código copiado.","Código copiado.","Kode disalin.","Код скопирован.","कोड कॉपी हो गया।","Code kopiert.","Code copié."],
+  selected: ["Seleccionado — mantén pulsado para copiar.","Selecionado — segure para copiar.","Terpilih — tahan untuk menyalin.","Выделено — удерживай, чтобы скопировать.","चुना गया — कॉपी करने के लिए दबाए रखो।","Markiert — gedrückt halten zum Kopieren.","Sélectionné — maintiens pour copier."],
+  buAgain: ["TOCA OTRA VEZ PARA REEMPLAZAR","TOQUE DE NOVO PARA SUBSTITUIR","KETUK LAGI UNTUK MENGGANTI","НАЖМИ ЕЩЁ РАЗ ДЛЯ ЗАМЕНЫ","बदलने के लिए फिर टैप करो","ZUM ERSETZEN NOCH MAL TIPPEN","TOUCHE ENCORE POUR REMPLACER"],
+  buWarn: ["Esto borra la fábrica que tienes ahora.","Isso apaga a fábrica que você tem agora.","Ini menghapus pabrikmu yang sekarang.","Это сотрёт твой текущий завод.","इससे तुम्हारी अभी की फ़ैक्टरी मिट जाएगी।","Das löscht deine jetzige Fabrik.","Cela efface ton usine actuelle."],
+  buDone: ["Cargado. Reiniciando…","Carregado. Reiniciando…","Dimuat. Memulai ulang…","Загружено. Перезапуск…","लोड हो गया। फिर शुरू हो रहा है…","Geladen. Neustart…","Chargé. Redémarrage…"],
+  buEmpty: ["Primero pega un código.","Cole um código primeiro.","Tempel kode dulu.","Сначала вставь код.","पहले कोड चिपकाओ।","Füge zuerst einen Code ein.","Colle d’abord un code."],
+  buForeign: ["Ese no es un código de Motor Works.","Esse não é um código do Motor Works.","Itu bukan kode Motor Works.","Это не код Motor Works.","यह Motor Works का कोड नहीं है।","Das ist kein Motor-Works-Code.","Ce n’est pas un code Motor Works."],
+  buShort: ["El código está incompleto.","O código está incompleto.","Kodenya tidak lengkap.","Код неполный.","कोड अधूरा है।","Der Code ist unvollständig.","Le code est incomplet."],
+  buBroken: ["El código está dañado — falta o cambió un carácter.","O código está danificado — falta ou mudou um caractere.","Kodenya rusak — ada karakter yang hilang atau berubah.","Код повреждён — символ пропущен или изменён.","कोड खराब है — कोई अक्षर गायब है या बदला हुआ है।","Der Code ist beschädigt — ein Zeichen fehlt oder wurde geändert.","Le code est abîmé — un caractère manque ou a changé."],
+  buUnread: ["No se pudo leer el código.","Não foi possível ler o código.","Kode tidak bisa dibaca.","Не удалось прочитать код.","कोड पढ़ा नहीं जा सका।","Der Code konnte nicht gelesen werden.","Impossible de lire le code."],
+  buNewer: ["Ese código es de una versión más nueva del juego.","Esse código é de uma versão mais nova do jogo.","Kode itu dari versi game yang lebih baru.","Этот код из более новой версии игры.","यह कोड गेम के नए वर्ज़न का है।","Dieser Code stammt aus einer neueren Version des Spiels.","Ce code vient d’une version plus récente du jeu."],
+  buNoSave: ["Este dispositivo no dejó guardar al juego.","Este aparelho não deixou o jogo salvar.","Perangkat ini tidak mengizinkan game menyimpan.","Это устройство не дало игре сохраниться.","इस डिवाइस ने गेम को सेव नहीं करने दिया।","Dieses Gerät hat das Speichern nicht erlaubt.","Cet appareil n’a pas laissé le jeu sauvegarder."],
+  tut0: ["Arrastra en cualquier parte de la fábrica para mover a tu trabajador.","Arraste em qualquer parte da fábrica para mover seu trabalhador.","Geser di mana saja di pabrik untuk menggerakkan pekerjamu.","Веди пальцем по заводу, чтобы двигать рабочего.","मज़दूर को चलाने के लिए फ़ैक्टरी में कहीं भी उंगली खींचो।","Zieh irgendwo auf der Fabrik, um deinen Arbeiter zu bewegen.","Glisse n’importe où sur l’usine pour déplacer ton ouvrier."],
+  tut1: ["Camina sobre la plataforma de <b>Fundición</b> para recoger lingotes.","Vá até a plataforma da <b>Fundição</b> para pegar lingotes.","Jalan ke landasan <b>Pengecoran</b> untuk mengambil batangan.","Встань на площадку <b>Литейной</b>, чтобы взять слитки.","सिल्लियाँ उठाने के लिए <b>ढलाई</b> के पैड पर चलो।","Lauf auf das Feld der <b>Gießerei</b>, um Barren aufzunehmen.","Marche sur la zone de la <b>Fonderie</b> pour prendre des lingots."],
+  tut2: ["Llévalos a <b>Estampado</b> y déjalos allí.","Leve-os para a <b>Estamparia</b> e deixe lá.","Bawa ke <b>Pencetakan</b> dan taruh di sana.","Отнеси их на <b>Штамповку</b> и оставь там.","इन्हें <b>प्रेस</b> तक ले जाओ और वहाँ रख दो।","Bring sie zum <b>Presswerk</b> und leg sie ab.","Porte-les à l’<b>Emboutissage</b> et dépose-les."],
+  tutPanel: ["Ahora los paneles: recógelos en <b>Estampado</b> y llévalos a <b>Montaje</b>.","Agora os painéis: pegue-os na <b>Estamparia</b> e leve para a <b>Montagem</b>.","Sekarang panelnya: ambil di <b>Pencetakan</b> dan bawa ke <b>Perakitan</b>.","Теперь панели: возьми их на <b>Штамповке</b> и отнеси на <b>Сборку</b>.","अब पैनल: इन्हें <b>प्रेस</b> से उठाओ और <b>असेंबली</b> तक ले जाओ।","Jetzt die Bleche: Nimm sie im <b>Presswerk</b> auf und bring sie zur <b>Montage</b>.","Maintenant les panneaux : prends-les à l’<b>Emboutissage</b> et porte-les à l’<b>Assemblage</b>."],
+  tutAraba: ["Última parada: lleva los coches de <b>Montaje</b> a <b>Envíos</b>. De ahí sale el dinero.","Última parada: leve os carros da <b>Montagem</b> para a <b>Expedição</b>. É de lá que vem o dinheiro.","Pemberhentian terakhir: bawa mobil dari <b>Perakitan</b> ke <b>Pengiriman</b>. Dari sanalah uang datang.","Последний шаг: отвези машины со <b>Сборки</b> на <b>Отгрузку</b>. Именно там появляются деньги.","आख़िरी पड़ाव: कारें <b>असेंबली</b> से <b>डिस्पैच</b> तक ले जाओ। पैसा वहीं से आता है।","Letzte Station: Bring die Autos von der <b>Montage</b> zum <b>Versand</b>. Dort kommt das Geld her.","Dernière étape : emmène les voitures de l’<b>Assemblage</b> à l’<b>Expédition</b>. C’est de là que vient l’argent."],
+  tut3: ["Ahora gasta el dinero: mejora la estación marcada <b>CUELLO DE BOTELLA</b>.","Agora gaste o dinheiro: melhore a estação marcada como <b>GARGALO</b>.","Sekarang pakai uangnya: tingkatkan stasiun bertanda <b>HAMBATAN</b>.","Теперь трать деньги: улучши станцию с пометкой <b>УЗКОЕ МЕСТО</b>.","अब पैसा खर्च करो: <b>रुकावट</b> वाले स्टेशन को अपग्रेड करो।","Jetzt gib das Geld aus: Verbessere die Station mit <b>ENGPASS</b>.","Maintenant dépense l’argent : améliore la station marquée <b>GOULOT</b>."],
+  tipMgr: ["Puedes pagar un <b>gerente</b>. Una estación con gerente funciona sola — y sigue funcionando con la app cerrada.","Você pode pagar um <b>gerente</b>. Uma estação com gerente funciona sozinha — e continua com o app fechado.","Kamu mampu membayar <b>manajer</b>. Stasiun dengan manajer berjalan sendiri — dan tetap berjalan saat aplikasi ditutup.","Тебе хватает на <b>менеджера</b>. Станция с менеджером работает сама — даже когда приложение закрыто.","तुम <b>मैनेजर</b> रख सकते हो। मैनेजर वाला स्टेशन खुद चलता है — और ऐप बंद होने पर भी चलता रहता है।","Du kannst dir einen <b>Manager</b> leisten. Eine Station mit Manager läuft von selbst — auch wenn die App geschlossen ist.","Tu peux te payer un <b>gérant</b>. Une station avec gérant tourne toute seule — même appli fermée."],
+  tipNez: ["Tu trabajador ya no tiene nada que cargar. Déjalo en la estación marcada <b>CUELLO DE BOTELLA</b> — va ×{0} mientras esté ahí.","Seu trabalhador não tem mais nada para carregar. Deixe-o na estação marcada como <b>GARGALO</b> — ela roda ×{0} enquanto ele estiver lá.","Pekerjamu tidak punya apa-apa lagi untuk dibawa. Tempatkan dia di stasiun bertanda <b>HAMBATAN</b> — stasiun itu jalan ×{0} selama dia di sana.","Рабочему больше нечего носить. Поставь его на станцию с пометкой <b>УЗКОЕ МЕСТО</b> — пока он там, она работает ×{0}.","तुम्हारे मज़दूर के पास ढोने को कुछ नहीं बचा। उसे <b>रुकावट</b> वाले स्टेशन पर खड़ा करो — जब तक वह वहाँ है, स्टेशन ×{0} चलता है।","Dein Arbeiter hat nichts mehr zu tragen. Stell ihn auf die Station mit <b>ENGPASS</b> — sie läuft ×{0}, solange er dort steht.","Ton ouvrier n’a plus rien à porter. Place-le sur la station marquée <b>GOULOT</b> — elle tourne ×{0} tant qu’il y reste."],
+  notifFullT: ["El patio está lleno","O pátio está cheio","Halaman sudah penuh","Площадка заполнена","आँगन भर गया है","Der Hof ist voll","La cour est pleine"],
+  notifFullB: ["Te esperan {0} horas de producción y la línea dejó de acumular.","{0} horas de produção esperam por você, e a linha parou de acumular.","{0} jam produksi menunggu, dan jalur berhenti menumpuk.","Тебя ждёт производство за {0} ч., и линия больше не копит.","{0} घंटे का उत्पादन इंतज़ार कर रहा है, और लाइन ने जमा करना बंद कर दिया है।","{0} Stunden Produktion warten, und die Linie stapelt nicht mehr.","{0} heures de production t’attendent, et la ligne n’empile plus."],
+  notifIdleT: ["Tu línea está parada","Sua linha está parada","Jalurmu menganggur","Твоя линия стоит","तुम्हारी लाइन रुकी है","Deine Linie steht still","Ta ligne est à l’arrêt"],
+  notifIdleB: ["No se produce nada mientras no estás hasta que una estación tenga gerente.","Nada é produzido enquanto você está fora até uma estação ter gerente.","Tidak ada yang dibuat saat kamu pergi sampai ada stasiun yang punya manajer.","Пока тебя нет, ничего не производится, пока у станции нет менеджера.","जब तक किसी स्टेशन पर मैनेजर नहीं, तुम्हारे जाने पर कुछ नहीं बनता।","Solange keine Station einen Manager hat, wird ohne dich nichts hergestellt.","Rien n’est produit en ton absence tant qu’aucune station n’a de gérant."],
+  res0: ["Velocidad de línea","Velocidade da linha","Kecepatan jalur","Скорость линии","लाइन की रफ़्तार","Bandtempo","Vitesse de ligne"],
+  res0t: ["+{0}% todas las estaciones","+{0}% todas as estações","+{0}% semua stasiun","+{0}% всем станциям","सभी स्टेशन +{0}%","+{0}% alle Stationen","+{0}% toutes les stations"],
+  res0s: ["+2% velocidad","+2% velocidade","+2% kecepatan","+2% скорость","+2% रफ़्तार","+2% Tempo","+2% vitesse"],
+  res1: ["Calidad de montaje","Qualidade de montagem","Kualitas rakitan","Качество сборки","बनावट की क्वालिटी","Verarbeitung","Qualité de fabrication"],
+  res1t: ["+{0}% precio del vehículo","+{0}% preço do veículo","+{0}% harga kendaraan","+{0}% к цене машины","गाड़ी की कीमत +{0}%","+{0}% Fahrzeugpreis","+{0}% prix du véhicule"],
+  res1s: ["+5% precio","+5% preço","+5% harga","+5% цена","+5% कीमत","+5% Preis","+5% prix"],
+  res2: ["Compra al por mayor","Compra em atacado","Beli grosir","Оптовые закупки","थोक खरीद","Großeinkauf","Achat en gros"],
+  res2t: ["-{0}% mejoras","-{0}% melhorias","-{0}% peningkatan","-{0}% на улучшения","अपग्रेड -{0}%","-{0}% Verbesserungen","-{0}% améliorations"],
+  res2s: ["-1.5% coste","-1.5% custo","-1.5% biaya","-1.5% цена","-1.5% लागत","-1.5% Kosten","-1.5% coût"],
+  res3: ["RR. HH.","RH","SDM","Кадры","एचआर","Personal","RH"],
+  res3t: ["-{0}% coste de gerentes","-{0}% custo de gerente","-{0}% biaya manajer","-{0}% цена менеджера","मैनेजर की लागत -{0}%","-{0}% Managerkosten","-{0}% coût des gérants"],
+  res3s: ["-4% gerente","-4% gerente","-4% manajer","-4% менеджер","-4% मैनेजर","-4% Manager","-4% gérant"],
+  res4: ["Ventaja inicial","Largada na frente","Mulai lebih dulu","Фора","आगे से शुरुआत","Vorsprung","Longueur d’avance"],
+  res4t: ["la nueva sucursal empieza en nivel {0}","nova filial começa no nível {0}","cabang baru mulai di level {0}","новый филиал стартует с уровня {0}","नई ब्रांच लेवल {0} से शुरू","neue Filiale startet auf Stufe {0}","la nouvelle filiale démarre au niveau {0}"],
+  res4s: ["+1 inicio","+1 início","+1 awal","+1 старт","+1 शुरुआत","+1 Start","+1 départ"],
+  res5: ["Turno de noche","Turno da noite","Sif malam","Ночная смена","रात की शिफ़्ट","Nachtschicht","Équipe de nuit"],
+  res5t: ["{0} horas sin conexión","{0} horas offline","{0} jam offline","{0} ч. офлайн","{0} घंटे ऑफ़लाइन","{0} Stunden offline","{0} heures hors ligne"],
+  res5s: ["+1 hora","+1 hora","+1 jam","+1 час","+1 घंटा","+1 Stunde","+1 heure"],
+  res6: ["Turbo","Turbo","Turbo","Турбо","टर्बो","Turbo","Turbo"],
+  res6t: ["{0}s de impulso","{0}s de impulso","{0} dtk dorongan","{0} с ускорения","{0} से. बूस्ट","{0} s Boost","{0} s de boost"],
+  res6s: ["+15s","+15s","+15 dtk","+15 с","+15 से.","+15 s","+15 s"],
+  res7: ["Herramientas","Ferramental","Perkakas","Оснастка","औज़ार","Werkzeugbau","Outillage"],
+  res7t: ["los hitos dan ×{0}","os marcos dão ×{0}","pencapaian memberi ×{0}","вехи дают ×{0}","पड़ाव ×{0} देते हैं","Meilensteine geben ×{0}","les étapes donnent ×{0}"],
+  res7s: ["×2 más fuerte","×2 mais forte","×2 lebih kuat","×2 сильнее","ज़्यादा ताक़तवर ×2","stärkeres ×2","×2 plus fort"],
+  res8: ["Mesa de ventas","Balcão de vendas","Meja penjualan","Отдел продаж","सेल्स डेस्क","Verkaufstresen","Comptoir de vente"],
+  res8t: ["un comprador cada {0}-{1}s","um comprador a cada {0}-{1}s","satu pembeli tiap {0}-{1} dtk","покупатель каждые {0}-{1} с","हर {0}-{1} से. में एक खरीदार","alle {0}-{1} s ein Käufer","un acheteur toutes les {0}-{1} s"],
+  res8s: ["antes","mais cedo","lebih cepat","чаще","जल्दी","früher","plus tôt"],
+  res9: ["Carretilla","Carrinho de mão","Troli","Тележка","हाथ गाड़ी","Sackkarre","Diable"],
+  res9t: ["el trabajador carga {0}s de producción","o trabalhador carrega {0}s de produção","pekerja membawa {0} dtk produksi","рабочий несёт продукцию за {0} с","मज़दूर {0} से. का माल ढोता है","Arbeiter trägt {0} s Produktion","l’ouvrier porte {0} s de production"],
+  res9s: ["+1s de carga","+1s de carga","+1 dtk muatan","+1 с груза","+1 से. भार","+1 s Ladung","+1 s de charge"],
+  mgr0r: ["lleva los hornos","cuida dos fornos","mengurus tungku","управляет печами","भट्ठियाँ चलाती है","leitet die Öfen","gère les fours"],
+  mgr0b: ["+25% velocidad de fundición","+25% velocidade da fundição","+25% kecepatan pengecoran","+25% к скорости литейной","ढलाई की रफ़्तार +25%","+25% Gießereitempo","+25% vitesse de fonderie"],
+  mgr0k: ["+25% velocidad","+25% velocidade","+25% kecepatan","+25% скорость","+25% रफ़्तार","+25% Tempo","+25% vitesse"],
+  mgr1r: ["lleva las prensas","cuida das prensas","mengurus mesin pres","управляет прессами","प्रेस चलाता है","leitet die Pressen","gère les presses"],
+  mgr1b: ["mejoras un 8% más baratas","melhorias 8% mais baratas","peningkatan 8% lebih murah","улучшения на 8% дешевле","अपग्रेड 8% सस्ते","Verbesserungen 8% günstiger","améliorations 8% moins chères"],
+  mgr1k: ["-8% mejoras","-8% melhorias","-8% peningkatan","-8% улучшения","अपग्रेड -8%","-8% Verbesserungen","-8% améliorations"],
+  mgr2r: ["lleva la línea","cuida da linha","mengurus jalur","управляет линией","लाइन चलाती है","leitet das Band","gère la ligne"],
+  mgr2b: ["el impulso dura 60s más","o impulso dura 60s a mais","dorongan bertahan 60 dtk lebih lama","ускорение длится на 60 с дольше","बूस्ट 60 से. ज़्यादा चलता है","Boost hält 60 s länger","le boost dure 60 s de plus"],
+  mgr2k: ["+60s impulso","+60s impulso","+60 dtk dorongan","+60 с ускорения","+60 से. बूस्ट","+60 s Boost","+60 s boost"],
+  mgr3r: ["lleva el patio","cuida do pátio","mengurus halaman","управляет площадкой","आँगन संभालता है","leitet den Hof","gère la cour"],
+  mgr3b: ["+12% precio del vehículo","+12% preço do veículo","+12% harga kendaraan","+12% к цене машины","गाड़ी की कीमत +12%","+12% Fahrzeugpreis","+12% prix du véhicule"],
+  mgr3k: ["+12% precio","+12% preço","+12% harga","+12% цена","+12% कीमत","+12% Preis","+12% prix"],
+  goalEarn1: ["Gana 1M en total","Ganhe 1M no total","Dapatkan total 1M","Заработай всего 1M","कुल 1M कमाओ","Verdiene insgesamt 1M","Gagne 1M au total"],
+  goalEarn2: ["Gana 500M en total","Ganhe 500M no total","Dapatkan total 500M","Заработай всего 500M","कुल 500M कमाओ","Verdiene insgesamt 500M","Gagne 500M au total"],
+  goalEarn3: ["Gana 100B en total","Ganhe 100B no total","Dapatkan total 100B","Заработай всего 100B","कुल 100B कमाओ","Verdiene insgesamt 100B","Gagne 100B au total"],
+  goalLvl50: ["Lleva una estación al nivel 50","Leve uma estação ao nível 50","Bawa satu stasiun ke level 50","Подними станцию до 50 уровня","एक स्टेशन को लेवल 50 तक ले जाओ","Bring eine Station auf Stufe 50","Monte une station au niveau 50"],
+  goalLvl100: ["Lleva una estación al nivel 100","Leve uma estação ao nível 100","Bawa satu stasiun ke level 100","Подними станцию до 100 уровня","एक स्टेशन को लेवल 100 तक ले जाओ","Bring eine Station auf Stufe 100","Monte une station au niveau 100"],
+  goalLvl200: ["Lleva una estación al nivel 200","Leve uma estação ao nível 200","Bawa satu stasiun ke level 200","Подними станцию до 200 уровня","एक स्टेशन को लेवल 200 तक ले जाओ","Bring eine Station auf Stufe 200","Monte une station au niveau 200"],
+  goalAll100: ["Lleva las cuatro estaciones a 100","Leve as quatro estações a 100","Bawa keempat stasiun ke 100","Подними все четыре станции до 100","चारों स्टेशन 100 तक ले जाओ","Bring alle vier Stationen auf 100","Monte les quatre stations à 100"],
+  goalMgr1: ["Contrata a tu primer gerente","Contrate seu primeiro gerente","Rekrut manajer pertamamu","Найми первого менеджера","अपना पहला मैनेजर रखो","Stell deinen ersten Manager ein","Embauche ton premier gérant"],
+  goalMgr4: ["Contrata a los cuatro gerentes","Contrate os quatro gerentes","Rekrut keempat manajer","Найми всех четырёх менеджеров","चारों मैनेजर रखो","Stell alle vier Manager ein","Embauche les quatre gérants"],
+  goalBr1: ["Abre tu primera sucursal","Abra sua primeira filial","Buka cabang pertamamu","Открой первый филиал","अपनी पहली ब्रांच खोलो","Eröffne deine erste Filiale","Ouvre ta première filiale"],
+  goalBr5: ["Abre 5 sucursales","Abra 5 filiais","Buka 5 cabang","Открой 5 филиалов","5 ब्रांच खोलो","Eröffne 5 Filialen","Ouvre 5 filiales"],
+  goalBoost: ["Usa el impulso 10 veces","Use o impulso 10 vezes","Pakai dorongan 10 kali","Используй ускорение 10 раз","बूस्ट 10 बार इस्तेमाल करो","Nutze den Boost 10-mal","Utilise le boost 10 fois"],
+  gorevSevk: ["Envía {n} vehículos","Envie {n} veículos","Kirim {n} kendaraan","Отгрузи машин: {n}","{n} गाड़ियाँ भेजो","Liefere {n} Fahrzeuge aus","Expédie {n} véhicules"],
+  gorevYuk: ["Compra {n} mejoras","Compre {n} melhorias","Beli {n} peningkatan","Купи улучшений: {n}","{n} अपग्रेड खरीदो","Kaufe {n} Verbesserungen","Achète {n} améliorations"],
+  gorevKazan: ["Gana {n} hoy","Ganhe {n} hoje","Dapatkan {n} hari ini","Заработай {n} сегодня","आज {n} कमाओ","Verdiene heute {n}","Gagne {n} aujourd’hui"],
+  gorevBoost: ["Usa el impulso {n} veces","Use o impulso {n} vezes","Pakai dorongan {n} kali","Используй ускорение {n} раз(а)","बूस्ट {n} बार इस्तेमाल करो","Nutze den Boost {n}-mal","Utilise le boost {n} fois"],
+  gorevCark: ["Sube una estación {n} niveles","Suba uma estação {n} níveis","Naikkan satu stasiun {n} level","Подними станцию на {n} ур.","एक स्टेशन को {n} लेवल ऊपर ले जाओ","Bring eine Station {n} Stufen höher","Monte une station de {n} niveaux"],
+  gorevDolu: ["Llena un almacén {n} veces","Encha um estoque {n} vezes","Penuhi penyangga {n} kali","Заполни склад {n} раз(а)","एक भंडार {n} बार भरो","Fülle einen Puffer {n}-mal","Remplis un stock {n} fois"],
+  sku0: ["Ingresos dobles","Renda em dobro","Pendapatan ganda","Двойной доход","दोगुनी कमाई","Doppeltes Einkommen","Revenus doublés"],
+  sku0d: ["Cada envío paga el doble, para siempre.","Cada remessa paga o dobro, para sempre.","Setiap kiriman dibayar dua kali lipat, selamanya.","Каждая отгрузка приносит вдвое больше — навсегда.","हर खेप दोगुना पैसा देती है, हमेशा के लिए।","Jede Lieferung bringt doppelt so viel, für immer.","Chaque livraison rapporte le double, pour toujours."],
+  sku1: ["Los cuatro gerentes","Os quatro gerentes","Keempat manajer","Все четыре менеджера","चारों मैनेजर","Alle vier Manager","Les quatre gérants"],
+  sku1d: ["Derya, Marco, Ines y Kwame, contratados a la vez.","Derya, Marco, Ines e Kwame, contratados de uma vez.","Derya, Marco, Ines, dan Kwame, direkrut sekaligus.","Дерья, Марко, Инес и Кваме — нанимаются сразу.","Derya, Marco, Ines और Kwame, एक साथ।","Derya, Marco, Ines und Kwame, auf einen Schlag eingestellt.","Derya, Marco, Ines et Kwame, embauchés d’un coup."],
+  sku2: ["12 horas de producción","12 horas de produção","12 jam produksi","12 часов производства","12 घंटे का उत्पादन","12 Stunden Produktion","12 heures de production"],
+  sku2d: ["Se paga al ritmo al que va tu línea ahora mismo.","Pago no ritmo em que sua linha roda agora.","Dibayar sesuai kecepatan jalurmu saat ini.","Выплачивается по текущей скорости твоей линии.","तुम्हारी लाइन की अभी की रफ़्तार से भुगतान।","Ausgezahlt nach dem Tempo, mit dem deine Linie gerade läuft.","Payé au rythme actuel de ta ligne."],
+  unlocked: ["🚗 {0} DESBLOQUEADO","🚗 {0} DESBLOQUEADO","🚗 {0} TERBUKA","🚗 {0} ОТКРЫТ","🚗 {0} खुल गया","🚗 {0} FREIGESCHALTET","🚗 {0} DÉBLOQUÉ"],
+  yer0: ["Pradera","Campina","Padang rumput","Луг","घास का मैदान","Wiese","Prairie"],
+  yer1: ["Desierto","Deserto","Gurun","Пустыня","रेगिस्तान","Wüste","Désert"],
+  yer2: ["Tundra","Tundra","Tundra","Тундра","टुंड्रा","Tundra","Toundra"],
+  yer3: ["Puerto","Porto","Pelabuhan","Гавань","बंदरगाह","Hafen","Port"],
+  yer4: ["Tierra de ceniza","Terra de cinzas","Tanah abu","Пепелище","राख की ज़मीन","Aschenland","Terres de cendre"],
+  yer5: ["Humedal","Pântano","Lahan basah","Болота","दलदल","Feuchtgebiet","Marais"],
+  yer6: ["Cañón","Cânion","Ngarai","Каньон","घाटी","Schlucht","Canyon"],
+  yer7: ["Tierras altas","Planalto","Dataran tinggi","Нагорье","पहाड़ी इलाक़ा","Hochland","Hautes terres"],
+  yer8: ["Salina","Salina","Padang garam","Солончак","नमक का मैदान","Salzpfanne","Marais salant"],
+  yer9: ["Fábrica nocturna","Fábrica noturna","Pabrik malam","Ночной завод","रात का कारख़ाना","Nachtwerk","Usine de nuit"],
+  pr0: ["Urbano","Compacto","Kota","Городской","सिटी","Stadtauto","Citadine"],
+  pr1: ["Todoterreno","Utilitário","SUV","Внедорожник","एसयूवी","Geländewagen","Tout-terrain"],
+  pr2: ["Camioneta","Picape","Pikap","Пикап","पिकअप","Pick-up","Pick-up"],
+  pr3: ["Deportivo","Esportivo","Sport","Спорткар","स्पोर्ट्स","Sportwagen","Sportive"],
+  pr4: ["De lujo","Luxo","Mewah","Люкс","लग्ज़री","Luxus","Luxe"],
+  nextTier: [" · <b>{0}</b>: todas en nv {1}"," · <b>{0}</b>: todas no nv {1}"," · <b>{0}</b>: semua di lv {1}"," · <b>{0}</b>: все на ур. {1}"," · <b>{0}</b>: सब लेवल {1} पर"," · <b>{0}</b>: alle auf St. {1}"," · <b>{0}</b> : toutes au niv {1}"],
+  nextTierOne: [" · <b>{0}</b>: {1} en nv {2}"," · <b>{0}</b>: {1} no nv {2}"," · <b>{0}</b>: {1} di lv {2}"," · <b>{0}</b>: {1} на ур. {2}"," · <b>{0}</b>: {1} लेवल {2} पर"," · <b>{0}</b>: {1} auf St. {2}"," · <b>{0}</b> : {1} au niv {2}"],
+  tierHold: ["<u>FRENA {0}</u>","<u>SEGURANDO {0}</u>","<u>MENAHAN {0}</u>","<u>ТОРМОЗИТ {0}</u>","<u>{0} रोक रहा है</u>","<u>BREMST {0}</u>","<u>BLOQUE {0}</u>"],
+  topTier: [" · nivel máximo"," · nível máximo"," · tingkat tertinggi"," · высший класс"," · सबसे ऊँचा दर्जा"," · höchste Stufe"," · niveau maximal"],
+  tier0: ["hierro","ferro","besi","железо","लोहा","Eisen","fer"],
+  tier1: ["acero","aço","baja","сталь","स्टील","Stahl","acier"],
+  tier2: ["acero pulido","aço polido","baja kilap","полированная сталь","चमकदार स्टील","polierter Stahl","acier poli"],
+  tier3: ["cromo","cromo","krom","хром","क्रोम","Chrom","chrome"],
+  tier4: ["oro","ouro","emas","золото","सोना","Gold","or"],
+  tierFit: ["{0} {1}: ACABADOS DE {2}","{0} {1}: ACABAMENTO DE {2}","{0} {1}: KELENGKAPAN {2}","{0} {1}: ОТДЕЛКА — {2}","{0} {1}: {2} फ़िटिंग","{0} {1}: BESCHLÄGE AUS {2}","{0} {1} : FINITIONS {2}"],
+  kurtarildi: ["Tu partida estaba dañada, así que el juego volvió a una copia de hace unos minutos. Toca para cerrar.","Seu save estava danificado, então o jogo voltou a um backup de alguns minutos atrás. Toque para fechar.","Simpananmu rusak, jadi game kembali ke cadangan beberapa menit lalu. Ketuk untuk menutup.","Сохранение было повреждено, поэтому игра вернулась к копии нескольких минут назад. Нажми, чтобы закрыть.","तुम्हारा सेव खराब था, इसलिए गेम कुछ मिनट पहले के बैकअप पर लौट गया। बंद करने के लिए टैप करो।","Dein Spielstand war beschädigt, also hat das Spiel eine Sicherung von vor ein paar Minuten geladen. Tippen zum Schließen.","Ta sauvegarde était abîmée, le jeu est donc revenu à une copie d’il y a quelques minutes. Touche pour fermer."],
+  bozuk: ["No se pudo leer tu partida y no había copia utilizable. Si guardaste un código de copia, cárgalo desde el Menú.","Não foi possível ler seu save e não havia backup utilizável. Se você guardou um código de backup, carregue-o pelo Menu.","Simpananmu tidak bisa dibaca dan tidak ada cadangan yang bisa dipakai. Jika kamu menyimpan kode cadangan, muat dari Menu.","Не удалось прочитать сохранение, и пригодной копии не было. Если у тебя есть код копии, загрузи его из Меню.","तुम्हारा सेव पढ़ा नहीं जा सका और कोई काम का बैकअप नहीं था। अगर तुमने बैकअप कोड रखा है, तो उसे मेनू से लोड करो।","Dein Spielstand konnte nicht gelesen werden, und es gab keine brauchbare Sicherung. Wenn du einen Sicherungscode hast, lade ihn im Menü.","Ta sauvegarde n’a pas pu être lue et aucune copie n’était utilisable. Si tu as gardé un code de sauvegarde, charge-le depuis le Menu."],
+  yazilamadi: ["El juego no puede guardar ahora mismo — puede que el almacenamiento del teléfono esté lleno. Lo que hagas desde aquí podría perderse.","O jogo não consegue salvar agora — o armazenamento do celular pode estar cheio. O progresso a partir daqui pode ser perdido.","Game tidak bisa menyimpan sekarang — penyimpanan ponsel mungkin penuh. Progres dari sini bisa hilang.","Игра сейчас не может сохраниться — возможно, память телефона заполнена. Дальнейший прогресс может пропасть.","गेम अभी सेव नहीं कर पा रहा — फ़ोन की स्टोरेज भरी हो सकती है। यहाँ से आगे की प्रगति खो सकती है।","Das Spiel kann gerade nicht speichern — der Speicher des Handys ist vielleicht voll. Fortschritt ab hier kann verloren gehen.","Le jeu ne peut pas sauvegarder pour l’instant — le stockage du téléphone est peut-être plein. La progression à partir d’ici peut être perdue."],
+};
+const DILLER = ['en', 'tr', 'es', 'pt', 'id', 'ru', 'hi', 'de', 'fr'];
+const YEREL = ['en-US', 'tr-TR', 'es-ES', 'pt-BR', 'id-ID', 'ru-RU', 'hi-IN', 'de-DE', 'fr-FR'];
+
 // Varsayılan dil cihazdan geliyor; oyuncu menüden değiştirebiliyor ve
 // seçimi kayda yazılıyor.
 let dil = 0;
@@ -846,11 +1074,11 @@ let dil = 0;
 // "ŞEHİR" yerine "ŞEHIR", "SEVKİYAT" yerine "SEVKIYAT" yazıyor. Yalnızca
 // **çevrilen** kelimelerde kullanılıyor; müdürlerin adları yabancı özel
 // ad ve onlar olduğu gibi kalıyor.
-const buyuk = s => String(s).toLocaleUpperCase(dil === 1 ? 'tr-TR' : 'en-US');
+const buyuk = s => String(s).toLocaleUpperCase(YEREL[dil]);
 const T = (k, ...a) => {
   const g = METIN[k];
   if (!g) return k;
-  let s = g[dil] || g[0];
+  let s = dil >= 2 ? ((CEVIRI[k] && CEVIRI[k][dil - 2]) || g[0]) : (g[dil] || g[0]);
   a.forEach((v, i) => { s = s.split('{' + i + '}').join(v); });
   return s;
 };
@@ -859,7 +1087,7 @@ const T = (k, ...a) => {
 // ekranın İngilizce kalması demekti.
 function dilUygula() {
   for (const el of document.querySelectorAll('[data-t]')) el.innerHTML = T(el.dataset.t);
-  document.documentElement.lang = dil === 1 ? 'tr' : 'en';
+  document.documentElement.lang = DILLER[dil];
 }
 
 // ---------------------------------------------------------------------
@@ -1337,7 +1565,7 @@ const G = Object.assign({
   // Günlük görevler: gün numarası, sayaçlar, seçilen üç görev.
   gun: null,
   res: {},                // araştırma seviyeleri, puanla alınıyor
-  dil: null,              // null = cihazın dili, 0 = İngilizce, 1 = Türkçe
+  dil: null,              // null = cihazın dili, yoksa DILLER içindeki sıra (0 İngilizce, 1 Türkçe …)
 }, load());
 if (!Array.isArray(G.claimed)) G.claimed = [];
 if (!G.res || typeof G.res !== 'object') G.res = {};
@@ -1353,8 +1581,12 @@ while (G.pile.length < STATIONS.length - 1) G.pile.push(0);
 try { sonMetin = JSON.stringify(G); } catch {}
 
 // Dili kur: kayıtta oyuncunun seçimi varsa o, yoksa cihazın dili.
-dil = (G.dil === 0 || G.dil === 1) ? G.dil
-    : (navigator.language || '').toLowerCase().startsWith('tr') ? 1 : 0;
+// Cihazın dili tabloda yoksa İngilizce. Endonezce eski Android'lerde 'in'.
+dil = (Number.isInteger(G.dil) && G.dil >= 0 && G.dil < DILLER.length) ? G.dil : (() => {
+  const on = (navigator.language || '').toLowerCase().split(/[-_]/)[0];
+  const i = DILLER.indexOf(on === 'in' ? 'id' : on);
+  return i < 0 ? 0 : i;
+})();
 
 // Prestige points, and the whole late game.
 //
@@ -2363,7 +2595,29 @@ const YERLER = [
 // Kayıttaki şube sayısı yeri belirliyor. `G` burada tanımlı olmak
 // zorunda değil — zemin kurulurken okunuyor ve prestijte yeniden
 // uygulanıyor.
-const yerSec = () => YERLER[(G.branches | 0) % YERLER.length];
+// Yılbaşı.
+//
+// Fruit Hole ve Slice Rush'taki mevsimin aynısı: Aralık boyunca ve 7
+// Ocak'a kadar açık, sonra kendiliğinden kapanıyor. Mevsimde şube
+// hangi yerde olursa olsun yer karla örtülüyor, çitin ardındaki
+// ağaçlara ışık asılıyor, avlunun önünde süslü bir çam duruyor ve kar
+// yağıyor. Oyunun hiçbir sayısına dokunmuyor — yalnızca görüntü.
+//
+// Yerin kendisi kaybolmuyor: gökyüzü ve ağaç renkleri şubenin, yalnızca
+// zemin kar. Mevsim bitince sahne eski hâline döner.
+//
+// `window.tyYilbasi` (true/false) tarihi ezer: ölçümler mevsimden
+// bağımsız koşmalı.
+function yilbasiMi(d = new Date()) {
+  if (typeof window.tyYilbasi === 'boolean') return window.tyYilbasi;
+  const ay = d.getMonth(), gun = d.getDate();
+  return ay === 11 || (ay === 0 && gun <= 7);
+}
+const KARLI = { zemin: '#eef3f8', serit: ['#f8fbfd', '#dde6ef'], benek: ['#d2dde8', '#ffffff'] };
+const yerSec = () => {
+  const y = YERLER[(G.branches | 0) % YERLER.length];
+  return yilbasiMi() ? { ...y, ...KARLI, yilbasi: true } : y;
+};
 
 function grassTexture() {
   const y = yerSec();
@@ -2417,6 +2671,31 @@ yard.receiveShadow = true;
 scene.add(yard);
 
 let agacAhsap = null, agacYaprak = null;
+// Yılbaşı ampulleri. Ton eşlemesinin dışında: gün ışığında da parlasın.
+// Hepsi tek bir InstancedMesh: ilk hâlinde her ampul ayrı bir mesh'ti ve
+// ağaçlardaki 112 ampul ekrana 100'ü aşkın çizim çağrısı ekliyordu (`typerf`
+// şube devirlerinde 225-231 gördü, mevsim dışında ~150). Şimdi ağaçların
+// hepsi bir çağrı, süslü çam bir çağrı.
+const AMPUL_GEO = new THREE.SphereGeometry(0.17, 8, 6);
+const AMPUL_RENK = ['#ff3b4a', '#ffd23f', '#3fd6ff', '#7dff6a', '#ff7ad9'].map(c => new THREE.Color(c));
+const AMPUL_MAT = new THREE.MeshBasicMaterial({ color: '#ffffff' });
+AMPUL_MAT.toneMapped = false;
+function ampulKume(liste) {
+  const m = new THREE.InstancedMesh(AMPUL_GEO, AMPUL_MAT, liste.length);
+  const o = new THREE.Object3D();
+  liste.forEach(([x, y, z, sc, renk], i) => {
+    o.position.set(x, y, z); o.scale.setScalar(sc); o.updateMatrix();
+    m.setMatrixAt(i, o.matrix);
+    m.setColorAt(i, AMPUL_RENK[renk % AMPUL_RENK.length]);
+  });
+  m.instanceMatrix.needsUpdate = true;
+  m.instanceColor.needsUpdate = true;
+  m.computeBoundingSphere();
+  return m;
+}
+// Ağaç başına kaç ampul var; `jeYilbasi` ışıklı ağaç sayısını buradan okuyor.
+const yilbasiIsiklar = [];
+let yilbasiAmpul = null;
 // Çitin ardındaki ağaçlar.
 //
 // Silüet için. Fabrika kendi başına duruyordu ve arkasında hiçbir şey
@@ -2455,9 +2734,91 @@ let agacAhsap = null, agacYaprak = null;
     k.castShadow = true;
     g.add(k);
     g.position.set(x, 0, z);
-    g.scale.setScalar(0.85 + (i % 5) * 0.12);
+    const sc = 0.85 + (i % 5) * 0.12;
+    g.scale.setScalar(sc);
     scene.add(g);
+    // Yılbaşı ışıkları: tacın çevresinde yedi küçük ampul, dünya
+    // koordinatında hesaplanıp tek kümeye ekleniyor.
+    const bu = [];
+    for (let k = 0; k < 7; k++) {
+      const a = k * 0.898 + i * 0.7;
+      bu.push([x + Math.cos(a) * 0.95 * sc, (1.2 + (k % 3) * 0.32) * sc, z + Math.sin(a) * 0.95 * sc, sc, k + i]);
+    }
+    yilbasiIsiklar.push(bu);
   });
+  yilbasiAmpul = ampulKume(yilbasiIsiklar.flat());
+  yilbasiAmpul.visible = false;
+  scene.add(yilbasiAmpul);
+}
+
+// Süslü çam: avlunun sağ kenarında, çimde.
+// Üç koni, tepesinde bir yıldız ve dalların arasında ampuller.
+const yilbasiCam = new THREE.Group();
+{
+  const yesil = new THREE.MeshStandardMaterial({ color: '#1f6b3a', roughness: 0.9, flatShading: true });
+  const govde = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.38, 1.0, 8),
+    new THREE.MeshStandardMaterial({ color: '#5a3b24', roughness: 0.95 }));
+  govde.position.y = 0.5; govde.castShadow = true;
+  yilbasiCam.add(govde);
+  [[2.3, 2.0, 1.6], [1.85, 1.8, 2.75], [1.3, 1.6, 3.8]].forEach(([r, h, y]) => {
+    const k = new THREE.Mesh(new THREE.ConeGeometry(r, h, 9), yesil);
+    k.position.y = y; k.castShadow = true;
+    yilbasiCam.add(k);
+  });
+  const yildiz = new THREE.Mesh(new THREE.OctahedronGeometry(0.42, 0),
+    new THREE.MeshStandardMaterial({ color: '#ffd34d', emissive: '#ffb800', emissiveIntensity: 1.4 }));
+  yildiz.position.y = 4.85;
+  yilbasiCam.add(yildiz);
+  const ampul = [];
+  for (let k = 0; k < 18; k++) {
+    const kat = k % 3, a = k * 2.1;
+    const r = [2.0, 1.55, 1.05][kat] * 0.82, y = [1.05, 2.2, 3.3][kat] + (k % 2) * 0.25;
+    ampul.push([Math.cos(a) * r, y, Math.sin(a) * r, 1.5, k]);
+  }
+  yilbasiCam.add(ampulKume(ampul));
+  // Yeri telefonda denenerek seçildi: dikey ekranda görünen çim yalnızca
+  // avlunun sağ kenarı. İlk yeri (8.6, 7.2) alttaki panelin arkasında
+  // kalıyordu, sol taraf ise üst şeridin altına giriyordu.
+  yilbasiCam.position.set(11.9, 0, -3.5);
+  scene.add(yilbasiCam);
+}
+
+// Kar: sahnenin üstünde bir kutuda yağıyor. Kamera ortografik ve sabit,
+// yani kutu da sabit — Slice Rush'taki gibi kamerayla taşınması gerekmiyor.
+const KAR_N = 420;
+const karPos = new Float32Array(KAR_N * 3);
+for (let i = 0; i < KAR_N; i++) {
+  karPos[i * 3] = (Math.random() - 0.5) * 44;
+  karPos[i * 3 + 1] = Math.random() * 26;
+  karPos[i * 3 + 2] = -14 + (Math.random() - 0.5) * 56;
+}
+const karGeo = new THREE.BufferGeometry();
+karGeo.setAttribute('position', new THREE.BufferAttribute(karPos, 3));
+const karDoku = (() => {
+  const [c, ctx] = newCanvas(32);
+  const g = ctx.createRadialGradient(16, 16, 0, 16, 16, 16);
+  g.addColorStop(0, 'rgba(255,255,255,1)');
+  g.addColorStop(0.55, 'rgba(255,255,255,.85)');
+  g.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 32, 32);
+  return finish(c);
+})();
+const kar = new THREE.Points(karGeo, new THREE.PointsMaterial({
+  // Ortografik kamerada nokta boyu dünya birimi değil **piksel**: 0.32
+  // yazınca taneler hiç görünmüyordu. Ekranın yoğunluğuyla ölçekleniyor.
+  color: '#ffffff', size: 5 * Math.min(devicePixelRatio, 2), sizeAttenuation: false,
+  map: karDoku, transparent: true, opacity: 0.9, depthWrite: false }));
+kar.frustumCulled = false;
+scene.add(kar);
+function karGuncelle(dt) {
+  if (!kar.visible) return;
+  const p = karGeo.attributes.position.array;
+  for (let i = 0; i < KAR_N; i++) {
+    p[i * 3 + 1] -= dt * (1.6 + (i % 5) * 0.25);
+    p[i * 3] += Math.sin((p[i * 3 + 1] + i) * 0.6) * dt * 0.4;
+    if (p[i * 3 + 1] < 0) p[i * 3 + 1] += 26;
+  }
+  karGeo.attributes.position.needsUpdate = true;
 }
 
 // Yeri sahneye uygula. Açılışta ve her prestijte çağrılıyor.
@@ -2478,6 +2839,10 @@ function yeriUygula() {
   if (eskiDoku) eskiDoku.dispose();
   if (agacAhsap) agacAhsap.color.set(y.govde);
   if (agacYaprak) agacYaprak.forEach((m, i) => m.color.set(y.agac[i]));
+  const yb = !!y.yilbasi;
+  yilbasiAmpul.visible = yb;
+  yilbasiCam.visible = yb;
+  kar.visible = yb;
 }
 
 // Bordür. Betonla çimin arasındaki çizgi olmadan ikisi birbirine akıyor ve
@@ -3779,10 +4144,11 @@ $('buClose').onclick = () => {
 // kayda yazılıyor ve bir daha cihaza bakılmıyor — bir kere Türkçeye alan
 // oyuncu, telefonunu İngilizceye çevirince oyunu İngilizce bulmamalı.
 function dilYaz() {
-  $('langBtn').textContent = T('lang', dil === 1 ? 'TR' : 'EN');
+  $('langBtn').textContent = T('lang', DILLER[dil].toUpperCase());
 }
 $('langBtn').onclick = () => {
-  dil = dil === 1 ? 0 : 1;
+  // Dokuz dil sırayla: İngilizce, Türkçe, sonra öteki yedisi.
+  dil = (dil + 1) % DILLER.length;
   G.dil = dil;
   saveNow();
   dilUygula();
@@ -4492,6 +4858,7 @@ function tick(now) {
 
   const earned = runFactory(dt);
   floatAcc += earned;
+  karGuncelle(dt);
   musAdim(dt);
   stepWorker(dt);
 
@@ -5068,6 +5435,10 @@ window.jeGames = () => ({
 });
 // Şubeyi doğrudan ayarla: beş yeri tek tek görmek için prestij yapmak
 // gerekmesin.
+// Yılbaşı sahnede mi? Işıklar, çam ve kar birlikte açılıp kapanmalı.
+window.jeYilbasi = () => ({ acik: yilbasiMi(), isik: yilbasiAmpul.visible ? yilbasiIsiklar.filter(a => a.length === 7).length : 0,
+  agac: yilbasiIsiklar.length, cam: yilbasiCam.visible, kar: kar.visible, zemin: yerSec().zemin,
+  gok: '#' + scene.background.getHexString() });
 window.jeSetBranch = n => { G.branches = n | 0; yeriUygula(); refreshPanel(); return G.branches; };
 window.jeMuzik = () => ({
   acik: muzAcik, sesVar: !!actx, bus: !!muzBus,
@@ -5179,7 +5550,7 @@ window.jePerf = () => {
 // dışarı vermek, "her anahtarın iki karşılığı var mı" sorusunun oyunun
 // kendi verisinden cevaplanmasını sağlıyor.
 window.jeDil = () => ({
-  dil, kayit: G.dil,
+  dil, kayit: G.dil, diller: DILLER, ceviri: CEVIRI,
   tablo: Object.fromEntries(Object.entries(METIN).map(([k, v]) => [k, { en: v[0], tr: v[1] }])),
 });
 // Yedek: kodu üret, çöz, yükle. `jeYedekYukle` kayda yazıp yenilemiyor —

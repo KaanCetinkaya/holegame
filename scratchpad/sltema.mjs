@@ -29,7 +29,9 @@ const br = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium',
   args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
 const pg = await br.newPage({ viewport: { width: 412, height: 915 } });
 pg.on('pageerror', e => console.log('HATA ' + e));
-await pg.addInitScript(() => localStorage.clear());
+// Mevsim kapalı: 1-4. bölümler tarihten bağımsız ölçülsün. Yılbaşı
+// 5. bölümde ayrıca ölçülüyor.
+await pg.addInitScript(() => { localStorage.clear(); window.slYilbasi = false; });
 await pg.goto('http://localhost:8691/', { waitUntil: 'load', timeout: 90000 });
 await pg.waitForFunction(() => typeof window.sliceProbe === 'function', null, { timeout: 90000 });
 
@@ -81,6 +83,41 @@ const doku = await pg.evaluate(async () => {
 console.log(`     doku ${doku.bas} → ${doku.son} (50 bölüm açılışı)`);
 ok(doku.son <= doku.bas + 2, 'elli açılışta doku birikmedi',
    `${doku.bas} → ${doku.son}`);
+
+console.log('\n5) Yılbaşı');
+// Aralık'tan 7 Ocak'a kadar üç tema bloğunda bir (5-8, 17-20, 29-32)
+// koridor karlı bir geceye dönüyor ve parkurun yarısı yılbaşı nesnesi.
+// Mevsim dışında hiçbir iz kalmamalı, ve 1-4. bölümler hiç değişmemeli.
+const yb = await pg.evaluate(() => {
+  const kos = (acik) => {
+    window.slYilbasi = acik;
+    const out = [];
+    for (let n = 1; n <= 36; n++) {
+      window.sliceStart(n);
+      const t = window.sliceTheme();
+      out.push({ n, ad: t.ad, kar: t.kar, ids: window.sliceKesilenler() });
+    }
+    return out;
+  };
+  return { acik: kos(true), kapali: kos(false) };
+});
+const ybBolum = yb.acik.filter(r => r.ad === 'yılbaşı').map(r => r.n);
+console.log(`     mevsimde yılbaşı bölümleri: ${ybBolum.join(' ')}`);
+ok(JSON.stringify(ybBolum) === JSON.stringify([5,6,7,8,17,18,19,20,29,30,31,32]),
+   'mevsimde üç blokta bir yılbaşı', ybBolum.join(','));
+ok(yb.acik.every(r => r.kar === (r.ad === 'yılbaşı')), 'kar yalnızca yılbaşı temasında yağıyor');
+const ybNesne = yb.acik.filter(r => r.ad === 'yılbaşı').reduce((a, r) => a + r.ids.filter(i => i.mevsim).length, 0);
+const ybTop = yb.acik.filter(r => r.ad === 'yılbaşı').reduce((a, r) => a + r.ids.length, 0);
+const disNesne = yb.acik.filter(r => r.ad !== 'yılbaşı').reduce((a, r) => a + r.ids.filter(i => i.mevsim).length, 0);
+console.log(`     yılbaşı bölümlerinde ${ybNesne}/${ybTop} nesne mevsimlik · başka bölümlerde ${disNesne}`);
+ok(ybTop > 0 && ybNesne / ybTop > 0.3 && ybNesne / ybTop < 0.7, 'yılbaşı bölümünde parkurun yarısı kadarı yılbaşı nesnesi',
+   `${ybNesne}/${ybTop}`);
+ok(disNesne === 0, 'öteki bölümlerde yılbaşı nesnesi yok', String(disNesne));
+ok(yb.kapali.every(r => r.ad !== 'yılbaşı' && !r.kar && r.ids.every(i => !i.mevsim)),
+   'mevsim dışında hiçbir iz yok');
+ok(yb.acik.slice(0, 4).every((r, i) => r.ad === yb.kapali[i].ad), '1-4. bölümler mevsimde de aynı');
+ok(yb.acik[8].ad === yb.kapali[8].ad, 'yılbaşından sonraki blok kendi temasına dönüyor',
+   `${yb.acik[8].ad} / ${yb.kapali[8].ad}`);
 
 console.log(fail ? `\n${fail} kontrol düştü` : '\nhepsi geçti');
 process.exitCode = fail ? 1 : 0;

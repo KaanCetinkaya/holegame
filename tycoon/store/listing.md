@@ -93,7 +93,7 @@ Fabrikanı bir koda çeviriyorsun, yeni telefonda yapıştırıyorsun. Kaydın
 sana ait.
 
 ⚡ TEK PARMAK, İNTERNETSİZ
-Dokun, yükselt, izle. Bağlantı gerektirmiyor. Türkçe ve İngilizce.
+Dokun, yükselt, izle. Bağlantı gerektirmiyor. Dokuz dilde.
 
 Hattı kurmaya hazır mısın?
 ```
@@ -182,7 +182,7 @@ from your own income, so they matter on day one and on day ten.
 Turn your plant into a code and paste it on a new phone. The save is yours.
 
 ⚡ ONE FINGER, FULLY OFFLINE
-Tap, upgrade, watch. No connection needed. English and Turkish.
+Tap, upgrade, watch. No connection needed. In nine languages.
 
 Ready to start the line?
 ```
@@ -191,7 +191,9 @@ Ready to start the line?
 
 - Kategori: **Oyunlar → Simülasyon** (Play'de idle oyunların çoğu burada)
 - Etiketler: idle, fabrika, tycoon, simülasyon, araba, üretim, offline, boş zaman
-- Diller: **Türkçe (tr-TR) ve İngilizce (en-US)**. Oyun telefonun dilini
+- Diller: oyun 15 Aralık 2026'dan beri **dokuz dilde** (İngilizce, Türkçe,
+  İspanyolca, Portekizce, Endonezce, Rusça, Hintçe, Almanca, Fransızca).
+  Mağaza kaydı şimdilik **tr-TR ve en-US**. Oyun telefonun dilini
   kendi seçiyor, menüden değiştirilebiliyor. Türkçe mağaza kaydı
   eklenmezse Türk oyuncu İngilizce kareleri görüyor — görseller
   `store/tr/` altında hazır.

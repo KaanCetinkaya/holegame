@@ -520,18 +520,109 @@ const METIN = {
   g_blades3: ['Collector', 'Koleksiyoncu'],     gd_blades3: ['Own 3 blades', '3 bıçağın olsun'],
   g_day7:    ['Seven days', 'Yedi gün'],        gd_day7:    ['Reach a 7 day streak', '7 gün üst üste gir'],
 };
-// Varsayılan cihazdan; seçilen dil kayda yazılıyor.
+// Öteki yedi dil: Fruit Hole'unkiyle aynı düzen. Her anahtar için sırayla
+// İspanyolca, Portekizce, Endonezce, Rusça, Hintçe, Almanca, Fransızca.
+// `METIN` yerinde kaldı: İngilizce ve Türkçe orada, yani o iki dilin
+// oyuncusu hiçbir şeyin değiştiğini görmüyor. Eksik bir çeviri
+// İngilizceye düşüyor; `sldil` tablonun tam olduğunu ölçüyor.
+const CEVIRI = {
+  hintSlide: ["Desliza el dedo arriba y abajo","Deslize o dedo para cima e para baixo","Geser jarimu ke atas dan ke bawah","Води пальцем вверх и вниз","उंगली ऊपर-नीचे खिसकाओ","Wisch mit dem Finger hoch und runter","Glisse ton doigt de haut en bas"],
+  tagline: ["La hoja vuela sola. Tú solo eliges la altura —<br>córtalo todo, esquiva las barras.","A lâmina voa sozinha. Você só escolhe a altura —<br>corte tudo, desvie das barras.","Pisau terbang sendiri. Kamu hanya atur tingginya —<br>potong semuanya, hindari palang.","Клинок летит сам. Ты задаёшь только высоту —<br>режь всё, не задевай брусья.","ब्लेड खुद उड़ता है। तुम बस ऊँचाई चुनो —<br>सब कुछ काटो, सलाखों से बचो।","Die Klinge fliegt allein. Du wählst nur die Höhe —<br>schneide alles, weich den Balken aus.","La lame vole toute seule. Tu choisis juste la hauteur —<br>coupe tout, évite les barres."],
+  mLevel: ["Nivel","Fase","Level","Уровень","लेवल","Level","Niveau"],
+  mStars: ["Estrellas totales","Estrelas no total","Total bintang","Всего звёзд","कुल सितारे","Sterne gesamt","Étoiles au total"],
+  mCombo: ["Mejor combo","Melhor combo","Kombo terbaik","Лучшее комбо","सबसे अच्छा कॉम्बो","Beste Kombo","Meilleur combo"],
+  mCoins: ["Monedas","Moedas","Koin","Монеты","सिक्के","Münzen","Pièces"],
+  play: ["JUGAR","JOGAR","MAIN","ИГРАТЬ","खेलो","SPIELEN","JOUER"],
+  levelsBtn: ["NIVELES","FASES","LEVEL","УРОВНИ","लेवल","LEVEL","NIVEAUX"],
+  bladesBtn: ["HOJAS","LÂMINAS","PISAU","КЛИНКИ","ब्लेड","KLINGEN","LAMES"],
+  goalsBtn: ["METAS","METAS","TARGET","ЦЕЛИ","लक्ष्य","ZIELE","OBJECTIFS"],
+  noSave: ["El progreso no se guarda: el almacenamiento del teléfono está lleno.","O progresso não está sendo salvo — o armazenamento do celular está cheio.","Progres tidak tersimpan — penyimpanan ponsel penuh.","Прогресс не сохраняется — память телефона заполнена.","प्रगति सेव नहीं हो रही — फ़ोन की स्टोरेज भर गई है।","Der Fortschritt wird nicht gespeichert — der Speicher des Handys ist voll.","La progression n'est pas sauvegardée — le stockage du téléphone est plein."],
+  levelsH: ["Niveles","Fases","Level","Уровни","लेवल","Level","Niveaux"],
+  levelsP: ["Repite un nivel superado para subir sus estrellas.","Jogue de novo uma fase concluída para ganhar mais estrelas.","Ulangi level yang sudah selesai untuk menambah bintangnya.","Перепройди пройденный уровень, чтобы получить больше звёзд.","पूरा किया लेवल फिर से खेलो और उसके सितारे बढ़ाओ।","Spiel ein geschafftes Level noch mal, um mehr Sterne zu holen.","Rejoue un niveau terminé pour gagner plus d’étoiles."],
+  close: ["CERRAR","FECHAR","TUTUP","ЗАКРЫТЬ","बंद करो","SCHLIESSEN","FERMER"],
+  dailyH: ["Premio diario 🎁","Prêmio diário 🎁","Hadiah harian 🎁","Ежедневная награда 🎁","रोज़ का इनाम 🎁","Tägliche Belohnung 🎁","Récompense du jour 🎁"],
+  collect: ["RECOGER","PEGAR","AMBIL","ЗАБРАТЬ","लो","EINSAMMELN","RÉCUPÉRER"],
+  day: ["Día {0}","Dia {0}","Hari {0}","День {0}","दिन {0}","Tag {0}","Jour {0}"],
+  highest: [" — el más alto"," — o maior"," — tertinggi"," — максимум"," — सबसे ज़्यादा"," — höchster"," — le plus haut"],
+  goalsH: ["Metas","Metas","Target","Цели","लक्ष्य","Ziele","Objectifs"],
+  goalsP: ["Todas dan premio. Toma las monedas cuando se encienda.","Todas dão prêmio. Pegue as moedas quando acender.","Semuanya berhadiah. Ambil koinnya saat menyala.","За каждую — награда. Забирай монеты, когда загорится.","हर एक पर इनाम है। जब चमके तो सिक्के ले लो।","Jedes Ziel zahlt sich aus. Hol die Münzen, wenn es aufleuchtet.","Chacun rapporte. Prends les pièces quand il s’allume."],
+  bladesH: ["Hojas","Lâminas","Pisau","Клинки","ब्लेड","Klingen","Lames"],
+  bladesP: ["Una hoja más larga alcanza antes la fruta — y también las minas.","Uma lâmina mais longa alcança a fruta antes — e as minas também.","Pisau yang lebih panjang lebih cepat mencapai buah — dan ranjau juga.","Длинный клинок раньше достаёт фрукты — и мины тоже.","लंबा ब्लेड फल तक जल्दी पहुँचता है — और बारूदी सुरंग तक भी।","Eine längere Klinge erreicht Obst früher — und Minen auch.","Une lame plus longue atteint les fruits plus tôt — et les mines aussi."],
+  equipped: ["EQUIPADA","EQUIPADA","DIPAKAI","ВЫБРАН","लगा है","AUSGERÜSTET","ÉQUIPÉE"],
+  equip: ["EQUIPAR","EQUIPAR","PAKAI","ВЫБРАТЬ","लगाओ","AUSRÜSTEN","ÉQUIPER"],
+  pausedH: ["En pausa","Pausado","Dijeda","Пауза","रुका हुआ","Pausiert","En pause"],
+  resume: ["SEGUIR","CONTINUAR","LANJUT","ПРОДОЛЖИТЬ","जारी रखो","WEITER","REPRENDRE"],
+  soundOn: ["SONIDO: SÍ","SOM: LIGADO","SUARA: NYALA","ЗВУК: ВКЛ","आवाज़: चालू","TON: AN","SON : OUI"],
+  soundOff: ["SONIDO: NO","SOM: DESLIGADO","SUARA: MATI","ЗВУК: ВЫКЛ","आवाज़: बंद","TON: AUS","SON : NON"],
+  lang: ["IDIOMA: ES","IDIOMA: PT","BAHASA: ID","ЯЗЫК: RU","भाषा: HI","SPRACHE: DE","LANGUE : FR"],
+  mainMenu: ["MENÚ PRINCIPAL","MENU PRINCIPAL","MENU UTAMA","ГЛАВНОЕ МЕНЮ","मुख्य मेनू","HAUPTMENÜ","MENU PRINCIPAL"],
+  hitBar: ["¡Chocaste con una barra!","Você bateu numa barra!","Kamu menabrak palang!","Ты врезался в брус!","तुम सलाख से टकरा गए!","Du hast einen Balken getroffen!","Tu as touché une barre !"],
+  hitMine: ["¡Cortaste una mina!","Você cortou uma mina!","Kamu memotong ranjau!","Ты разрезал мину!","तुमने बारूदी सुरंग काट दी!","Du hast eine Mine zerschnitten!","Tu as coupé une mine !"],
+  overSub: ["Empieza el nivel otra vez.","Comece a fase de novo.","Mulai level dari awal.","Начни уровень заново.","लेवल फिर से शुरू करो।","Starte das Level neu.","Recommence le niveau."],
+  overCut: ["{0} / {1} cortados · 🪙 {2}","{0} / {1} cortados · 🪙 {2}","{0} / {1} terpotong · 🪙 {2}","разрезано {0} / {1} · 🪙 {2}","{0} / {1} कटे · 🪙 {2}","{0} / {1} geschnitten · 🪙 {2}","{0} / {1} coupés · 🪙 {2}"],
+  revive: ["📺 MIRA UN ANUNCIO Y SIGUE","📺 VEJA UM ANÚNCIO E CONTINUE","📺 TONTON IKLAN, LANJUTKAN","📺 РЕКЛАМА — И ДАЛЬШЕ","📺 विज्ञापन देखो, जारी रखो","📺 WERBUNG ANSEHEN, WEITER","📺 PUB ET ON CONTINUE"],
+  retry: ["REINTENTAR","TENTAR DE NOVO","COBA LAGI","ЕЩЁ РАЗ","फिर कोशिश करो","NOCHMAL","RÉESSAYER"],
+  clearH: ["¡Nivel superado! 🎉","Fase concluída! 🎉","Level selesai! 🎉","Уровень пройден! 🎉","लेवल पूरा! 🎉","Level geschafft! 🎉","Niveau réussi ! 🎉"],
+  cCut: ["Cortados","Cortados","Terpotong","Разрезано","कटे","Geschnitten","Coupés"],
+  cCombo: ["Combo más largo","Maior combo","Kombo terpanjang","Самое длинное комбо","सबसे लंबा कॉम्बो","Längste Kombo","Plus long combo"],
+  cCoins: ["Recogido","Coletado","Terkumpul","Собрано","इकट्ठा","Gesammelt","Récolté"],
+  next: ["SIGUIENTE NIVEL","PRÓXIMA FASE","LEVEL BERIKUTNYA","СЛЕДУЮЩИЙ УРОВЕНЬ","अगला लेवल","NÄCHSTES LEVEL","NIVEAU SUIVANT"],
+  double: ["📺 MIRA UN ANUNCIO, TOMA ×2","📺 VEJA UM ANÚNCIO, LEVE ×2","📺 TONTON IKLAN, AMBIL ×2","📺 РЕКЛАМА — ЗАБРАТЬ ×2","📺 विज्ञापन देखो, ×2 लो","📺 WERBUNG ANSEHEN, ×2 NEHMEN","📺 PUB ET PRENDS ×2"],
+  opening: ["ABRIENDO ANUNCIO…","ABRINDO ANÚNCIO…","MEMBUKA IKLAN…","ОТКРЫВАЕМ РЕКЛАМУ…","विज्ञापन खुल रहा है…","WERBUNG WIRD GEÖFFNET…","OUVERTURE DE LA PUB…"],
+  doubled: ["×2 RECIBIDO ✓","×2 RECEBIDO ✓","×2 DIAMBIL ✓","×2 ПОЛУЧЕНО ✓","×2 मिल गया ✓","×2 ERHALTEN ✓","×2 REÇU ✓"],
+  adFailed: ["EL ANUNCIO NO SE ABRIÓ","O ANÚNCIO NÃO ABRIU","IKLAN TIDAK TERBUKA","РЕКЛАМА НЕ ОТКРЫЛАСЬ","विज्ञापन नहीं खुला","WERBUNG NICHT GEÖFFNET","LA PUB NE S'EST PAS OUVERTE"],
+  levelTag: ["NIVEL {0}","FASE {0}","LEVEL {0}","УРОВЕНЬ {0}","लेवल {0}","LEVEL {0}","NIVEAU {0}"],
+  bladeNext: ["Hoja de {0}","Lâmina de {0}","Pisau {0}","Клинок: {0}","{0} ब्लेड","Klinge: {0}","Lame {0}"],
+  getIt: ["CONSEGUIR ›","PEGAR ›","AMBIL ›","ВЗЯТЬ ›","लो ›","HOLEN ›","OBTENIR ›"],
+  notifT: ["Tu premio diario está listo","Seu prêmio diário está pronto","Hadiah harianmu sudah siap","Ежедневная награда готова","तुम्हारा रोज़ का इनाम तैयार है","Deine tägliche Belohnung ist bereit","Ta récompense du jour est prête"],
+  notifB: ["Día {0}: te esperan {1} monedas.","Dia {0}: {1} moedas esperando por você.","Hari {0}: {1} koin menunggumu.","День {0}: тебя ждут монеты — {1}.","दिन {0}: {1} सिक्के तुम्हारा इंतज़ार कर रहे हैं।","Tag {0}: {1} Münzen warten auf dich.","Jour {0} : {1} pièces t’attendent."],
+  t_mine: ["No cortes las minas","Não corte as minas","Jangan potong ranjau","Не режь мины","बारूदी सुरंगें मत काटो","Schneide keine Minen","Ne coupe pas les mines"],
+  t_squeeze: ["Dos barras, un hueco — encuentra la altura","Duas barras, um vão — ache a altura","Dua palang, satu celah — temukan tingginya","Два бруса, один проход — найди высоту","दो सलाखें, एक जगह — सही ऊँचाई ढूँढो","Zwei Balken, eine Lücke — finde die Höhe","Deux barres, un passage — trouve la hauteur"],
+  t_sweep: ["Puertas desde el techo y desde el suelo, por turnos","Portões do teto e do chão, um de cada vez","Gerbang dari atap dan lantai, bergantian","Ворота сверху и снизу, по очереди","छत और फ़र्श से बारी-बारी दरवाज़े","Tore von der Decke und vom Boden, abwechselnd","Des portes du plafond et du sol, tour à tour"],
+  t_weave: ["Dos huecos seguidos, a distintas alturas","Dois vãos seguidos, em alturas diferentes","Dua celah berturut-turut, beda tinggi","Два прохода подряд на разной высоте","लगातार दो जगहें, अलग ऊँचाई पर","Zwei Lücken hintereinander, in verschiedenen Höhen","Deux passages d’affilée, à des hauteurs différentes"],
+  t_gauntlet: ["Una mina espera justo detrás del hueco","Uma mina espera logo depois do vão","Ranjau menunggu tepat di balik celah","Сразу за проходом ждёт мина","जगह के ठीक पीछे बारूदी सुरंग है","Direkt hinter der Lücke wartet eine Mine","Une mine attend juste derrière le passage"],
+  t_drift: ["Esta ventana no se queda quieta","Esta janela não fica parada","Jendela ini tidak mau diam","Это окно не стоит на месте","यह खिड़की एक जगह नहीं रुकती","Dieses Fenster hält nicht still","Cette fenêtre ne tient pas en place"],
+  b0: ["Acero","Aço","Baja","Сталь","स्टील","Stahl","Acier"],
+  b1: ["Cobre","Cobre","Tembaga","Медь","तांबा","Kupfer","Cuivre"],
+  b2: ["Esmeralda","Esmeralda","Zamrud","Изумруд","पन्ना","Smaragd","Émeraude"],
+  b3: ["Zafiro","Safira","Safir","Сапфир","नीलम","Saphir","Saphir"],
+  b4: ["Oro","Ouro","Emas","Золото","सोना","Gold","Or"],
+  b5: ["Obsidiana","Obsidiana","Obsidian","Обсидиан","ऑब्सीडियन","Obsidian","Obsidienne"],
+  g_cut100: ["Los primeros cien","Os primeiros cem","Seratus pertama","Первая сотня","पहले सौ","Die ersten hundert","La première centaine"],
+  gd_cut100: ["Corta 100 cosas","Corte 100 coisas","Potong 100 benda","Разрежь 100 предметов","100 चीज़ें काटो","Schneide 100 Dinge","Coupe 100 objets"],
+  g_cut1000: ["Mil cortes","Mil cortes","Seribu potongan","Тысяча разрезов","हज़ार कट","Tausend Schnitte","Mille coupes"],
+  gd_cut1000: ["Corta 1000 cosas","Corte 1000 coisas","Potong 1000 benda","Разрежь 1000 предметов","1000 चीज़ें काटो","Schneide 1000 Dinge","Coupe 1000 objets"],
+  g_combo10: ["Cadena de diez","Corrente de dez","Rantai sepuluh","Цепочка из десяти","दस की कड़ी","Zehnerkette","Chaîne de dix"],
+  gd_combo10: ["Haz un combo x10","Faça um combo x10","Buat kombo x10","Сделай комбо x10","x10 कॉम्बो बनाओ","Schaffe eine x10-Kombo","Fais un combo x10"],
+  g_combo25: ["Sin cortes","Sem parar","Tanpa putus","Без остановки","बिना रुके","Ununterbrochen","Sans interruption"],
+  gd_combo25: ["Haz un combo x25","Faça um combo x25","Buat kombo x25","Сделай комбо x25","x25 कॉम्बो बनाओ","Schaffe eine x25-Kombo","Fais un combo x25"],
+  g_lvl10: ["Décimo nivel","Décima fase","Level kesepuluh","Десятый уровень","दसवाँ लेवल","Zehntes Level","Dixième niveau"],
+  gd_lvl10: ["Llega al nivel 10","Chegue à fase 10","Capai level 10","Дойди до 10 уровня","लेवल 10 तक पहुँचो","Erreiche Level 10","Atteins le niveau 10"],
+  g_lvl25: ["Gran corredor","Corredor de longa","Pelari jauh","Дальний забег","लंबा सफ़र","Langstreckler","Grand coureur"],
+  gd_lvl25: ["Llega al nivel 25","Chegue à fase 25","Capai level 25","Дойди до 25 уровня","लेवल 25 तक पहुँचो","Erreiche Level 25","Atteins le niveau 25"],
+  g_stars30: ["Cazaestrellas","Caçador de estrelas","Pemburu bintang","Охотник за звёздами","सितारों का शिकारी","Sternejäger","Chasseur d’étoiles"],
+  gd_stars30: ["Gana 30 estrellas","Ganhe 30 estrelas","Dapatkan 30 bintang","Заработай 30 звёзд","30 सितारे कमाओ","Verdiene 30 Sterne","Gagne 30 étoiles"],
+  g_blades3: ["Coleccionista","Colecionador","Kolektor","Коллекционер","संग्रहकर्ता","Sammler","Collectionneur"],
+  gd_blades3: ["Ten 3 hojas","Tenha 3 lâminas","Punya 3 pisau","Собери 3 клинка","3 ब्लेड रखो","Besitze 3 Klingen","Possède 3 lames"],
+  g_day7: ["Siete días","Sete dias","Tujuh hari","Семь дней","सात दिन","Sieben Tage","Sept jours"],
+  gd_day7: ["Logra una racha de 7 días","Faça uma sequência de 7 dias","Capai 7 hari berturut-turut","Заходи 7 дней подряд","लगातार 7 दिन आओ","Schaffe eine 7-Tage-Serie","Fais une série de 7 jours"],
+};
+const DILLER = ['en', 'tr', 'es', 'pt', 'id', 'ru', 'hi', 'de', 'fr'];
+// Varsayılan cihazdan; seçilen dil kayda yazılıyor. Cihazın dili tabloda
+// yoksa İngilizce. Endonezce eski Android'lerde 'in' diye geliyor.
 let dil = (() => {
   try {
     const k = localStorage.getItem('slicerush_lang');
-    if (k === '0' || k === '1') return +k;
+    if (/^[0-8]$/.test(k || '')) return +k;
   } catch (e) {}
-  return /^tr\b/i.test(navigator.language || '') ? 1 : 0;
+  const on = (navigator.language || '').toLowerCase().split(/[-_]/)[0];
+  const i = DILLER.indexOf(on === 'in' ? 'id' : on);
+  return i < 0 ? 0 : i;
 })();
 const T = (k, ...a) => {
   const g = METIN[k];
   if (!g) return k;
-  let s = g[dil] || g[0];
+  let s = dil >= 2 ? ((CEVIRI[k] && CEVIRI[k][dil - 2]) || g[0]) : (g[dil] || g[0]);
   a.forEach((v, i) => { s = s.split('{' + i + '}').join(v); });
   return s;
 };
@@ -539,7 +630,7 @@ const T = (k, ...a) => {
 // yeniden yazılıyor.
 function dilUygula() {
   for (const el of document.querySelectorAll('[data-t]')) el.innerHTML = T(el.dataset.t);
-  document.documentElement.lang = dil === 1 ? 'tr' : 'en';
+  document.documentElement.lang = DILLER[dil];
   const b = document.getElementById('langBtn');
   if (b) b.textContent = T('lang');
 }
@@ -841,6 +932,32 @@ const TEMALAR = [
     sis: '#3c4a6e', oteki: '#0a0f1c', ray: '#8aa0ff' },
 ];
 
+// Yılbaşı.
+//
+// Fruit Hole'daki mevsimin aynısı: Aralık boyunca ve 7 Ocak'a kadar
+// açık, sonra kendiliğinden kapanıyor — güncelleme gerektirmeden.
+// Mevsimde **üç tema bloğunda bir** (5-8, 17-20, 29-32 …) koridor karlı
+// bir yılbaşı gecesine dönüyor ve parkura kesilecek yılbaşı nesneleri
+// karışıyor. 1-4. bölümler hiç değişmiyor: oyunun bilinen yüzü o, ve ilk
+// açılışta oyuncu önce oyunu görmeli.
+//
+// Altı temanın dizisi bozulmuyor: yılbaşı ayrı bir tema, sıradakinin
+// yerine geçiyor ama sayacı kaydırmıyor — mevsim bitince her bölüm eski
+// temasına döner.
+//
+// `window.slYilbasi` (true/false) tarihi ezer: ölçümler mevsimden
+// bağımsız koşmalı, yoksa Aralık'ta koşan bir kapı başka şey ölçer.
+const YILBASI_TEMA = { ad: 'yılbaşı', zemin: '#9cc2f2',
+  gok: ['#060b1f', '#10224a', '#21417a', '#4f74a8', '#b9d2ee'],
+  disk: '#f4f8ff', tepe: ['#dfe9f6', '#b4c6dc'],
+  sis: '#5c7aa6', oteki: '#c9d8ea', ray: '#ff4d5e', kar: true };
+function yilbasiMi(d = new Date()) {
+  if (typeof window.slYilbasi === 'boolean') return window.slYilbasi;
+  const ay = d.getMonth(), gun = d.getDate();
+  return ay === 11 || (ay === 0 && gun <= 7);
+}
+const yilbasiBolumu = n => n > 4 && Math.floor((n - 1) / 4) % 3 === 1 && yilbasiMi();
+
 function skyTexture(t = TEMALAR[0]) {
   const W = 512, H = 512, [c, ctx] = newCanvas(W, H);
   const g = ctx.createLinearGradient(0, 0, 0, H);
@@ -949,6 +1066,51 @@ const sky = new THREE.Mesh(
 sky.position.y = SKY_H / 2;
 scene.add(sky);
 
+// Kar. Yalnızca yılbaşı temasında görünüyor.
+//
+// Kameranın etrafında bir kutuda yağıyor ve kutu kamerayla gidiyor:
+// koridor boyunca kar dizmek yüzlerce metrelik bir bulut demekti, oysa
+// görünen yer hep kameranın önündeki birkaç on metre. Tanesi düştükçe
+// aşağıda kayboluyor ve tepeden yeniden giriyor. Sis dışında: uzaktaki
+// taneler kararmasın, kar zaten gece gökyüzünün önünde parlayan şey.
+const KAR_N = 260, KAR_W = 18, KAR_H = 12, KAR_D = 46;
+const karPos = new Float32Array(KAR_N * 3);
+for (let i = 0; i < KAR_N; i++) {
+  karPos[i * 3] = (Math.random() - 0.5) * KAR_W;
+  karPos[i * 3 + 1] = Math.random() * KAR_H;
+  karPos[i * 3 + 2] = -Math.random() * KAR_D;
+}
+const karGeo = new THREE.BufferGeometry();
+karGeo.setAttribute('position', new THREE.BufferAttribute(karPos, 3));
+// Tane yuvarlak bir doku: dokusuz nokta kare çiziliyor ve yakındaki
+// taneler ekranda küçük kareler olarak görünüyordu.
+const karDoku = (() => {
+  const [c, ctx] = newCanvas(32);
+  const g = ctx.createRadialGradient(16, 16, 0, 16, 16, 16);
+  g.addColorStop(0, 'rgba(255,255,255,1)');
+  g.addColorStop(0.55, 'rgba(255,255,255,.85)');
+  g.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 32, 32);
+  return finish(c);
+})();
+const kar = new THREE.Points(karGeo, new THREE.PointsMaterial({
+  color: '#ffffff', size: 0.14, map: karDoku, transparent: true, opacity: 0.9,
+  depthWrite: false, fog: false }));
+kar.visible = false;
+kar.frustumCulled = false;
+scene.add(kar);
+function karGuncelle(dt, dist) {
+  kar.position.z = -dist + 6;
+  const p = karGeo.attributes.position.array;
+  for (let i = 0; i < KAR_N; i++) {
+    p[i * 3 + 1] -= dt * (0.9 + (i % 5) * 0.12);
+    p[i * 3] += Math.sin((p[i * 3 + 1] + i) * 0.9) * dt * 0.25;
+    if (p[i * 3 + 1] < 0) p[i * 3 + 1] += KAR_H;
+  }
+  karGeo.attributes.position.needsUpdate = true;
+}
+
 // Temayı uygula: gökyüzü dokusu, sis, koridorun ötesi ve ray rengi.
 //
 // `scene.environment` yerinde bırakılıyor. Onu da her temada yeniden
@@ -960,11 +1122,15 @@ scene.add(sky);
 // Eski doku atılıyor: her bölüm başında bir tane üretip bırakmak, tam da
 // `sldon.mjs`'in aradığı türden sessiz bir birikme olurdu.
 let temaNo = -1;
+// Yılbaşı teması -2 numarayla tutuluyor: dizinin dışında, ama "bir
+// önceki bölümle aynı tema" kısayolu onu da tanısın.
+const YILBASI_NO = -2;
 function temaUygula(n) {
-  const i = Math.floor((n - 1) / 4) % TEMALAR.length;
-  if (i === temaNo) return TEMALAR[i];
+  const i = yilbasiBolumu(n) ? YILBASI_NO : Math.floor((n - 1) / 4) % TEMALAR.length;
+  const t = i === YILBASI_NO ? YILBASI_TEMA : TEMALAR[i];
+  kar.visible = !!t.kar;
+  if (i === temaNo) return t;
   temaNo = i;
-  const t = TEMALAR[i];
   const eski = sky.material.map;
   sky.material.map = skyTexture(t);
   sky.material.needsUpdate = true;
@@ -1196,6 +1362,26 @@ const SLICEABLES = [
     geo: () => new THREE.BoxGeometry(1.0, 1.0, 1.0),
     skin: '#c08a45', flesh: '#e6bd80', pips: '#7a5228' },
 ];
+// Yılbaşı nesneleri. Yalnızca yılbaşı temasındaki bölümlerde çıkıyor ve
+// orada parkurdakilerin yarısı bunlar. Meyve gibi davranıyorlar —
+// yarıçap, kesik yüzü, puanı aynı yoldan — yani oyunun kuralı değişmiyor,
+// yalnızca kesilen şey.
+const YILBASI_KESILIR = [
+  { id: 'bauble', r: 0.5, sphere: true, mevsim: true,
+    geo: () => new THREE.SphereGeometry(0.5, 22, 16),
+    skin: '#d8202f', flesh: '#ffd0d4', pips: '#f2c14e', shine: true, band: '#f2c14e' },
+  { id: 'bauble2', r: 0.46, sphere: true, mevsim: true,
+    geo: () => new THREE.SphereGeometry(0.46, 22, 16),
+    skin: '#1f8a4c', flesh: '#d8f5e2', pips: '#f2c14e', shine: true, band: '#ffffff' },
+  { id: 'gift', r: 0.55, h: 1.0, box: true, mevsim: true,
+    geo: () => new THREE.BoxGeometry(1.0, 1.0, 1.0),
+    skin: '#2f6fd8', flesh: '#f4ead8', pips: '#c9a46a', ribbon: '#f5d142' },
+  { id: 'peppermint', r: 0.5, h: 0.42, mevsim: true,
+    geo: () => new THREE.CylinderGeometry(0.5, 0.5, 0.42, 22),
+    skin: '#ffffff', flesh: '#fff4f4', pips: '#e0283a', candy: '#e0283a' },
+];
+SLICEABLES.push(...YILBASI_KESILIR);
+const MEYVELER = SLICEABLES.filter(s => !s.mevsim);
 
 // Skins are drawn rather than flat-coloured so a melon is a melon at a
 // glance — at this speed you have a moment to recognise what is coming.
@@ -1212,6 +1398,32 @@ function skinTexture(s) {
       ctx.bezierCurveTo(x + 7, S * 0.33, x - 7, S * 0.66, x, S);
       ctx.lineTo(x + 6, S);
       ctx.bezierCurveTo(x - 1, S * 0.66, x + 13, S * 0.33, x + 6, 0);
+      ctx.closePath(); ctx.fill();
+    }
+  }
+  // Yılbaşı nesnelerinin desenleri.
+  if (s.band) {
+    // Süs topu: ortada altın bir kuşak ve üstünde küçük benekler.
+    ctx.fillStyle = s.band;
+    ctx.fillRect(0, S * 0.44, S, S * 0.12);
+    for (let i = 0; i < 6; i++) {
+      ctx.beginPath(); ctx.arc((i + 0.5) * S / 6, S * 0.28, 3.5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc((i + 0.5) * S / 6, S * 0.72, 3.5, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  if (s.ribbon) {
+    // Hediye kutusu: her yüzde bir artı biçiminde kurdele.
+    ctx.fillStyle = s.ribbon;
+    ctx.fillRect(S * 0.42, 0, S * 0.16, S);
+    ctx.fillRect(0, S * 0.42, S, S * 0.16);
+  }
+  if (s.candy) {
+    // Nane şekeri: çapraz kırmızı şeritler.
+    ctx.fillStyle = s.candy;
+    for (let i = -4; i < 8; i++) {
+      ctx.beginPath();
+      ctx.moveTo(i * 22, 0); ctx.lineTo(i * 22 + 11, 0);
+      ctx.lineTo(i * 22 + 11 + S * 0.6, S); ctx.lineTo(i * 22 + S * 0.6, S);
       ctx.closePath(); ctx.fill();
     }
   }
@@ -1269,7 +1481,8 @@ function fleshTexture(s) {
 const SKIN_MAT = {}, FLESH_MAT = {}, GEO = {}, SPEC = {};
 for (const s of SLICEABLES) {
   SKIN_MAT[s.id] = new THREE.MeshStandardMaterial({
-    map: skinTexture(s), roughness: s.metal ? 0.2 : 0.55, metalness: s.metal ? 0.7 : 0 });
+    map: skinTexture(s), roughness: s.metal ? 0.2 : s.shine ? 0.18 : 0.55,
+    metalness: s.metal ? 0.7 : s.shine ? 0.35 : 0 });
   FLESH_MAT[s.id] = new THREE.MeshStandardMaterial({
     map: fleshTexture(s), roughness: 0.42, side: THREE.DoubleSide });
   GEO[s.id] = s.geo();
@@ -2019,6 +2232,7 @@ function buildCourse(n) {
     // zor bir hâlini kurabilmeleri için. Eskiden yalnızca `pool` filtresi
     // vardı, yani bir parça ya vardı ya yoktu — arası yoktu.
     lvl: n,
+    yilbasi: yilbasiBolumu(n),
     // Kaç yuva kaldı. Mayın gibi "arkasından kaçış hattı gelmesi şart" olan
     // parçaların, yer kalmadığında hiç başlamaması için.
     kalan: () => slots - slot,
@@ -2029,7 +2243,9 @@ function buildCourse(n) {
     fruit(at) {
       if (slot >= slots) return;
       const d = slot++ * SPACING;
-      const spec = SLICEABLES[(Math.random() * SLICEABLES.length) | 0];
+      // Yılbaşı bölümünde yarı yarıya; başka her yerde yalnızca meyveler.
+      const havuz = c.yilbasi && Math.random() < 0.5 ? YILBASI_KESILIR : MEYVELER;
+      const spec = havuz[(Math.random() * havuz.length) | 0];
       const mesh = new THREE.Mesh(GEO[spec.id], SKIN_MAT[spec.id]);
       mesh.position.set(0, at, -d);
       mesh.rotation.y = Math.random() * Math.PI * 2;
@@ -2862,7 +3078,8 @@ $('dblBtn').onclick = async () => {
 $('muteBtn').onclick      = () => { audio(); sesCevir(); };
 $('pauseMute').onclick    = () => sesCevir();
 $('langBtn').onclick      = () => {
-  dil = dil === 1 ? 0 : 1;
+  // Dokuz dil sırayla: İngilizce, Türkçe, sonra öteki yedisi.
+  dil = (dil + 1) % DILLER.length;
   store.set('slicerush_lang', dil);
   dilUygula();
   sesYaz();
@@ -3078,6 +3295,7 @@ function adim(dt) {
   for (const r of rails) r.position.z = -dist;
   floor.material.map.offset.y = dist * 0.05;
   sky.position.z = -dist - 58;
+  if (kar.visible) karGuncelle(dt, dist);
 
 }
 
@@ -3286,7 +3504,9 @@ window.sliceAutoPlay = () => {
 // ve mayın 8. bölümde eklenince sessizce yanlış oldu.
 // Hangi tema açık ve ekrandaki renkler gerçekten ona mı ait?
 window.sliceTheme = () => ({
-  no: temaNo, ad: temaNo >= 0 ? TEMALAR[temaNo].ad : null,
+  no: temaNo, ad: temaNo === YILBASI_NO ? YILBASI_TEMA.ad : temaNo >= 0 ? TEMALAR[temaNo].ad : null,
+  kar: kar.visible,
+  yilbasi: yilbasiMi(),
   sayi: TEMALAR.length,
   sis: '#' + scene.fog.color.getHexString(),
   oteki: '#' + beyond.material.color.getHexString(),
@@ -3294,6 +3514,12 @@ window.sliceTheme = () => ({
   ray: '#' + RAIL_MAT.color.getHexString(),
   doku: renderer.info.memory.textures,
 });
+// Dil tablosu ve seçili dil: `sldil` çevirinin tam olduğunu ölçüyor.
+window.sliceDil = () => ({ dil, diller: DILLER, metin: METIN, ceviri: CEVIRI });
+// Parkurdaki kesilecek şeylerin listesi: yılbaşı nesneleri yalnızca
+// yılbaşı bölümünde mi çıkıyor, ölçülebilsin diye.
+window.sliceKesilenler = () => items.filter(i => i.kind === 'fruit')
+  .map(i => ({ id: i.spec.id, mevsim: !!i.spec.mevsim }));
 // Son kurulan parkurun parça dökümü: hangi parça seçildi, ve her biri kaç
 // meyve, demir ve mayın koydu. "Havuzda on bir parça var" ile "tahtada on
 // bir parça görünüyor" ayrı şeyler ve ikincisi ölçülmüyordu.

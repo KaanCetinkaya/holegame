@@ -487,7 +487,8 @@ ikisini birden). Tek tek de koşturulabilir:
     node scratchpad/slicegoals.mjs # hedefler: sayma, ödeme, zincir, ekran
     node scratchpad/slicecut.mjs   # kesim sayısı: çıkıyor mu, birikiyor mu
     node scratchpad/sldon.mjs      # uzun oynandıkça sahne büyüyor mu
-    node scratchpad/sltema.mjs     # bölümler birbirinden farklı görünüyor mu
+    node scratchpad/sltema.mjs     # bölümler birbirinden farklı görünüyor mu, yılbaşı bölümleri doğru mu
+    node scratchpad/sldil.mjs      # dokuz dil: tablo tam mı, ekranda İngilizce kalıyor mu, taşıyor mu
     node scratchpad/slegri.mjs     # zorluk düzgün mü artıyor, uçurum var mı
     node scratchpad/slkayit.mjs    # bozuk kayıt anahtarı oyunu öldürüyor mu
     node scratchpad/slsurucu.mjs   # bölüm bitirilebiliyor mu, geçilen engel öldürüyor mu

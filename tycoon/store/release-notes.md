@@ -8,7 +8,25 @@ altında; karakter sayıları başlıkların yanında.
 
 ---
 
-## Bu sürüm (sürüm kodu 9)
+## Bu sürüm (sürüm kodu 10)
+
+### İngilizce — `en-US` (206 karakter)
+
+```
+• Holiday Lights: until January 7 your factory sits in the snow, with lights on the trees and a decorated pine 🎄
+• The game now speaks Spanish, Portuguese, Indonesian, Russian, Hindi, German and French too
+```
+
+### Türkçe — `tr-TR` (188 karakter)
+
+```
+• Yılbaşı: 7 Ocak'a kadar fabrikan karın içinde; ağaçlarda ışıklar, avluda süslü bir çam 🎄
+• Oyun artık İspanyolca, Portekizce, Endonezce, Rusça, Hintçe, Almanca ve Fransızca da konuşuyor
+```
+
+---
+
+## Sürüm kodu 9
 
 ### İngilizce — `en-US` (149 karakter)
 

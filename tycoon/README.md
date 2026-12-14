@@ -421,7 +421,8 @@ kazanılanla aynı mı), `tydurdu` (fabrika durduysa oyuncu öğreniyor mu),
 **Oyuncunun ilk saatleri** — `tyacilis` (ilk on dakika), `tyogretici`,
 `tygorev` (günlük görevler), `tyodul` (hedef ödülleri), `tymudur`,
 `tyisci` / `tyworker` (işçi yürüyor mu, taşıyor mu), `tynezaret`,
-`tymusteri`, `tymuzik` (müzik ve susması), `tyyer`, `tyarastirma`,
+`tymusteri`, `tymuzik` (müzik ve susması), `tyyer`, `tyyilbasi` (yılbaşı:
+kar, ışıklar ve süslü çam yalnızca mevsiminde), `tyarastirma`,
 `tycoonres`, `tycoon4`.
 
 **Kayıt ve taşınma** — `tykayit` (bozuk kayıt, yedek yuva, yazma
