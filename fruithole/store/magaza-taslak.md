@@ -47,7 +47,7 @@ A rover on Mars, a kangaroo in the outback, a polar bear in the snow. Everything
 One daily challenge shared by every player, daily missions, a login reward and a free chest every four hours.
 
 ✈️ NO WIFI NEEDED
-Play anywhere, with no connection. English and Turkish.
+Play anywhere, with no connection. In nine languages.
 
 Ready to clear the field?
 ```
@@ -90,7 +90,7 @@ Mars'ta bir keşif aracı, bozkırda bir kanguru, karda bir kutup ayısı. Yuttu
 Herkese aynı olan günlük meydan okuma, günlük görevler, giriş ödülü ve dört saatte bir bedava sandık.
 
 ✈️ İNTERNET GEREKMEZ
-Nerede olursan ol, bağlantısız oyna. Türkçe ve İngilizce.
+Nerede olursan ol, bağlantısız oyna. Dokuz dilde.
 
 Tarlayı temizlemeye hazır mısın?
 ```
