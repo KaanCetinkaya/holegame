@@ -9,7 +9,31 @@ beri değişti, ve kapalı testteki kişinin neye bakacağını söyleyen tek
 
 ---
 
-## Bu sürüm (sürüm kodu 7)
+## Bu sürüm (sürüm kodu 8) — üretime giden ilk paket
+
+Oyuncuya görünen tek fark yok; eklenen şey analitik (`ANALITIK.md`).
+Üretimde ilk kez görülecek not bu, yani "küçük düzeltmeler" yerine
+oyunun mevsimlik olayını söylüyor.
+
+### İngilizce — `en-US` (85 karakter)
+
+```
+Small fixes and improvements.
+
+• Holiday Lights: snowy night levels until January 7 🎄
+```
+
+### Türkçe — `tr-TR` (86 karakter)
+
+```
+Küçük düzeltmeler ve iyileştirmeler.
+
+• Yılbaşı: 7 Ocak'a kadar karlı gece bölümleri 🎄
+```
+
+---
+
+## Sürüm kodu 7
 
 ### İngilizce — `en-US` (210 karakter)
 
