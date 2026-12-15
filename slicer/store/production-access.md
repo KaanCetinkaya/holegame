@@ -94,8 +94,13 @@ is now what will tell me whether they worked.
 
 ## Göndermeden önce
 
-- [ ] Paket `npm run release:slicer` ile — çıktı `REKLAMLAR GERÇEK`.
-- [ ] Veri güvenliği formunda "Analiz" amacı (analitik eklendi).
+- [x] Paket `npm run release:slicer` ile: `REKLAMLAR GERÇEK`, analitik
+      açık. **8 (1.0)** 16 Aralık'ta kapalı teste (Alpha) yüklendi ve
+      incelemeye gönderildi. Üretim izni gelince bu sürüm üretime terfi
+      ettirilir; başvuru için yeni paket gerekmiyor.
+- [x] Veri güvenliği formu: "Uygulama işlemleri" eklendi (toplanıyor,
+      paylaşılmıyor, zorunlu, amaç Analiz); "Cihaz kimlikleri"nin toplama
+      amaçlarına Analiz eklendi. 8 ile birlikte incelemeye gitti.
 - [x] 4. cevaptaki sayılar depodan okundu: içerik 28. bölümde duruyor
       (`slicer/index.html`, havuz tavanı), altı bıçak, dokuz hedef, dokuz
       dil (`DILLER`), yalnızca ödüllü reklam, satın alma yok.
