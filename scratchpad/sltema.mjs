@@ -74,9 +74,22 @@ ok(tur[0].sis === '#6b4a7a' && tur[0].ray === '#7c5cff',
 
 console.log('\n4) Doku sızmıyor');
 // Elli bölüm açılışı: her biri yeni bir gökyüzü dokusu üretiyor.
+// Başlangıç sayısı bir bölüm açılıp **çizildikten sonra** okunuyor.
+// Sayfa yeni açıldığında henüz hiç kare çizilmemiş olabiliyor ve
+// `renderer.info` 0 diyor; sahnenin kendi on iki dokusu ilk karede
+// yüklenince kapı bunu "birikti" diye okuyordu (15 Aralık, üç koşunun
+// birinde 0 → 12). Gerçek bir sızıntı açılış başına bir doku, yani elliyi
+// ekler.
 const doku = await pg.evaluate(async () => {
+  const iki = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  window.sliceStart(1);
+  await iki();
   const bas = window.sliceTheme().doku;
-  for (let k = 0; k < 50; k++) window.sliceStart(1 + (k % 28));
+  // Her açılıştan sonra kare çiziliyor. Çizilmeyen doku GPU'ya hiç
+  // yüklenmiyor ve `renderer.info` onu saymıyor: açılışlar art arda
+  // yapılınca `dispose` satırı silinse bile kapı geçiyordu (15 Aralık,
+  // hata geri konarak denendi).
+  for (let k = 0; k < 50; k++) { window.sliceStart(1 + (k % 28)); await iki(); }
   await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
   return { bas, son: window.sliceTheme().doku };
 });

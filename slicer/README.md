@@ -489,6 +489,7 @@ ikisini birden). Tek tek de koşturulabilir:
     node scratchpad/sldon.mjs      # uzun oynandıkça sahne büyüyor mu
     node scratchpad/sltema.mjs     # bölümler birbirinden farklı görünüyor mu, yılbaşı bölümleri doğru mu
     node scratchpad/sldil.mjs      # dokuz dil: tablo tam mı, ekranda İngilizce kalıyor mu, taşıyor mu
+    node scratchpad/slanalitik.mjs # analitik: her bölüm sonu, reklam ve bıçak alımı doğru olayla gidiyor mu
     node scratchpad/slegri.mjs     # zorluk düzgün mü artıyor, uçurum var mı
     node scratchpad/slkayit.mjs    # bozuk kayıt anahtarı oyunu öldürüyor mu
     node scratchpad/slsurucu.mjs   # bölüm bitirilebiliyor mu, geçilen engel öldürüyor mu

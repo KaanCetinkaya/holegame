@@ -423,7 +423,8 @@ kazanılanla aynı mı), `tydurdu` (fabrika durduysa oyuncu öğreniyor mu),
 `tyisci` / `tyworker` (işçi yürüyor mu, taşıyor mu), `tynezaret`,
 `tymusteri`, `tymuzik` (müzik ve susması), `tyyer`, `tyyilbasi` (yılbaşı:
 kar, ışıklar ve süslü çam yalnızca mevsiminde), `tyarastirma`,
-`tycoonres`, `tycoon4`.
+`tycoonres`, `tycoon4`, `tyanalitik` (analitik: öğretici, müdür, şube,
+reklam ve satın alma doğru olayla gidiyor mu).
 
 **Kayıt ve taşınma** — `tykayit` (bozuk kayıt, yedek yuva, yazma
 hatası), `tyyedek` (yedek kodu), `tygoc` (eski kayıt yeni sürümde).
