@@ -340,18 +340,20 @@ müdür almamak ödülü büyütmüyor, teorik hız müdürden bağımsız.
 
 Gerçek kazanca bağlamak kolay ama yanlış olur: işçisi boşta duran oyuncu
 sıfır ödül alır, ve bu ödüller tam o oyuncuyu (Kaan, 60. seviye, müdürsüz)
-kilitten çıkaran şeydi — aşağıdaki taşıma sorunu çözülmeden ödülü
-kısmak o kilidi geri getirir. Cömertliğin olası bedeli başka: erken bir
+kilitten çıkaran şeydi. Taşıma artık o kilidi kendisi açıyor (aşağıda),
+ama oyunu kapatıp dönen, işçiyi bir süre yürütmeyen oyuncu yine sıfır
+alır. Cömertliğin olası bedeli başka: erken bir
 hedef müdür fiyatlarını aşıp "müdür için biriktirme" anını kısaltabilir.
 Bunun oyuncuyu tutup tutmadığını simülasyon değil oyuncu verisi söyler:
 analitikli sürümde `goal_claim` ve `manager_hire` olayları var. Karar o
 veriyle; o zamana kadar dokunulmadı.
 
-### Ölçülmedi: taşıma kapasitesi üretimle birlikte büyümüyor
+### Çözüldü: taşıma kapasitesi üretimle birlikte büyümüyor
 
-`CARRY_BASE = 6` sabit, oysa istasyon 60. seviyede saniyede 1010 parça
-üretiyor. Yani elle taşımak büyük seviyelerde hiçbir işe yaramıyor —
-binde altısını taşıyorsun. Müdürünü almamış bir oyuncu kilitleniyor:
-geliri sıfır, müdür 110K, ve elle kazanması saatler sürüyor. Kaan tam
-buraya düştü. Hedef ödülleri onu kurtardı, ama kurtaran şey yukarıdaki
-ikinci sorun.
+Burada "`CARRY_BASE = 6` sabit, 60. seviyede binde altısını taşıyorsun,
+müdürsüz oyuncu kilitleniyor" yazıyordu. Kod bunu zaten çözmüş:
+kapasite artık parça sayısı değil **iki saniyelik üretim** (`CARRY_SEC`,
+`carryMax`; gerekçesi kodda). 16 Aralık'ta yeniden ölçüldü
+(`scratchpad/tytasi.mjs`): elle taşımak her seviyede halkanın %101'ine,
+bütün fabrikanın %17'sine yetişiyor. Hata geri konunca (kapasite yine
+6) kapı düşüyor: 60. seviyede %0.11, 185'te %0.02.
