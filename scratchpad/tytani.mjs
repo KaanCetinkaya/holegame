@@ -200,8 +200,14 @@ check(k1.an > 0 && k1.satir.startsWith(new Date(k1.an).toTimeString().slice(0, 8
 const k2 = await pg.evaluate(() => {
   document.getElementById('taniClose').click();
   window.jeGive(1000);
+  // "Önceki an" burada, bozuk yazmanın hemen önünde okunuyor — `k1`'den
+  // değil. `k1` ile bu adım arasında beş hızlı saniye var ve oyunun kendi
+  // otomatik kaydı bazen tam oraya düşüyor: o **başarılı** bir kayıt, anı
+  // haklı olarak ilerletiyor ve kapı bunu "patlayan yazma ilerletti" diye
+  // okuyordu (15 Aralık, toplu koşuda bir kez, 120 ms farkla).
+  const once = window.jeKayit2().sonAn;
   const r = window.jeKayitBoz();
-  return { an: window.jeKayit2().sonAn, yazamadi: r.yazamadi };
+  return { once, an: window.jeKayit2().sonAn, yazamadi: r.yazamadi };
 });
 await hizli(5);
 const k3 = await pg.evaluate(() => [...document.querySelectorAll('#taniBody .row')]
@@ -209,7 +215,7 @@ const k3 = await pg.evaluate(() => [...document.querySelectorAll('#taniBody .row
   .map(x => x.querySelector('b').textContent + '=' + x.querySelector('span').textContent));
 console.log(`  bozukken: ${k3.join(' · ')}`);
 check(k2.yazamadi, 'yazma bozuldu');
-check(k2.an === k1.an, 'patlayan yazma son kayıt anını ilerletmiyor', `${k1.an} → ${k2.an}`);
+check(k2.an === k2.once, 'patlayan yazma son kayıt anını ilerletmiyor', `${k2.once} → ${k2.an}`);
 
 console.log('\n--- hata kutusu ---');
 // Aynı hata iki kez, sonra yedi ayrı hata: biri sayılmalı, öteki
