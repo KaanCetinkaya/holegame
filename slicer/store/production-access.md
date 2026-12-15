@@ -92,6 +92,11 @@ is now what will tell me whether they worked.
 
 ---
 
+## Karar (16 Aralık)
+
+Kaan: sayaç dolar dolmaz **hemen gönder**, testçileri beklemeden. 16
+Aralık gecesi düğme hâlâ kapalıydı (13/14 gün).
+
 ## Göndermeden önce
 
 - [x] Paket `npm run release:slicer` ile: `REKLAMLAR GERÇEK`, analitik
