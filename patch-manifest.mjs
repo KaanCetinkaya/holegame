@@ -17,7 +17,8 @@
 //
 //   node patch-manifest.mjs            (APP değişkenine göre hedefi seçer)
 
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, copyFileSync } from 'fs';
+import { createRequire } from 'module';
 import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
 
@@ -30,6 +31,8 @@ const APPS = {
   },
   fruithole: {
     dir: 'android-fruithole',
+    // Firebase Analytics (bkz. aşağıda, ve ANALITIK.md).
+    analitik: true,
     // AdMob'daki "Peelo: Fruit Hole" (Play'e bağlı, doğrulanmış). 9 Kasım'a
     // kadar ~4653695871'di; ayrıntısı fruithole/index.html `AD_UNITS`.
     appId: 'ca-app-pub-2542927456156553~1831319279',
@@ -43,12 +46,14 @@ const APPS = {
   },
   slicer: {
     dir: 'android-slicer',
+    analitik: true,
     appId: 'ca-app-pub-2542927456156553~2923303466',
     // Kesimde tık, çarpmada buzz.
     vibrate: true,
   },
   tycoon: {
     dir: 'android-tycoon',
+    analitik: true,
     appId: 'ca-app-pub-2542927456156553~3883131532',
     // Uygulama içi satın alma var: çifte gelir, dört müdür, 12 saatlik
     // üretim. İzin olmadan satın alma hiç başlamıyor.
@@ -301,6 +306,74 @@ if (xml.includes('com.google.android.gms.ads.APPLICATION_ID')) {
     } else {
       console.log('dev sürümünün adı zaten yerinde.');
     }
+  }
+}
+
+// --- Firebase Analytics ---
+//
+// `google-services.json` Firebase Console'dan indiriliyor ve depo kökünde
+// duruyor (git'e girmez, keystore.properties gibi). Üç oyunun hepsi tek bir
+// Firebase projesinde, yani tek dosya üçüne de kopyalanıyor; her oyun
+// Firebase'de kendi uygulaması (kendi veri akışı) olduğu için veriler
+// karışmıyor. Adımlar: ANALITIK.md.
+//
+// Native proje `cap add` ile yeniden üretildiğinde `app/` altındaki kopya
+// kayboluyor, o yüzden her sync'te yeniden konuyor. Capacitor'ün şablonu
+// (app/build.gradle) dosyayı görünce google-services eklentisini kendisi
+// uyguluyor; başka bir Gradle ayarı gerekmiyor.
+//
+// Dosyada bu paket için bir kayıt yoksa Gradle "No matching client found
+// for package name" diyerek düşüyor — ama ancak derlemenin ortasında.
+// Burada önden bakılıyor, `.dev` eki dahil: dev derlemesi başka bir paket
+// adı ve Firebase'de ayrıca kayıtlı olmalı.
+//
+// Hole'da analitik yok (oyun kodu olay göndermiyor), o yüzden ona dokunulmuyor.
+if (app.analitik) {
+  const kaynak = join(ROOT, 'google-services.json');
+  const hedef = join(ROOT, app.dir, 'app', 'google-services.json');
+  if (!existsSync(kaynak)) {
+    console.log('google-services.json yok (depo kökünde): analitik bu derlemeye girmeyecek. Bkz. ANALITIK.md');
+  } else {
+    let paketler = [];
+    try {
+      const j = JSON.parse(readFileSync(kaynak, 'utf8'));
+      paketler = (j.client || []).map(c => c.client_info?.android_client_info?.package_name).filter(Boolean);
+    } catch (e) {
+      console.error(`HATA: google-services.json okunamadı: ${e.message}`);
+      process.exit(1);
+    }
+    const require = createRequire(import.meta.url);
+    const appId = require('./capacitor.config.js').appId;
+    const eksik = [appId, appId + '.dev'].filter(p => !paketler.includes(p));
+    if (eksik.length) {
+      console.error(
+        `\nHATA: google-services.json içinde şu paket(ler) kayıtlı değil: ${eksik.join(', ')}\n` +
+        `Firebase Console → Proje ayarları → "Uygulama ekle" → Android ile ekle,\n` +
+        `sonra google-services.json'ı yeniden indirip depo köküne koy.\n` +
+        `Dosyadakiler: ${paketler.join(', ') || '(hiç yok)'}\n`);
+      process.exit(1);
+    }
+    copyFileSync(kaynak, hedef);
+    console.log(`google-services.json kopyalandı -> ${app.dir}/app (analitik açık)`);
+  }
+
+  // Analitik verisi reklam kişiselleştirmesine gitmiyor. AdMob'un kendi
+  // kişiselleştirmesi buna bağlı değil; bu yalnızca Analytics kitlelerinin
+  // Google Ads'e geçmesini kapatıyor ve gizlilik metninde söylenen de bu.
+  //
+  // Reklam kimliği de analitiğe girmiyor: AdMob onu zaten kendisi alıyor,
+  // analitiğin ona ihtiyacı yok, ve gizlilik metni ile Data Safety formu
+  // "analitik reklam kimliği toplamıyor" diyebilsin.
+  for (const ad of ['google_analytics_default_allow_ad_personalization_signals',
+                    'google_analytics_adid_collection_enabled']) {
+    if (xml.includes(ad)) continue;
+    const blok =
+      `\n        <meta-data\n` +
+      `            android:name="${ad}"\n` +
+      `            android:value="false" />\n`;
+    xml = xml.replace('</application>', `${blok}    </application>`);
+    changed = true;
+    console.log(`${ad}=false -> ${app.dir}`);
   }
 }
 

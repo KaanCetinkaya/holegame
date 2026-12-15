@@ -132,6 +132,33 @@ function ensureLocalProperties() {
 }
 ensureLocalProperties();
 
+// --- analitik bu pakete giriyor mu? ---
+//
+// Firebase eklentisi `google-services.json` olmadan da derleniyor ve
+// uygulama açılıyor — yalnızca hiçbir olay hiçbir yere gitmiyor. Yani
+// dosyası konmamış bir paket Play'e yüklenir, haftalar sonra panelde
+// sıfır görülür. Bu deponun tanıdık sınıfı; burada önden duruyor.
+//
+// Yalnızca Play'e gidecek .aab için. Telefona elle kurulan apk/dev
+// paketleri dosyasız da derlenebilsin ki Firebase kurulmadan önce oyun
+// denenebilsin. Bilerek analitiksiz bir paket gerekirse (acil bir
+// düzeltme gibi): PowerShell'de `$env:ANALITIKSIZ=1`, sonra derleme.
+if (['fruithole', 'slicer', 'tycoon'].includes(appName)
+    && !['apk', 'dev'].includes(process.argv[2])
+    && !existsSync(join(projectPath, 'app', 'google-services.json'))) {
+  if (process.env.ANALITIKSIZ === '1') {
+    console.log('UYARI: google-services.json yok, bu paket ANALİTİKSİZ derleniyor (ANALITIKSIZ=1).');
+  } else {
+    console.error(
+      `\n${projectDir}/app/google-services.json yok: bu paket hiçbir analitik\n` +
+      `olayı göndermez ve derleme yine de başarılı olurdu.\n\n` +
+      `Firebase'den indirdiğin dosyayı depo köküne koy (C:\\Users\\HP\\holegame\\google-services.json)\n` +
+      `ve derlemeyi yeniden çalıştır; sync onu kendisi kopyalıyor. Adımlar: ANALITIK.md\n\n` +
+      `Bilerek analitiksiz derlemek için önce:  $env:ANALITIKSIZ=1\n`);
+    process.exit(1);
+  }
+}
+
 const propsFile = join(ROOT, 'keystore.properties');
 if (!existsSync(propsFile)) {
   console.error(

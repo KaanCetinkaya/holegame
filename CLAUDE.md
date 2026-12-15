@@ -55,6 +55,12 @@ okunuyor, `package.json`'dan değil — kurulmamış bir eklenti sessizce
 derlemenin dışında kalır ve derleme yine başarılı olur. (`build-aab.mjs` artık
 bunu önden yakalıyor; sebebi README'de, "🏆 neden çıkmıyordu".)
 
+**Analitik için depo kökünde `google-services.json` olmalı** (git'e
+girmez, Firebase'den indiriliyor). Yoksa `release:`/`aab:` bilerek duruyor:
+eklenti dosyasız da derleniyor ama hiçbir olay gitmiyor. Kurulum ve olay
+listesi `ANALITIK.md`'de; bilerek analitiksiz derlemek için önce
+`$env:ANALITIKSIZ=1`.
+
 Her yükleme yeni bir `versionCode` ister: `app-version.json`'ı artır. Bir
 sürüm koduna, hiç gönderilmemiş bir taslağa yüklense bile, bir daha
 dokunulamaz.

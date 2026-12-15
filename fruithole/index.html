@@ -3433,6 +3433,39 @@ const AD_UNITS = {
 // yourself; set it to false for the build you upload.
 const ADS_TESTING = true;
 
+// ---------------------------------------------------------------------
+// Analitik (Firebase Analytics)
+//
+// Oyunda bugüne kadar hiçbir ölçüm yoktu: kaç kişinin ertesi gün geri
+// geldiği, hangi bölümde bıraktığı, reklamın kaçta kaç izlendiği
+// bilinmiyordu. Oturum, ilk açılış ve D1/D7 geri dönüşü Firebase kendisi
+// sayıyor; buradan giden yalnızca oyunun kendi olayları.
+//
+// Reklam katmanıyla aynı kural: eklenti yoksa (tarayıcı, ya da
+// `google-services.json` konmadan derlenmiş bir paket) her çağrı boşa
+// düşüyor ve oyun aynen oynanıyor. Olaylar yine de `window.__fa`'ya
+// yazılıyor; ölçüm (scratchpad/analitik.mjs) oradan okuyor, yani bir
+// olayın sessizce kaybolması telefonu beklemeden görülüyor.
+//
+// Parametre değerleri yalnızca sayı ya da kısa metin: Firebase
+// boolean'ı kabul etmiyor, o yüzden evet/hayır 1/0 olarak gidiyor.
+// ---------------------------------------------------------------------
+const _FA = _Cap && _Cap.Plugins ? _Cap.Plugins.FirebaseAnalytics : null;
+const ANALYTICS_ON = !!(_Cap && _Cap.isNativePlatform && _Cap.isNativePlatform() && _FA);
+const _faLog = [];
+window.__fa = _faLog;
+let _faSon = '';
+function analitik(name, params) {
+  const p = params || {};
+  _faLog.push([name, p]);
+  if (_faLog.length > 300) _faLog.shift();
+  if (!ANALYTICS_ON) return;
+  try {
+    const r = _FA.logEvent({ name, params: p });
+    if (r && r.catch) r.catch(e => { _faSon = String(e && e.message || e).slice(0, 80); });
+  } catch (e) { _faSon = String(e && e.message || e).slice(0, 80); }
+}
+
 let _interReady = false;
 
 async function adsInit() {
@@ -3449,7 +3482,7 @@ async function showInterstitial() {
   // olduysa defter söylesin. Reklam WebView'in önüne başka bir yüzey koyuyor
   // ve şüphelilerden biri bu.
   _adUp = true;
-  try { await _AdMob.showInterstitial(); } catch (e) { }
+  try { await _AdMob.showInterstitial(); analitik('ad_interstitial', { level }); } catch (e) { }
   _adUp = false;
   _interReady = false;
   prepareInterstitial();
@@ -3471,7 +3504,7 @@ const REWARD_WATCHDOG_MS = 90000;
 // ölçülünce, dönüş ekranının ikiye katlama hakkını sessizce yaktığı
 // çıktı.
 let adSim = null;
-async function showRewarded() {
+async function _odulluReklam() {
   if (adSim !== null) return adSim;
   if (!ADS_ON) return true;
   return new Promise(async (resolve) => {
@@ -3496,6 +3529,14 @@ async function showRewarded() {
     } catch (e) { finish(false); }
   });
 }
+// Ödüllü reklamın tek kapısı, ve analitiğin reklam satırı burada: hangi
+// teklifin (`where`) kaç kez açıldığı ve kaçında ödülün verildiği.
+async function showRewarded(where) {
+  const ok = await _odulluReklam();
+  analitik('ad_rewarded', { where: where || '?', ok: ok ? 1 : 0, level });
+  return ok;
+}
+
 // Her ödüllü reklam teklifi buradan geçiyor.
 //
 // Üç yerde aynı şey isteniyor — sandığı katla, günlük ödülü katla, bedava
@@ -3513,7 +3554,7 @@ async function watchAdFor(btn, grant) {
   const was = btn.innerHTML;
   btn.disabled = true;
   btn.textContent = '…';
-  const ok = await showRewarded();
+  const ok = await showRewarded(btn.id || 'teklif');
   btn.innerHTML = was;
   if (!ok) { btn.disabled = false; return false; }
   grant();
@@ -3871,8 +3912,12 @@ async function purchase(product) {
     // A cancelled purchase throws here just as a failed one does, and the two
     // are not worth telling apart: neither grants anything, and a player who
     // backed out does not need to be told they backed out.
+    analitik('iap_cancel', { product: product.id });
     return false;
   }
+  // Play kendi `in_app_purchase` olayını da yazıyor (gelirle birlikte);
+  // bu satır hangi ürünün oyunun hangi anında alındığını bağlıyor.
+  analitik('iap_purchase', { product: product.id, level });
   // Settle with Play before anything is handed over. Consuming and
   // acknowledging are both one call and both are the difference between a
   // purchase that sticks and one that is silently reversed three days later.
@@ -25712,6 +25757,12 @@ const APP_VERSION = 'dev';
       row('AdMob', yn(!!(_Cap && _Cap.Plugins && _Cap.Plugins.AdMob)),
         !!(_Cap && _Cap.Plugins && _Cap.Plugins.AdMob))
       + row('reklamsız', yn(adsRemoved())));
+
+    h += bolum('ANALİTİK', () =>
+      row('Firebase', yn(ANALYTICS_ON), ANALYTICS_ON)
+      + row('olay', _faLog.length
+          ? `${_faLog.length} · son ${_faLog[_faLog.length - 1][0]}` : 'bu açılışta hiç')
+      + row('hata', _faSon || 'yok', !_faSon));
     return h;
   }
 
@@ -27246,6 +27297,7 @@ function startDailyRun() {
   buildField();
   unseedField();
   startRun();
+  analitik('level_start', { level: dailyLvl, mode: 'daily' });
 }
 
 function startLevel() {
@@ -27259,6 +27311,7 @@ function startLevel() {
   buildField();
   startRun();
   durakKarti();
+  analitik('level_start', { level, mode: 'story', try: puzzleTries });
 }
 
 // Hikaye menüde anlatılıyordu ama oyuncuların çoğu menüye dönmüyor: bölüm
@@ -27508,7 +27561,7 @@ function showOverlay(title, sub, btnText, action, offerRevive) {
 async function revive() {
   if (revivedThisLevel || state !== 'lost') return;
   reviveBtnEl.disabled = true;
-  const ok = await showRewarded();
+  const ok = await showRewarded('revive');
   reviveBtnEl.disabled = false;
   if (!ok) return;
   revivedThisLevel = true;
@@ -27585,6 +27638,7 @@ function endDailyRun(swept) {
   // a day that happened to be worse than yesterday's.
   submitDailyScore(score);
   state = swept ? 'won' : 'lost';
+  analitik('level_end', { level: dailyLvl, mode: 'daily', success: swept ? 1 : 0, score });
   if (swept) sfx.win(); else sfx.lose();
   fillStats(0);
   const line = best && chall.plays > 1 ? T('bestDay')
@@ -27604,6 +27658,8 @@ function onCleared() {
   const cleared = level;
   const earned = liveStars();
   state = 'won';
+  analitik('level_end', { level: cleared, mode: 'story', success: 1, stars: earned,
+                         revived: revivedThisLevel ? 1 : 0 });
   sfx.win();
   fillStats(earned);
 
@@ -27785,6 +27841,8 @@ function onTimeUp() {
   flushPerf();
   if (dailyRun) { endDailyRun(false); return; }
   state = 'lost';
+  analitik('level_end', { level, mode: 'story', success: 0, reason: 'time',
+                         revived: revivedThisLevel ? 1 : 0 });
   sfx.lose();
   fillStats();
   // Kaç kaldığı, bölümün ne istediğine göre: siparişte kalan meyve tarlanın
@@ -27815,6 +27873,7 @@ function onStuck() {
   if (state !== 'playing') return;
   flushPerf();
   state = 'lost';
+  analitik('level_end', { level, mode: 'story', success: 0, reason: 'stuck' });
   sfx.lose();
   fillStats();
   puzzleTries++;

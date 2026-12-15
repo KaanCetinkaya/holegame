@@ -1245,6 +1245,39 @@ const ADS_ON = !!(_Cap && _Cap.isNativePlatform && _Cap.isNativePlatform() && _A
 const AD_UNITS = { rewarded: 'ca-app-pub-2542927456156553/3308416462' };
 
 // ---------------------------------------------------------------------
+// Analitik (Firebase Analytics)
+//
+// Oyunda bugüne kadar hiçbir ölçüm yoktu: kaç kişinin ertesi gün geri
+// geldiği, hangi bölümde bıraktığı, reklamın kaçta kaç izlendiği
+// bilinmiyordu. Oturum, ilk açılış ve D1/D7 geri dönüşü Firebase kendisi
+// sayıyor; buradan giden yalnızca oyunun kendi olayları.
+//
+// Reklam katmanıyla aynı kural: eklenti yoksa (tarayıcı, ya da
+// `google-services.json` konmadan derlenmiş bir paket) her çağrı boşa
+// düşüyor ve oyun aynen oynanıyor. Olaylar yine de `window.__fa`'ya
+// yazılıyor; ölçüm (scratchpad/analitik.mjs) oradan okuyor, yani bir
+// olayın sessizce kaybolması telefonu beklemeden görülüyor.
+//
+// Parametre değerleri yalnızca sayı ya da kısa metin: Firebase
+// boolean'ı kabul etmiyor, o yüzden evet/hayır 1/0 olarak gidiyor.
+// ---------------------------------------------------------------------
+const _FA = _Cap && _Cap.Plugins ? _Cap.Plugins.FirebaseAnalytics : null;
+const ANALYTICS_ON = !!(_Cap && _Cap.isNativePlatform && _Cap.isNativePlatform() && _FA);
+const _faLog = [];
+window.__fa = _faLog;
+let _faSon = '';
+function analitik(name, params) {
+  const p = params || {};
+  _faLog.push([name, p]);
+  if (_faLog.length > 300) _faLog.shift();
+  if (!ANALYTICS_ON) return;
+  try {
+    const r = _FA.logEvent({ name, params: p });
+    if (r && r.catch) r.catch(e => { _faSon = String(e && e.message || e).slice(0, 80); });
+  } catch (e) { _faSon = String(e && e.message || e).slice(0, 80); }
+}
+
+// ---------------------------------------------------------------------
 // Bildirim
 // ---------------------------------------------------------------------
 //
@@ -1315,7 +1348,7 @@ async function adsInit() {
 // açılmadığı hâl sık — ağ yok, envanter boş — ve o hâlde oyuncunun ne
 // gördüğü ancak buradan zorlanarak ölçülebiliyor.
 let reklamSim = null;
-function showRewarded() {
+function _odulluReklam() {
   if (reklamSim !== null) return Promise.resolve(reklamSim);
   if (!ADS_ON) return Promise.resolve(true);
   return new Promise(async resolve => {
@@ -1328,6 +1361,13 @@ function showRewarded() {
       await _AdMob.showRewardVideoAd();
     } catch (e) { cleanup(); resolve(false); }
   });
+}
+// Ödüllü reklamın tek kapısı, ve analitiğin reklam satırı burada: hangi
+// teklifin (`where`) kaç kez açıldığı ve kaçında ödülün verildiği.
+async function showRewarded(where) {
+  const ok = await _odulluReklam();
+  analitik('ad_rewarded', { where: where || '?', ok: ok ? 1 : 0, branch: G.branches + 1 });
+  return ok;
 }
 adsInit();
 
@@ -2039,8 +2079,12 @@ async function purchase(p) {
     // İptal de hata da buradan geliyor ve ikisini ayırmaya değmez:
     // ikisinde de hiçbir şey verilmiyor, ve vazgeçen oyuncuya
     // vazgeçtiğini söylemenin anlamı yok.
+    analitik('iap_cancel', { product: p.id });
     return false;
   }
+  // Play kendi `in_app_purchase` olayını da yazıyor (gelirle birlikte);
+  // bu satır hangi ürünün oyunun hangi anında alındığını bağlıyor.
+  analitik('iap_purchase', { product: p.id, branch: G.branches + 1 });
   // Para alınmadan önce Play ile kapatılıyor. Tüketmek ve onaylamak
   // birer çağrı, ve ikisi de "kalıcı satın alma" ile "üç gün sonra
   // sessizce iade" arasındaki fark.
@@ -2307,6 +2351,8 @@ function tutGuncelle() {
   const adim = TUT[G.tut];
   if (adim.bitti(tutDurum())) {
     G.tut++;
+    // Öğreticinin hangi adımında bırakıldığı, ilk dakikanın düşüş noktası.
+    analitik(G.tut >= TUT.length ? 'tutorial_complete' : 'tutorial_step', { step: G.tut });
     saveNow();
     ping(760, 0.1);
     tutGuncelle();
@@ -3541,7 +3587,13 @@ function buyLevels(i) {
   const c = costOf(i, n);
   if (G.cash < c) return;
   G.cash -= c;
+  // İlerleme için: istasyon seviyelerinin toplamı her 25'i geçtiğinde bir
+  // `level_up`. Her alımı göndermek binlerce olay demek; eşikler, oyuncunun
+  // nerede durduğunu göstermeye yetiyor.
+  const _top0 = G.lvl.reduce((a, b) => a + b, 0);
   G.lvl[i] += n;
+  if (Math.floor((_top0 + n) / 25) > Math.floor(_top0 / 25))
+    analitik('level_up', { level: Math.floor((_top0 + n) / 25) * 25, branch: G.branches + 1 });
   if (G.gun) G.gun.yukseltme += n;
   ping(520 + i * 90);
   refreshPanel();
@@ -3553,6 +3605,7 @@ function buyManager(i) {
   if (G.mgr[i] || G.cash < price) return;
   G.cash -= price;
   G.mgr[i] = true;
+  analitik('manager_hire', { station: i, branch: G.branches + 1 });
   ping(880, 0.2);
   refreshPanel();
   saveNow();
@@ -3807,6 +3860,7 @@ $('pNo').onclick = () => $('prestige').classList.remove('show');
 $('pGo').onclick = () => {
   if (!canPrestige()) return;
   G.branches++;
+  analitik('prestige', { branch: G.branches + 1, points: pendingPoints() });
   G.lifetime += G.totalEarned;
   yeriUygula();                  // yeni şube, yeni yer
   // Tabloya gidecek sayı burada sıçrıyor; göndermek için bir sonraki
@@ -3915,6 +3969,7 @@ function hedefAl(g) {
   const pay = goalPay(g);
   G.cash += pay;            // `totalEarned`'a yazılmıyor — aşağıdaki gerekçe
   G.claimed.push(g.id);
+  analitik('goal_claim', { goal: g.id });
   return pay;
 }
 function gorevAl(id) {
@@ -3924,6 +3979,7 @@ function gorevAl(id) {
   const pay = gorevOdul(g);
   G.cash += pay;
   G.gun.alindi[id] = true;
+  analitik('daily_task_claim', { task: id });
   return pay;
 }
 // Alınmayı bekleyen ödül sayısı. Devirden ya da uzun bir yokluktan sonra
@@ -4261,7 +4317,7 @@ $('wDouble').onclick = async () => {
   if (btn.disabled) return;
   btn.disabled = true;
   btn.textContent = T('openingAd');
-  const ok = await showRewarded();
+  const ok = await showRewarded('offline_double');
   // Reklam açılmazsa ekran **kapanmıyor** ve hak yanmıyor.
   //
   // Eskiden bu yol da ekranı kapatıp `pendingOffline`ı sıfırlıyordu:
@@ -4300,7 +4356,7 @@ const boostTikla = async () => {
   if (!ADS_ON && Date.now() < G.boostReady) return;
   const t = $('boostTxt');
   t.textContent = '…';
-  const ok = await showRewarded();
+  const ok = await showRewarded('boost');
   // Reklam açılmazsa söylenmesi gerekiyor. Hap "×3"e dönüp susuyordu
   // ve oyuncunun gördüğü şey, dokunduğu düğmenin hiçbir şey
   // yapmaması. Yazı hapa sığmıyor — o yüzden kasanın üstünde
@@ -5014,6 +5070,10 @@ addEventListener('pagehide', () => { G.seen = Date.now(); saveNow(); scheduleNot
 
 function showWelcome(r) {
   pendingOffline = r.got;         // the same again, if they watch
+  // Geri dönüşün kendisi Firebase'in oturumu; burada ne kadar uzak
+  // kaldığı ve tavana değip değmediği (değdiyse bildirim geç kalmış).
+  analitik('offline_return', { minutes: Math.round((r.gercek || r.gone) / 60),
+                               capped: r.kesilen >= 60 ? 1 : 0, branch: G.branches + 1 });
   // Gerçek süre yazılıyor; ödenen kısmı zaten "Kazanılan" satırı
   // söylüyor, ve kaybedilen kısım alt satırda açıkça duruyor.
   $('wTime').textContent = fmtTime(r.gercek || r.gone);
@@ -5305,6 +5365,11 @@ function taniMetin() {
     + (_gamesErr ? row('tablo sebep', _gamesErr, false) : '')
     + (_notifErr ? row('bildirim sebep', _notifErr, false) : ''));
 
+  h += bolum('ANALİTİK', () =>
+    row('Firebase', yn(ANALYTICS_ON), ANALYTICS_ON)
+    + row('olay', _faLog.length
+        ? `${_faLog.length} · son ${_faLog[_faLog.length - 1][0]}` : 'bu açılışta hiç')
+    + row('hata', _faSon || 'yok', !_faSon));
   h += bolum('HATA', () => _taniHata.length
     ? _taniHata.map(e => row(`${e.t}${e.n > 1 ? ' ×' + e.n : ''}`, e.m, false)).join('')
     : row('yakalanan', 'yok', true));

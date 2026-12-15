@@ -31,6 +31,12 @@ www-slicer/index.html
 www-tycoon/index.html
 keystore.properties
 
+# Firebase Console'dan indirilen yapılandırma (bkz. docs/analitik.md).
+# Gizli bir anahtar sayılmıyor ama depo herkese açık ve içindeki API
+# anahtarı GitHub'ın tarayıcısına takılıp uyarı e-postası doğuruyor.
+# Kaybolursa Firebase'den her an yeniden indirilir.
+google-services.json
+
 # Tanıtım klipleri: make-clips.mjs üretiyor, her çalıştırmada baştan.
 # Mağaza ekran görüntüleri (store/*.png) depoda duruyor çünkü Play Console'a
 # yüklenen tam olarak onlar ve değişirlerse diff'i görmek gerekiyor. Video
