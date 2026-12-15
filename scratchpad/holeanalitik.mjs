@@ -35,6 +35,13 @@ async function ac(init) {
   if (init) await pg.addInitScript(init);
   await pg.goto('http://localhost:8644/', { waitUntil: 'load', timeout: 90000 });
   await pg.waitForFunction(() => window.fruitHoleDiag && window.fruitHoleStartLevel, null, { timeout: 60000 });
+  // Windows'taki Chrome'da ilk sayfanın WebGL bağlamı açılışta bir kez
+  // düşüp geri geliyor. Düştüğü anda kurulan bölüm doğru olarak duraklıyor
+  // (`glLost` → `pauseGame`), ve duraklamış bölümde `fruitHoleClear()`
+  // hiçbir şey yapmıyor: "bölüm geçildi" olayı gitmiyor ve ölçüm bunu
+  // "analitik bozuk" diye okuyordu. Konteynerde hiç olmuyordu. Bağlamın
+  // geri gelmesini beklemek ölçtüğü şeyi değiştirmiyor.
+  await pg.waitForFunction(() => !window.fruitHoleGl().lost, null, { timeout: 30000 }).catch(() => {});
   await pg.evaluate(() => window.fruitHoleDrawOff(true));
   return pg;
 }
