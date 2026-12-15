@@ -8,7 +8,29 @@ altında; karakter sayıları başlıkların yanında.
 
 ---
 
-## Bu sürüm (sürüm kodu 10)
+## Bu sürüm (sürüm kodu 11) — üretime giden ilk paket
+
+Oyuncuya görünen fark yok; eklenen şey analitik (`ANALITIK.md`).
+
+### İngilizce — `en-US` (82 karakter)
+
+```
+Small fixes and improvements.
+
+• Holiday Lights: a snowy factory until January 7 🎄
+```
+
+### Türkçe — `tr-TR` (79 karakter)
+
+```
+Küçük düzeltmeler ve iyileştirmeler.
+
+• Yılbaşı: 7 Ocak'a kadar karlı fabrika 🎄
+```
+
+---
+
+## Sürüm kodu 10
 
 ### İngilizce — `en-US` (206 karakter)
 

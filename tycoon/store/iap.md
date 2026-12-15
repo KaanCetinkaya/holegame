@@ -1,4 +1,11 @@
-# Play Console'da açılacak üç ürün — Motor Works
+# Play Console'daki üç ürün — Motor Works
+
+**16 Aralık 2026: üçü de açıldı ve etkin** (174 ülke/bölge, satın alma
+seçeneği kimliği `buy`). Türkiye fiyatları Play'in çevirisi: 184,99 /
+304,99 / 119,99 TL. Açıklamalar Play'in 50 karakter alt sınırı yüzünden
+aşağıdaki tablodakinden uzun yazıldı. Konsolun Türkçe arayüzünde fiyat
+**virgülle** girilir: `2.99` yazınca 299 dolar oldu, kaydetmeden
+düzeltildi.
 
 Kod hazır ve üç kimliği bekliyor; açılana kadar mağaza satırları
 "KAPALI" görünüyor. Değerler `tycoon/index.html` → `SKUS` ve `T`

@@ -1,0 +1,100 @@
+# Üretim erişimi başvurusu — Motor Works, ilk deneme
+
+Play Console → Motor Works → **Kontrol paneli → Üretime başvur**. Cevaplar
+İngilizce, form İngilizce soruyor. Depodan ve Play Console'dan okunanlarla
+yazıldı; göndermeden önce Kaan 1. cevaba bir baksın, kanallar ona ait.
+
+## Durum (16 Aralık okundu)
+
+- İlk başvuru; daha önce ret yok.
+- Sayaç: "12 test kullanıcısı kesintisiz olarak **12 gündür** kayıtlı".
+  Düğme **18 Aralık**'ta açılıyor.
+- Son 28 gün: aylık etkin cihaz **11** (+%267), edinme 11, ilk açılış 11.
+  Slice Rush'ta aynı sayı 3'tü ve iki kez "daha fazla test" ile döndü;
+  Motor Works'ün tablosu çok daha iyi.
+- Test içinde güncelleme var: 9 (1 Aralık), 10 (15 Aralık), 11 (16
+  Aralık, analitik).
+
+## Karar
+
+Slice Rush için Kaan "sayaç dolar dolmaz hemen gönder" dedi; Motor Works
+de aynı.
+
+---
+
+## 1. How did you recruit your testers?
+
+```
+Through mutual closed-testing exchange groups for independent Android
+developers on Telegram, where developers install and test each other's
+apps, and by messaging developers there directly. Testers joined through
+the Google Group linked to the closed test and installed the build from
+the Play Store. Twelve testers have been continuously opted in since
+the test began.
+```
+
+## 2. How did you gather feedback from your testers?
+
+```
+Testers reported problems to me directly in messages, usually with
+screenshots. I also watched what they did rather than only what they
+said: the Play Console engagement charts, and how far into the game
+players got. I played each closed-test build on a physical phone, and
+every build is checked before upload by an automated test suite that
+plays the packaged game, including balance simulations of the first
+hours of play.
+```
+
+## 3. How did you act on the feedback? What changed?
+
+```
+Three builds went to the closed test during the testing period.
+
+1. The tutorial stopped too early. It taught the first carry and then
+told players to spend money they did not have yet. It now walks the
+whole production line and asks for the first upgrade only once the
+bottleneck station is affordable.
+
+2. On small phones in Turkish the cash counter was cut off, and a pile
+of goods could get stuck at a fraction below one item and refuse to be
+picked up. Both are fixed and covered by automated checks.
+
+3. The game now opens in the player's language: Turkish, Spanish,
+Portuguese, Indonesian, Russian, Hindi, German and French as well as
+English, switchable in the menu.
+
+4. A seasonal event (a snowy factory until January 7) and anonymous
+usage statistics (Firebase Analytics, disclosed in the privacy policy
+and Data safety form), so that after launch I can see where players
+stop instead of guessing.
+```
+
+## 4. Why is your app ready for production?
+
+```
+The game is complete and stable: a four-station car factory with
+upgrades, managers, research, daily tasks, goals, offline earnings and
+new branches to restart in, in nine languages. It runs fully offline
+and keeps progress on the device, with a backup code the player can
+copy. Every build passes 43 automated checks on the packaged game
+before upload, covering the tutorial, saving, offline earnings, ads and
+economy balance.
+
+Monetisation is an optional rewarded video (for example a temporary
+income boost), always the player's choice, and three one-time
+purchases: double income, all four managers, and twelve hours of
+production. There are no interstitials and nothing is needed to finish
+the game. Engagement during the test grew steadily and I now need
+real players to see whether the first hours hold them.
+```
+
+---
+
+## Göndermeden önce
+
+- [x] Veri güvenliği formu (16 Aralık, Kaan onayladı): "Uygulama
+      işlemleri" ve "İşlem geçmişi" eklendi (toplanıyor, paylaşılmıyor,
+      zorunlu, amaç Analiz); "Cihaz kimlikleri"nin toplama amaçlarına
+      Analiz eklendi. Üç satın alma ürünü aynı gece Play'de açıldı (`iap.md`).
+- [ ] Paket `npm run release:tycoon` ile: `REKLAMLAR GERÇEK`, analitik
+      açık.
