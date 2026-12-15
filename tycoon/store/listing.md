@@ -311,21 +311,41 @@ kimse kimseyi beslemiyor. Kaan ekranda `14.3K / s` görüp beş dakika bekledi,
 parası `1.90K`'da sabit kaldı. Artık kasaya gerçekten giren para yazıyor,
 `scratchpad/tyhiz.mjs` ikisini karşılaştırıyor.
 
-### Ölçülmedi: hedef ve günlük ödülü
+### Ölçüldü (16 Aralık): hedef ve günlük ödülü
 
-`goalPay = g.pay * chain().income / boostMult()` ve
-`dailyPay = chain().income / boostMult() * 1800 * streak`. İkisi de aynı
-teorik hızı kullanıyor, yani:
+Burada iki sorun yazıyordu; ikisi de ölçüldü.
 
-- Hiçbir şey kazanmayan bir fabrika, tam gaz çalışıyormuş gibi ödeniyor.
-- Ödül anlık hıza bağlı, yani **ne zaman aldığın** ne kadar aldığını
-  belirliyor: biriktirip sırayla almak kartopu yapıyor. Bir hedefi almak
-  seviyeyi yükseltiyor, hız çıkıyor, sıradaki hedefin ödülü büyüyor.
+**Kartopu: zaten çözülmüştü.** Hedef ödülü artık hedef **tamamlandığı
+anda** donuyor (`goalPay`, `G.goalVal`), ne zaman alındığı fark etmiyor.
+`tyodul` bunu ölçüyor: donmadan önce biriktiren oyuncu 3.1 kat fazla
+alıyordu. Günlük görev ödülü de görev kurulurken donuyor (`G.gun.odul`).
 
-Ölçülmesi gereken: hedefleri hemen almakla biriktirip sırayla almak
-arasındaki fark kaç kat. Ondan önce dokunulmayacak — denge
-`scratchpad/tycoon*.mjs` simülasyonlarıyla kuruldu ve tek bir gecelik
-gözleme bakıp gevşetmek çalışan bir kuralı bozmak olur.
+**Teorik hız: bir karar, hata değil.** `scratchpad/tyodulhiz.mjs` aynı
+fabrikayı üç hızla ölçüyor: teorik (`chain().income`, ödülün okuduğu),
+işçi boşta dururken kasaya giren, kusursuz taşıyıcıyla kasaya giren.
+
+| aşama | teorik | işçi boşta | kusursuz taşıyıcı |
+|---|---|---|---|
+| seviye 5, müdür yok | 50 | 0 | 50 |
+| seviye 60, müdür yok | 15.4K | 0 | 15.4K |
+| seviye 60, 2 müdür | 15.4K | 0 | 15.4K |
+| seviye 60, 3 müdür | 15.4K | 15.4K | 15.4K |
+| seviye 100, 4 müdür | 114.7K | 114.7K | 114.7K |
+
+Fark **yalnızca ilk üç müdürden önce** var (sevkiyatın müdürü taşımayı
+değiştirmiyor). Orada ödül "fabrika tam otomatikmiş gibi" ödeniyor; elle
+oynayan biri işçiyle tek bir halkayı besleyebildiği için gerçek kazancı
+bunun bir kesri. Yani erken ödüller cömert. Ama sömürülecek bir yol yok:
+müdür almamak ödülü büyütmüyor, teorik hız müdürden bağımsız.
+
+Gerçek kazanca bağlamak kolay ama yanlış olur: işçisi boşta duran oyuncu
+sıfır ödül alır, ve bu ödüller tam o oyuncuyu (Kaan, 60. seviye, müdürsüz)
+kilitten çıkaran şeydi — aşağıdaki taşıma sorunu çözülmeden ödülü
+kısmak o kilidi geri getirir. Cömertliğin olası bedeli başka: erken bir
+hedef müdür fiyatlarını aşıp "müdür için biriktirme" anını kısaltabilir.
+Bunun oyuncuyu tutup tutmadığını simülasyon değil oyuncu verisi söyler:
+analitikli sürümde `goal_claim` ve `manager_hire` olayları var. Karar o
+veriyle; o zamana kadar dokunulmadı.
 
 ### Ölçülmedi: taşıma kapasitesi üretimle birlikte büyümüyor
 

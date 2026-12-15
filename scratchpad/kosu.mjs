@@ -74,7 +74,10 @@ const URETEN = ['tyshots', 'tyfeature', 'slshots', 'slframe', 'slblade',
                 // saniye. Doğru değerin ne olduğu ölçümle gelmeli; eşik
                 // seçerek kapı kurmak bu deponun yasakladığı şey.
                 'holeinstance', 'holegrow',
-                'tycoon', 'tycoon2', 'tycoon3', 'tycoon4', 'tycoon5', 'tycoon6'];
+                'tycoon', 'tycoon2', 'tycoon3', 'tycoon4', 'tycoon5', 'tycoon6',
+                // Ödülün okuduğu teorik hızı kasaya girenle yan yana koyan tablo;
+                // bir karar için veri, iddia değil (tycoon/store/listing.md).
+                'tyodulhiz'];
 
 // Önek verilmezse **yalnızca geliştirilen iki oyun**: Motor Works ve
 // Slice Rush, yaklaşık yirmi dakika. Fruit Hole'un doksan üç betiği

@@ -419,7 +419,8 @@ kazanılanla aynı mı), `tydurdu` (fabrika durduysa oyuncu öğreniyor mu),
 `tyhizkutusu` (×3 gerçekten üç kat mı), `tybildirim` (depo dolunca).
 
 **Oyuncunun ilk saatleri** — `tyacilis` (ilk on dakika), `tyogretici`,
-`tygorev` (günlük görevler), `tyodul` (hedef ödülleri), `tymudur`,
+`tygorev` (günlük görevler), `tyodul` (hedef ödülleri), `tyodulhiz`
+(ödülün okuduğu teorik hız ile kasaya giren, tablo), `tymudur`,
 `tyisci` / `tyworker` (işçi yürüyor mu, taşıyor mu), `tynezaret`,
 `tymusteri`, `tymuzik` (müzik ve susması), `tyyer`, `tyyilbasi` (yılbaşı:
 kar, ışıklar ve süslü çam yalnızca mevsiminde), `tyarastirma`,
