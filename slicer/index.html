@@ -718,6 +718,39 @@ const ADS_ON = !!(_Cap && _Cap.isNativePlatform && _Cap.isNativePlatform() && _A
 const AD_UNITS = { rewarded: 'ca-app-pub-2542927456156553/6043545961' };
 const ADS_TESTING = true;
 
+// ---------------------------------------------------------------------
+// Analitik (Firebase Analytics)
+//
+// Oyunda bugüne kadar hiçbir ölçüm yoktu: kaç kişinin ertesi gün geri
+// geldiği, hangi bölümde bıraktığı, reklamın kaçta kaç izlendiği
+// bilinmiyordu. Oturum, ilk açılış ve D1/D7 geri dönüşü Firebase kendisi
+// sayıyor; buradan giden yalnızca oyunun kendi olayları.
+//
+// Reklam katmanıyla aynı kural: eklenti yoksa (tarayıcı, ya da
+// `google-services.json` konmadan derlenmiş bir paket) her çağrı boşa
+// düşüyor ve oyun aynen oynanıyor. Olaylar yine de `window.__fa`'ya
+// yazılıyor; ölçüm (scratchpad/analitik.mjs) oradan okuyor, yani bir
+// olayın sessizce kaybolması telefonu beklemeden görülüyor.
+//
+// Parametre değerleri yalnızca sayı ya da kısa metin: Firebase
+// boolean'ı kabul etmiyor, o yüzden evet/hayır 1/0 olarak gidiyor.
+// ---------------------------------------------------------------------
+const _FA = _Cap && _Cap.Plugins ? _Cap.Plugins.FirebaseAnalytics : null;
+const ANALYTICS_ON = !!(_Cap && _Cap.isNativePlatform && _Cap.isNativePlatform() && _FA);
+const _faLog = [];
+window.__fa = _faLog;
+let _faSon = '';
+function analitik(name, params) {
+  const p = params || {};
+  _faLog.push([name, p]);
+  if (_faLog.length > 300) _faLog.shift();
+  if (!ANALYTICS_ON) return;
+  try {
+    const r = _FA.logEvent({ name, params: p });
+    if (r && r.catch) r.catch(e => { _faSon = String(e && e.message || e).slice(0, 80); });
+  } catch (e) { _faSon = String(e && e.message || e).slice(0, 80); }
+}
+
 // Menünün köşesindeki sürüm yazısı. Kaynakta 'dev' duruyor, gerçek numarayı
 // build-www.mjs app-version.json'dan yazıyor — tek doğru kaynak orası.
 //
@@ -736,7 +769,7 @@ async function adsInit() {
 }
 // Son reklam hatası, teşhis perdesi için.
 let _reklamSon = '';
-function showRewarded() {
+function _odulluReklam() {
   if (!ADS_ON) return Promise.resolve(true);
   return new Promise(async resolve => {
     let got = false, subR = null, subD = null;
@@ -755,6 +788,13 @@ function showRewarded() {
       cleanup(); resolve(false);
     }
   });
+}
+// Ödüllü reklamın tek kapısı, ve analitiğin reklam satırı burada: hangi
+// teklifin (`where`) kaç kez açıldığı ve kaçında ödülün verildiği.
+async function showRewarded(where) {
+  const ok = await _odulluReklam();
+  analitik('ad_rewarded', { where: where || '?', ok: ok ? 1 : 0, level });
+  return ok;
 }
 adsInit();
 
@@ -2612,6 +2652,7 @@ function renderShop() {
       } else if (coins >= b.price) {
         coins -= b.price;
         ownedBlades.push(i);
+        analitik('blade_buy', { blade: i, price: b.price, level: maxLevel });
         activeBlade = i;
         store.set('slicerush_coins', coins);
         store.set('slicerush_blades', ownedBlades);
@@ -2864,6 +2905,7 @@ function startLevel() {
   $('bar').style.width = '0%';
   state = 'playing';
   showScreen(null);
+  analitik('level_start', { level, max: maxLevel });
   const ipucu = ipucuSec(level);
   if (ipucu) {
     $('hint').textContent = ipucu;
@@ -2927,6 +2969,13 @@ function endRun(ok) {
   stats.runs += 1;
   if (ok) stats.cleared += 1;
   saveStats();
+  // Kaybetmenin sebebi de gidiyor: çubuk mu mayın mı. Bir bölümde
+  // düşüş varsa hangisinin yaptığını ayırmak için.
+  analitik('level_end', {
+    level, success: ok ? 1 : 0, revived: revived ? 1 : 0,
+    cut_pct: totalCuts ? Math.round(cutCount / totalCuts * 100) : 0,
+    ...(ok ? {} : { reason: hitItem && hitItem.kind === 'mine' ? 'mine' : 'bar' }),
+  });
   if (ok) {
     const pct = totalCuts ? cutCount / totalCuts : 0;
     const stars = pct >= 0.9 ? 3 : pct >= 0.7 ? 2 : pct >= 0.4 ? 1 : 0;
@@ -3047,7 +3096,7 @@ $('reviveBtn').onclick = async () => {
   if (b.disabled || revived) return;
   b.disabled = true;
   b.textContent = T('opening');
-  const ok = await showRewarded();
+  const ok = await showRewarded('revive');
   if (!ok) { b.disabled = false; b.textContent = T('revive'); return; }
   revived = true;
   if (hitItem) {
@@ -3069,7 +3118,7 @@ $('dblBtn').onclick = async () => {
   if (b.disabled) return;
   b.disabled = true;
   b.textContent = T('opening');
-  const ok = await showRewarded();
+  const ok = await showRewarded('double');
   const got = bankCoins(ok ? 2 : 1);
   $('cCoins').textContent = '🪙 ' + got;
   b.textContent = T(ok ? 'doubled' : 'adFailed');
@@ -3088,7 +3137,10 @@ $('langBtn').onclick      = () => {
 sesYaz();
 $('pauseBtn').onclick     = () => { if (state === 'playing') { state = 'paused'; showScreen('pause'); } };
 $('resumeBtn').onclick    = () => { state = 'playing'; showScreen(null); last = performance.now(); };
-$('quitBtn').onclick      = () => { state = 'menu'; refreshMenu(); showScreen('menu'); };
+$('quitBtn').onclick      = () => {
+  // Turu ortasında bırakmak: "bitirmedi" ile "kaybetti" ayrı şeyler.
+  analitik('level_quit', { level, cut_pct: totalCuts ? Math.round(cutCount / totalCuts * 100) : 0 });
+  state = 'menu'; refreshMenu(); showScreen('menu'); };
 // Every way out of a finished run banks the coins first. Leaving that to
 // the clear screen's own button meant quitting to the menu threw the level's
 // takings away without saying so.
@@ -3652,6 +3704,11 @@ function taniMetin() {
     + row('test kipi', ADS_TESTING ? 'EVET' : 'hayır')
     + (_reklamSon ? row('son hata', _reklamSon, false) : row('son hata', 'yok', true)));
 
+  h += bolum('ANALİTİK', () =>
+    row('Firebase', yn(ANALYTICS_ON), ANALYTICS_ON)
+    + row('olay', _faLog.length
+        ? `${_faLog.length} · son ${_faLog[_faLog.length - 1][0]}` : 'bu açılışta hiç')
+    + row('hata', _faSon || 'yok', !_faSon));
   h += bolum('HATA', () => _taniHata.length
     ? _taniHata.map(e => row(`${e.t}${e.n > 1 ? ' ×' + e.n : ''}`, e.m, false)).join('')
     : row('yakalanan', 'yok', true));
