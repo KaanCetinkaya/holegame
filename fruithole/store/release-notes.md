@@ -540,3 +540,26 @@ dil" ölçüyor. Mağaza sayfalarının son paragrafı da "oyun <bu dilde>" oldu
 sayfa hâlâ "oyun İngilizce ve Türkçe" der.
 
 Sürüm adı (yalnızca panoda görünür): `59 (1.15)`
+
+## 60 (1.16) — 78 karakter (Türkçe 83)
+
+```
+Small fixes and improvements.
+
+- Holiday Lights is still on until January 7 🎄
+```
+
+Türkçe (tr-TR):
+
+```
+Küçük düzeltmeler ve iyileştirmeler.
+
+- Yılbaşı tahtaları 7 Ocak'a kadar sürüyor 🎄
+```
+
+Oyuncunun göreceği bir değişiklik yok: bu sürümün tek işi analitik
+(Firebase, `ANALITIK.md`). Kural gereği nota girmiyor — oyuncu görmüyor.
+Gizlilik sayfası ve Play'deki Veri güvenliği formu bu sürümle birlikte
+güncellendi; analitikli ilk paket bu.
+
+Sürüm adı (yalnızca panoda görünür): `60 (1.16)`

@@ -6,8 +6,8 @@
     "uploaded": []
   },
   "fruithole": {
-    "versionCode": 60,
-    "versionName": "1.15",
+    "versionCode": 61,
+    "versionName": "1.16",
     "uploaded": [
       21,
       22,
@@ -47,7 +47,7 @@
       58,
       59
     ],
-    "built": 59,
+    "built": 60,
     "builtCodes": [
       46,
       47,
@@ -62,7 +62,8 @@
       56,
       57,
       58,
-      59
+      59,
+      60
     ]
   },
   "slicer": {
