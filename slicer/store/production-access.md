@@ -109,3 +109,31 @@ Aralık gecesi düğme hâlâ kapalıydı (13/14 gün).
 - [x] 4. cevaptaki sayılar depodan okundu: içerik 28. bölümde duruyor
       (`slicer/index.html`, havuz tavanı), altı bıçak, dokuz hedef, dokuz
       dil (`DILLER`), yalnızca ödüllü reklam, satın alma yok.
+
+---
+
+## Gönderildi — 17 Aralık 01:07
+
+Kaan "Evet, başvur" dedi. Play: "Üretim erişimi başvurunuzu aldık",
+inceleme genelde 7 gün. Sonuç hesap sahibine e-postayla gelir.
+
+**Form yukarıdaki dört soruyu sormuyor.** Gerçek form dört adım, sekiz
+alan, her metin **en fazla 300 karakter**; önceki başvurunun cevapları
+taslak olarak dolu geliyor. Yukarıdaki uzun cevaplar kısaltılarak
+girildi; gönderilen metinler:
+
+1. *Testçileri nereden buldunuz?*
+   Developer test-exchange groups on Telegram, where independent Android developers test each other's apps, plus friends in Turkey I asked directly. All joined through the Google Group linked to the closed test and installed from Play. Twelve have stayed opted in since the last review.
+   *Testçi bulmak ne kadar kolaydı?* Ne zor ne de kolay (eski seçim).
+   *Etkileşim beklentiyle tutarlı mı?*
+   Less than we hoped: most testers opened the game once or twice and did not return, so later levels, blades and goals saw little use. We expected daily play. Builds since then rework the first levels, show the next goal after each level and add an optional daily reminder.
+   *Geri bildirim ve nasıl toplandı?*
+   Via direct messages with screenshots, Play Console engagement data and my own play on a phone. Testers liked the controls and visuals; Turkish players asked for their language. The game is now in nine languages, levels 1-2 teach the core move and there is a daily reward reminder.
+2. *Hedef kitle*, *sizi ayıran ne*, *ilk yıl yükleme (Bilmiyorum)*: eski
+   cevaplar, hâlâ doğru, değiştirilmedi.
+3. *Ne değiştirdiniz?*
+   Testers opened it once and left, so builds since then target the first minutes: levels 1-2 teach sliding, the clear screen shows the next goal or blade, an optional daily reminder, nine languages (many testers were Turkish), a snowy seasonal event, and anonymous analytics.
+   *Üretime hazır olduğuna nasıl karar verdiniz?*
+   It is complete and stable: endless levels with new obstacles up to 28, six blades, six settings, nine goals, offline play. Every build passes 27 automated checks on the packaged game before upload. Rewarded video only, no purchases. Analytics will now show whether retention improved.
+4. *Bu sefer neleri farklı yaptınız?*
+   Since the 1 Dec review three builds shipped (6-8): the game now speaks nine languages instead of English only, a snowy seasonal event runs to January 7, and anonymous analytics show where players stop, so after launch I can fix the exact level where people leave.

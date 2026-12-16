@@ -103,3 +103,12 @@ real players to see whether the first hours hold them.
 - [ ] Terfi ederken sürüm notlarını üretim sürümüne yeniden gir:
       kapalı test sayfasında JS ile girilen not kaydedilmedi, klavyeyle
       girilince tuttu. Slice Rush 8'de de düşmüş olabilir.
+
+## Form hakkında (Slice Rush başvurusundan, 17 Aralık)
+
+Gerçek form yukarıdaki sorulardan farklı: dört adım (kapalı test, oyun,
+üretime hazırlık, ek test), her metin **en fazla 300 karakter**, ayrıca
+"testçi bulmak ne kadar kolaydı" ve "ilk yıl kaç yükleme" seçmeli
+soruları var. Soruların tam listesi ve gönderilen örnek metinler
+`slicer/store/production-access.md` sonunda. Motor Works'ün ilk
+başvurusu olduğu için taslak boş gelir; cevapları 300'e göre kısalt.
