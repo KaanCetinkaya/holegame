@@ -396,3 +396,34 @@ Bu, yukarıdaki "açılış yetiyor gibi görünüyor ama tekrar açılış
 bilinmiyor" sorusunun cevabı: tekrar açılış yok. Ret sebebi büyük
 ihtimalle bu, güncelleme eksikliğiyle birlikte. Yeni 14 günde ölçü bu
 grafik: günlük etkin cihaz her gün en az birkaç olmalı.
+
+## 16 Aralık: başvurudan önce "oyunu aç" mesajı
+
+Son 28 günde Slice Rush'ı açan cihaz **3**. Testçi kayıtlı, oyun açılmıyor;
+iki ret de büyük ihtimalle bundan. Başvuru 17 Aralık'ta (Kaan: "hemen
+gönder"). Bu mesaj yeni testçi aramıyor, **kayıtlı olanlardan** oyunu
+açmalarını istiyor. Kaan atıyor; kimlere, onun kararı.
+
+Yabancı testçilere (Telegram'da karşılıklı test yapılanlar):
+
+```
+Hey! Thanks again for testing Slice Rush 🙏 Google is reviewing it for
+release tomorrow and it looks at whether testers actually play. Could
+you open it today or tomorrow and play a few levels? Takes 2 minutes.
+https://play.google.com/store/apps/details?id=com.kaancetinkaya.slicerush
+Happy to do the same for your app anytime — just send the link.
+```
+
+Türkçe tanıdıklara:
+
+```
+Selam! Slice Rush'ı test ettiğin için tekrar sağ ol 🙏 Google yarın
+yayına alıp almayacağına bakıyor ve testçilerin oyunu gerçekten açıp
+açmadığına bakıyor. Bugün ya da yarın bir açıp birkaç bölüm oynar
+mısın? 2 dakika sürer.
+https://play.google.com/store/apps/details?id=com.kaancetinkaya.slicerush
+```
+
+Neye dikkat: bağlantı **mağaza sayfası**, testçi zaten kayıtlı. Puan ya
+da yorum istenmiyor (Play kuralına aykırı, "puan değişimi" isteyenler
+yukarıda atlananlar arasında).
