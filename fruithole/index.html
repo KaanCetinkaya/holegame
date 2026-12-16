@@ -26424,6 +26424,17 @@ let lastWholeSecond = -1;
 let streak = 0, lastEatAt = -9999;
 let runStart = 0;
 let revivedThisLevel = false;
+// Bu bölümde saatin gerçekten işlediği saniye (canlanmadan sonrası dahil).
+// Analitiğe `time_used` / `time_pct` diye gidiyor: `holesaat` "saat gereğinin
+// 3.3 katı" diyor ama o bir bot; süreyi kısma kararı gerçek oyuncuların
+// saatin ne kadarını kullandığıyla verilecek (ANALITIK.md).
+let clockRun = 0;
+// Bölüm sonu olayına eklenen saat alanları. Bulmacada saat işlemiyor, orada yok.
+function saatAlanlari() {
+  if (missionKind === 'puzzle' || !(timeFull > 0)) return {};
+  return { time_given: Math.round(timeFull), time_used: Math.round(clockRun),
+           time_pct: Math.round(100 * clockRun / timeFull) };
+}
 
 // Seconds a perfect boustrophedon sweep of the whole board would take. The
 // hole clears a lane of its own diameter and that diameter grows as it eats,
@@ -27352,6 +27363,7 @@ function startRun() {
   camX = 0; camZ = 0;
   fitCamera();
   timeLeft = timeFull = levelTime();
+  clockRun = 0;
   lastWholeSecond = -1;
   streak = 0;
   shotHits = 0;
@@ -27659,7 +27671,7 @@ function onCleared() {
   const earned = liveStars();
   state = 'won';
   analitik('level_end', { level: cleared, mode: 'story', success: 1, stars: earned,
-                         revived: revivedThisLevel ? 1 : 0 });
+                         revived: revivedThisLevel ? 1 : 0, ...saatAlanlari() });
   sfx.win();
   fillStats(earned);
 
@@ -27842,7 +27854,7 @@ function onTimeUp() {
   if (dailyRun) { endDailyRun(false); return; }
   state = 'lost';
   analitik('level_end', { level, mode: 'story', success: 0, reason: 'time',
-                         revived: revivedThisLevel ? 1 : 0 });
+                         revived: revivedThisLevel ? 1 : 0, ...saatAlanlari() });
   sfx.lose();
   fillStats();
   // Kaç kaldığı, bölümün ne istediğine göre: siparişte kalan meyve tarlanın
@@ -31186,6 +31198,7 @@ function tick(now) {
     // Bulmacada saat hiç işlemiyor: kaybettiren şey süre değil sıra.
     if (missionKind !== 'puzzle') {
       timeLeft -= Math.min(0.25, elapsed);
+      clockRun += Math.min(0.25, elapsed);
       if (timeLeft <= 0) { timeLeft = 0; updateTimeUI(); onTimeUp(); }
       else updateTimeUI();
     } else {

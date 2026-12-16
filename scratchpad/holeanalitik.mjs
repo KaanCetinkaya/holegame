@@ -62,6 +62,34 @@ console.log('\n1) Bölüm geçilince');
      'level_end success=1, yıldızla', JSON.stringify(bul(l, 'level_end').map(e => e.p)));
 }
 
+console.log('\n1b) Saat alanları: bölüm sonu saatin ne kadarının kullanıldığını taşıyor');
+// `holesaat` "saat gereğinin 3.3 katı" diyor; süreyi kısma kararı gerçek
+// oyuncuların saatin ne kadarını kullandığına bakılarak verilecek. O sayı
+// `level_end`'in `time_used`/`time_pct` alanından geliyor. Burada saat gerçekten
+// işliyor (birkaç saniye bekleniyor) ve kullanılan süre, HUD'daki kalan saatle
+// karşılaştırılıyor: `time_given - kalan` ≈ `time_used`. Hatayı geri koyunca
+// (saat sayacı artmıyor) time_used 0 kalıyor ve bu kapı düşüyor.
+{
+  await temizle(pg);
+  await pg.evaluate(() => { window.fruitHoleSetLevel(5); window.fruitHoleStartLevel(); });
+  await pg.waitForTimeout(7000);
+  const kalan = await pg.evaluate(() => { const k = window.fruitHoleWhere().timeLeft; window.fruitHoleClear(); return k; });
+  const e = bul(await olaylar(pg), 'level_end')[0];
+  const p = e ? e.p : {};
+  console.log('     kalan saat ' + kalan + ' sn, olay ' + JSON.stringify(p));
+  ok(p.time_given > 0, 'time_given verilen saat (sn)');
+  ok(p.time_used >= 2, 'time_used: saat işledi (en az 2 sn)', 'time_used=' + p.time_used);
+  ok(Math.abs(p.time_used - (p.time_given - kalan)) <= 1.5, 'time_used = verilen - kalan (±1.5 sn)',
+     `${p.time_used} vs ${(p.time_given - kalan).toFixed(1)}`);
+  ok(Math.abs(p.time_pct - 100 * p.time_used / p.time_given) <= 2, 'time_pct = kullanılan / verilen');
+
+  // Hemen bitirilen bölüm sıfır saniye yazar: sayaç bölümler arasında taşınmıyor.
+  await temizle(pg);
+  await pg.evaluate(() => { window.fruitHoleSetLevel(3); window.fruitHoleStartLevel(); window.fruitHoleClear(); });
+  const e2 = bul(await olaylar(pg), 'level_end')[0];
+  ok(e2 && e2.p.time_used === 0, 'yeni bölümde sayaç sıfırdan başlıyor', JSON.stringify(e2 && e2.p));
+}
+
 console.log('\n2) Süre bitince, canlanınca, yine bitince');
 {
   await temizle(pg);

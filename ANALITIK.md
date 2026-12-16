@@ -135,10 +135,22 @@ evet/hayır `1`/`0`.
 | Olay | Ne zaman | Parametreler |
 |---|---|---|
 | `level_start` | Bölüm başladı (yeniden deneme dahil) | `level`, `mode` (`story`/`daily`), `try` |
-| `level_end` | Bölüm bitti | `level`, `mode`, `success`, `stars`, `reason` (`time`/`stuck`), `revived`, günlükte `score` |
+| `level_end` | Bölüm bitti | `level`, `mode`, `success`, `stars`, `reason` (`time`/`stuck`), `revived`, günlükte `score`; hikâyede geçince ve süre bitince `time_given`, `time_used` (sn), `time_pct` (bulmacada yok) |
 | `ad_rewarded` | Ödüllü reklam teklifi | `where` (`revive` ya da düğme kimliği), `ok`, `level` |
 | `ad_interstitial` | Geçiş reklamı gösterildi | `level` |
 | `iap_purchase` / `iap_cancel` | Satın alma | `product`, `level` |
+
+**Saat alanları (16 Aralık, Fruit Hole 61'den itibaren).** `holesaat` bot
+oynayarak "saat gereğinin 3.3 katı" diyor ve süreyi kısma kararı Kaan'ın.
+Bu alanlar o kararı gerçek oyuncularla vermek için: `time_pct` saatin
+yüzde kaçının kullanıldığı (canlanmadan sonrası dahil, yani süre bitince
+100'ü geçebilir). Bakılacak: `success=1` bölümlerde `time_pct` dağılımı,
+bölüm aralığına göre. Oyuncuların çoğu %30'un altında bitiriyorsa saat
+gerçekten bol; %70'in üstündeyse bot yanılıyor. Raporda görmek için
+Firebase → Analytics → Özel tanımlar'da `time_pct` ve `time_used` özel
+**metrik** olarak kaydedilmeli (kaydedilmeden önce gelen değerler raporlara
+geriye dönük girmez — sürümle aynı gün kaydet). Ölçümü
+`scratchpad/holeanalitik.mjs` 1b; sayaç bozulunca düşüyor.
 
 ### Slice Rush
 
