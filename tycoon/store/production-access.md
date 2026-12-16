@@ -104,11 +104,63 @@ real players to see whether the first hours hold them.
       kapalı test sayfasında JS ile girilen not kaydedilmedi, klavyeyle
       girilince tuttu. Slice Rush 8'de de düşmüş olabilir.
 
-## Form hakkında (Slice Rush başvurusundan, 17 Aralık)
+## Forma girilecekler — 17 Aralık hazırlandı
 
-Gerçek form yukarıdaki sorulardan farklı: dört adım (kapalı test, oyun,
-üretime hazırlık, ek test), her metin **en fazla 300 karakter**, ayrıca
-"testçi bulmak ne kadar kolaydı" ve "ilk yıl kaç yükleme" seçmeli
-soruları var. Soruların tam listesi ve gönderilen örnek metinler
-`slicer/store/production-access.md` sonunda. Motor Works'ün ilk
-başvurusu olduğu için taslak boş gelir; cevapları 300'e göre kısalt.
+Gerçek form dört adım, sekiz alan, her metin **en fazla 300 karakter**
+(Slice Rush başvurusundan öğrenildi). Yukarıdaki uzun cevaplar yalnızca
+kaynak; forma **bunlar** girilir. Sayılar 17 Aralık'ta doğrulandı:
+sayaç 13/14 (düğme 18 Aralık'ta açılıyor), 11 aylık etkin cihaz (3'ten),
+`npm run test:tycoon` 43/43, değişiklikler 1 ve 15 Aralık commit'lerinden.
+"Testçilerin çoğu öğreticiyi geçti" gibi Play'in göstermediği şeyler
+bilerek yazılmadı.
+
+Alanlara JS ile değer verme, Angular almıyor: alanı odakla, `ctrl+a`,
+klavyeyle yaz. Sonunda **Uygula**.
+
+### 1. Kapalı testiniz hakkında
+
+*Testçileri nereden buldunuz?*
+```
+Closed-testing exchange groups for independent Android developers on Telegram, where developers install and test each other's apps, and direct messages to developers there. All joined via the Google Group linked to the test and installed from Play. Twelve have stayed opted in throughout.
+```
+*Testçi bulmak ne kadar kolaydı?* **Ne zor ne de kolay**
+
+*Testçilerden nasıl bir etkileşim aldınız (beklentiyle tutarlı mı)?*
+```
+11 devices opened it in the last 28 days, up from 3. Idle games are played in short visits, so that matched my expectation. What testers could not show is the branch restart loop, which takes days of play; that is what I need real players for, and analytics now measure it.
+```
+*Geri bildirimi özetleyin, nasıl topladınız?*
+```
+Via direct messages with screenshots, Play Console engagement data and my own play on a phone. The main problems: the tutorial stopped before the first money, the cash counter was cut off on small screens in Turkish, and a pile of goods could get stuck unpicked. All fixed.
+```
+
+### 2. Oyununuz hakkında
+
+*Hedef kitle?*
+```
+Idle-game players who like short check-ins: a few minutes of decisions, then the factory runs offline. Teens and adults worldwide, in nine languages. Not made for children; no chat, no user-generated content.
+```
+*Oyununuzu diğerlerinden ayıran ne?*
+```
+The puzzle is the bottleneck: four stations in a line and only the slowest one is worth upgrading, and the game names it, so spending is a decision, not a guess. Stations double at milestones and the factory visibly re-fits itself: steel, chrome, gold.
+```
+*İlk yıl kaç yükleme?* **Bilmiyorum**
+
+### 3. Üretime hazırlık durumunuz
+
+*Kapalı testten öğrendiklerinizle ne değiştirdiniz?*
+```
+The tutorial now walks the whole line and asks for the first upgrade only when it is affordable; the cash counter fits small screens; stuck piles are fixed; nine languages; a snowy seasonal event; anonymous analytics to see where players stop. Fixes are covered by automated checks.
+```
+*Üretime hazır olduğuna nasıl karar verdiniz?*
+```
+Complete and stable: four stations, upgrades, managers, research, daily tasks, goals, offline earnings and branches, offline play with a backup code. Every build passes 43 automated checks on the packaged game, including economy balance. Optional rewarded video and three one-time purchases.
+```
+
+### 4. Ek test
+
+*Bu sefer neleri farklı yaptınız?* (ilk başvuru; form bu adımı
+göstermezse atla)
+```
+This is the first application. During the test three builds shipped (9-11): the tutorial and small-screen fixes, eight more languages, a seasonal event, and analytics so that after launch I can see which station or hour loses players and fix that.
+```
