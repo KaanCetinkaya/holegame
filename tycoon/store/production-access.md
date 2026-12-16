@@ -96,5 +96,10 @@ real players to see whether the first hours hold them.
       işlemleri" ve "İşlem geçmişi" eklendi (toplanıyor, paylaşılmıyor,
       zorunlu, amaç Analiz); "Cihaz kimlikleri"nin toplama amaçlarına
       Analiz eklendi. Üç satın alma ürünü aynı gece Play'de açıldı (`iap.md`).
-- [ ] Paket `npm run release:tycoon` ile: `REKLAMLAR GERÇEK`, analitik
-      açık.
+- [x] Paket `npm run release:tycoon` ile: `REKLAMLAR GERÇEK`, analitik
+      açık. **11 (1.0)** 16 Aralık'ta kapalı teste yüklendi, Veri güvenliği
+      formuyla birlikte incelemeye gönderildi. Üretim izni gelince bu
+      sürüm terfi ettirilir.
+- [ ] Terfi ederken sürüm notlarını üretim sürümüne yeniden gir:
+      kapalı test sayfasında JS ile girilen not kaydedilmedi, klavyeyle
+      girilince tuttu. Slice Rush 8'de de düşmüş olabilir.
