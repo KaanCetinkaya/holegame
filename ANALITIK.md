@@ -218,3 +218,21 @@ cevapların sorumluluğu geliştiricide; Google sayfası değişirse ona göre.
 **Hedef kitle**: uygulamalardan biri 13 yaş altını da hedefliyorsa
 (Aileler politikası), Play yalnızca kendi onayladığı SDK'lara izin veriyor
 ve Firebase Analytics'in o listedeki durumunu yüklemeden önce kontrol et.
+
+## İlk bakış — 17 Aralık
+
+Veri geliyor (GA4 mülkü `p570061044`, Firebase "peelo-games"; Play
+Console hesabı gibi `authuser=1`). Standart raporlar bir gün geriden
+geliyor: 17 Aralık'ta en son gün 16 Aralık.
+
+- 16 Aralık: 16 kullanıcı, 17 first_open, ama `level_start` yalnızca
+  **1 kullanıcıda**. 16 kullanıcının **15'i aynı cihaz modeli
+  `IN2025`** ve hepsi aynı gün geldi: bu, üç oyunun yüklemesinden sonra
+  Play'in yayın öncesi raporunu çalıştıran **test robotları**, gerçek
+  oyuncu değil. Bir huni okurken `Cihaz modeli = IN2025`'i dışarıda bırak.
+- Fruit Hole'un Play tablosu (son 28 gün): 2,09 B gösterim, 7 edinme,
+  5 ilk açılış, 7 aylık etkin cihaz. Bölüm bölüm bir huni için **bu sayı
+  çok küçük**: 5 kişilik bir huninin "3. bölümde %40 kaybediyoruz"u bir
+  kişidir. Darboğaz bugün bölümler değil, **gösterimden yüklemeye**
+  geçiş (%0,3); ikon B denemesi (20 Aralık civarı bakılacak) tam oraya
+  dokunuyor.
