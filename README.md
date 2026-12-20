@@ -93,6 +93,33 @@ Android Studio'da:
 2. `.aab` yükle: İç test → Kapalı test → Üretim.
 3. Gerekenler: gizlilik politikası URL'si (reklam eklenirse zorunlu), içerik derecelendirme anketi, veri güvenliği formu, mağaza görselleri (ikon 512×512, feature grafiği 1024×500, ≥2 ekran görüntüsü), açıklama.
 
+### Play'in sürüm sayfasındaki üç öneri (21 Aralık okundu)
+
+Fruit Hole 60'ın üretim sayfası "3 işlem öneriliyor" diyor; aynı Capacitor
+kabuğu üç oyunda da var. Üçü de bakıldı, **hiçbiri iş istemiyor**:
+
+- **"Uçtan uca ekran tüm kullanıcılara gösterilmeyebilir"** (Android 15,
+  hedef SDK 35+; bizimki 36). Capacitor 8'in `SystemBars`'ı bunu
+  karşılıyor: WebView 140 ve üstünde, `viewport-fit=cover` olduğu için
+  çubukların yüksekliği `env(safe-area-inset-*)`'e geçiyor ve üç oyunun da
+  üst/alt HUD'u onu kullanıyor; daha eski WebView'de Capacitor görünümü
+  çubukların dışına kendisi itiyor ve `env()` 0 kalıyor. İki yolda da HUD
+  çubuğun altına girmiyor. Play'in uyarısı statik tarama, cihaza bakmıyor.
+  `viewport-fit=cover` ya da `env(safe-area-inset-*)` kaldırılırsa bu
+  değişir.
+- **"Desteği sonlandırılmış API: LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES"**:
+  çağıran AdMob (`com.google.android.gms.ads`) ve Play Core
+  (`HsdpShimActivity`), bizim kodumuz değil. Kütüphaneler güncellenince
+  gider.
+- **"R8 optimizasyonu"**: bilerek kapalı. Capacitor eklentileri yansımayla
+  bulunuyor; R8 kuralsız açılırsa bir eklenti sessizce düşebilir, ve
+  kazanç (birkaç MB) bunu göze aldırmıyor.
+
+Lansman öncesi rapor (robot testi) üç oyunda da **yok** ("rapor
+oluşturmak için yapı yükleyin"); robotlar 16 Aralık'ta çalıştı (Firebase'de
+15 `IN2025`), ama rapor görünmüyor. Kilitlenme/ANR: 23 Kas–21 Ara üç
+oyunda da **sıfır**.
+
 ## Reklam (AdMob)
 
 > Aşağısı **Hole** içindir. Fruit Hole'un kendi reklam kancaları
