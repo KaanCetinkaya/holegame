@@ -90,3 +90,36 @@ cihaz büyük ihtimalle Kaan'ın kendi cihazları. Önceki notlarda geçen
 Slice Rush'tan çıkan ders bu teste baştan girmeli: kayıt yetmiyor,
 testçinin **14 gün boyunca** dönmesi gerekiyor ve test içinde en az bir
 güncelleme yüklenmeli.
+
+## 21 Aralık: inceleme sırasında "oyunu aç" mesajı
+
+Üretim başvurusu 21 Aralık'ta gönderildi; inceleme ~7 gün. Google
+testçilerin oyunu gerçekten oynayıp oynamadığına bakıyor — Slice Rush üç
+kez bundan döndü (aylık etkin cihaz 3). Motor Works'te durum iyi (12),
+ama inceleme süresince açık kalması işe yarar. Bu mesaj yeni testçi
+aramıyor, **kayıtlı olanlardan** oyunu açmalarını istiyor. Kaan atıyor;
+kimlere, onun kararı.
+
+Yabancı testçilere (Telegram'da karşılıklı test yapılanlar):
+
+```
+Hey! Thanks again for testing Motor Works 🙏 Google is reviewing it for
+release this week and it looks at whether testers actually play. Could
+you open it in the next few days and collect your factory's earnings?
+It's an idle game, so even a minute counts.
+https://play.google.com/store/apps/details?id=com.kaancetinkaya.motorworks
+Happy to do the same for your app anytime — just send the link.
+```
+
+Türkçe tanıdıklara:
+
+```
+Selam! Motor Works'ü test ettiğin için tekrar sağ ol 🙏 Google bu hafta
+yayına alıp almayacağına bakıyor ve testçilerin oyunu gerçekten açıp
+açmadığına bakıyor. Önümüzdeki birkaç gün bir açıp fabrikanın
+kazancını toplar mısın? Boşta çalışan bir oyun, bir dakika bile yeter.
+https://play.google.com/store/apps/details?id=com.kaancetinkaya.motorworks
+```
+
+Bağlantı mağaza sayfası, testçi zaten kayıtlı. Puan ya da yorum
+istenmiyor (Play kuralına aykırı).

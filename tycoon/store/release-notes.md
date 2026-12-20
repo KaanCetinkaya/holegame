@@ -8,6 +8,67 @@ altında; karakter sayıları başlıkların yanında.
 
 ---
 
+## Üretime taşıma günü (sürüm kodu 11, 21 Aralık hazırlandı)
+
+Google üretim erişimini verince 11 kapalı testten **üretime terfi**
+ettirilir; Play bu sefer notları "Yenilikler" diye **yeni oyunculara**
+gösterecek, o yüzden "küçük düzeltmeler" değil "hoş geldin". Oyun ve
+mağaza sayfası dokuz dilde (`es` için Play'de iki giriş var: es-419 ve
+es-ES), notlar da öyle. Tek blok halinde yapıştırılır: Play etiketleri
+kendisi dillere dağıtıyor ve "10/10 dil" demeli.
+
+**7 Ocak'tan sonra terfi edilirse** ikinci satırı (Yılbaşı) her dilden
+sil: etkinlik bitmiş olur. Klavyeyle gir — JS ile girilen not
+kaydedilmiyor (`production-access.md`).
+
+Karakter sayıları (sınır 500): en 77, tr 69, es 88, pt 85, id 84, ru 84,
+hi 90, de 92, fr 93.
+
+```
+<en-US>
+Welcome to Motor Works! 🏭
+• Holiday Lights: a snowy factory until January 7 🎄
+</en-US>
+<tr-TR>
+Motor Works'e hoş geldin! 🏭
+• Yılbaşı: 7 Ocak'a kadar karlı fabrika 🎄
+</tr-TR>
+<es-419>
+¡Bienvenido a Motor Works! 🏭
+• Luces navideñas: una fábrica nevada hasta el 7 de enero 🎄
+</es-419>
+<es-ES>
+¡Bienvenido a Motor Works! 🏭
+• Luces navideñas: una fábrica nevada hasta el 7 de enero 🎄
+</es-ES>
+<pt-BR>
+Bem-vindo ao Motor Works! 🏭
+• Luzes de Natal: uma fábrica com neve até 7 de janeiro 🎄
+</pt-BR>
+<id>
+Selamat datang di Motor Works! 🏭
+• Lampu Liburan: pabrik bersalju sampai 7 Januari 🎄
+</id>
+<ru-RU>
+Добро пожаловать в Motor Works! 🏭
+• Новогодние огни: заснеженный завод до 7 января 🎄
+</ru-RU>
+<hi-IN>
+Motor Works में आपका स्वागत है! 🏭
+• छुट्टियों की रोशनी: 7 जनवरी तक बर्फ़ से ढकी फ़ैक्टरी 🎄
+</hi-IN>
+<de-DE>
+Willkommen bei Motor Works! 🏭
+• Festtagslichter: eine verschneite Fabrik bis zum 7. Januar 🎄
+</de-DE>
+<fr-FR>
+Bienvenue dans Motor Works ! 🏭
+• Lumières des fêtes : une usine enneigée jusqu'au 7 janvier 🎄
+</fr-FR>
+```
+
+---
+
 ## Bu sürüm (sürüm kodu 11) — üretime giden ilk paket
 
 Oyuncuya görünen fark yok; eklenen şey analitik (`ANALITIK.md`).
