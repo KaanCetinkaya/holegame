@@ -137,3 +137,12 @@ girildi; gönderilen metinler:
    It is complete and stable: endless levels with new obstacles up to 28, six blades, six settings, nine goals, offline play. Every build passes 27 automated checks on the packaged game before upload. Rewarded video only, no purchases. Analytics will now show whether retention improved.
 4. *Bu sefer neleri farklı yaptınız?*
    Since the 1 Dec review three builds shipped (6-8): the game now speaks nine languages instead of English only, a snowy seasonal event runs to January 7, and anonymous analytics show where players stop, so after launch I can fix the exact level where people leave.
+
+## Üçüncü ret — 17 Aralık (Perşembe) 19:15
+
+Yine "daha fazla test". 21 Aralık'ta sayaç "12 test kullanıcısı
+kesintisiz olarak 3 gündür kayıtlı"; düğme en erken **1 Ocak** civarı
+açılır. Üç retin ortak noktası 16 Aralık'taki "Risk" maddesi: aylık etkin
+cihaz 3, yani testçiler kayıtlı ama oyunu açmıyor. Cevapları yeniden
+yazmak bunu değiştirmez; bir sonraki başvurudan önce testçilerin oyunu
+gerçekten açması gerekiyor (`testers.md`, "oyunu aç" mesajı).
