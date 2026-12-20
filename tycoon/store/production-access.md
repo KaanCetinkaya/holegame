@@ -164,3 +164,13 @@ göstermezse atla)
 ```
 This is the first application. During the test three builds shipped (9-11): the tutorial and small-screen fixes, eight more languages, a seasonal event, and analytics so that after launch I can see which station or hour loses players and fix that.
 ```
+
+## Gönderildi — 21 Aralık
+
+Kaan "Evet, başvur" dedi. Play: "Üretim erişimi başvurunuzu aldık",
+inceleme genelde 7 gün, sonuç e-postayla. Form **üç adım, yedi alan**
+çıktı (ilk başvuruda "Ek test" adımı yok, yani 8. cevap girilmedi).
+Seçimler: "Ne zor ne de kolay", "Bilmiyorum". Metinler yukarıdakilerle
+aynı, bir farkla: etkileşim cevabının ilk cümlesi 21 Aralık'taki Play
+sayısına göre "12 devices were active in the last 28 days, up from 4."
+oldu (17 Aralık'ta 11 ve 3'tü). Play Console hesabı artık `/u/0/`.
