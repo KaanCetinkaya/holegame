@@ -427,3 +427,88 @@ https://play.google.com/store/apps/details?id=com.kaancetinkaya.slicerush
 Neye dikkat: bağlantı **mağaza sayfası**, testçi zaten kayıtlı. Puan ya
 da yorum istenmiyor (Play kuralına aykırı, "puan değişimi" isteyenler
 yukarıda atlananlar arasında).
+
+## 21 Aralık: dördüncü başvurudan önce **oynayan** testçi çağrısı
+
+Üç ret, tek sebep: 12 kişi kayıtlı, son 28 günde oyunu açan cihaz 3.
+Liste dolu ama ölü. Sayaç 17 Aralık'tan beri yeniden işliyor, düğme ~1
+Ocak'ta açılıyor. Bu çağrı yeni kişileri **eskileri silmeden ekliyor**:
+grup üyesi çıkarılmıyor, 12'nin altına düşülmüyor, sayaç sıfırlanmıyor;
+yalnızca etkin cihaz sayısı artıyor. Hedef: başvuru gününe kadar 5-10
+yeni ve **gerçekten açan** kişi.
+
+Eski çağrılardan farkı tek şey ve metnin kalbi o: **bir kez kurup
+kapatmak yetmiyor, birkaç farklı gün açmak gerekiyor.** Bunu açıkça
+istemeyen çağrı, Slice Rush'ın bugünkü listesini üretti. Karşılık da
+aynı ölçüde: söz verilen uygulamaları biz de birkaç gün açıyoruz.
+
+Bağlantılar ve grup değişmedi (`fenix-game-testers`). Kaan paylaşıyor;
+Claude hiçbir yere göndermiyor.
+
+### Değiş tokuş grupları (Telegram) — grubun kendi kalıbında
+
+```
+Hi developers! Looking for a few testers who will actually open the game
+on 3-4 different days this week — and I'll do exactly the same for your
+app, not just install it. Drop your links and I'll join today.
+
+Slice Rush — a one-finger blade game: you set the blade's height, it
+cuts everything it meets, and you miss the bars. Snowy night levels
+until Jan 7, and it's in 9 languages.
+
+Join the authorized Google Group: https://groups.google.com/g/fenix-game-testers
+Opt in: https://play.google.com/apps/testing/com.kaancetinkaya.slicerush
+Install from Google Play with the same Google account: https://play.google.com/store/apps/details?id=com.kaancetinkaya.slicerush
+
+Please join and I will do the same for your app.
+```
+
+(t.me bağlantısı koyma, bot siliyor; üç bağlantı da google.com.)
+
+### r/alphaandbetausers
+
+Başlık:
+
+```
+[Android] Slice Rush - one-finger blade game, looking for testers who'll open it a few times this week
+```
+
+Gövde:
+
+```
+Slice Rush is a small one-finger game I'm building on my own. A blade
+flies down a corridor and the only thing you control is its height:
+slide your finger up and down, cut everything it meets, miss the bars.
+The cut is real — fruit is split exactly where the blade passes.
+
+It's on Google Play's closed test, and Google has turned it down for
+release three times for the same reason: testers installed it once and
+never came back. So this time I'm asking for something specific: open
+it on 3-4 different days over the next week, even for a couple of
+minutes. That's the whole ask.
+
+Three steps, in this order, with the Google account your phone's Play
+Store uses (any other account makes step 2 a 404):
+
+1. Join the group: https://groups.google.com/g/fenix-game-testers
+2. Opt in: https://play.google.com/apps/testing/com.kaancetinkaya.slicerush
+3. Install: https://play.google.com/store/apps/details?id=com.kaancetinkaya.slicerush
+
+It's mutual: drop your app's links in a comment and I'll join today and
+open it on several days too, not just once.
+
+Free, no signup, works offline, 9 languages, snowy night levels until
+January 7.
+```
+
+"Google üç kez reddetti" cümlesi bilerek orada: aynı durumdaki
+geliştiriciler için ne istediğini en kısa anlatan şey bu, ve doğru.
+
+### Takip
+
+- Söz verilen her uygulamayı **birkaç gün** aç — biz ne istiyorsak onu
+  ver; vermeyen atılıyor ve opt-in'lerinden çıkılıyor.
+- Başvurudan önce (~29-31 Aralık) Claude "Kullanıcı sayısını artırın"
+  sayfasında aylık etkin cihaza bakar. 3'ten belirgin yukarı çıkmadıysa
+  başvuruyu birkaç gün ertelemek, dördüncü reddi yemekten iyi: her ret
+  sayacı 14 gün geri atıyor.
