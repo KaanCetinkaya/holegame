@@ -154,14 +154,43 @@ for (const lv of BOLUMLER) {
     // fazla kare ilerletmek bir şey ölçmez. Rush bölümünde saat her
     // meyveyle doluyor, orada bütçe sabit.
     const enCok = Math.round((pr.mission === 'rush' ? 150 : saat + 10) * fps);
-    let kare = 0;
+    let kare = 0, sonYer = null, kac = 0, yan = 1;
     for (; kare < enCok; kare++) {
       const w = window.fruitHoleWhere();
       if (w.state !== 'playing') break;
       const h = window.fruitHoleNearest();
       if (h) {
-        const dx = h.x - w.x, dz = h.z - w.z, d = Math.hypot(dx, dz) || 1;
-        window.fruitHoleSteer(dx / d, dz / d);
+        let dx = h.x - w.x, dz = h.z - w.z;
+        const d = Math.hypot(dx, dz) || 1;
+        dx /= d; dz /= d;
+        // Sıkışınca dolaş.
+        //
+        // **21 Aralık:** 177 ve 247 "bot bitiremiyor" diye listede duruyordu,
+        // eski bol saatte de, ve "bot kusursuz değil" deyip geçiliyordu.
+        // Sebep saat değildi: büyümüş delik (yarıçap ~1.9) bir **kaya** ile
+        // bir **mancınık** arasındaki aralığa doğru sürülüyordu — aralık 4.9,
+        // deliğin geçmesi için 5.3 gerekiyor — ve iki katı cisim arasında
+        // kilitleniyordu. 177'de doksan saniye, 247'de yedi dakika aynı
+        // noktada, kımıldamadan. Oyuncu bunu görür ve dolaşır; yol açık
+        // (`fruitHoleCardReach` kart meyvelerinin hepsini ulaşılır buluyor).
+        //
+        // Kural tek ve cisimden bağımsız: delik bir saniye kımıldamazsa
+        // istenen yöne dik bir yana bir buçuk saniye sür, her sıkışmada
+        // öbür yana. Önce kayaya teğet sürmek denendi ve yetmedi: teğetin
+        // "hedef tarafı" tam mancınığa bakıyordu.
+        if (kare % fps === 0) {
+          if (sonYer && Math.hypot(w.x - sonYer.x, w.z - sonYer.z) < 0.05 && !kac) {
+            kac = Math.round(fps * 1.5); yan = -yan;
+          }
+          sonYer = { x: w.x, z: w.z };
+        }
+        if (kac > 0) {
+          kac--;
+          const ex = dx, ez = dz;
+          dx = -ez * yan + ex * 0.2; dz = ex * yan + ez * 0.2;
+          const n = Math.hypot(dx, dz); dx /= n; dz /= n;
+        }
+        window.fruitHoleSteer(dx, dz);
       }
       window.__step(1000 / fps);
     }
