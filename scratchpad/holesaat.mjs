@@ -97,6 +97,29 @@ const sayfaAc = async () => {
 // Bot kusursuz değil: bitiremediği bir bölüm, gerçek oyuncunun
 // kaybedeceği bölüm demek değil ama o yöne işaret ediyor. Sayı kesme
 // kararının kendisi bu betiğin işi değil, kararın bedelini göstermek.
+// ### Deneme tablosu — 21 Aralık, Kaan'ın kararı için
+//
+// `node holesaat.mjs 3` ve `--kat` ile, Kaan'ın makinesinde (Chrome),
+// her 3. bölüm, 34 ölçülebilir bölüm (6'sı bulmaca/rush, saatsiz). Bot
+// en yakın meyveye giden açgözlü bot: direksiyonu kusursuz, rotası
+// değil. Bir koşu ~3.5 dakika.
+//
+//   kat        3 yıldız  2 yıldız  1 yıldız  kaybetti  kalan pay (ortanca)
+//   bugünkü         32         1         1         0       %73
+//   2.2             33         1         0         0       %65
+//   1.9             29         5         0         0       %60
+//   1.6             24         9         1         0       %52
+//   1.3             14        15         4         1       %41
+//   1.1              4        20         5         5       %34
+//
+// Okuma: bugün saat botun işinin 3.6 katı; 1.6'ya kadar kimse
+// kaybetmiyor, iki yıldız ilk kez sıradanlaşıyor; 1.3'te üç yıldız
+// kazanılan bir şey oluyor ve ilk kayıp (115, mayın) geliyor; 1.1'de beş
+// bölüm bitmiyor (10, 16, 91, 106, 115). "+15 saniye" ödüllü reklamı
+// 1.3'e kadar hiç çıkmıyor (yalnızca kaybedince teklif ediliyor).
+// Gerçek oyuncu bottan yavaş olabilir (parmakla yön, tepki süresi), yani
+// bir kesme insana bota olduğundan sert gelir.
+
 const KAT = (() => {
   const i = process.argv.indexOf('--kat');
   return i === -1 ? null : Number(process.argv[i + 1]);
