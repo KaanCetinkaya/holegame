@@ -26548,7 +26548,15 @@ const ORDER_FLOOR = 30;     // küçük tarlada bile bölüm bölüm olsun
 // **iç içe** topluyor, yani gerçek yol `cardTourSeconds`in topladığından
 // kısa. Doğru sayı Kaan'ın oynamasından gelecek — dar gelirse yukarı,
 // her bölüm üç yıldız veriyorsa aşağı.
-const CARD_SLACK = 2.8;
+//
+// **21 Aralık: 2.8'den 1.6'ya indi, Kaan'ın kararı.** Bot ölçtü
+// (`scratchpad/holesaat.mjs`, "Deneme tablosu"): 2.8'de saat botun işinin
+// 3.6 katıydı, 34 bölümün 32'si üç yıldız, kimse kaybetmiyor, "+15
+// saniye" hiç çıkmıyordu. 1.6'da 24 üç yıldız, 9 iki yıldız, kayıp yok.
+// 1.3 daha sıkıydı ve ilk kaybı getiriyordu; gerçek oyuncu bottan yavaş
+// olabileceği için önce 1.6. Sonraki adım `level_end`'in `time_pct`
+// alanından (ANALITIK.md) gelecek.
+const CARD_SLACK = 1.6;
 // Geç turlarda pay daralıyor.
 //
 // Ölçüldü: dört tur boyunca kart/saniye oranı 1.10, 1.19, 1.16, 1.14 —
@@ -26568,7 +26576,9 @@ const CARD_SLACK = 2.8;
 // turunun iki katından fazla, yani yetişilebilir bir tahta. Taban olmadan
 // yedinci turda oran 1'in altına inerdi — bitirilemez bölüm demek.
 const CARD_SLACK_STEP = 0.15;
-const CARD_SLACK_MIN = 2.35;
+// 1.6'da tur başına inmek yok: ölçülen şey düz 1.6'ydı, ve 1.45'e
+// inen bir dördüncü tur ölçülmedi.
+const CARD_SLACK_MIN = 1.6;
 function cardSlack() {
   return Math.max(CARD_SLACK_MIN, CARD_SLACK - tier() * CARD_SLACK_STEP);
 }
@@ -26819,6 +26829,10 @@ function pickOrderType() {
 // bu ("temiz bir koşuda saatin üçte biri harcanmadan kalır").
 const PICTURE_SLACK = 5.0;
 
+// Süpürme dalının payı (şerit, kartsız ızgara, mayın tabanı). 2.6'dan
+// 1.6'ya indi, kart payıyla aynı gün ve aynı ölçümle (`CARD_SLACK`).
+const SWEEP_SLACK = 1.6;
+
 function levelTime() {
   if (!dailyRun && isPictureLevel(level)) {
     return Math.round(sweepSeconds() * PICTURE_SLACK * ease()) + upg('time') * 5;
@@ -26865,7 +26879,7 @@ function levelTime() {
     // yıldız. Yani bomba oyuncuya bölümü kaybettirmiyor, bölümü **ucuz
     // bitirmesini** engelliyor. Satır bunu söylemiyordu.
     : missionKind === 'mines'
-    ? Math.round(sweepSeconds() * 2.6) + MINE_ALLOW * BOMB_COST
+    ? Math.round(sweepSeconds() * SWEEP_SLACK) + MINE_ALLOW * BOMB_COST
     // Hedef kartı olan bölümün saati tarlanın tamamından değil, **kartların
     // istediği turdan** çıkıyor.
     //
@@ -26885,7 +26899,7 @@ function levelTime() {
     // bir kez yapıldı ve README'de duruyor ("42-82% spare everywhere").
     : cards.length
     ? Math.max(ORDER_FLOOR, Math.round(cardTourSeconds() * cardSlack()))
-    : Math.round(sweepSeconds() * 2.6);
+    : Math.round(sweepSeconds() * SWEEP_SLACK);
   // Geç turlar daha sıkı — ama sipariş bölümü hariç.
   //
   // Sıkıştırma süpürme saatinin payını yiyor: `sweepSeconds() * 2.6` kaba bir

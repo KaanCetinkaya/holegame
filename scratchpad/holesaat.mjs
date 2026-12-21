@@ -266,26 +266,41 @@ if (paylar.length) {
 // İkincisi tek başına yetmiyordu: hepsi birden bollaşırsa yayılım dar
 // kalır ve oyun yine kolaylaşır.
 const UC_YILDIZ = 0.45;
+// **21 Aralık: karar verildi ve kapı değişti.** Buradaki kapı "sıradan
+// bölümde bot hiç üç yıldız almıyor" diyordu ve aylarca kırmızıydı —
+// bozukluk değil, verilmemiş bir karardı (saat botun işinin 3.6 katı).
+// Kaan deneme tablosuna bakıp **1.6**'yı seçti (`CARD_SLACK`,
+// `SWEEP_SLACK`); 1.3'ü değil, çünkü gerçek oyuncu bottan yavaş olabilir.
+// Yani 1.6'da botun hâlâ sık üç yıldız alması kararın kendisi, hata değil:
+// üç yıldız sayısı artık kapı değil, tabloya yazılan bir sayı.
+//
+// Kapı kararı koruyor: **sıradan bölümlerde kalan payın ortancası %60'ı
+// geçmiyor.** Ölçüldü, koşular tohumlu ve sahte saatli, yani gürültüsüz:
+//   kat 2.8 (eski) %73 · 2.2 %68 · 1.9 %63 · 1.6 (karar) %56
+// Saat bir gün eski bolluğuna dönerse (bir sabit geri alınırsa, yeni bir
+// dal sessizce bol saat verirse) kapı düşüyor. Hata geri konarak denendi:
+// `CARD_SLACK` 2.8'e çekilince ortanca %73 ve kapı düşüyor.
 const siradan = bitti.filter(r => !r.mission && r.kind === 'ızgara');
 if (siradan.length) {
   const bol = siradan.filter(r => r.pay >= UC_YILDIZ);
-  check(bol.length === 0, 'sıradan bölümde bot üç yıldız almıyor',
-    bol.length ? `${bol.length}/${siradan.length} bölüm: ` +
-                 bol.map(r => `${r.lv}:%${Math.round(r.pay * 100)}`).join(' ')
-               : `en yüksek pay %${Math.round(Math.max(...siradan.map(r => r.pay)) * 100)}`);
-  if (bol.length) {
-    // Düşen bu satır bir bozukluk değil, **verilmemiş bir karar**. Okuyan
-    // kişi bunu bilmezse ya görmezden gelir ya da olmayan bir hatayı arar.
-    const ort = siradan.reduce((a, r) => a + r.pay, 0) / siradan.length;
-    console.log('       ^ bu kırmızı bir arıza değil, verilmemiş bir karar:');
-    console.log(`         saat botun işinin ${(1 / (1 - ort)).toFixed(1)} katı, ` +
-      `yani her bölüm üç yıldız ve "+15 saniye" ödüllü reklamı hiç çıkmıyor.`);
-    console.log('         düzeltmesi kat sayılarını kısmak (süpürme 2.6, kart 2.8) ve');
-    console.log('         bu, canlı bir oyunu herkes için zorlaştırmak demek — Kaan\'ın kararı.');
-  }
-  const en = Math.max(...siradan.map(r => r.pay)), az = Math.min(...siradan.map(r => r.pay));
-  check(en <= az * 2 + 0.12, 'sıradan bölümlerin kalan payı birbirine yakın',
-    `%${Math.round(az * 100)} – %${Math.round(en * 100)}`);
+  console.log(`  sıradan bölümde bot üç yıldız: ${bol.length}/${siradan.length} ` +
+    `(1.6 kararında beklenen; 2.8'de 23/23 idi)`);
+  const p = siradan.map(r => r.pay).sort((a, b) => a - b);
+  const ortanca = p[Math.floor(p.length / 2)];
+  check(ortanca <= 0.60, 'sıradan bölümlerde saat 1.6 kararında (kalan pay ortancası ≤ %60)',
+    `ortanca %${Math.round(ortanca * 100)}, saat botun işinin ` +
+    `${(1 / (1 - ortanca)).toFixed(1)} katı`);
+  // Yayılım: aynı sözü veren saat her tahtada benzer bir pay bırakmalı.
+  //
+  // Eski hâli kalan payı oranlıyordu (`en ≤ az×2 + %12`) ve ölçeğe bağlıydı:
+  // saat kısılınca aynı tahtalar aynı yayılımla düşüyordu (2.8'de %57–83
+  // geçti, 1.6'da %28–71 düştü). Ölçeksiz olan **kullanılan** pay: 2.8'de
+  // %17–43 (×2.5), 1.6'da %29–72 (×2.5) — aynı tahtalar, aynı sayı. Sınır
+  // ×3, ölçülen ×2.5'in üstünde.
+  const kul = siradan.map(r => 1 - r.pay);
+  const en = Math.max(...kul), az = Math.min(...kul);
+  check(en <= az * 3, 'sıradan bölümlerin kullandığı saat birbirine yakın',
+    `%${Math.round(az * 100)} – %${Math.round(en * 100)} (×${(en / Math.max(0.01, az)).toFixed(1)})`);
 }
 // Oyunun verdiği yıldız ile saatin söylediği yıldız aynı mı?
 //

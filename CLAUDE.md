@@ -224,11 +224,15 @@ dokuz tahtanın otuz birinde kör çıktı. Dosya artık kapı kurmadığı şey
 bir kapıdan da, her zaman düşen bir kapıdan da bu iyi.
 
 Düşen bir ölçüm iki şeyden biri olabilir ve ikisi aynı satır gibi görünür:
-**bozulmuş bir oyun**, ya da **verilmemiş bir karar**. `holesaat` bugün
-kırmızı duruyor çünkü saat yapması gereken işin 3.3 katı ve onu kısmak canlı
-bir oyunu herkes için zorlaştırmak demek — kararın sahibi Kaan, ve betik
-bunu çıktısında kendi söylüyor. Böyle bir kırmızıyı sessiz bırakmak, onu
-görmezden gelinecek bir satıra çevirir.
+**bozulmuş bir oyun**, ya da **verilmemiş bir karar**. `holesaat` aylarca
+kırmızı durdu çünkü saat yapması gereken işin 3.6 katıydı ve onu kısmak
+canlı bir oyunu herkes için zorlaştırmak demekti — kararın sahibi Kaan'dı,
+ve betik bunu çıktısında kendi söylüyordu. Böyle bir kırmızıyı sessiz
+bırakmak, onu görmezden gelinecek bir satıra çevirir. 21 Aralık'ta Kaan
+bir deneme tablosuna (her kat sayısında bot kaç yıldız alıyor, kaç bölüm
+kaybediyor) bakıp **1.6**'yı seçti; kapı artık o kararı koruyor. Yani
+kararı istemenin yolu: kırmızıyı bırakmak değil, seçeneklerin bedelini
+ölçüp tabloyla sormak.
 
 ## Dil
 

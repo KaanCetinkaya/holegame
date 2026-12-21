@@ -563,3 +563,91 @@ Gizlilik sayfası ve Play'deki Veri güvenliği formu bu sürümle birlikte
 güncellendi; analitikli ilk paket bu.
 
 Sürüm adı (yalnızca panoda görünür): `60 (1.16)`
+
+## 61 (1.17) — en 179 karakter, en uzunu es 213
+
+Tek blok, on dil etiketi: Play etiketleri kendisi dağıtıyor, "10/10 dil"
+demeli. Klavyeyle gir — JS ile girilen not kaydedilmiyor (Motor Works 11'de
+düştü). 7 Ocak'tan sonra yüklenirse son satırı her dilden sil.
+
+Oyuncunun göreceği değişiklik saat: sıradan ve süpürme bölümlerinde kat
+sayısı 2.8/2.6'dan 1.6'ya indi (Kaan, 21 Aralık; `scratchpad/holesaat.mjs`
+"Deneme tablosu"). Bot ilk 120 bölümde hepsini bitiriyor, kalan payın
+ortancası %73'ten %56'ya indi. "Yine bol vakit var" cümlesi bu ölçümden.
+Görünmeyen değişiklik: `level_end`'e `time_given`/`time_used`/`time_pct`
+(ANALITIK.md); Firebase'de özel metrik olarak sürümle aynı gün kaydedilmeli.
+
+```
+<en-US>
+Stars mean something now!
+
+- Levels have a tighter clock: three stars take a quick, clean run
+- Still plenty of time to finish every level
+- Holiday Lights is on until January 7 🎄
+</en-US>
+<tr-TR>
+Yıldızlar artık bir şey ifade ediyor!
+
+- Bölümlerin süresi kısaldı: üç yıldız için hızlı ve temiz bir koşu gerekiyor
+- Her bölümü bitirmek için yine bol vakit var
+- Yılbaşı tahtaları 7 Ocak'a kadar sürüyor 🎄
+</tr-TR>
+<es-419>
+¡Ahora las estrellas importan!
+
+- Los niveles tienen menos tiempo: tres estrellas piden una partida rápida y limpia
+- Sigue habiendo tiempo de sobra para terminar cada nivel
+- Luces navideñas hasta el 7 de enero 🎄
+</es-419>
+<es-ES>
+¡Ahora las estrellas importan!
+
+- Los niveles tienen menos tiempo: tres estrellas piden una partida rápida y limpia
+- Sigue habiendo tiempo de sobra para terminar cada nivel
+- Luces navideñas hasta el 7 de enero 🎄
+</es-ES>
+<pt-BR>
+Agora as estrelas valem algo!
+
+- As fases têm menos tempo: três estrelas pedem uma partida rápida e limpa
+- Ainda sobra tempo para terminar todas as fases
+- Luzes de Natal até 7 de janeiro 🎄
+</pt-BR>
+<id>
+Sekarang bintang benar-benar berarti!
+
+- Waktu tiap level lebih ketat: tiga bintang butuh permainan yang cepat dan rapi
+- Masih ada banyak waktu untuk menyelesaikan setiap level
+- Lampu Liburan sampai 7 Januari 🎄
+</id>
+<ru-RU>
+Теперь звёзды что-то значат!
+
+- На уровнях меньше времени: три звезды — только за быстрое и чистое прохождение
+- Времени на прохождение любого уровня по-прежнему хватает
+- Новогодние огни до 7 января 🎄
+</ru-RU>
+<hi-IN>
+अब सितारों का मतलब है!
+
+- लेवल का समय कम हुआ: तीन सितारों के लिए तेज़ और साफ़ खेल चाहिए
+- हर लेवल पूरा करने के लिए अब भी काफ़ी समय है
+- छुट्टियों की रोशनी 7 जनवरी तक 🎄
+</hi-IN>
+<de-DE>
+Sterne zählen jetzt wirklich!
+
+- Die Level haben weniger Zeit: drei Sterne gibt es nur für einen schnellen, sauberen Lauf
+- Für jedes Level bleibt trotzdem genug Zeit
+- Festtagslichter bis zum 7. Januar 🎄
+</de-DE>
+<fr-FR>
+Les étoiles comptent enfin !
+
+- Moins de temps par niveau : trois étoiles demandent une partie rapide et propre
+- Il reste largement le temps de finir chaque niveau
+- Lumières des fêtes jusqu'au 7 janvier 🎄
+</fr-FR>
+```
+
+Sürüm adı (yalnızca panoda görünür): `61 (1.17)`
