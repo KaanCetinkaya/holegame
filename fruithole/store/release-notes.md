@@ -651,3 +651,9 @@ Les étoiles comptent enfin !
 ```
 
 Sürüm adı (yalnızca panoda görünür): `61 (1.17)`
+
+**Gönderildi — 21 Aralık:** üretim kanalı, tam kullanıma sunma, notlar
+klavyeyle (Play "10/10 dil"). Tek uyarı "kod gösterme dosyası yok" (R8
+bilerek kapalı); desteklenen cihaz sayısı değişmedi (telefon 12.708).
+Firebase'de `time_pct` (standart) ve `time_used` (saniye) özel metrik
+olarak aynı gün kaydedildi.
