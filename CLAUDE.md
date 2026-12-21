@@ -76,7 +76,7 @@ Bu, geliştirilen iki oyunu koşturuyor: Motor Works (41 ölçüm, 5 dakika) ve
 Slice Rush (25, 17 dakika), toplam **66 ölçüm, ~22 dakika**. Tek tek:
 `npm run test:tycoon`,
 `npm run test:slicer`. Fruit Hole ayrı, çünkü 92 ölçümü var:
-`npm run test:fruithole` yükleme öncesi bakılacak **22 ölçüm, ~29 dakika
+`npm run test:fruithole` yükleme öncesi bakılacak **24 ölçüm, ~39 dakika
 (Kaan'ın makinesinde ~47)**,
 `npm run test:fruithole:tam` hepsi (saatler). Hepsi birden:
 `npm run test:all`.
@@ -107,6 +107,14 @@ meyve, hiçbir meyve %60'ı, hiçbir yükseklik %75'i geçmiyor. 9 Aralık'ta
 dört tur boyunca 30 bölüm yeni motiflere geçirildi ve dokuzu bu eşikleri
 düşürdü; hiçbiri fark edilmedi, çünkü ölçüm listede değildi. Ekranda tek
 renk bir kütle ya da düz bir halı, oyuncunun hemen göreceği şey.
+
+Listeye `holekartsaat` da eklendi (21 Aralık, ~8.5 dakika). Saat
+1.6'ya indikten sonra bütün kartlı bölümler (194) yolundaki her şeyi yiyen
+botla tarandı ve üçünde bot saatin %100'ünden fazlasını kullanıyordu —
+yani oyuncu kaybedebilirdi. Kararı ölçen `holesaat` yalnızca tam takımda
+koşuyor ve her üç bölümden birine bakıyor, o üçü aradan kaçmıştı. Betik
+iki kapı kuruyor: hiçbir bölüm %90'ı geçmiyor (tabanla %84) ve ortanca
+%35'in altına düşmüyor, yani saat 2.8'in bolluğuna dönmüyor (%29).
 
 Takımın süresinin neredeyse tamamı tek betikte: `holeboot` ~1000 saniye,
 kalan on yedisi toplam ~720. Sebebi ölçtüğü şey değil, **çizim**: altmış

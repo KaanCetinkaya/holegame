@@ -26829,6 +26829,23 @@ function pickOrderType() {
 // bu ("temiz bir koşuda saatin üçte biri harcanmadan kalır").
 const PICTURE_SLACK = 5.0;
 
+// Kart saatinin tabanı: süpürme tahmininin bu kadarı.
+//
+// **21 Aralık.** Kart saati yalnızca kartın istediği meyvelerin turunu
+// ölçüyor. Kartlar tahtanın küçük bir payını istediğinde tur kısa çıkıyor,
+// ama oyuncu yol üstündeki her şeyi de yiyor ve tahtanın büyük kısmını
+// geziyor. 1.6 kararından sonra bu bölümler sıkıştı: yolundaki her şeyi
+// yiyen bot (`scratchpad/holesaat.mjs`'in botu) 198 kartlı bölümün
+// hepsinde koşturuldu; 124'te saatin %121'ini, 172'de %116'sını, 57'de
+// %101'ini kullandı — yani kaybetti. Sebep tahtanın yoğunluğu değildi
+// (ilişki −0.15); kartın payıydı (−0.51).
+//
+// Taban süpürme × 0.7: 198 bölümün 36'sının saati değişiyor, en sıkı
+// bölüm %84'e iniyor, ortanca kullanım %45'ten %43'e — yani 1.6 kararının
+// sıkılığı yerinde. ×0.8 en sıkıyı %81'e indiriyordu ama 63 bölümü
+// değiştiriyordu; ×1.0 114.
+const CARD_SWEEP_FLOOR = 0.7;
+
 // Süpürme dalının payı (şerit, kartsız ızgara, mayın tabanı). 2.6'dan
 // 1.6'ya indi, kart payıyla aynı gün ve aynı ölçümle (`CARD_SLACK`).
 const SWEEP_SLACK = 1.6;
@@ -26898,7 +26915,8 @@ function levelTime() {
     // yarısını bile istemediği için her bölüm üç yıldızla biterdi; o hata
     // bir kez yapıldı ve README'de duruyor ("42-82% spare everywhere").
     : cards.length
-    ? Math.max(ORDER_FLOOR, Math.round(cardTourSeconds() * cardSlack()))
+    ? Math.max(ORDER_FLOOR, Math.round(cardTourSeconds() * cardSlack()),
+               Math.round(sweepSeconds() * CARD_SWEEP_FLOOR))
     : Math.round(sweepSeconds() * SWEEP_SLACK);
   // Geç turlar daha sıkı — ama sipariş bölümü hariç.
   //
