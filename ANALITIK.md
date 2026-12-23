@@ -161,6 +161,8 @@ geriye dönük girmez — sürümle aynı gün kaydet). Ölçümü
 | `level_end` | Geçti ya da çarptı | `level`, `mode`, `success`, `revived`, `cut_pct`, kaybedince `reason` (`bar`/`mine`) |
 | `level_quit` | Duraklatıp menüye çıktı | `level`, `mode`, `cut_pct` |
 | `ad_rewarded` | `revive` ya da `double` | `where`, `ok`, `level` |
+| `ad_free` | Reklamları kaldırmış oyuncu ödülü videosuz aldı | `where`, `level` |
+| `iap_purchase` / `iap_cancel` | Satın alma (`iap_cancel` hata ve bekleyen ödemeyi de sayıyor) | `product`, `level` (en ileri bölüm) |
 | `blade_buy` | Parayla bıçak alındı | `blade`, `price`, `level` |
 | `look_wear` | Koleksiyondan görünüm takıldı | `look`, `level` |
 
@@ -204,8 +206,8 @@ güvenliği** → Düzenle:
 - Şunları işaretle (ya da zaten işaretliyse amacına **Analiz** ekle):
   - **Uygulama etkinliği → Uygulama etkileşimleri**: Toplanıyor,
     paylaşılmıyor, geçici işlenmiyor, **zorunlu**, amaç **Analiz**.
-  - **Finansal bilgiler → Satın alma geçmişi** (yalnızca Fruit Hole ve
-    Motor Works): Toplanıyor, amaç **Analiz** (Firebase alımları ürün ve
+  - **Finansal bilgiler → Satın alma geçmişi** (üç oyun; Slice Rush'ta
+    satın almalı ilk sürümle, `slicer/store/iap.md`): Toplanıyor, amaç **Analiz** (Firebase alımları ürün ve
     fiyatla kaydediyor; kart bilgisi değil).
   - **Cihaz veya diğer kimlikler**: zaten var (AdMob); amaçlara **Analiz**
     ekle (Firebase'in uygulama örneği kimliği).

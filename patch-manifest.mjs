@@ -39,7 +39,7 @@ const APPS = {
     // AdMob'daki "Peelo: Fruit Hole" (Play'e bağlı, doğrulanmış). 9 Kasım'a
     // kadar ~4653695871'di; ayrıntısı fruithole/index.html `AD_UNITS`.
     appId: 'ca-app-pub-2542927456156553~1831319279',
-    // Uygulama içi satın alma yalnızca burada var.
+    // Uygulama içi satın alma var.
     billing: true,
     // Oyun `navigator.vibrate` çağırıyor (her yutmada kısa bir tık).
     vibrate: true,
@@ -51,6 +51,8 @@ const APPS = {
     dir: 'android-slicer',
     analitik: true,
     appId: 'ca-app-pub-2542927456156553~2923303466',
+    // Uygulama içi satın alma: reklamları kaldır, başlangıç paketi.
+    billing: true,
     // Kesimde tık, çarpmada buzz.
     vibrate: true,
     // Boşken manifest'e yazılmıyor. Bulut kayıt için gerekli (BULUT.md).

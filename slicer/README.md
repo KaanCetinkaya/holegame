@@ -81,6 +81,29 @@ Yalnızca **ödüllü video**, iki yerde, ikisi de oyuncunun istemesiyle:
 Bölüm arası geçiş reklamı **bilerek yok** — bu tür bir oyunda en bariz yer
 orası, ve oyuncuların uygulamayı sildiği reklam tam olarak o.
 
+## Satın alma
+
+Bıçaklar ekranının altında iki paket, ikisi de kalıcı ve bir kez alınıyor:
+
+| paket | ne veriyor |
+|---|---|
+| **Reklamları kaldır** | "devam et" ve "×2 al" videosuz çalışıyor |
+| **Başlangıç paketi** | 3.000 altın + reklamları kaldır |
+
+Zorunlu reklam olmadığı için "reklamları kaldır" bir şeyi susturmuyor,
+videoyu atlatıyor; mağaza satırı da tam bunu yazıyor. Tur başına bir devam
+hakkı aynı kalıyor. Reklamları ayrıca kaldırmış oyuncuya başlangıç paketi
+gösterilmiyor: yarısını ikinci kez ödemiş olurdu. **Bıçak görünümleri
+satılmıyor**, yalnızca oynayarak açılıyor.
+
+Ürün kimlikleri, fiyat önerisi ve Play Console adımları `store/iap.md`'de.
+Ürünler açılana kadar satırlar fiyatsız ve kapalı duruyor.
+
+Altın onaydan **önce** yazılıyor ve eklentinin kendiliğinden onayı kapalı:
+uygulama tam arada kapanırsa alım "onaylanmamış" kalıyor ve bir sonraki
+açılış altını veriyor. `restorePurchases` bu yüzden çağrılmıyor, Android'de
+her alımı onaylayıp o işareti siliyor.
+
 Cihaz dışında `showRewarded()` `true` dönüyor, yani tarayıcıda akış
 yürünebiliyor. Şu an Google'ın herkese açık test birimi kullanılıyor; yayından
 önce `AD_UNITS` ve `ADS_TESTING` değişmeli.
@@ -530,6 +553,7 @@ ikisini birden). Tek tek de koşturulabilir:
     node scratchpad/slgizle.mjs    # ekran elden gidince tur duruyor mu
     node scratchpad/slekonomi.mjs  # bıçaklar ve hedefler kaç bölümde geliyor
     node scratchpad/slgunluk.mjs   # günün parkuru: herkese aynı mı, her gün geçiliyor mu; görünümler
+    node scratchpad/sliap.mjs      # satın alma: verilen, onaylanan, yarıda kalan, geri yüklenen
     node scratchpad/slgeri.mjs     # donanım geri tuşu ekranı mı kapatıyor
     node scratchpad/slekran.mjs    # küçük telefonlarda ekranlar duruyor mu
     node scratchpad/slyildiz.mjs   # yıldız ekonomisi: üç yıldız alınabiliyor mu
@@ -559,7 +583,8 @@ Menüdeki sürüm yazısına **beş hızlı dokunuş** tam ekran bir liste
 açıyor: sürüm, native mi, yüklü eklentiler, ekran ölçüsü; kayıt
 (kaç anahtar, okunamayan var mı, kaç kez yazılamadı); oyun (bölüm, en
 uzak bölüm, yıldız, para, bıçak, ses); reklam (açık mı, test kipinde
-mi, son hata); ve yakalanan son beş hata. Altında bir **Copy** düğmesi.
+mi, son hata); satın alma (kaç fiyat geldi, neye sahip, son hata); ve
+yakalanan son beş hata. Altında bir **Copy** düğmesi.
 
 Üç oyundan ikisinde vardı, burada yoktu. Sebebi Fruit Hole'daki ile
 aynı (`fruithole/README.md` → teşhis ekranı): kapalı teste yabancı

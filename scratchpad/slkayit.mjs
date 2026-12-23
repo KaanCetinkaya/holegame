@@ -98,6 +98,8 @@ const VAKALAR = [
   ['görünüm tanınmıyor',  { slicerush_look: '"ejderha"' }],
   ['görünüm nesne',       { slicerush_look: '{}' }],
   ['görülen görünümler sayı', { slicerush_looksSeen: '[1,2]' }],
+  ['satın alma dizi',     { slicerush_iap: '[1,2]' }],
+  ['satın alma yarım',    { slicerush_iap: '{"remove_ads":' }],
   ['hepsi birden',        { slicerush_blade: '99', slicerush_level: '-5',
                             slicerush_coins: '"muz"', slicerush_blades: 'null',
                             slicerush_stars: '7', slicerush_stats: '[]',
