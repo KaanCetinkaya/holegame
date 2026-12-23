@@ -126,7 +126,7 @@ güvenliği formunu yalanlar.
 - `3-bars.png` — kırmızı demirler ve aradaki boşluk
 - `4-clear.png` — bölüm sonu, üç yıldız
 - `5-blades.png` — bıçak dükkânı
-- `6-map.png` — bölüm haritası, yarısı yıldızlı
+- `6-looks.png` — bıçak görünümleri, yarısı açık
 - `7-goals.png` — hedefler, ikisi alınmayı bekliyor
 - `8-menu.png` — ana menü
 
@@ -137,11 +137,10 @@ yalnızca ilk iki kare görünüyor, ve o ikisi oyunun ne olduğunu anlatmalı:
 Görseller `scratchpad/slshots.mjs` ile üretiliyor; oyun değişince komutu
 yeniden çalıştırmak yeterli.
 
-**Ama şu an bilerek eski.** 24 Eylül 2026: grafikler üst üste değişiyor (ton
-eşlemesi, kenar şeritleri, ortam haritası, bıçağın malzemesi) ve her
-değişiklikte on beş kareyi yeniden çekmek yedi dakika. Görünüm oturunca bir
-kez çekilecek. Yükleme öncesi son işlerden biri bu — mağazaya oyunun eski
-hâlini göstermemek için.
+**23 Aralık 2026'da yeniden çekildi**: bıçak artık ucu önde uçuyor ve eski
+kareler onu ters gösteriyordu. Play Console'a **henüz yüklenmedi**; sürüm 9
+ile aynı gün yüklenmeli, yoksa mağaza oyunda olmayan bir ekranı gösterir.
+`clips/` altındaki dört video hâlâ eski bıçakla.
 
 **Kare üstündeki yazıda sayı verme.** Bir tur "on beş bölüm" yazdı; oyunda
 öyle bir sınır yok — `buildCourse(n)` her n için parkur üretiyor. Testler
@@ -149,8 +148,8 @@ hâlini göstermemek için.
 
 ## Yayın öncesi kontrol listesi
 
-0. **Mağaza görsellerini yeniden çek** (`node scratchpad/slshots.mjs`) —
-   depodakiler grafik değişikliklerinden eski.
+0. **Yeni mağaza görsellerini Play Console'a yükle** (telefon, tablet ve öne
+   çıkan grafik); sürüm 9 ile birlikte.
 1. **`npm run release:slicer`** ile derle. `aab:slicer` değil: `release:`
    olan `ADS_TESTING`'i kapatıyor, öteki test reklamıyla derliyor ve derleme
    yine başarılı olduğu için bu ancak AdMob panelinde aylar sonra sıfır

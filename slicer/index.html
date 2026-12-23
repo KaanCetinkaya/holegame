@@ -3824,7 +3824,7 @@ window.sliceEnCok = () => {
   return { kesim, para };
 };
 window.sliceAll = () => items.map(i => ({
-  kind: i.kind, d: +i.d.toFixed(2), y: +i.y.toFixed(2), cut: !!i.cut,
+  kind: i.kind, ad: i.spec?.id, d: +i.d.toFixed(2), y: +i.y.toFixed(2), cut: !!i.cut,
 })).sort((a, b) => a.d - b.d);
 window.sliceSetTarget = y => { targetY = Math.max(LANE_LOW, Math.min(LANE_HIGH, y)); };
 // Oyunu kare beklemeden ilerlet. `tick`'in çağırdığı işlevin aynısını
