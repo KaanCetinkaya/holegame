@@ -66,16 +66,9 @@ const APPS = {
     // Play Games Services proje kimliği (Play Console → Motor Works →
     // Play Oyun Hizmetleri → Yapılandırma → "Proje Kimliği").
     //
-    // `play-games.json`'da **boş.** Skor tablosu kodu yazıldı ama Play Console
-    // tarafı henüz kurulmadı. O satır dolana kadar `if (app.gamesId)` atlıyor ve
-    // manifest'e hiçbir şey yazılmıyor — oyun da `LEADERBOARD_ID` boş
-    // olduğu için 🏆 düğmesini hiç göstermiyor, yani eksik kurulum
-    // oyuncuya bozuk bir düğme olarak çıkmıyor.
-    //
-    // Doldurulduğunda `tycoon/index.html` içindeki `LEADERBOARD_ID` de
-    // doldurulmalı; ikisinden biri eksikse giriş sessizce başarısız
-    // oluyor ve belirti "hesap test listesinde değil" ile birebir aynı
-    // görünüyor.
+    // Kimlik 23 Aralık'ta bulut kayıt için dolduruldu (BULUT.md). Skor
+    // tablosu ayrı: `tycoon/index.html` içindeki `LEADERBOARD_ID` hâlâ boş
+    // ve boş olduğu sürece 🏆 düğmesi hiç görünmüyor.
     gamesId: PLAY_GAMES.tycoon.gamesId,
   },
 };
