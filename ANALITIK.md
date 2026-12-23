@@ -156,11 +156,15 @@ geriye dönük girmez — sürümle aynı gün kaydet). Ölçümü
 
 | Olay | Ne zaman | Parametreler |
 |---|---|---|
-| `level_start` | Bölüm başladı | `level`, `max` (ulaşılan en ileri bölüm) |
-| `level_end` | Geçti ya da çarptı | `level`, `success`, `revived`, `cut_pct`, kaybedince `reason` (`bar`/`mine`) |
-| `level_quit` | Duraklatıp menüye çıktı | `level`, `cut_pct` |
+| `level_start` | Bölüm başladı | `level`, `mode` (`story`/`daily`), `max` (ulaşılan en ileri bölüm) |
+| `level_end` | Geçti ya da çarptı | `level`, `mode`, `success`, `revived`, `cut_pct`, kaybedince `reason` (`bar`/`mine`) |
+| `level_quit` | Duraklatıp menüye çıktı | `level`, `mode`, `cut_pct` |
 | `ad_rewarded` | `revive` ya da `double` | `where`, `ok`, `level` |
 | `blade_buy` | Parayla bıçak alındı | `blade`, `price`, `level` |
+| `look_wear` | Koleksiyondan görünüm takıldı | `look`, `level` |
+
+Bölüm hunisine bakarken `mode = story` süz: günün parkurunda `level`
+oyuncunun bölümü değil, o günün zorluğu (4-10).
 
 ### Motor Works
 
