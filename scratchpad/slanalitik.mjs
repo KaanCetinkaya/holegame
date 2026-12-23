@@ -128,7 +128,7 @@ console.log('\n4) Cihaz taklidi: logEvent eklentiye ulaşıyor');
     return window.__faNative;
   });
   const s = r.find(o => o.name === 'level_start');
-  ok(!!s && s.params && s.params.level === 1, 'level_start logEvent\'e geldi', JSON.stringify(s));
+  ok(!!s && s.params && s.params.level === '1' && typeof s.params.max === 'number', 'level_start logEvent\'e geldi, boyut metin', JSON.stringify(s));
   const kotu = r.filter(o => Object.values(o.params || {}).some(v => typeof v !== 'number' && typeof v !== 'string'));
   ok(kotu.length === 0, 'parametrelerin hepsi sayı ya da metin', JSON.stringify(kotu));
   await pg.close();
