@@ -25,8 +25,22 @@ Console adımları, sonra `play-games.json`'da o oyunun `bulutKayit` değeri
 
 **Durum (23 Aralık):** üç oyunda da "Kayıtlı oyunlar" açık, hiçbiri
 yayınlanmadı. Slice Rush ve Motor Works'ün projeleri ve kimlikleri var
-(aşağıda 1, 2 ve 5 tamam). Kalan: 3 (izin ekranı ve kimlik bilgisi), 4'ün
-kontrolü ve 6. Her oyunun **kendi** Google Cloud projesi var, çünkü bir bulut
+(aşağıda 1, 2 ve 5 tamam); izin ekranı, ilk Android kimlik bilgisi ve test
+kanalları (alpha, internal) da eklendi. Kalan: öteki imza anahtarları (hemen
+aşağıda), Google Cloud'da **Audience → Test users**'a denenecek hesap
+(izin ekranı "Testing" durumunda) ve 6.
+
+**Üç oyunda da birden fazla imza anahtarı var.** Play'in "Kuantum uyumlu"
+imzası açık: Google'ın belgesine göre üç ayrı anahtar kullanılıyor (Android 17
+ve üstünde yeni klasik + kuantum sonrası, daha eskilerde önceki klasik) ve
+**üçünün de** kaydedilmesi gerekiyor. Şu an her oyunda yalnızca bir tanesi
+kayıtlı: Play Console'un "OAuth istemcisi oluştur" penceresinin önerdiği.
+Eksik olan anahtarla imzalanmış telefonda giriş sessizce başarısız olur.
+Hepsi: **Uygulama imzalama → Tüm sertifika parmak izlerini kopyala → SHA-1**.
+Her parmak izi için ayrı OAuth istemcisi ve ayrı kimlik bilgisi.
+Kaynak: support.google.com/googleplay/android-developer/answer/9842756
+
+Her oyunun **kendi** Google Cloud projesi var, çünkü bir bulut
 projesi tek bir Play Oyun Hizmetleri projesine bağlanabiliyor; "Peelo Games"
 Firebase'in projesi, oyuna bağlanmaz.
 
