@@ -76,7 +76,7 @@ Bu, geliştirilen iki oyunu koşturuyor: Motor Works (41 ölçüm, 5 dakika) ve
 Slice Rush (25, 17 dakika), toplam **66 ölçüm, ~22 dakika**. Tek tek:
 `npm run test:tycoon`,
 `npm run test:slicer`. Fruit Hole ayrı, çünkü 92 ölçümü var:
-`npm run test:fruithole` yükleme öncesi bakılacak **24 ölçüm, ~39 dakika
+`npm run test:fruithole` yükleme öncesi bakılacak **25 ölçüm, ~40 dakika
 (Kaan'ın makinesinde ~47)**,
 `npm run test:fruithole:tam` hepsi (saatler). Hepsi birden:
 `npm run test:all`.

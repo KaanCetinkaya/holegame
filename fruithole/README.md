@@ -7168,3 +7168,22 @@ Görüntü: `scratchpad/jardin-arena-once-sonra.png`. `holeekran`,
 `holediag`, `holedil`, `holeperf`, `holefirst`, `holetop` geçti. Slice
 Rush ve Motor Works gizlilik sayfaları aynı gün yayında doğrulandı;
 "Motor Works" Play'de arandı, aynı adlı oyun yok.
+
+## Menüde öteki oyunlar (23 Aralık)
+
+Menünün sağında, sandığın karşısında bir **Oyunlar** düğmesi: Slice Rush ve
+Motor Works, her biri mağaza sayfasına gidiyor. Kapalı testteki bir oyunun
+sayfası testçi olmayana "bulunamadı" dediği için bir oyun ancak üretimde
+açıldıktan sonra görünüyor.
+
+**Açmak:** oyun üretimde yayına girince `docs/oyunlar.json` içinde onun
+`false`unu `true` yap ve gönder (GitHub Pages'e çıkıyor). Fruit Hole'a yeni
+sürüm gerekmiyor; oyuncular bir sonraki açılışta görüyor. İkisi de `false`ken
+düğme hiç yok. Önce mağaza sayfasını testçi olmayan bir hesapla ya da gizli
+pencerede aç ve göründüğüne bak.
+
+Dosya okunamazsa son bilinen cevap geçerli. Hiç bölüm bitirmemiş oyuncuya
+gösterilmiyor. Basışlar `cross_promo` olayı; kurulumlar Play Console'da
+`utm_source=fruithole` ile geliyor.
+
+**Ölçen dosya `scratchpad/holediger.mjs`.**

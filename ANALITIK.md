@@ -139,6 +139,7 @@ evet/hayır `1`/`0`.
 | `ad_rewarded` | Ödüllü reklam teklifi | `where` (`revive` ya da düğme kimliği), `ok`, `level` |
 | `ad_interstitial` | Geçiş reklamı gösterildi | `level` |
 | `iap_purchase` / `iap_cancel` | Satın alma | `product`, `level` |
+| `cross_promo` | Menü → Oyunlar'da öteki oyunun **İndir**'ine basıldı | `game` (`slicerush`/`motorworks`), `level` |
 
 **Saat alanları (16 Aralık, Fruit Hole 61'den itibaren).** `holesaat` bot
 oynayarak "saat gereğinin 3.3 katı" diyor ve süreyi kısma kararı Kaan'ın.
