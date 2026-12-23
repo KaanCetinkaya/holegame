@@ -101,8 +101,8 @@ ok(enUzun <= 9, 'en uzun sayı dokuz karakteri geçmiyor', `${enUzun}`);
 ok(tasma.ic <= tasma.dis + 2, 'kasa hapı taşmıyor', `${tasma.ic} / ${tasma.dis}`);
 
 console.log('\n2b) Tavan nerede');
-// Bir sayı değil, bir rapor. Kilometre taşı listesi 1000'e kadar
-// gidiyor ama oyuncunun gerçekte vardığı yer başka. Hangi taşların
+// Bir sayı değil, bir rapor. Son taş 390'da ve on beş devir oraya
+// yetmiyor; hepsinin vurulduğunu kırk devirle `tydonanim` ölçüyor. Hangi taşların
 // ulaşılabilir olduğu, araç kademelerinde ölçülen aynı soru.
 const enYuksek = Math.max(...kosu[kosu.length - 1].lvl);
 const sonUc = kosu.slice(-3).map(s => Math.max(...s.lvl));
