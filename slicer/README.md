@@ -461,6 +461,23 @@ sonsuz bölüm yarın açmak için sebep değil: yarın değişen tek şey bu.
 - Parkuru kuran zarlar `rast()`tan atılıyor. Yeni bir parça `Math.random`
   yazarsa o gün iki telefonda iki ayrı tahta çıkar; `slgunluk` düşer.
 
+### Puan ve liderlik tablosu
+
+Parkurun puanı 0-10.000: kaç meyve kesildi, kombo kırıldı mı, ve ne kadar
+**ortadan** kesildi (puanın yarısı). O parkurda alınabilecek en yükseğe
+oranlanıyor, çünkü Play'in haftalık ve tüm zamanlar sekmeleri günleri yan yana
+koyuyor ve Pazar'ın parkuru Pazartesi'ninkinden uzun. Uzun bıçağın üstünlüğü
+sürücüyle ölçüldü: en iyisi (Obsidyen) başlangıç bıçağından ~%4 fazla.
+
+- Yalnızca **biten** parkur gidiyor, günün en iyisi. Çevrimdışı biten,
+  aynı gün içinde bir sonraki açılışta gönderiliyor.
+- Kapısı iki yerde: parkur ekranında 🏆 düğmesi, bitiş ekranında puan
+  satırı. Giriş yalnızca dokununca soruluyor.
+- `LEADERBOARD_ID` boşsa ya da eklenti yoksa hiçbiri görünmüyor.
+- Play'in "bugün" sekmesi UTC-7'de dönüyor (Türkiye'de 10:00), parkur
+  ise gece yarısı. Arada o sekmede iki günün puanları karışık.
+- Kurulum ve durum: `store/leaderboard-setup.md`.
+
 ## Bıçak görünümleri
 
 On iki görünüm, yalnızca görünüş: menzil dükkândaki bıçaktan geliyor.
@@ -554,6 +571,7 @@ ikisini birden). Tek tek de koşturulabilir:
     node scratchpad/slekonomi.mjs  # bıçaklar ve hedefler kaç bölümde geliyor
     node scratchpad/slgunluk.mjs   # günün parkuru: herkese aynı mı, her gün geçiliyor mu; görünümler
     node scratchpad/sliap.mjs      # satın alma: verilen, onaylanan, yarıda kalan, geri yüklenen
+    node scratchpad/sltablo.mjs    # liderlik tablosu: puan adil mi, doğru tabloya mı gidiyor
     node scratchpad/slgeri.mjs     # donanım geri tuşu ekranı mı kapatıyor
     node scratchpad/slekran.mjs    # küçük telefonlarda ekranlar duruyor mu
     node scratchpad/slyildiz.mjs   # yıldız ekonomisi: üç yıldız alınabiliyor mu

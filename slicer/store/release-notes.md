@@ -11,18 +11,20 @@ beri değişti, ve kapalı testteki kişinin neye bakacağını söyleyen tek
 
 ## Bu sürüm (sürüm kodu 9)
 
-### İngilizce — `en-US` (172 karakter)
+### İngilizce — `en-US` (255 karakter)
 
 ```
 • Daily Challenge: a new course every day, the same for everyone
+• Leaderboard: cut fruit through the middle, keep your combo and climb the ranking
 • 11 new blade looks to collect: ice, katana, flame, rainbow and more
 • The blade now points where it flies
 ```
 
-### Türkçe — `tr-TR` (166 karakter)
+### Türkçe — `tr-TR` (240 karakter)
 
 ```
 • Günün Parkuru: her gün yeni bir parkur, herkese aynısı
+• Liderlik tablosu: meyveyi ortadan kes, komboyu bozma, sıralamada yüksel
 • Toplanacak 11 yeni bıçak görünümü: buz, katana, alev, gökkuşağı ve dahası
 • Bıçak artık uçtuğu yöne bakıyor
 ```
@@ -164,4 +166,4 @@ Kapalı testte bakılacak şeyler (4'te çıkanlar; 5'in yenileri 8-10):
 10. **Hatırlatma** — üçüncü bölüm geçilince izin bir kez soruluyor, 19:00'a
     tek bildirim kuruluyor. Telefonda henüz denenmedi (1 Aralık).
 
-Ölçümler: `npm run test:slicer` (29 ölçüm betiği).
+Ölçümler: `npm run test:slicer` (30 ölçüm betiği).

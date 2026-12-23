@@ -154,6 +154,11 @@ if (LIVE_ADS) {
   slicer = swap(slicer, 'const ADS_TESTING = true;', 'const ADS_TESTING = false;',
     'slicer/index.html (LIVE_ADS)');
 }
+// Tablo kimliği dolu, proje kimliği boşsa giriş telefonda sessizce düşüyor:
+// oyuncu düğmeyi görüyor, basıyor ve hiçbir şey açılmıyor.
+if (/const LEADERBOARD_ID = '[^']+';/.test(slicer) && !PLAY_GAMES.slicer.gamesId) {
+  throw new Error('slicer/index.html LEADERBOARD_ID dolu ama play-games.json slicer.gamesId boş.');
+}
 writeFileSync(r('www-slicer', 'index.html'), bulutKoy(slicer, 'slicer'));
 
 if (existsSync(r('www', 'three.module.js'))) {

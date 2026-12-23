@@ -3506,9 +3506,21 @@ const ADS_TESTING = true;
 //
 // Parametre değerleri yalnızca sayı ya da kısa metin: Firebase
 // boolean'ı kabul etmiyor, o yüzden evet/hayır 1/0 olarak gidiyor.
+//
+// Raporda **boyut** olan alanlar (`_FA_BOYUT`) Google'a metin gidiyor:
+// GA4, uygulamadan gelen tam sayıyı özel boyuta almıyor ve rapor "(not
+// set)" gösteriyor. İlk haftanın verisinde `mode` doluydu, `level` ve
+// `success` her olayda boştu. `time_pct`/`time_used` özel **metrik**,
+// onlar sayı kalmalı. `window.__fa`'da değerler olduğu gibi duruyor.
 // ---------------------------------------------------------------------
 const _FA = _Cap && _Cap.Plugins ? _Cap.Plugins.FirebaseAnalytics : null;
 const ANALYTICS_ON = !!(_Cap && _Cap.isNativePlatform && _Cap.isNativePlatform() && _FA);
+const _FA_BOYUT = ['level', 'success', 'ok'];
+function _faGiden(p) {
+  const g = { ...p };
+  for (const k of _FA_BOYUT) if (g[k] != null) g[k] = String(g[k]);
+  return g;
+}
 const _faLog = [];
 window.__fa = _faLog;
 let _faSon = '';
@@ -3518,7 +3530,7 @@ function analitik(name, params) {
   if (_faLog.length > 300) _faLog.shift();
   if (!ANALYTICS_ON) return;
   try {
-    const r = _FA.logEvent({ name, params: p });
+    const r = _FA.logEvent({ name, params: _faGiden(p) });
     if (r && r.catch) r.catch(e => { _faSon = String(e && e.message || e).slice(0, 80); });
   } catch (e) { _faSon = String(e && e.message || e).slice(0, 80); }
 }

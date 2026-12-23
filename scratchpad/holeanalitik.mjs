@@ -153,7 +153,9 @@ console.log('\n4) Cihaz taklidi: logEvent eklentiye ulaşıyor');
     return window.__faNative;
   });
   const s = r.find(o => o.name === 'level_end');
-  ok(!!s && s.params && s.params.level === 2 && s.params.success === 1, 'level_end logEvent\'e geldi', JSON.stringify(s));
+  // GA4 uygulamadan gelen sayıyı özel boyuta almıyor: boyutlar metin, metrikler sayı.
+  ok(!!s && s.params && s.params.level === '2' && s.params.success === '1', 'level_end logEvent\'e geldi, boyutlar metin', JSON.stringify(s));
+  ok(!!s && typeof s.params.time_pct === 'number' && typeof s.params.time_used === 'number', 'metrikler sayı kaldı');
   const kotu = r.filter(o => Object.values(o.params || {}).some(v => typeof v !== 'number' && typeof v !== 'string'));
   ok(kotu.length === 0, 'parametrelerin hepsi sayı ya da metin', JSON.stringify(kotu));
   const metin = await pg.evaluate(() => window.fruitHoleDiag.text());

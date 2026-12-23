@@ -130,6 +130,13 @@ npm run release:fruithole
 Parametre değerleri sayı ya da kısa metin; Firebase boolean kabul etmiyor,
 evet/hayır `1`/`0`.
 
+**Özel boyut olan alan Google'a metin gitmeli.** GA4, uygulamadan gelen tam
+sayıyı özel boyuta almıyor ve raporda "(not set)" yazıyor (metrikler
+etkilenmiyor). 16-23 Aralık verisinde `level`, `success` ve `step` bu yüzden
+her olayda boş; o kayıtlar geri gelmiyor. Fruit Hole 62, Slice Rush 9 ve Motor Works 12'den itibaren
+`_FA_BOYUT` listesindeki alanlar metne çevriliyor. Yeni bir sayısal alanı
+özel boyut yaparsan o listeye de ekle.
+
 ### Fruit Hole
 
 | Olay | Ne zaman | Parametreler |
@@ -158,7 +165,8 @@ geriye dönük girmez — sürümle aynı gün kaydet). Ölçümü
 | Olay | Ne zaman | Parametreler |
 |---|---|---|
 | `level_start` | Bölüm başladı | `level`, `mode` (`story`/`daily`), `max` (ulaşılan en ileri bölüm) |
-| `level_end` | Geçti ya da çarptı | `level`, `mode`, `success`, `revived`, `cut_pct`, kaybedince `reason` (`bar`/`mine`) |
+| `level_end` | Geçti ya da çarptı | `level`, `mode`, `success`, `revived`, `cut_pct`, kaybedince `reason` (`bar`/`mine`), biten günün parkurunda `score` (0-10.000) |
+| `board_open` | Liderlik tablosuna dokunuldu | `ok` (tablo açıldı mı) |
 | `level_quit` | Duraklatıp menüye çıktı | `level`, `mode`, `cut_pct` |
 | `ad_rewarded` | `revive` ya da `double` | `where`, `ok`, `level` |
 | `ad_free` | Reklamları kaldırmış oyuncu ödülü videosuz aldı | `where`, `level` |
