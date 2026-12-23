@@ -69,11 +69,31 @@ Bienvenue dans Motor Works ! 🏭
 
 ---
 
+## Sürüm kodu 12 — kilometre taşları
+
+Bu sürüm yayına girerken mağaza açıklaması da dokuz dilde yenilenmeli
+(`listing.md`, `listing-translations.md`): 11'deki taşlar
+500/750/1000, 12'deki 360/375/390.
+
+### İngilizce — `en-US` (97 karakter)
+
+```
+• The last three milestones are now within reach: 360, 375 and 390. Each one doubles the station.
+```
+
+### Türkçe — `tr-TR` (91 karakter)
+
+```
+• Son üç kilometre taşı artık ulaşılabilir: 360, 375 ve 390. Her biri tezgâhı ikiye katlar.
+```
+
+---
+
 ## Bu sürüm (sürüm kodu 11) — üretime giden ilk paket
 
 Oyuncuya görünen fark yok; eklenen şey analitik (`ANALITIK.md`).
 
-### İngilizce — `en-US` (82 karakter)
+### İngilizce — `en-US` (83 karakter)
 
 ```
 Small fixes and improvements.
@@ -81,7 +101,7 @@ Small fixes and improvements.
 • Holiday Lights: a snowy factory until January 7 🎄
 ```
 
-### Türkçe — `tr-TR` (79 karakter)
+### Türkçe — `tr-TR` (80 karakter)
 
 ```
 Küçük düzeltmeler ve iyileştirmeler.

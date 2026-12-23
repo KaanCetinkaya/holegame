@@ -152,7 +152,7 @@ açılıyor, üçüncüsü prestijden sonrasına kalan havuç oluyor.
 
 ## Kilometre taşları
 
-10, 25, 50, 100, 200, 350, 500, 750, 1000. Her biri o istasyonun tamamını
+10, 25, 50, 100, 200, 350, 360, 375, 390. Her biri o istasyonun tamamını
 ikiye katlıyor.
 
 Bunlar olmadan seviye almak her seferinde aynı bir birim hız veriyordu, yani
@@ -160,17 +160,24 @@ ilk saatten sonra bütün satın almalar birbirinin aynıydı ve oyun bitiyordu.
 Kilometre taşları düz tırmanışı bir dizi hedefe çeviriyor — türün cevabı bu,
 ve bir idle oyunun bir akşam yerine bir hafta tutmasının sebebi.
 
-**Dokuzunun altısı oynanıyor.** Ölçülen seviye tavanı 410 (150 devir × 30
-dakika; uzun şube de kaldırmıyor, 20 devir × 3 saat: 403), yani 500, 750 ve
-1000 taşlarına hiçbir oyuncu varmıyor — istasyon sınırı 1000 olduğu için
-kodda ulaşılabilirler, pratikte değil. Ayrıntısı aşağıda, "Donanım
-kilometre taşlarıyla yenileniyor".
+**Dokuzunun dokuzu da vuruluyor.** Üst üçü 23 Aralık'a kadar 500, 750 ve
+1000'di ve oraya kimse varmıyordu: ölçülen tavan 410'du (150 devir × 30
+dakika; 20 devir × 3 saat: 403). Panelde "×2 at 500" yazıyordu, mağaza da
+dokuz sayının dokuzunu sayıyordu. Kaan üst üçü ölçülen erişime çekmeye evet
+dedi. Üç aday, araştırma ağacını dolduran oyuncuyla, taşın ilk vurulduğu
+devir (30 dakikalık şubeler / 3 saatlik şubeler):
 
-Bu satır bir hata raporu değil, **verilmemiş bir karar**: üst üç taşı
-ölçülen erişime çekmek (kaplamalarda yapılanın aynısı) ya da tavanı
-yükseltmek, ikisi de dengeyi değiştirir ve kararın sahibi Kaan.
-Panelde bir oyuncunun gördüğü şey şu an "×2 at 500" ve o söz
-tutulmuyor.
+| üst üç taş | 7. taş | 8. taş | 9. taş |
+|---|---|---|---|
+| **360 / 375 / 390** (seçilen) | 18 / 4 | 31 / 6 | 34 / 7 |
+| 365 / 380 / 400 | 24 / 5 | 34 / 7 | 39 / 10 |
+| 375 / 400 / 425 | 33 / 6 | 55 / — | — / — |
+
+İlk altı taş yerinde duruyor, yani 350. seviyeye kadar denge aynı.
+Yalnızca hatta puan yatıran oyuncu bu üçünü görmüyor, altını görmediği
+gibi: ikisini de açan şey araştırma ağacı. `tydonanim` dokuzunun da
+vurulduğunu, `tylisting` de mağaza metninin her dilde aynı listeyi
+yazdığını kapıda tutuyor.
 
 ## Prestij (şube devri)
 
@@ -603,7 +610,7 @@ değil."* O cümleyi hiçbir ölçüm denetlemiyordu. `tydonanim` denetledi:
 Eski kuralla krom 350., altın **750. seviyeyi** istiyordu. Ölçülen tavan
 410 (150 devir × 30 dakika) ve uzun şube de kaldırmıyor (20 devir × 3 saat:
 403): maliyet üstel, gelir doğrusal. Yani altın oyunda hiç çıkmıyordu —
-500, 750 ve 1000 taşları gibi.
+o günkü 500, 750 ve 1000 taşları gibi.
 
 Bu, `tykademe`nin araç kademelerinde bulduğunun aynısı ve çözüm de aynı
 oldu: eşikler ölçülen erişime çekildi. Sports/Luxury 220/400'den 175/240'a
@@ -730,22 +737,12 @@ Oyunun kendisinde değil, Play tarafında duranlar:
 - **Play Games liderlik tablosu**: `LEADERBOARD_ID` hâlâ boş. Kimlik
   girilene kadar 🏆 düğmesi hiç görünmüyor — bu beklenen davranış, ama
   tablo da yok demek
-- **Uygulama içi ürünler Play Console'da açılmadı**. Kod hazır ve üç
-  kimliği bekliyor: `motorworks_double`, `motorworks_managers`,
-  `motorworks_skip12`. Açılana kadar mağaza satırları "KAPALI" görünüyor
+- **Uygulama içi ürünler**: `motorworks_double`, `motorworks_managers`
+  ve `motorworks_skip12` 16 Aralık 2026'da Play Console'da açıldı ve
+  etkin (`store/iap.md`). Kalan tek iş, telefonda mağazayı açıp üç
+  fiyatın da göründüğüne bakmak
 - **Kapalı test**: 12 test kullanıcısı, 14 gün. Üretime başvurmanın
   şartı bu
 - **Ad araması** 10 Aralık 2026'da yapıldı: "Motor Works" adlı bir oyun
   yok (yalnızca "Jocsoft motor works" diye bir uygulama ve motor tamir
   uygulamaları). Gizlilik sayfası da aynı gün yayında doğrulandı
-
-Ve Play tarafında değil, **karar bekleyen** bir tane:
-
-- **500, 750 ve 1000 taşlarına kimse varmıyor.** Ölçülen seviye tavanı
-  410 ve yapısal: 150 devir sonra da 410, üç saatlik şubelerle de 403 —
-  maliyet üstel, gelir doğrusal. Üç yerde söz veriliyor ama tutulmuyor:
-  panelde "×2 at 500" yazısı, README'nin kilometre taşı bölümü, ve
-  mağaza metninin **iki dilde** saydığı dokuz sayı. Seçenekler: üst üçü
-  ölçülen erişime çekmek (kaplamalarda yapılanın aynısı — erken oyun
-  değişmedi), tavanı yükseltmek, ya da listeyi altıda kesmek. Üçü de
-  dengeye dokunuyor, o yüzden ölçüm bunu söylüyor ve kararı vermiyor.

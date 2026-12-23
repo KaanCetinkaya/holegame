@@ -46,7 +46,7 @@ başında durduğu tezgâh %25 hızlı çalışıyor, yani darboğazın yanında
 beklemek işe yarıyor.
 
 📈 KİLOMETRE TAŞLARI
-10, 25, 50, 100, 200, 350, 500, 750, 1000. Her biri o tezgâhı bir anda
+10, 25, 50, 100, 200, 350, 360, 375, 390. Her biri o tezgâhı bir anda
 ikiye katlıyor. Sıradakine ne kadar kaldığını her zaman görüyorsun.
 
 🔩 FABRİKA DEĞİŞİYOR
@@ -138,7 +138,7 @@ whichever station he stands at runs 25% faster, so parking him on the
 bottleneck is worth doing.
 
 📈 MILESTONES
-10, 25, 50, 100, 200, 350, 500, 750, 1000. Each one doubles that station
+10, 25, 50, 100, 200, 350, 360, 375, 390. Each one doubles that station
 outright, and you can always see how far the next one is.
 
 🔩 THE PLANT CHANGES

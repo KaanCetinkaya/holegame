@@ -106,6 +106,17 @@ console.log('\n3) Kilometre taşları');
 const tasli = await pg.evaluate(() => window.jeTaslar());
 console.log(`     oyun: ${tasli.join(', ')}`);
 gecer(tasli.join(', '), 'taş listesi metinde aynı sırayla');
+// `includes` iki dilden biri tutunca geçiyor, ve çeviri dosyasına hiç
+// bakılmıyordu: listesi eski kalan bir dil sessizce geçerdi. Bu yüzden
+// taş satırının her geçtiği yer sayılıyor.
+for (const ad of ['listing.md', 'listing-translations.md']) {
+  const m = readFileSync('/home/user/holegame/tycoon/store/' + ad, 'utf8');
+  const satirlar = m.match(/^10, 25, 50, [\d, ]*\d/gm) || [];
+  const eski = satirlar.filter(x => x !== tasli.join(', '));
+  const bekle = ad === 'listing.md' ? 2 : 9;
+  ok(satirlar.length === bekle && !eski.length, `${ad}: taş listesi her dilde aynı`,
+     `${satirlar.length}/${bekle} dil${eski.length ? ' · farklı: ' + eski.join(' | ') : ''}`);
+}
 
 console.log('\n4) Hız kutusu');
 const boost = await pg.evaluate(() => ({ carpan: window.jeBoostMult(), sn: window.jeBoostSecs() }));
