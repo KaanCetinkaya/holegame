@@ -779,6 +779,30 @@
     #tchestBtn .cIco { width: 54px; height: 54px; font-size: 36px; line-height: 54px; }
   }
 
+  /* Öteki oyunlar: sandığın sağdaki eşi. Aynı yükseklik, aynı boy, aynı
+     alçak ekran kuralı — Play'in solunda ne geçerliyse sağında da o. */
+  #digerBtn { position: absolute; z-index: 2; right: 14px;
+    bottom: calc(var(--adPad) + var(--navPad) + 140px);
+    background: none; border: 0; padding: 0; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,.45)); }
+  #digerBtn[hidden] { display: none; }
+  #digerBtn .dIco { width: 58px; height: 58px; }
+  .dIco { display: block; flex: none; border-radius: 15px; border: 3px solid #fff;
+    box-sizing: border-box; background-size: cover; background-position: center; }
+  #digerBtn .tl { display: inline-block; padding: 2px 9px; border-radius: 999px;
+    background: linear-gradient(180deg,#7a68d8,#4a3a99); border: 2px solid #fff;
+    color: #fff; font-size: 12px; font-weight: 800;
+    box-shadow: 0 3px 0 rgba(40,20,0,.35); }
+  @media (max-height: 680px) {
+    #digerBtn { bottom: calc(var(--adPad) + var(--navPad) + 120px); }
+    #digerBtn .dIco { width: 48px; height: 48px; border-radius: 12px; }
+  }
+  #diger { background: rgba(60,35,10,.8); backdrop-filter: blur(4px); }
+  #digerList { display: flex; flex-direction: column; gap: 12px; width: min(94vw, 420px);
+    margin-bottom: 4px; }
+  #digerList .dIco { width: 62px; height: 62px; }
+
   /* top strip: fruit counts on the left, sound on the right */
   #menuTop { position: absolute; z-index: 2; top: calc(env(safe-area-inset-top,0px) + 10px);
     left: 8px; right: 8px; display: flex; align-items: center; gap: 4px; }
@@ -814,13 +838,11 @@
   /* Dar telefonlarda dört sayaç ve iki tuş 44px'lik tuşlarla yan yana
      sığmıyor; tuşlar birkaç piksel küçülünce dördü de görünüyor. Parmakla
      basılabilir en küçük ölçünün (yaklaşık 38px) altına inilmiyor. */
-  @media (max-width: 385px) {
-    .topKey { width: 38px; height: 38px; border-radius: 12px; font-size: 16px; }
-    /* Dördüncü booster gelince bar dar telefonda kenara dayandı: 320 pikselde
-       iki yanda dörder piksel kalıyordu. Ölçüldü, taşmıyordu ama o payla
-       yaşamak, bir sonraki eklemede taşmak demek. */
-    #boosterBar { gap: 10px; }
-    .slot { width: 58px; height: 58px; border-radius: 17px; font-size: 26px; }
+  /* Dil tuşu gelince satır yeniden taştı: beş haneli bakiyede 360'ta 2,
+     386-411 arasında (393'lük telefonlar dahil) 21 piksele kadar. O aralıkta
+     tuşlar 44'te kalıyor (`holekucuk`), sayaçlar sıkışıyor. */
+  @media (max-width: 411px) {
+    #menuSound { margin-left: 0; }
     /* Dört sayacın dördü de görünsün diye sıkıştırma.
        Ölçüldü (`scratchpad/holetop.mjs`): 360 pikselde beş haneli
        bakiyede dördüncü sayaç satırın dışında kalıyordu. Cüzdan
@@ -835,6 +857,14 @@
     #menuWallet .mw b { font-size: 10.5px; }
     #menuWallet .mw { padding: 3px 5px 3px 2px; gap: 2px; }
     #menuWallet .mw i { width: 13px; height: 13px; border-width: 1px; }
+  }
+  @media (max-width: 385px) {
+    .topKey { width: 38px; height: 38px; border-radius: 12px; font-size: 16px; }
+    /* Dördüncü booster gelince bar dar telefonda kenara dayandı: 320 pikselde
+       iki yanda dörder piksel kalıyordu. Ölçüldü, taşmıyordu ama o payla
+       yaşamak, bir sonraki eklemede taşmak demek. */
+    #boosterBar { gap: 10px; }
+    .slot { width: 58px; height: 58px; border-radius: 17px; font-size: 26px; }
   }
 
   /* bottom bar, so the secondary screens stop competing with Play */
@@ -1115,6 +1145,10 @@
       <span class="cIco" data-icon="chest"></span>
       <span class="tl" data-t="freeChest">Free</span>
     </button>
+    <button id="digerBtn" hidden>
+      <span class="dIco"></span>
+      <span class="tl" data-t="digerBtn">Games</span>
+    </button>
     <span id="verTag"></span>
     <div id="menuNav">
       <button class="nav" id="levelsBtn"><span class="ic">🗺️</span><span class="lb" data-t="navLevels">Levels</span></button>
@@ -1190,6 +1224,13 @@
     <button class="btn" id="tchestTake" data-t="open">Open</button>
     <button class="btn adBtn" id="tchest2x" hidden data-t="openDbl">📺 Open double</button>
     <button class="btn ghost" id="tchestClose" data-t="close">Close</button>
+  </div>
+
+  <div id="diger" class="screen">
+    <h1 data-t="digerBas">More Games</h1>
+    <p data-t="digerAlt">Free, from the maker of Peelo.</p>
+    <div id="digerList"></div>
+    <button class="btn ghost" id="digerClose" data-t="close">Close</button>
   </div>
 
   <div id="upgrades" class="screen">
@@ -2293,6 +2334,13 @@ const METIN = {
   owned:     ['✓ Owned', '✓ Alındı'],
   max:       ['MAX', 'SON'],
   // Puanlama
+  // Öteki oyunlar
+  digerBtn:  ['Games', 'Oyunlar'],
+  digerBas:  ['More Games', 'Diğer Oyunlar'],
+  digerAlt:  ['Free, from the maker of Peelo.', 'Bedava, Peelo’yu yapandan.'],
+  digerGo:   ['Get', 'İndir'],
+  d_slicerush:  ['Steer the blade, cut everything in half.', 'Bıçağı yönlendir, her şeyi ikiye böl.'],
+  d_motorworks: ['Build the line, grow your car plant.', 'Hattı kur, araba fabrikanı büyüt.'],
   rateTitle: ['Enjoying Peelo?', 'Peelo hoşuna gitti mi?'],
   rateBody:  ['A rating on Google Play helps more than you would think.',
               'Google Play’deki bir puan sandığından çok işe yarıyor.'],
@@ -2608,6 +2656,12 @@ const CEVIRI = {
   wear:      ['Usar', 'Usar', 'Pakai', 'Надеть', 'पहनें', 'Anlegen', 'Porter'],
   owned:     ['✓ Tuyo', '✓ Seu', '✓ Dimiliki', '✓ Есть', '✓ आपका', '✓ Gehört dir', '✓ Acquis'],
   max:       ['MÁX', 'MÁX', 'MAKS', 'МАКС', 'MAX', 'MAX', 'MAX'],
+  digerBtn:  ['Juegos', 'Jogos', 'Game', 'Игры', 'गेम', 'Spiele', 'Jeux'],
+  digerBas:  ['Más juegos', 'Mais jogos', 'Game lainnya', 'Другие игры', 'और गेम', 'Mehr Spiele', 'Autres jeux'],
+  digerAlt:  ['Gratis, del creador de Peelo.', 'Grátis, do criador do Peelo.', 'Gratis, dari pembuat Peelo.', 'Бесплатно, от автора Peelo.', 'मुफ़्त, Peelo बनाने वाले की ओर से।', 'Kostenlos, von den Machern von Peelo.', 'Gratuit, par le créateur de Peelo.'],
+  digerGo:   ['Obtener', 'Baixar', 'Unduh', 'Скачать', 'पाएँ', 'Laden', 'Obtenir'],
+  d_slicerush:  ['Guía la cuchilla, parte todo por la mitad.', 'Guie a lâmina, corte tudo ao meio.', 'Arahkan pisau, belah semuanya.', 'Веди лезвие, режь всё пополам.', 'ब्लेड चलाओ, सब कुछ दो टुकड़े करो।', 'Lenk die Klinge, schneide alles entzwei.', 'Guide la lame, coupe tout en deux.'],
+  d_motorworks: ['Monta la línea, haz crecer tu fábrica.', 'Monte a linha, faça a fábrica crescer.', 'Bangun jalur, besarkan pabrik mobilmu.', 'Строй линию, расширяй автозавод.', 'लाइन बनाओ, कार फ़ैक्टरी बढ़ाओ।', 'Bau die Linie, lass dein Autowerk wachsen.', 'Monte la ligne, agrandis ton usine.'],
   rateTitle: ['¿Te gusta Peelo?', 'Está curtindo o Peelo?', 'Suka Peelo?', 'Нравится Peelo?', 'Peelo पसंद आ रहा है?', 'Gefällt dir Peelo?', 'Tu aimes Peelo ?'],
   rateBody:  ['Una valoración en Google Play ayuda más de lo que crees.', 'Uma avaliação no Google Play ajuda mais do que você imagina.', 'Rating di Google Play sangat membantu, lebih dari yang kamu kira.', 'Оценка в Google Play помогает больше, чем кажется.', 'Google Play पर रेटिंग आपकी सोच से ज़्यादा मदद करती है।', 'Eine Bewertung bei Google Play hilft mehr, als du denkst.', 'Une note sur Google Play aide plus que tu ne le crois.'],
   rateGo:    ['⭐ Valorar', '⭐ Avaliar', '⭐ Beri rating', '⭐ Оценить', '⭐ रेट करें', '⭐ Bewerten', '⭐ Noter'],
@@ -3741,7 +3795,7 @@ gamesInit();
 // yeni telefonda "Satın alımları geri yükle" oradan getiriyor.
 // ---------------------------------------------------------------------
 const BULUT_ACIK = false;
-const BULUT_HARIC = ['lang', 'muted', 'notif', 'iap', 'gllog', 'perf'].map(k => 'fruithole_' + k);
+const BULUT_HARIC = ['lang', 'muted', 'notif', 'iap', 'gllog', 'perf', 'diger'].map(k => 'fruithole_' + k);
 if (window.Bulut) window.Bulut.kur({
   oyun: 'fruithole', eklenti: _Games, acik: BULUT_ACIK && GAMES_ON && !START_LEVEL,
   dil: () => dil, giris: signInInteractive,
@@ -4673,6 +4727,7 @@ function showMenu() {
   buildMenuWallet();
   refreshMenuLevel();
   refreshTchestBtn();
+  refreshDigerBtn();
   menuEl.classList.add('show');
   durakKartiKapat();
   peeloKonus();
@@ -5148,6 +5203,7 @@ const GERI_EKRAN = {
   collection: 'collClose',
   daily: 'dailyBtn',
   tchest: 'tchestClose',
+  diger: 'digerClose',
   rate: 'rateLater',
   diag: 'diagClose',
   // Bitiş perdesi: oyunun kendi "ana menü" düğmesi. Perdeyi elle
@@ -5290,6 +5346,80 @@ document.getElementById('goalsClose').addEventListener('click', () => {
 
 // Home is the tab you are already on: it just makes sure nothing else is
 // covering the menu.
+// ---------------------------------------------------------------------
+// Öteki oyunlar (Slice Rush, Motor Works)
+//
+// Kapalı testteki bir oyunun mağaza sayfası testçi olmayana "bulunamadı"
+// diyor. Bu yüzden bir oyun ancak **üretimde açıldığında** görünüyor, ve
+// bunu paket değil `docs/oyunlar.json` söylüyor (GitHub Pages, gizlilik
+// sayfasıyla aynı yer): oyun onaylanınca oradaki `false` `true` oluyor ve
+// Fruit Hole'a yeni sürüm çıkmadan bağlantı herkeste beliriyor.
+//
+// Dosyadan yalnızca evet/hayır okunuyor; ad, resim ve adres pakette.
+// Okunamazsa son bilinen cevap geçerli, o da yoksa hiçbiri görünmüyor.
+// ---------------------------------------------------------------------
+const DIGER_ADRES = 'https://kaancetinkaya.github.io/holegame/oyunlar.json';
+const DIGER_OYUNLAR = [
+  { id: 'slicerush', ad: 'Slice Rush', paket: 'com.kaancetinkaya.slicerush',
+    resim: 'data:image/png;base64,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' },
+  { id: 'motorworks', ad: 'Motor Works', paket: 'com.kaancetinkaya.motorworks',
+    resim: 'data:image/png;base64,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' },
+];
+let digerAcik = fhOku('fruithole_diger', {});
+const digerListe = () => DIGER_OYUNLAR.filter(o => digerAcik[o.id] === true);
+
+function digerUygula(j) {
+  const y = {};
+  for (const o of DIGER_OYUNLAR) y[o.id] = !!j && j[o.id] === true;
+  digerAcik = y;
+  fhYaz('fruithole_diger', JSON.stringify(y));
+  refreshDigerBtn();
+}
+async function digerSor() {
+  try {
+    const c = await fetch(DIGER_ADRES, { cache: 'no-cache', credentials: 'omit', referrerPolicy: 'no-referrer' });
+    if (c.ok) digerUygula(await c.json());
+  } catch (e) { }          // çevrimdışı: son bilinen cevap duruyor
+}
+// Sandıkla aynı kural: oyunu hiç oynamamış birine başka oyun önerilmiyor.
+function refreshDigerBtn() {
+  const b = document.getElementById('digerBtn');
+  const l = digerListe();
+  b.hidden = !l.length || !playedBefore();
+  if (l.length) b.querySelector('.dIco').style.backgroundImage = `url(${l[0].resim})`;
+}
+function digerGit(o) {
+  analitik('cross_promo', { game: o.id, level });
+  // https, market:// değil: Play varsa bu adresi kendisi açıyor, yoksa
+  // tarayıcı. `referrer` Play Console'da kurulumun Fruit Hole'dan geldiğini
+  // gösteriyor.
+  const kaynak = encodeURIComponent('utm_source=fruithole&utm_medium=crosspromo');
+  try { window.open(`https://play.google.com/store/apps/details?id=${o.paket}&referrer=${kaynak}`, '_system'); }
+  catch (e) { }
+}
+function showDiger() {
+  const kutu = document.getElementById('digerList');
+  kutu.innerHTML = '';
+  for (const o of digerListe()) {
+    const el = document.createElement('div');
+    el.className = 'upg';
+    el.innerHTML = `<span class="dIco" style="background-image:url(${o.resim})"></span>` +
+      `<div class="mid"><div class="nm">${o.ad}</div><div class="ds">${T('d_' + o.id)}</div></div>` +
+      `<button class="buy">${T('digerGo')}</button>`;
+    el.querySelector('.buy').onclick = () => digerGit(o);
+    kutu.appendChild(el);
+  }
+  menuEl.classList.remove('show');
+  document.getElementById('diger').classList.add('show');
+}
+document.getElementById('digerBtn').addEventListener('click', showDiger);
+document.getElementById('digerClose').addEventListener('click', () => {
+  document.getElementById('diger').classList.remove('show');
+  showMenu();
+});
+if (IS_NATIVE) digerSor();
+window.fruitHoleDiger = { sor: digerSor, uygula: digerUygula };
+
 // ---------------------------------------------------------------------
 // Level map
 //

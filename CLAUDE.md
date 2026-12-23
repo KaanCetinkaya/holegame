@@ -83,7 +83,7 @@ Slice Rush (25, 17 dakika), toplam **66 ölçüm, ~22 dakika**. Tek tek:
 `npm run test:tycoon`,
 `npm run test:slicer`. İkisinden önce `bulut` da koşuyor (üç oyunun bulut
 kaydı, ~1.5 dakika; tek başına `npm run test:bulut`). Fruit Hole ayrı, çünkü 92 ölçümü var:
-`npm run test:fruithole` yükleme öncesi bakılacak **24 ölçüm, ~39 dakika
+`npm run test:fruithole` yükleme öncesi bakılacak **26 ölçüm, ~41 dakika
 (Kaan'ın makinesinde ~47)**,
 `npm run test:fruithole:tam` hepsi (saatler). Hepsi birden:
 `npm run test:all`.

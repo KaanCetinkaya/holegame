@@ -87,6 +87,8 @@ const VAKALAR = [
   ['tchest sayı',        { fruithole_tchest: '9' }],
   // Dil (19 Ekim) ve Peelo'nun durağı (8 Aralık): kapı ikisini de
   // kaynaktan buldu ve vakası yazılana kadar düştü.
+  ['diger dizi',         { fruithole_diger: '[1]' }],
+  ['diger kelime',       { fruithole_diger: '"evet"' }],
   ['lang saçma',         { fruithole_lang: 'klingon' }],
   ['durak nesne',        { fruithole_durak: '{"d":3}' }],
   ['durak kelime',       { fruithole_durak: 'abc' }],
