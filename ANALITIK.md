@@ -133,7 +133,7 @@ evet/hayır `1`/`0`.
 **Özel boyut olan alan Google'a metin gitmeli.** GA4, uygulamadan gelen tam
 sayıyı özel boyuta almıyor ve raporda "(not set)" yazıyor (metrikler
 etkilenmiyor). 16-23 Aralık verisinde `level`, `success` ve `step` bu yüzden
-her olayda boş; o kayıtlar geri gelmiyor. Fruit Hole 62'den itibaren
+her olayda boş; o kayıtlar geri gelmiyor. Fruit Hole 62, Slice Rush 9 ve Motor Works 12'den itibaren
 `_FA_BOYUT` listesindeki alanlar metne çevriliyor. Yeni bir sayısal alanı
 özel boyut yaparsan o listeye de ekle.
 
