@@ -77,6 +77,8 @@ Her oyun için ayrı ayrı:
 5. **Yapılandırma** sayfasının üstündeki **Proje kimliği** (yalnızca rakam)
    → `play-games.json`'da o oyunun `gamesId` değeri.
 6. Denedikten sonra Play Oyun Hizmetleri yapılandırmasını **yayınla**.
+   Aynı yayın o oyunun skor tablosunu da herkese açıyor (Motor Works:
+   "Lifetime earned", taslak).
    Yayınlanmadan yalnızca test kullanıcıları girebiliyor.
 
 "Kayıtlı oyunlar"ın açılması **24 saate kadar** sürebiliyor. Beklemeden denemek

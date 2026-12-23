@@ -734,9 +734,12 @@ olmamalı.
 
 Oyunun kendisinde değil, Play tarafında duranlar:
 
-- **Play Games liderlik tablosu**: `LEADERBOARD_ID` hâlâ boş. Kimlik
-  girilene kadar 🏆 düğmesi hiç görünmüyor — bu beklenen davranış, ama
-  tablo da yok demek
+- **Play Games liderlik tablosu**: 24 Aralık 2026'da Play Console'da
+  açıldı ("Lifetime earned") ve `LEADERBOARD_ID` dolu; sürüm kodu 12 ile
+  gidiyor. Tablo **taslak**, yani yalnızca test kullanıcılarında açılıyor,
+  ve telefonda henüz denenmedi. 12 ve sonrası **üretime** çıkmadan önce Play
+  Oyun Hizmetleri yapılandırması yayınlanmalı (`BULUT.md`): yoksa oyuncular
+  açılmayan bir 🏆 düğmesi görür
 - **Uygulama içi ürünler**: `motorworks_double`, `motorworks_managers`
   ve `motorworks_skip12` 16 Aralık 2026'da Play Console'da açıldı ve
   etkin (`store/iap.md`). Kalan tek iş, telefonda mağazayı açıp üç

@@ -75,6 +75,10 @@ Bu sürüm yayına girerken mağaza açıklaması da dokuz dilde yenilenmeli
 (`listing.md`, `listing-translations.md`): 11'deki taşlar
 500/750/1000, 12'deki 360/375/390.
 
+12'de 🏆 liderlik tablosu da açılıyor. **Üretime** çıkmadan önce Play Oyun
+Hizmetleri yayınlanmalı (`BULUT.md`), yoksa düğme test kullanıcısı olmayan
+oyuncuda tabloyu açamaz. Not metnine tablo yayınlandıktan sonra eklenir.
+
 ### İngilizce — `en-US` (97 karakter)
 
 ```
@@ -239,8 +243,10 @@ Dahili testte bakılacak şeyler:
    `motorworks_double`, `motorworks_managers`, `motorworks_skip12`.
 5. **Türkçe** — hedefler ekranının başlıkları, reklam düğmesinin
    reklamdan sonraki hâli, saat birimleri ("2sa 0dk"), kademe bildirimi.
-6. **Liderlik tablosu** — Play Games bağlanmadan düğme görünmüyor; bu
-   beklenen davranış.
+6. **Liderlik tablosu** (sürüm kodu 12'den itibaren) — ☰ menüsünde 🏆
+   düğmesi var. Dokununca Google girişi, sonra "Lifetime earned" tablosu
+   açılmalı ve toplam kazanç orada yazmalı. Açılmazsa teşhis perdesindeki
+   (8. madde) **tablo** satırları sebebi söylüyor.
 7. **Açılmayan reklam** — uçak kipinde dönüş ekranındaki "×2 al"a
    dokun: ekran kapanmamalı, para durmalı, düğmede "REKLAM AÇILMADI"
    yazmalı. Hız kutusunda aynı cümle kasanın üstünde belirmeli.

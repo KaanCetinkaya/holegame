@@ -2207,15 +2207,16 @@ const GAMES_ON = !!(_Cap && _Cap.isNativePlatform && _Cap.isNativePlatform() && 
 // ---- Play Console'dan alınacak tek yer ----
 //
 // Play Console → Motor Works → Play Oyun Hizmetleri → Kurulum → Skor
-// tabloları → yeni tablo ("Lifetime earned", biçim: tam sayı). Oluşunca
-// verdiği kimlik buraya.
+// tabloları → "Lifetime earned" (tam sayı, önce en büyük; 24 Aralık'ta
+// açıldı, taslak). Kimliği aşağıda. Play Oyun Hizmetleri yayınlanana kadar
+// tablo yalnızca test kullanıcılarında açılıyor (BULUT.md).
 //
-// Ayrıca `patch-manifest.mjs` içindeki `tycoon.gamesId` de doldurulmalı:
+// Ayrıca `play-games.json` içindeki `tycoon.gamesId` dolu olmalı:
 // proje kimliği manifest'te **zorunlu** ve yoksa giriş sessizce
 // başarısız oluyor — hesap seçme ekranı hiç açılmıyor ve belirti,
 // hesabın test listesinde olmamasıyla birebir aynı görünüyor. Fruit
 // Hole'da bu günler aldı.
-const LEADERBOARD_ID = '';
+const LEADERBOARD_ID = 'CgkI2evLzZIWEAIQAw';
 
 let _gamesIn = false;
 let _gamesErr = '';
