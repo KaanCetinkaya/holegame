@@ -147,7 +147,7 @@ console.log('\n3) Cihaz taklidi: logEvent eklentiye ulaşıyor');
     return window.__faNative;
   });
   const m = r.find(o => o.name === 'manager_hire');
-  ok(!!m && m.params && m.params.station === 2, 'manager_hire logEvent\'e geldi', JSON.stringify(m));
+  ok(!!m && m.params && m.params.station === 2 && m.params.branch === '1', 'manager_hire logEvent\'e geldi, boyut metin', JSON.stringify(m));
   const kotu = r.filter(o => Object.values(o.params || {}).some(v => typeof v !== 'number' && typeof v !== 'string'));
   ok(kotu.length === 0, 'parametrelerin hepsi sayı ya da metin', JSON.stringify(kotu));
   await pg.close();
