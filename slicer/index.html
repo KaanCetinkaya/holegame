@@ -161,6 +161,15 @@
   #chalBtn { font-size: 17px; }
   #chalBtn[hidden] { display: none; }
 
+  /* Bitiş kartındaki puan satırı aynı zamanda tablonun kapısı: ekranda üç
+     düğme var ve dördüncüsü küçük telefona sığmıyor. Tablo yokken düz satır. */
+  #cPuanSat { width: 100%; border: 0; background: none; color: inherit; font-family: inherit; text-align: left; }
+  #cPuanSat[hidden], #boardBtn[hidden] { display: none; }
+  #cPuanSat:not(:disabled) { cursor: pointer; min-height: 44px; margin: 4px 0; padding: 6px 12px;
+    border-radius: 12px; background: rgba(255,210,63,.18); border: 2px solid #ffd23f; }
+  #clearAlt.ikili #clearRetry { display: block; }
+  #clearRetry { display: none; }
+
   /* Görünüm koleksiyonu. Kutular dükkânınkiyle aynı, içindeki resim
      bıçağın gerçek dış çizgisi (bkz. `gorunumSvg`). */
   #looks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px;
@@ -386,12 +395,14 @@
     <p data-t="chalP">One course a day, the same for everyone.</p>
     <div class="card">
       <div class="row"><span data-t="chalBest">Best today</span><span id="chalBest">—</span></div>
+      <div class="row"><span data-t="puan">Score</span><span id="chalPuan">—</span></div>
       <div class="row"><span data-t="chalCount">Challenges finished</span><span id="chalCount">0</span></div>
       <div class="row"><span data-t="chalNew">Next course in</span><span id="chalNew">0:00</span></div>
     </div>
     <div class="card" id="chalLook"></div>
     <div class="stack">
       <button class="btn" id="chalPlay" data-t="play">PLAY</button>
+      <button class="btn alt" id="boardBtn" hidden>🏆 LEADERBOARD</button>
       <button class="btn alt" id="chalClose" data-t="close">CLOSE</button>
     </div>
   </div>
@@ -432,6 +443,7 @@
       <div class="row"><span data-t="cCut">Cut</span><span id="cCut">0 / 0</span></div>
       <div class="row"><span data-t="cCombo">Longest combo</span><span id="cCombo">0</span></div>
       <div class="row"><span data-t="cCoins">Collected</span><span id="cCoins">🪙 0</span></div>
+      <button class="row" id="cPuanSat" type="button" hidden disabled><span data-t="puan">Score</span><span id="cPuan">0</span></button>
     </div>
     <button id="siradaki" type="button">
       <span class="ust"><span id="sAd"></span><span id="sSayi"></span></span>
@@ -440,7 +452,10 @@
     <div class="stack">
       <button class="btn" id="nextBtn" data-t="next">NEXT LEVEL</button>
       <button class="btn alt" id="dblBtn">📺 WATCH AD, TAKE ×2</button>
-      <button class="btn alt" id="clearQuitBtn" data-t="mainMenu">MAIN MENU</button>
+      <div id="clearAlt">
+        <button class="btn alt" id="clearRetry" data-t="retry">TRY AGAIN</button>
+        <button class="btn alt" id="clearQuitBtn" data-t="mainMenu" style="width:100%">MAIN MENU</button>
+      </div>
     </div>
   </div>
 </div>
@@ -575,6 +590,11 @@ const METIN = {
   chalCount: ["Challenges finished", "Biten parkur"],
   chalNew: ["Next course in", "Yeni parkura kalan"],
   chalTag: ["📅 DAILY", "📅 GÜNLÜK"],
+  puan: ["Score", "Puan"],
+  board: ["🏆 LEADERBOARD", "🏆 LİDERLİK TABLOSU"],
+  boardIn: ["🏆 SIGN IN TO RANK", "🏆 SIRALAMA İÇİN GİRİŞ YAP"],
+  boardWait: ["OPENING…", "AÇILIYOR…"],
+  boardNo: ["COULD NOT OPEN, TRY AGAIN", "AÇILMADI, TEKRAR DENE"],
   chalDone: ["Challenge done! 📅", "Parkur tamam! 📅"],
   lookNext: ["Next look: {0}", "Sıradaki görünüm: {0}"],
   lookNew: ["New look: {0}", "Yeni görünüm: {0}"],
@@ -698,6 +718,11 @@ const CEVIRI = {
   chalCount: ["Retos completados","Desafios concluídos","Tantangan selesai","Пройдено испытаний","पूरी की गई चुनौतियाँ","Geschaffte Challenges","Défis terminés"],
   chalNew: ["Próximo recorrido en","Próximo percurso em","Lintasan baru dalam","Новая трасса через","अगला रास्ता","Nächste Strecke in","Prochain parcours dans"],
   chalTag: ["📅 RETO","📅 DESAFIO","📅 HARIAN","📅 ДЕНЬ","📅 चुनौती","📅 HEUTE","📅 DÉFI"],
+  puan: ["Puntos","Pontos","Skor","Очки","स्कोर","Punkte","Score"],
+  board: ["🏆 CLASIFICACIÓN","🏆 RANKING","🏆 PAPAN PERINGKAT","🏆 ТАБЛИЦА ЛИДЕРОВ","🏆 लीडरबोर्ड","🏆 BESTENLISTE","🏆 CLASSEMENT"],
+  boardIn: ["🏆 INICIA SESIÓN Y COMPITE","🏆 ENTRE E DISPUTE","🏆 MASUK UNTUK BERSAING","🏆 ВОЙТИ В РЕЙТИНГ","🏆 रैंक के लिए साइन इन","🏆 ANMELDEN & MITMACHEN","🏆 SE CONNECTER ET JOUER"],
+  boardWait: ["ABRIENDO…","ABRINDO…","MEMBUKA…","ОТКРЫВАЮ…","खुल रहा है…","WIRD GEÖFFNET…","OUVERTURE…"],
+  boardNo: ["NO SE ABRIÓ, REINTENTA","NÃO ABRIU, TENTE DE NOVO","GAGAL, COBA LAGI","НЕ ОТКРЫЛОСЬ, ЕЩЁ РАЗ","नहीं खुला, फिर कोशिश करो","NICHT GEÖFFNET, NOCHMAL","ÉCHEC, RÉESSAYER"],
   chalDone: ["¡Reto superado! 📅","Desafio concluído! 📅","Tantangan selesai! 📅","Испытание пройдено! 📅","चुनौती पूरी! 📅","Challenge geschafft! 📅","Défi réussi ! 📅"],
   lookNext: ["Próximo: {0}","Próximo: {0}","Berikutnya: {0}","Дальше: {0}","अगला रूप: {0}","Nächster Look: {0}","Prochain : {0}"],
   lookNew: ["¡Nuevo! {0}","Novo: {0}","Baru: {0}","Новинка: {0}","नया रूप: {0}","Neuer Look: {0}","Nouveau : {0}"],
@@ -951,7 +976,7 @@ const totalStars = () => Object.values(starsByLvl).reduce((a, b) => a + b, 0);
 // Seri değil **toplam** tutuluyor: bir gün atlayan oyuncu hiçbir şey
 // kaybetmiyor, yoksa ikinci günü kaçıran için geri dönmenin anlamı kalmaz.
 const chal = store.nesne('slicerush_chal', {});
-for (const k of ['gun', 'yuzde', 'yildiz', 'deneme', 'son', 'sayi'])
+for (const k of ['gun', 'yuzde', 'yildiz', 'deneme', 'son', 'sayi', 'puan'])
   if (!Number.isInteger(chal[k]) || chal[k] < 0) chal[k] = 0;
 
 // Bıçak görünümleri. Dükkândaki bıçak **menzil** satıyor, bunlar yalnızca
@@ -2734,6 +2759,7 @@ let bladeY  = 2.4;
 let targetY = 2.4;
 let speed   = 8;
 let cutCount = 0, totalCuts = 0, streak = 0, runBest = 0;
+let hamPuan = 0;               // günün parkurunun puanı, ölçeklenmeden (bkz. `gunPuani`)
 // Yalnızca tur işlerken ilerleyen saat; salınan engeller buna bakıyor.
 //
 // Tur durumunun yanında duruyor ve bunun bir sebebi var: `startLevel`
@@ -2864,6 +2890,7 @@ const CHAL_BOLUM = 3;          // ilk iki bölüm ders; günün parkuru ondan so
 const chalAcik = () => maxLevel >= CHAL_BOLUM;
 // Gün 0 Perşembe'ydi (1 Ocak 1970); +3 haftayı Pazartesi'den başlatıyor.
 const chalZorluk = gun => 4 + (gun + 3) % 7;
+const sayiYaz = n => n.toLocaleString(DILLER[dil]);
 const yildizYaz = n => '★'.repeat(n) + '☆'.repeat(3 - n);
 const chalBugun = () => chal.gun === dayNumber() && chal.deneme > 0;
 
@@ -2880,6 +2907,7 @@ function chalKalan(t = new Date()) {
 }
 function renderChal() {
   $('chalBest').textContent = chalBugun() ? `${yildizYaz(chal.yildiz)} ${chal.yuzde}%` : '—';
+  $('chalPuan').textContent = chalBugun() ? sayiYaz(chal.puan) : '—';
   $('chalCount').textContent = chal.sayi;
   $('chalNew').textContent = '⏳ ' + chalKalan();
   const l = siradakiGorunum();
@@ -2890,13 +2918,15 @@ function renderChal() {
 }
 // Bitirilen parkuru yaz. Aynı gün ikinci kez bitirmek yalnızca rekoru
 // yükseltiyor; toplamı günde bir kez artırıyor.
-function chalYaz(yuzde, yildiz) {
-  if (chal.gun !== gunlukGun) { chal.gun = gunlukGun; chal.yuzde = chal.yildiz = chal.deneme = 0; }
+function chalYaz(yuzde, yildiz, puan) {
+  if (chal.gun !== gunlukGun) { chal.gun = gunlukGun; chal.yuzde = chal.yildiz = chal.deneme = chal.puan = 0; }
   chal.deneme++;
   chal.yuzde = Math.max(chal.yuzde, yuzde);
   chal.yildiz = Math.max(chal.yildiz, yildiz);
+  chal.puan = Math.max(chal.puan, puan);
   if (chal.son !== gunlukGun) { chal.son = gunlukGun; chal.sayi++; }
   store.set('slicerush_chal', chal);
+  tabloGonder();
 }
 function chalBaslat() {
   if (!chalAcik()) return;
@@ -2909,6 +2939,78 @@ function bolumBaslat(n) {
   gunlukGun = 0;
   level = n;
   startLevel();
+}
+
+// ---------------------------------------------------------------------
+// Liderlik tablosu (Google Play Games)
+// ---------------------------------------------------------------------
+// Fruit Hole'daki katmanın aynısı: kimlik boşsa ya da eklenti yoksa düğme
+// hiç görünmüyor ve oyun değişmiyor. Tabloyu Play çiziyor; bugün, bu hafta
+// ve tüm zamanlar sekmeleri tek tablodan geliyor.
+//
+// Kimlik: Play Console → Slice Rush → Play Oyun Hizmetleri → Skor
+// tabloları → "Daily Challenge". `play-games.json`'daki `gamesId` boşken
+// dolu olursa giriş sessizce başarısız olur; `build-www.mjs` durduruyor.
+const LEADERBOARD_ID = 'CgkI1OPE580fEAIQAw';
+const _Games = _Cap && _Cap.Plugins ? _Cap.Plugins.PlayGames : null;
+const GAMES_ON = !!(_Cap && _Cap.isNativePlatform && _Cap.isNativePlatform() && _Games);
+const TABLO_VAR = GAMES_ON && !!LEADERBOARD_ID;
+let _gamesIn = false;
+// Teşhis perdesi için: girişle tablo ayrı ayrı bozulabiliyor ve cihazda
+// ikisi de "düğmeye bastım, bir şey olmadı" diye görünüyor.
+let _gamesErr = '', _boardErr = '';
+let tabloHal = '';             // '' | 'boardWait' (açılıyor) | 'boardNo' (son deneme açılmadı)
+const hataMetni = e => String((e && (e.message || e.errorMessage)) || e).slice(0, 120);
+
+// Sessiz giriş (`silent` verilmezse) yalnızca daha önce girmiş oyuncuda
+// tutuyor; hesap ekranını açan `silent: false` ve o yalnızca bir dokunuşa
+// karşılık isteniyor.
+async function gamesGiris(sessiz) {
+  if (!GAMES_ON) { _gamesErr = _Games ? 'native değil' : 'PlayGames eklentisi yok'; return false; }
+  try {
+    const r = await _Games.signIn(sessiz ? {} : { silent: false });
+    _gamesIn = !!(r && r.signedIn);
+    _gamesErr = _gamesIn ? '' : 'giriş tamamlanmadı';
+  } catch (e) { _gamesIn = false; _gamesErr = hataMetni(e); }
+  tabloDugme();
+  if (_gamesIn) tabloGonder();
+  return _gamesIn;
+}
+
+// Bugünün en iyisini gönder. Play düşük puanı yok sayıyor, o yüzden her
+// açılışta yeniden göndermek zararsız ve çevrimdışı biten bir parkuru
+// kurtarıyor. Dünün puanı gönderilmiyor: bugünün sıralamasına yazılırdı.
+//
+// Play'in "bugün"ü UTC-7'de dönüyor (Türkiye'de 10:00), parkur ise gece
+// yarısı. Arada o sekmede iki günün parkuru yan yana duruyor; puan parkura
+// oranlı olduğu için karşılaştırma yine anlamlı.
+async function tabloGonder() {
+  if (!TABLO_VAR || !_gamesIn || !chalBugun() || !(chal.puan > 0)) return;
+  try { await _Games.submitScore({ leaderboardId: LEADERBOARD_ID, score: chal.puan }); _boardErr = ''; }
+  catch (e) { _boardErr = 'submitScore: ' + hataMetni(e); }
+}
+
+async function tabloAc() {
+  if (!TABLO_VAR || tabloHal === 'boardWait') return;
+  tabloHal = 'boardWait';
+  tabloDugme();
+  let oldu = _gamesIn || await gamesGiris(false);
+  if (oldu) {
+    // Önce puan: tablo açıldığında oyuncu kendini görsün.
+    await tabloGonder();
+    try { await _Games.showLeaderboard({ leaderboardId: LEADERBOARD_ID }); }
+    catch (e) { oldu = false; _boardErr = 'showLeaderboard: ' + hataMetni(e); }
+  }
+  tabloHal = oldu ? '' : 'boardNo';
+  analitik('board_open', { ok: oldu ? 1 : 0 });
+  tabloDugme();
+}
+
+function tabloDugme() {
+  $('boardBtn').hidden = !TABLO_VAR;
+  $('boardBtn').textContent = T(tabloHal || (_gamesIn ? 'board' : 'boardIn'));
+  $('cPuanSat').disabled = !TABLO_VAR;
+  $('cPuan').textContent = sayiYaz(gunPuani()) + (TABLO_VAR ? { '': ' 🏆 ›', boardWait: ' ⏳', boardNo: ' 🏆 ↻' }[tabloHal] : '');
 }
 
 // ---------------------------------------------------------------------
@@ -3276,7 +3378,7 @@ function startLevel() {
   if (gunlukGun) rast = tohumlu(gunlukGun);
   totalCuts = buildCourse(level);
   rast = () => Math.random();
-  cutCount = 0; streak = 0; runBest = 0;
+  cutCount = 0; streak = 0; runBest = 0; hamPuan = 0;
   runCoins = 0; revived = false; hitItem = null; paidOut = false;
   dist = START_D;
   oyunSaati = 0;
@@ -3373,12 +3475,13 @@ function endRun(ok) {
   analitik('level_end', {
     level, mode: turKipi(), success: ok ? 1 : 0, revived: revived ? 1 : 0,
     cut_pct: totalCuts ? Math.round(cutCount / totalCuts * 100) : 0,
+    ...(ok && gunlukGun ? { score: gunPuani() } : {}),
     ...(ok ? {} : { reason: hitItem && hitItem.kind === 'mine' ? 'mine' : 'bar' }),
   });
   if (ok) {
     const pct = totalCuts ? cutCount / totalCuts : 0;
     const stars = pct >= 0.9 ? 3 : pct >= 0.7 ? 2 : pct >= 0.4 ? 1 : 0;
-    if (gunlukGun) chalYaz(Math.round(pct * 100), stars);
+    if (gunlukGun) chalYaz(Math.round(pct * 100), stars, gunPuani());
     else {
       starsByLvl[level] = Math.max(starsByLvl[level] || 0, stars);
       store.set('slicerush_stars', starsByLvl);
@@ -3394,6 +3497,9 @@ function endRun(ok) {
     $('cCut').textContent = `${cutCount} / ${totalCuts}`;
     $('cCombo').textContent = runBest;
     $('cCoins').textContent = '🪙 ' + runCoins;
+    $('cPuanSat').hidden = !gunlukGun;
+    $('clearAlt').classList.toggle('ikili', !!gunlukGun);
+    tabloDugme();
     $('dblBtn').disabled = false;
     $('dblBtn').textContent = T('double');
     siradakiYaz();
@@ -3480,7 +3586,9 @@ addEventListener('keydown', e => {
 // OYNA goes straight to the level the player has not cleared yet — one tap
 // from cold start to playing. The map is the second button, for going back.
 $('playBtn').onclick      = () => { audio(); bolumBaslat(maxLevel); };
-$('chalBtn').onclick      = () => { renderChal(); showScreen('chal'); };
+$('chalBtn').onclick      = () => { renderChal(); tabloDugme(); showScreen('chal'); };
+$('boardBtn').onclick     = tabloAc;
+$('cPuanSat').onclick     = tabloAc;
 $('chalPlay').onclick     = () => { audio(); chalBaslat(); };
 $('chalClose').onclick    = () => { refreshMenu(); showScreen('menu'); };
 $('looksBtn').onclick     = looksAc;
@@ -3554,6 +3662,8 @@ $('quitBtn').onclick      = () => {
 // takings away without saying so.
 const leaveRun = () => { bankCoins(1); };
 $('retryBtn').onclick     = () => { leaveRun(); startLevel(); };
+// Günün parkurunda puan yarışı var, o yüzden hemen bir daha denenebiliyor.
+$('clearRetry').onclick   = () => { leaveRun(); startLevel(); };
 $('overQuitBtn').onclick  = () => { leaveRun(); state = 'menu'; refreshMenu(); showScreen('menu'); };
 $('nextBtn').onclick      = () => { leaveRun();
   // Günün parkurundan sonra oyuncunun kaldığı bölüm.
@@ -3583,6 +3693,27 @@ const REACH = 0.55;
 // tamamı kesilseydi ne çıkacağını buradan hesaplıyor. İki kopya
 // olsaydı, formül değişince ölçüm eski formülü ölçmeye devam ederdi.
 function kesimDegeri(streak) { return 1 + Math.floor(streak / 4); }
+
+// Günün parkurunun puanı, 0-10.000.
+//
+// Yıldız ve yüzde sıralama yapmıyor: parkuru tam kesen herkes aynı sayıda
+// kalırdı. Üç şey sayılıyor: kaç meyve, kombo kırılmadan mı (`kesimDegeri`,
+// paradakiyle aynı), ve ne kadar **ortadan**. Ortadan kesmek puanın yarısı;
+// uzun bıçak bu yüzden bedava puan değil, meyveye kenardan değiyor.
+//
+// O parkurda alınabilecek en yüksek puana oranlanıyor. Play'in haftalık ve
+// tüm zamanlar sekmeleri günleri yan yana koyuyor, ve Pazar'ın parkuru
+// Pazartesi'ninkinden uzun: ham puan olsaydı tabloyu Pazar kazanırdı.
+const PUAN_TAVAN = 10000;
+function kesimPuani(it, yAt, k) {
+  const orta = Math.max(0, 1 - Math.abs(yAt - it.y) / (it.r + 0.14));
+  return kesimDegeri(k) * (1 + orta) / 2;
+}
+function gunPuani() {
+  let tam = 0;
+  for (let k = 1; k <= totalCuts; k++) tam += kesimDegeri(k);
+  return tam ? Math.min(PUAN_TAVAN, Math.round(hamPuan / tam * PUAN_TAVAN)) : 0;
+}
 
 function collide(d0, y0, d1, y1) {
   for (const it of items) {
@@ -3624,6 +3755,7 @@ function collide(d0, y0, d1, y1) {
       streak++;
       runBest = Math.max(runBest, streak);
       cutCount++;
+      hamPuan += kesimPuani(it, yAt, streak);
       // A cut is worth more inside a run than on its own: the combo is the
       // only thing in the game that rewards steering well rather than
       // steering safely.
@@ -4118,6 +4250,13 @@ function taniMetin() {
     + row('test kipi', ADS_TESTING ? 'EVET' : 'hayır')
     + (_reklamSon ? row('son hata', _reklamSon, false) : row('son hata', 'yok', true)));
 
+  h += bolum('LİDERLİK', () =>
+    row('PlayGames', yn(!!_Games), !!_Games)
+    + row('tablo id', LEADERBOARD_ID || '(boş)', !!LEADERBOARD_ID)
+    + row('giriş', _gamesIn ? 'evet' : 'hayır ' + _gamesErr, _gamesIn)
+    + row('bugünün puanı', chalBugun() ? String(chal.puan) : '—')
+    + row('son hata', _boardErr || 'yok', !_boardErr));
+
   h += bolum('ANALİTİK', () =>
     row('Firebase', yn(ANALYTICS_ON), ANALYTICS_ON)
     + row('olay', _faLog.length
@@ -4193,7 +4332,7 @@ window.sliceMines = () => items.filter(i => i.kind === 'mine').map(i => ({
 window.sliceStart = n => bolumBaslat(n || level);
 // Günün parkuru ve görünümler. `gun` verilirse o günün parkuru kuruluyor.
 window.sliceChal = () => ({ ...chal, acik: chalAcik(), bugun: dayNumber(), oynanan: gunlukGun,
-                            zorluk: chalZorluk(gunlukGun || dayNumber()) });
+                            zorluk: chalZorluk(gunlukGun || dayNumber()), turPuani: gunPuani() });
 window.sliceChalStart = (gun = dayNumber()) => {
   gunlukGun = gun; level = chalZorluk(gun); startLevel();
   return window.sliceChal();
@@ -4307,8 +4446,8 @@ window.sliceReset = () => {
 const BULUT_ACIK = false;
 const BULUT_HARIC = ['slicerush_lang', 'slicerush_muted', 'slicerush_notifAsked'];
 if (window.Bulut) window.Bulut.kur({
-  oyun: 'slicer', eklenti: _Cap && _Cap.Plugins ? _Cap.Plugins.PlayGames : null,
-  acik: BULUT_ACIK && !!(_Cap && _Cap.isNativePlatform && _Cap.isNativePlatform()),
+  oyun: 'slicer', eklenti: _Games, acik: BULUT_ACIK && GAMES_ON,
+  giris: () => gamesGiris(false),
   dil: () => dil, dugme: $('bulutBtn'), degisti: geriGuncelle,
   anahtar: k => k.startsWith('slicerush_') && !BULUT_HARIC.includes(k),
   // Günlük ödül açılışta kendiliğinden çıkıyor; onu beklemek, yeni telefonda
@@ -4330,6 +4469,7 @@ buildCourse(level);
 refreshMenu();
 checkDaily();
 hatirlatAc();
+if (TABLO_VAR) gamesGiris(true);
 fit();
 requestAnimationFrame(tick);
 

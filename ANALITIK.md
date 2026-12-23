@@ -158,7 +158,8 @@ geriye dönük girmez — sürümle aynı gün kaydet). Ölçümü
 | Olay | Ne zaman | Parametreler |
 |---|---|---|
 | `level_start` | Bölüm başladı | `level`, `mode` (`story`/`daily`), `max` (ulaşılan en ileri bölüm) |
-| `level_end` | Geçti ya da çarptı | `level`, `mode`, `success`, `revived`, `cut_pct`, kaybedince `reason` (`bar`/`mine`) |
+| `level_end` | Geçti ya da çarptı | `level`, `mode`, `success`, `revived`, `cut_pct`, kaybedince `reason` (`bar`/`mine`), biten günün parkurunda `score` (0-10.000) |
+| `board_open` | Liderlik tablosuna dokunuldu | `ok` (tablo açıldı mı) |
 | `level_quit` | Duraklatıp menüye çıktı | `level`, `mode`, `cut_pct` |
 | `ad_rewarded` | `revive` ya da `double` | `where`, `ok`, `level` |
 | `blade_buy` | Parayla bıçak alındı | `blade`, `price`, `level` |
