@@ -27,7 +27,7 @@ const hatalar = [];
 const GUN = 86400000;
 
 // Her vaka kendi sayfasında. `kip`: eklentinin cevabı (tamam / red / asili).
-async function ac({ bitis = 10, puan = null, kip = 'tamam', native = true, izin = true } = {}) {
+async function ac({ bitis = 10, puan = null, kip = 'tamam', native = true, izin = true, reklamsiz = false } = {}) {
   const pg = await br.newPage({ viewport: { width: 412, height: 915 } });
   pg.on('pageerror', e => hatalar.push(String(e).split('\n')[0]));
   await pg.addInitScript(o => {
@@ -36,6 +36,7 @@ async function ac({ bitis = 10, puan = null, kip = 'tamam', native = true, izin 
     localStorage.setItem('slicerush_stats', JSON.stringify({ cuts: 0, runs: o.bitis, cleared: o.bitis, coins: 0 }));
     if (o.izin) localStorage.setItem('slicerush_notifAsked', 'true');
     if (o.puan !== null) localStorage.setItem('slicerush_rate', typeof o.puan === 'string' ? o.puan : JSON.stringify(o.puan));
+    if (o.reklamsiz) localStorage.setItem('slicerush_iap', '{"remove_ads":true}');
     window.__istek = 0; window.__izin = 0;
     if (!o.native) return;
     // Üstüne yazılabilir: devam reklamı vakası ödülü buradan veriyor.
@@ -52,7 +53,7 @@ async function ac({ bitis = 10, puan = null, kip = 'tamam', native = true, izin 
         return o.kip === 'red' ? Promise.reject(new Error('Request review failed'))
           : o.kip === 'asili' ? new Promise(r => { window.__kapat = r; }) : Promise.resolve();
       } } } };
-  }, { bitis, puan, kip, native, izin });
+  }, { bitis, puan, kip, native, izin, reklamsiz });
   await pg.goto('http://localhost:8717/', { waitUntil: 'load', timeout: 90000 });
   await pg.waitForFunction(() => typeof window.slicePuan === 'function', null, { timeout: 60000 });
   if (await pg.isVisible('#dOk')) await pg.click('#dOk');
@@ -99,6 +100,11 @@ for (const [ad, s, n] of [
   ['bozuk kayıt', { puan: '{"son":"muz","sayi":-4}' }, 1],
   ['saati geri alınmış telefon', { puan: { son: Date.now() + 400 * GUN, sayi: 1 } }, 1],
 ]) isler.push(async () => { await (await vaka(ad, s, n)).pg.close(); });
+
+isler.push(async () => {
+  await (await vaka('reklamları kaldıran oyuncu ×2 aldı', { reklamsiz: true }, 1,
+    pg => pg.evaluate(() => window.sliceDouble()))).pg.close();
+});
 
 // 2) İstenmemesi gereken an
 for (const [ad, s, ek] of [

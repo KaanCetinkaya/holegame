@@ -3563,7 +3563,9 @@ function puanPlanla(yildiz) {
   const tur = stats.runs;
   setTimeout(() => {
     if (state !== 'clear' || stats.runs !== tur || document.hidden) return;
-    if (!screens.clear.classList.contains('show') || $('dblBtn').disabled || tabloHal === 'boardWait') return;
+    // Reklamları kaldıran oyuncuda ×2 video açmıyor, araya giren bir şey yok.
+    if ($('dblBtn').disabled && !iap.remove_ads) return;
+    if (!screens.clear.classList.contains('show') || tabloHal === 'boardWait') return;
     puanIste();
   }, PUAN_BEKLE);
 }
