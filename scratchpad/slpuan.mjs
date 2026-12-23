@@ -46,6 +46,7 @@ async function ac({ bitis = 10, puan = null, kip = 'tamam', native = true, izin 
       LocalNotifications: { async cancel() {}, async schedule() {},
         async checkPermissions() { return { display: 'denied' }; },
         async requestPermissions() { window.__izin++; return { display: 'denied' }; } },
+      PlayGames: { signIn: o => o && o.silent === false ? new Promise(() => {}) : Promise.resolve({ signedIn: false }) },
       InAppReview: { requestReview() {
         window.__istek++;
         return o.kip === 'red' ? Promise.reject(new Error('Request review failed'))
@@ -106,6 +107,7 @@ for (const [ad, s, ek] of [
   ['oyuncu hemen sıradakine geçti', {}, pg => pg.evaluate(() => document.getElementById('nextBtn').click())],
   ['oyuncu menüye döndü', {}, pg => pg.evaluate(() => document.getElementById('clearQuitBtn').click())],
   ['×2 reklamına basıldı', {}, pg => pg.evaluate(() => window.sliceDouble())],
+  ['liderlik tablosu açılıyor', {}, pg => pg.evaluate(() => document.getElementById('boardBtn').click())],
   ['tarayıcı', { native: false }],
 ]) isler.push(async () => {
   const { pg, d } = await vaka(ad, s, 0, ek);
