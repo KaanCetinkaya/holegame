@@ -3887,8 +3887,12 @@ adsInit();
 //     the player cannot buy it a second time. The fruit packs are meant to
 //     be bought again.
 //
-// Both are done the moment a purchase returns, before anything is granted,
-// so a crash in between cannot leave a purchase in limbo.
+// The goods are saved first and Play is told second, so "not settled with
+// Play" always means "maybe not delivered" and the next launch finishes it.
+// It used to be the other way round, with the plugin acknowledging on its
+// own: closing the app right after paying for the starter pack brought back
+// the ad removal and lost the fruit for good. `iap.paid` keeps the tokens
+// already paid out, so finishing a purchase twice does not pay twice.
 // ---------------------------------------------------------------------
 const _Purchases = _Cap && _Cap.Plugins ? _Cap.Plugins.NativePurchases : null;
 const IS_NATIVE = !!(_Cap && _Cap.isNativePlatform && _Cap.isNativePlatform());
@@ -4004,12 +4008,13 @@ function adsRemoved() { return !!iap.remove_ads; }
 function isConsumable(p) { return !p.key; }
 
 async function purchase(product) {
-  if (!IAP_ON) return true;   // browser: grant so the flow can be walked through
+  if (!IAP_ON) { applyProduct(product, true); return true; }   // browser: walk the flow
   let tx;
   try {
     tx = await _Purchases.purchaseProduct({
       productIdentifier: product.id,
       productType: 'inapp',
+      autoAcknowledgePurchases: false,   // settled below, after delivery
     });
   } catch (e) {
     // A cancelled purchase throws here just as a failed one does, and the two
@@ -4021,17 +4026,14 @@ async function purchase(product) {
   // Play kendi `in_app_purchase` olayını da yazıyor (gelirle birlikte);
   // bu satır hangi ürünün oyunun hangi anında alındığını bağlıyor.
   analitik('iap_purchase', { product: product.id, level });
-  // Settle with Play before anything is handed over. Consuming and
-  // acknowledging are both one call and both are the difference between a
-  // purchase that sticks and one that is silently reversed three days later.
   const token = tx && (tx.purchaseToken || (tx.transaction && tx.transaction.purchaseToken));
+  applyProduct(product, true, token);
   if (token) {
     try {
       if (isConsumable(product)) await _Purchases.consumePurchase({ purchaseToken: token });
       else await _Purchases.acknowledgePurchase({ purchaseToken: token });
     } catch (e) {
-      // The money is already taken at this point, so the player gets what
-      // they paid for either way. An un-consumed consumable blocks the *next*
+      // The player already has what they paid for. An un-consumed consumable blocks the *next*
       // purchase of it and an un-acknowledged one-time is refunded by Google;
       // both get a second chance at launch, where syncPurchases() runs.
     }
@@ -4049,26 +4051,31 @@ async function purchase(product) {
 async function syncPurchases() {
   if (!IAP_ON) return false;
   try {
-    await _Purchases.restorePurchases();
+    // Not restorePurchases(): on Android all it does is acknowledge every
+    // purchase, which wipes the one sign that a pack was never delivered.
     const res = await _Purchases.getPurchases({ productType: 'inapp' });
     const owned = (res && res.purchases) || [];
     for (const tx of owned) {
       const p = PRODUCT_BY_ID[tx.productIdentifier || tx.productId];
       if (!p) continue;
+      // "1" is paid. A pending payment (cash, say) is listed too, and nothing
+      // is handed over until the money arrives.
+      if (tx.purchaseState !== undefined && tx.purchaseState !== '1') continue;
       if (isConsumable(p)) {
         // Still owned means it was never consumed, so it was paid for and
         // never handed over. Grant it, then consume it so it can be bought
         // again.
         if (tx.purchaseToken) {
+          applyProduct(p, true, tx.purchaseToken);
           try {
             await _Purchases.consumePurchase({ purchaseToken: tx.purchaseToken });
-            applyProduct(p, true);
           } catch (e) { /* leave it owned; the next launch tries again */ }
         }
       } else {
         // Restored, not bought: the entitlement comes back, the contents do
-        // not.
-        applyProduct(p, false);
+        // not — unless Play says it was never acknowledged, which means the
+        // app closed before delivering it.
+        applyProduct(p, tx.isAcknowledged === false, tx.purchaseToken);
         if (tx.purchaseToken) {
           try { await _Purchases.acknowledgePurchase({ purchaseToken: tx.purchaseToken }); } catch (e) { }
         }
@@ -5623,10 +5630,14 @@ const PRODUCT_BY_ID = Object.fromEntries(PRODUCTS.map(p => [p.id, p]));
 // Hand a product over. `payout` is false when the purchase is only being
 // restored, so what the player owns comes back without the one-off contents
 // being handed out a second time.
-function applyProduct(p, payout) {
+function applyProduct(p, payout, token) {
   if (p.key) iap[p.key] = true;
   if (p.entitle) p.entitle();
-  if (payout && p.grant) p.grant();
+  const paid = Array.isArray(iap.paid) ? iap.paid : [];
+  if (payout && p.grant && !(token && paid.includes(token))) {
+    p.grant();
+    if (token) iap.paid = [...paid, token].slice(-20);
+  }
   saveIap();
 }
 // Now that PRODUCTS exists, ask Play for real prices and for anything this
@@ -5679,7 +5690,6 @@ async function buyProduct(p, btn) {
   const ok = await purchase(p);
   btn.disabled = false;
   if (!ok) return;
-  applyProduct(p, true);
   sfx.win();
   buildCounters();
   renderShop();
@@ -25852,7 +25862,7 @@ const APP_VERSION = 'dev';
 
     h += bolum('MAĞAZA', () => {
       const priced = PRODUCTS.filter(p => p.livePrice).length;
-      const owned = Object.keys(iap).filter(k => iap[k]);
+      const owned = Object.keys(iap).filter(k => iap[k] === true);
       let g = '';
       g += row('Purchases', yn(!!_Purchases), !!_Purchases);
       g += row('fiyat', `${priced} / ${PRODUCTS.length}`, priced === PRODUCTS.length);
