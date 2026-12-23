@@ -2286,12 +2286,20 @@ if (window.Bulut) window.Bulut.kur({
 //
 // Play Games skorları 64 bit tam sayı. Üstel bir ekonomide bu taşabilir,
 // ve taşan bir skor tabloyu kalıcı olarak bozar.
-const SCORE_MAX = 9.0e18;
+//
+// Asıl sınır daha aşağıda. Capacitor 8'in `getDouble`'ı `Long` tanımıyor:
+// 2.147.483.647'den büyük bir **tam sayı** köprüden `Long` olarak geçiyor,
+// eklenti "missing score" deyip reddediyor. O kazanca altıncı şube
+// civarında varılıyor, yani en iyi oyuncuların skoru hiç gitmezdi. Skor bu
+// yüzden yarım ekli gidiyor: kesirli sayı `Double` oluyor, eklenti
+// `toLong()` ile kesri atıyor ve tabloya tam sayı yazılıyor. Kesir
+// 2^52'nin altında tutulabiliyor, sınır o.
+const SCORE_MAX = 2 ** 52 - 1;
 async function gamesSubmit() {
   if (!gamesReady()) return;
   const skor = Math.min(SCORE_MAX, Math.floor(G.lifetime + G.totalEarned));
   if (!(skor > 0) || !Number.isFinite(skor)) return;
-  try { await _Games.submitScore({ leaderboardId: LEADERBOARD_ID, score: skor }); }
+  try { await _Games.submitScore({ leaderboardId: LEADERBOARD_ID, score: skor + 0.5 }); }
   catch (e) { _gamesErr = 'submitScore: ' + String((e && (e.message || e.errorMessage)) || e); }
 }
 
