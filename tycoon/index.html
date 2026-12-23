@@ -1547,9 +1547,15 @@ const unitPrice = () =>
 // flat climb into a series of targets — the genre's answer, and the reason
 // an idle game can hold someone for a week rather than an evening.
 //
-// Nine of them, doubling each time: a station at 1000 is 512 times itself
-// before its level is even counted.
-const MILESTONES = [10, 25, 50, 100, 200, 350, 500, 750, 1000];
+// Nine of them, doubling each time: a station past the last one is 512 times
+// itself before its level is even counted.
+//
+// Üst üçü 500/750/1000'di ve oraya kimse varmıyordu: ölçülen tavan 410,
+// panel ise "×2 at 500" diyordu. 360/375/390 aynı oyuncuyla (araştırma
+// ağacını dolduran, 30 dakikalık şubeler) 18., 31. ve 34. şubede geliyor.
+// İlk altı taş yerinde, yani 350'ye kadar hiçbir şey değişmedi.
+// `scratchpad/tydonanim.mjs` dokuzunun da vurulduğunu kapıda tutuyor.
+const MILESTONES = [10, 25, 50, 100, 200, 350, 360, 375, 390];
 const milestonesHit = i => {
   let n = 0;
   for (const m of MILESTONES) if (G.lvl[i] >= m) n++;
@@ -3112,7 +3118,8 @@ const TIERS = [
 //   her iki taşta bir:   krom 6. taş (350. seviye), altın 8. taş (750.)
 //   ölçülen tavan:       150 devir × 30 dakika sonunda **410. seviye**
 //
-// Yani altın oyunda hiç çıkmıyordu, ve 500/750/1000 taşları da öyle. Tavan
+// Yani altın oyunda hiç çıkmıyordu, ve o günkü 500/750/1000 taşları da öyle
+// (onlar sonradan 360/375/390'a çekildi, bkz. `MILESTONES`). Tavan
 // uzun şubeyle de kalkmıyor (20 devir × 3 saat: 403) çünkü maliyet üstel ve
 // gelir doğrusal; oyunun kendi geç-oyun kolu (`tas` araştırması) bile
 // oraya götürmüyor.
