@@ -3691,7 +3691,9 @@ function taniMetin() {
       + row('son yazma', store.yazmaAn
           ? `${new Date(store.yazmaAn).toTimeString().slice(0, 8)} · ` +
             `${Math.round((Date.now() - store.yazmaAn) / 1000)} sn önce`
-          : 'bu açılışta hiç', !!store.yazmaAn);
+          : 'bu açılışta hiç', !!store.yazmaAn)
+      + (window.Bulut && window.Bulut.durum().acik
+        ? row('bulut', window.Bulut.durum().durum + ' ' + window.Bulut.durum().hata, !window.Bulut.durum().hata) : '');
   });
 
   h += bolum('OYUN', () => {

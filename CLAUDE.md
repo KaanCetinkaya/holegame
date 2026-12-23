@@ -65,6 +65,12 @@ Her yükleme yeni bir `versionCode` ister: `app-version.json`'ı artır. Bir
 sürüm koduna, hiç gönderilmemiş bir taslağa yüklense bile, bir daha
 dokunulamaz.
 
+**Bulut kayıt** `play-games.json`'dan açılıyor ve kapalı geliyor: Play
+Console'da "Kayıtlı oyunlar" açılmadan `bulutKayit: true` yapılmaz. Üç oyunun
+ortak kodu `bulut/bulut.js`, adımlar ve kurallar `BULUT.md`'de. Yeni bir
+kayıt anahtarı oyunun önekini taşıyorsa kendiliğinden buluta gidiyor;
+telefona ait bir şeyse (izin, dil, ses) `BULUT_HARIC`'e yazılmalı.
+
 ## Testler
 
 ```
@@ -75,7 +81,8 @@ npm test
 Bu, geliştirilen iki oyunu koşturuyor: Motor Works (41 ölçüm, 5 dakika) ve
 Slice Rush (25, 17 dakika), toplam **66 ölçüm, ~22 dakika**. Tek tek:
 `npm run test:tycoon`,
-`npm run test:slicer`. Fruit Hole ayrı, çünkü 92 ölçümü var:
+`npm run test:slicer`. İkisinden önce `bulut` da koşuyor (üç oyunun bulut
+kaydı, ~1.5 dakika; tek başına `npm run test:bulut`). Fruit Hole ayrı, çünkü 92 ölçümü var:
 `npm run test:fruithole` yükleme öncesi bakılacak **24 ölçüm, ~39 dakika
 (Kaan'ın makinesinde ~47)**,
 `npm run test:fruithole:tam` hepsi (saatler). Hepsi birden:
