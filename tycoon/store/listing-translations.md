@@ -43,7 +43,7 @@ That's the whole game. It never tells you what to upgrade — it shows you. Pour
 A station without a manager needs its output walked to the next one, and the worker on the yard is yours to drag. The game starts by hand and turns into a plant that runs itself. He is not finished when the carrying is: whichever station he stands at runs 25% faster, so parking him on the bottleneck is worth doing.
 
 📈 MILESTONES
-10, 25, 50, 100, 200, 350, 500, 750, 1000. Each one doubles that station outright, and you can always see how far the next one is.
+10, 25, 50, 100, 200, 350, 360, 375, 390. Each one doubles that station outright, and you can always see how far the next one is.
 
 🔩 THE PLANT CHANGES
 Stations are re-fitted as they pass milestones: iron, steel, polished steel, chrome and gold. Chimneys, press frames, robot arms and trailer rails change with them — the factory does not just get faster, it shows it.
@@ -107,7 +107,7 @@ Her tezgâhın arkasında bir depo var. Bir tezgâh, ancak önündeki kadar hız
 Müdürü olmayan tezgâhın malını önlükteki işçi taşıyor, onu da sen sürüklüyorsun. Oyun elle başlıyor ve para biriktikçe kendi kendine dönen bir fabrikaya dönüşüyor. Taşıyacak mal kalmadığında da işi bitmiyor: başında durduğu tezgâh %25 hızlı çalışıyor, yani darboğazın yanında beklemek işe yarıyor.
 
 📈 KİLOMETRE TAŞLARI
-10, 25, 50, 100, 200, 350, 500, 750, 1000. Her biri o tezgâhı bir anda ikiye katlıyor. Sıradakine ne kadar kaldığını her zaman görüyorsun.
+10, 25, 50, 100, 200, 350, 360, 375, 390. Her biri o tezgâhı bir anda ikiye katlıyor. Sıradakine ne kadar kaldığını her zaman görüyorsun.
 
 🔩 FABRİKA DEĞİŞİYOR
 Tezgâhlar kilometre taşı geçtikçe yenileniyor: demir, çelik, cilalı çelik, krom ve altın. Bacalar, pres kasaları, robot kolları ve tır rayları değişiyor — fabrikan yalnızca hızlanmıyor, ilerlediği görülüyor.
@@ -171,7 +171,7 @@ O jogo é isso. Ele nunca diz o que melhorar — ele mostra. Coloque dinheiro na
 Uma estação sem gerente precisa que alguém leve a produção até a próxima, e quem arrasta o trabalhador no pátio é você. O jogo começa no braço e vira uma fábrica que anda sozinha. E quando não há mais nada para carregar, ele continua útil: a estação onde ele fica roda 25% mais rápido, então deixá-lo no gargalo vale a pena.
 
 📈 MARCOS
-10, 25, 50, 100, 200, 350, 500, 750, 1000. Cada um dobra aquela estação na hora, e você sempre vê quanto falta para o próximo.
+10, 25, 50, 100, 200, 350, 360, 375, 390. Cada um dobra aquela estação na hora, e você sempre vê quanto falta para o próximo.
 
 🔩 A FÁBRICA MUDA
 As estações são reformadas a cada marco: ferro, aço, aço polido, cromo e ouro. Chaminés, prensas, braços robóticos e trilhos mudam junto — a fábrica não só fica mais rápida, ela mostra isso.
@@ -235,7 +235,7 @@ Itulah inti gamenya. Game ini tidak pernah memberi tahu apa yang harus ditingkat
 Stasiun tanpa manajer butuh seseorang untuk membawa hasilnya ke stasiun berikutnya, dan pekerja di halaman kamu sendiri yang menggesernya. Game dimulai dengan tangan dan berubah jadi pabrik yang berjalan sendiri. Saat tidak ada lagi yang perlu dibawa, dia tetap berguna: stasiun tempat dia berdiri berjalan 25% lebih cepat, jadi menaruhnya di hambatan itu sepadan.
 
 📈 PENCAPAIAN
-10, 25, 50, 100, 200, 350, 500, 750, 1000. Masing-masing langsung menggandakan stasiun itu, dan kamu selalu bisa melihat seberapa jauh yang berikutnya.
+10, 25, 50, 100, 200, 350, 360, 375, 390. Masing-masing langsung menggandakan stasiun itu, dan kamu selalu bisa melihat seberapa jauh yang berikutnya.
 
 🔩 PABRIK BERUBAH
 Stasiun diperbarui setiap melewati pencapaian: besi, baja, baja kilap, krom, dan emas. Cerobong, rangka pres, lengan robot, dan rel ikut berubah — pabrik tidak hanya makin cepat, tapi juga terlihat.
@@ -299,7 +299,7 @@ Motor Works: Автозавод
 Станции без менеджера нужен кто-то, кто отнесёт продукцию на следующую, и рабочего на площадке водишь ты. Игра начинается вручную и превращается в завод, который работает сам. Когда носить уже нечего, он всё равно полезен: станция, где он стоит, работает на 25% быстрее, так что его стоит поставить у узкого места.
 
 📈 ВЕХИ
-10, 25, 50, 100, 200, 350, 500, 750, 1000. Каждая сразу удваивает станцию, и всегда видно, сколько осталось до следующей.
+10, 25, 50, 100, 200, 350, 360, 375, 390. Каждая сразу удваивает станцию, и всегда видно, сколько осталось до следующей.
 
 🔩 ЗАВОД МЕНЯЕТСЯ
 Станции переоснащаются с каждой вехой: железо, сталь, полированная сталь, хром и золото. Меняются трубы, прессы, роботы и рельсы — завод не просто ускоряется, это видно.
@@ -363,7 +363,7 @@ Motor Works: Idle Factory
 जिस स्टेशन पर मैनेजर नहीं, उसका माल अगले स्टेशन तक किसी को ले जाना पड़ता है, और आँगन के मज़दूर को तुम खींचते हो। गेम हाथ से शुरू होता है और ख़ुद चलने वाली फ़ैक्टरी बन जाता है। ढोने को कुछ न बचे तब भी वह काम का है: जिस स्टेशन पर वह खड़ा होता है वह 25% तेज़ चलता है, इसलिए उसे रुकावट पर खड़ा करना फ़ायदेमंद है।
 
 📈 पड़ाव
-10, 25, 50, 100, 200, 350, 500, 750, 1000। हर पड़ाव उस स्टेशन को तुरंत दोगुना कर देता है, और अगला कितनी दूर है, हमेशा दिखता है।
+10, 25, 50, 100, 200, 350, 360, 375, 390। हर पड़ाव उस स्टेशन को तुरंत दोगुना कर देता है, और अगला कितनी दूर है, हमेशा दिखता है।
 
 🔩 फ़ैक्टरी बदलती है
 पड़ाव पार करते ही स्टेशन नए होते हैं: लोहा, स्टील, चमकदार स्टील, क्रोम और सोना। चिमनियाँ, प्रेस, रोबोट हाथ और पटरियाँ साथ में बदलती हैं — फ़ैक्टरी सिर्फ़ तेज़ नहीं होती, दिखती भी है।
@@ -427,7 +427,7 @@ Darum geht es. Das Spiel sagt dir nie, was du verbessern sollst — es zeigt es 
 Eine Station ohne Manager braucht jemanden, der ihre Ware zur nächsten trägt, und den Arbeiter auf dem Hof ziehst du selbst. Das Spiel beginnt in Handarbeit und wird zu einem Werk, das von allein läuft. Auch wenn nichts mehr zu tragen ist, hilft er: Die Station, an der er steht, läuft 25% schneller — ihn am Engpass zu parken lohnt sich.
 
 📈 MEILENSTEINE
-10, 25, 50, 100, 200, 350, 500, 750, 1000. Jeder verdoppelt die Station auf einen Schlag, und du siehst immer, wie weit der nächste entfernt ist.
+10, 25, 50, 100, 200, 350, 360, 375, 390. Jeder verdoppelt die Station auf einen Schlag, und du siehst immer, wie weit der nächste entfernt ist.
 
 🔩 DAS WERK VERÄNDERT SICH
 Stationen werden mit jedem Meilenstein neu ausgestattet: Eisen, Stahl, polierter Stahl, Chrom und Gold. Schornsteine, Pressen, Roboterarme und Schienen ändern sich mit — das Werk wird nicht nur schneller, man sieht es auch.
@@ -491,7 +491,7 @@ C’est tout le jeu. Il ne te dit jamais quoi améliorer — il te le montre. Me
 Une station sans gérant a besoin qu’on porte sa production à la suivante, et c’est toi qui fais glisser l’ouvrier dans la cour. Le jeu commence à la main et devient une usine qui tourne toute seule. Quand il n’y a plus rien à porter, il reste utile : la station où il se tient tourne 25 % plus vite, alors le garer au goulot vaut le coup.
 
 📈 ÉTAPES
-10, 25, 50, 100, 200, 350, 500, 750, 1000. Chacune double la station d’un coup, et tu vois toujours où en est la suivante.
+10, 25, 50, 100, 200, 350, 360, 375, 390. Chacune double la station d’un coup, et tu vois toujours où en est la suivante.
 
 🔩 L’USINE CHANGE
 Les stations sont rééquipées à chaque étape : fer, acier, acier poli, chrome et or. Cheminées, presses, bras robotisés et rails changent avec elles — l’usine ne fait pas qu’accélérer, ça se voit.
@@ -555,7 +555,7 @@ De eso va el juego. Nunca te dice qué mejorar: te lo muestra. Mete dinero en la
 Una estación sin gerente necesita que alguien lleve su producción a la siguiente, y el trabajador del patio lo mueves tú. El juego empieza a mano y se convierte en una fábrica que funciona sola. Y cuando ya no hay nada que cargar, sigue siendo útil: la estación donde se queda va un 25% más rápido, así que dejarlo en el cuello de botella merece la pena.
 
 📈 HITOS
-10, 25, 50, 100, 200, 350, 500, 750, 1000. Cada uno duplica esa estación de golpe, y siempre ves cuánto falta para el siguiente.
+10, 25, 50, 100, 200, 350, 360, 375, 390. Cada uno duplica esa estación de golpe, y siempre ves cuánto falta para el siguiente.
 
 🔩 LA FÁBRICA CAMBIA
 Las estaciones se reequipan al pasar los hitos: hierro, acero, acero pulido, cromo y oro. Chimeneas, prensas, brazos robóticos y rieles cambian con ellas: la fábrica no solo va más rápido, se nota.

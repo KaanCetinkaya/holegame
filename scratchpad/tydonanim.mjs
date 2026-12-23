@@ -8,14 +8,14 @@
 //
 // İstasyonun görünüşü kilometre taşlarıyla değişiyor: beş kaplama — demir,
 // çelik, cilalı çelik, krom, **altın** (`TIERS`, `tierOf`). Taşlar 10, 25,
-// 50, 100, 200, 350, 500, 750, 1000.
+// 50, 100, 200, 350, 360, 375, 390.
 //
 // Kodun yanındaki yorum bir iddiaydı: *"the last one is where a long-running
 // branch ends up rather than a place nobody sees."* O cümleyi hiçbir ölçüm
 // denetlemiyordu, ve bu depoda aynı cins cümle iki kez yanlış çıktı
 // (README'nin "seviyeler 38/37/38/37" satırı, `levelTime`in "üçte biri
 // artar" sözü). Üçüncüsü de bu oldu: kural "her iki taşta bir" iken altın
-// **750. seviyeyi** istiyordu ve buranın ölçtüğü tavan 410.
+// **750. seviyeyi** istiyordu (8. taş o gün oradaydı) ve ölçülen tavan 410'du.
 //
 // Ucuz bir hata değil: `tykademe` **araç** kademelerinde tam bunu buldu —
 // beş modelin ikisi ölü içerikti, çünkü kapıyı tutan istasyon hiç
@@ -236,20 +236,20 @@ check(sonSon[0] > ilkSon[0] && sonSon[1] > ilkSon[1], 'devir ilerletiyor',
   `ilk devir ${ilkSon.join('/')} → son devir ${sonSon.join('/')}`);
 check(hata.length === 0, 'sayfa hatası yok', hata[0] || '');
 
-// Kapı değil, bulgu: hangi kilometre taşları hiç vurulmuyor.
-//
-// Kaplamalar erişime çekildi ama **taşların kendisi** yerinde duruyor ve
-// bu tarama onların da hepsine varılmadığını söylüyor. Taşı indirmek
-// ekonomiyi değiştirir (her taş istasyonu ikiye katlıyor, yani tavan da
-// kayar), yani bu bir hata düzeltmesi değil denge kararı — ve bu depoda
-// kararın sahibi Kaan. Ölçüm kararı vermiyor, sayıyı her koşuda
-// görünür tutuyor.
+//   5. **Dokuz kilometre taşının dokuzu da vuruluyor.** Bu bir süre kapı
+//      değil bulguydu: üst üçü 500/750/1000'di, tavan 410'du, ve taşı
+//      indirmek denge kararı olduğu için ölçüm yalnızca sayıyı yazıyordu.
+//      Kaan 23 Aralık'ta "ulaşılabilir yere çekelim"e evet dedi; taşlar
+//      360/375/390 oldu ve 18., 31. ve 34. devirde vuruluyor. Eski liste
+//      geri konunca bu kapı düşüyor.
 const varilan = tasListesi.filter(t => t <= enYuksekSeviye);
 const varilmayan = tasListesi.filter(t => t > enYuksekSeviye);
 console.log(`  --   vurulan taş ${varilan.length}/${tasListesi.length}` +
   (varilmayan.length
     ? ` · hiç vurulmayan: ${varilmayan.join(', ')} (en yüksek seviye ${enYuksekSeviye})`
     : ''));
+if (DEVIR >= 40) check(varilmayan.length === 0, 'bütün kilometre taşları vuruluyor',
+  `${varilan.length}/${tasListesi.length}`);
 
 // Kapı değil, bulgu: son iki kaplamaya ne kadar kaldı.
 const eksik = kaplamaSayisi - 1 - enYuksekKademe;
