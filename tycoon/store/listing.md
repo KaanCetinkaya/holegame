@@ -218,6 +218,7 @@ eklendikten sonra güncellenmemişti.
 ## Veri güvenliği formu
 
 - Toplanan kişisel veri: **yok** (ilerleme `localStorage`'da, cihazda kalıyor)
+- Bulut kayıt açılınca form değişiyor: `BULUT.md`, "Veri güvenliği formu".
 - Üçüncü taraf: **Google AdMob** (reklam kimliği ve ölçüm verisi)
 - Gizlilik politikası: Fruit Hole'unkiyle aynı sayfa kullanılabilir ya da
   `docs/` altına ikinci bir sayfa eklenir

@@ -421,12 +421,45 @@ Günler **oyuncunun kendi saat diliminde** sayılıyor; gece 3'te sıfırlanan b
 Seri, para gerçekten **alındığında** yazılıyor. Ekranı açıp uygulamadan
 çıkmak günü yakıp hiçbir şey ödememeliydi.
 
+## Günün parkuru
+
+Günde bir parkur, tarihten tohumlanıyor (`tohumlu`) ve herkeste aynı;
+sunucu yok. Kapalı testte oyuncular oyunu bir kez açıp dönmüyordu ve
+sonsuz bölüm yarın açmak için sebep değil: yarın değişen tek şey bu.
+
+- **Zorluk haftanın gününden**, oyuncunun bölümünden değil: Pazartesi 4.
+  bölüm kadar, Pazar 10. bölüm kadar. Tavan alçak, çünkü testteki
+  oyuncuların çoğu ilk bölümlerde.
+- **3. bölümde açılıyor**; ilk iki bölüm ders ve o zamana kadar düğme
+  menüde hiç yok.
+- **İlerlemeye dokunmuyor**: yıldız ve en uzak bölüm yazılmıyor.
+- **Seri değil toplam** sayılıyor. Bir gün atlayan hiçbir şey kaybetmiyor;
+  günde en çok bir kez artıyor.
+- Parkuru kuran zarlar `rast()`tan atılıyor. Yeni bir parça `Math.random`
+  yazarsa o gün iki telefonda iki ayrı tahta çıkar; `slgunluk` düşer.
+
+## Bıçak görünümleri
+
+On iki görünüm, yalnızca görünüş: menzil dükkândaki bıçaktan geliyor.
+Parayla satılmıyorlar. Sekizi biten günün parkuruyla (1, 2, 4, 7, 10, 14,
+21, 30), üçü yıldızla (10, 40, 90) açılıyor. Açık olanlar kayda
+yazılmıyor, bu iki sayıdan hesaplanıyor.
+
+Bölüm sonu kartı günün parkurundan sonra bir sonraki görünüme kaç gün
+kaldığını yazıyor; yeni açılan varsa hedeften önce onu gösteriyor.
+
+Görünümler eklenirken bıçağın **ters uçtuğu** görüldü: sarmalayıcının
+dönüşü -90 dereceydi, yani uç kameraya, sap parkura bakıyordu. Şimdi uç
+parkurda ve yarım radyan yana dönük, yani gövdenin yüzü görünüyor.
+Mağaza görselleri buna göre yeniden çekildi; `store/clips/` hâlâ eski.
+
 ## Kayıt
 
 `slicerush_level`, `slicerush_stars`, `slicerush_combo`, `slicerush_coins`,
 `slicerush_blades`, `slicerush_blade`, `slicerush_dayLast`,
 `slicerush_dayStreak`, `slicerush_stats`, `slicerush_goals`,
-`slicerush_muted`.
+`slicerush_muted`, `slicerush_chal`, `slicerush_look`,
+`slicerush_looksSeen`.
 
 Anahtarların ayrı olması bir şans: bozulan biri ötekileri götürmüyor.
 
@@ -496,6 +529,7 @@ ikisini birden). Tek tek de koşturulabilir:
     node scratchpad/slses.mjs      # ses kapatılabiliyor mu, kapanınca susuyor mu
     node scratchpad/slgizle.mjs    # ekran elden gidince tur duruyor mu
     node scratchpad/slekonomi.mjs  # bıçaklar ve hedefler kaç bölümde geliyor
+    node scratchpad/slgunluk.mjs   # günün parkuru: herkese aynı mı, her gün geçiliyor mu; görünümler
     node scratchpad/slgeri.mjs     # donanım geri tuşu ekranı mı kapatıyor
     node scratchpad/slekran.mjs    # küçük telefonlarda ekranlar duruyor mu
     node scratchpad/slyildiz.mjs   # yıldız ekonomisi: üç yıldız alınabiliyor mu

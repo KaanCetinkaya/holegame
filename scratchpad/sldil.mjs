@@ -52,6 +52,8 @@ async function ac(locale, kayit) {
 const AYNI = new Set([
   'mLevel:id', 'mLevel:de', 'levelsBtn:id', 'levelsBtn:de', 'levelsH:id', 'levelsH:de',
   'levelTag:id', 'levelTag:de', 'b4:de', 'b5:id', 'b5:de',
+  'looksBtn:de', 'l_neon:id', 'l_neon:de',
+  'l_katana:es', 'l_katana:pt', 'l_katana:id', 'l_katana:de', 'l_katana:fr',
 ]);
 
 console.log('\n1) Tablo');
@@ -83,7 +85,7 @@ await c0.close();
 console.log('\n2-3) Her dilde ekranlar');
 // Ekranlar sırayla görünür yapılıp okunuyor: düğmelerle gezmek, bölüm
 // bitirmeyi ve ölmeyi gerektirirdi, oysa ölçülen şey yalnızca yazı.
-const ekranlar = ['menu', 'map', 'shop', 'pause', 'over', 'clear', 'goals'];
+const ekranlar = ['menu', 'map', 'shop', 'pause', 'over', 'clear', 'goals', 'chal', 'lookbook'];
 for (let d = 2; d < DIL.length; d++) {
   const { ctx, pg } = await ac('en-US', String(d));
   const r = await pg.evaluate(({ ekranlar, metin }) => {

@@ -547,6 +547,7 @@ IDs must match the `PRODUCTS` list in the game **exactly**.
 
 ## Data safety form
 - Personal data collected: **none** (progress lives on-device in `localStorage`)
+- Bulut kayıt açılınca form değişiyor: `BULUT.md`, "Veri güvenliği formu".
 - Third party: **Google AdMob** (advertising ID and ad measurement data)
 - Payments run through **Google Play**; no card details reach the app
 - Privacy policy URL: `https://kaancetinkaya.github.io/holegame/privacy.html`

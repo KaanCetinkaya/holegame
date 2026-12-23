@@ -23,24 +23,63 @@ const srv = createServer((req, res) => {
 const browser = await chromium.launch({
   executablePath: '/opt/pw-browsers/chromium', args: ['--use-gl=swiftshader'] });
 
-// Autopilot'u belli bir koşula kadar sür.
-async function drive(pg, until, max = 400) {
-  for (let i = 0; i < max; i++) {
-    await pg.evaluate(() => window.sliceAutoPlay());
-    await pg.waitForTimeout(50);
-    const p = await pg.evaluate(() => window.sliceProbe());
-    if (until(p)) return p;
-    if (p.state !== 'playing') return p;
+// Duraklatmak yarımları durdurmuyor: savrulmaya devam edip kareden
+// çıkıyorlar. `__don` doluyken oyun hep aynı anı alıyor, yani dt sıfır.
+const saat = () => {
+  const asil = window.requestAnimationFrame.bind(window);
+  window.requestAnimationFrame = f => asil(t => { window.__an = window.__don ?? t; f(window.__an); });
+};
+
+// Autopilot'u belli bir koşula kadar sür, sonra turu dondur.
+//
+// Kare beklemeden adımlanıyor (`sliceStep`): konteynerde bir kare yarım
+// saniyeye yaklaşıyor ve gerçek zamanda sürmek koşulu kaçırıyordu. Donmazsa
+// yazı eklenirken oyun akmaya devam ediyor ve kare başka bir anı gösteriyor.
+//
+// Koşulun okudukları: `onde` ve `arka` en yakın demirin önde ve arkada kaç
+// birim olduğu, `taze` son kesimden beri geçen adım, `son` kesilenin
+// adı (ilk karede karpuz: içi en okunan o). `arka` şart: kamera
+// bıçağın gerisinde ve yeni geçilen demir merceği kaplıyor (ilk çekimde iki
+// kare düz kırmızı duvar çıktı). Tahta rastgele; koşul tutmazsa yeniden kuruluyor.
+const drive = (pg, kosul, max = 4000) => pg.evaluate(async ([k, max]) => {
+  const f = new Function('p', 'onde', 'arka', 'taze', 'son', 'return ' + k);
+  window.sliceDrawOff(true);
+  let p = window.sliceProbe(), oldu = false;
+  const lvl = p.level;
+  for (let t = 0; t < 60 && !oldu; t++) {
+    if (t) { if (k === 'false') break; window.sliceStart(lvl); p = window.sliceProbe(); }
+    let taze = 999;
+    for (let i = 0; i < max && p.state === 'playing'; i++) {
+      const kes = p.cut;
+      window.sliceAutoPlay();
+      p = window.sliceStep(1 / 60);
+      taze = p.cut > kes ? 0 : taze + 1;
+      const son = taze === 7 ? window.sliceAll().filter(x => x.cut).pop()?.ad : '';
+      const fark = window.sliceBars().map(b => b.d - p.dist);
+      const onde = Math.min(999, ...fark.filter(x => x > 0));
+      const arka = Math.min(999, ...fark.filter(x => x <= 0).map(x => -x));
+      if (f(p, onde, arka, taze, son)) { oldu = true; break; }
+    }
   }
-  return await pg.evaluate(() => window.sliceProbe());
-}
+  if (!oldu && k !== 'false') throw new Error('kare koşulu tutmadı: ' + k);
+  document.getElementById('hint').classList.remove('show');
+  if (p.state === 'playing') {
+    document.getElementById('pauseBtn').click();
+    document.getElementById('pause').classList.remove('show');
+    document.getElementById('hud').classList.add('show');
+    document.getElementById('barWrap').classList.add('show');
+  }
+  window.__don = window.__an;
+  window.sliceDrawOff(false);
+  return p;
+}, [kosul, max]);
 
 const SHOTS = [
   { name: '1-cut', lvl: 4, cap: 'Cut it clean in half',
-    run: pg => drive(pg, p => p.shards >= 2) },
-  { name: '2-combo', lvl: 6, cap: 'Cut without missing, grow the combo',
+    run: pg => drive(pg, 'p.cut >= 3 && son === "melon" && taze === 7 && onde > 18 && arka > 14') },
+  { name: '2-combo', lvl: 6, look: 'katana', cap: 'Cut without missing, grow the combo',
     run: async pg => {
-      const p = await drive(pg, q => q.streak >= 6);
+      const p = await drive(pg, 'p.streak >= 9 && taze === 7 && onde > 18 && arka > 14');
       // kombo yazısı görünürken yakala
       await pg.evaluate(() => {
         const el = document.getElementById('combo');
@@ -58,29 +97,14 @@ const SHOTS = [
   // Demir **görünmeli** ama merceği kaplamamalı — en yakın demir sekiz ile
   // yirmi birim arasındayken yakalanıyor.
   { name: '3-bars', lvl: 9, cap: 'Do not hit the red bars',
-    run: async pg => {
-      let p = await pg.evaluate(() => window.sliceProbe());
-      for (let i = 0; i < 220; i++) {
-        await pg.evaluate(() => window.sliceAutoPlay());
-        await pg.waitForTimeout(50);
-        const q = await pg.evaluate(() => {
-          const pr = window.sliceProbe();
-          const onde = window.sliceBars()
-            .map(b => b.d - pr.dist).filter(x => x > 0).sort((a, b) => a - b)[0];
-          return { ...pr, onde: onde == null ? 999 : +onde.toFixed(1) };
-        });
-        if (q.state !== 'playing') return q;
-        if (q.dist > 30 && q.onde >= 8 && q.onde <= 20) return q;
-      }
-      return p;
-    } },
+    run: pg => drive(pg, 'p.dist > 30 && onde >= 8 && onde <= 14 && arka > 14') },
   // drive() oyun bittiği anda dönüyor — 'clear' beklemek yetmiyor, çarpınca
   // da dönüyor ve kare "üç yıldız al" başlığıyla çarpma ekranını gösteriyordu.
   // Bitene kadar tekrar dene.
   { name: '4-clear', lvl: 2, cap: 'Cut everything, take three stars',
     run: async pg => {
       for (let k = 0; k < 6; k++) {
-        const p = await drive(pg, q => q.state === 'clear');
+        const p = await drive(pg, 'false');
         if (p.state === 'clear') { await pg.waitForTimeout(400); return p; }
         await pg.evaluate(() => window.sliceStart(2));
         await pg.waitForTimeout(300);
@@ -98,17 +122,18 @@ const SHOTS = [
   // Sayı yazmıyor: bölümler tükenmiyor, buildCourse(n) her n için parkur
   // üretiyor. Testler 1-15 arasını ölçtüğü için bir ara "on beş bölüm"
   // yazılmıştı — mağazada tutulmayacak bir söz olurdu.
-  // Bölüm haritası oyuna sonradan girdi ve hiçbir karede yoktu. Mağazada
-  // "burada ilerleme var" diyen tek kare bu, o yüzden boş değil yarısı
-  // yıldızlanmış bir kayıtla çekiliyor.
-  { name: '6-map', lvl: 1, cap: 'Three stars on every level',
+  // Bölüm haritasının yerine geçti: Play sekiz kareden fazlasını almıyor ve
+  // "yarın gel" diyen tek ekran bu. Yarısı açık bir koleksiyonla çekiliyor.
+  { name: '6-looks', lvl: 1, cap: 'Daily courses, new looks to collect',
     seed: {
-      slicerush_level: '9',
-      slicerush_stars: JSON.stringify({ 1: 3, 2: 3, 3: 2, 4: 3, 5: 2, 6: 3, 7: 1, 8: 2 }),
-      slicerush_coins: '1850',
+      slicerush_level: '14',
+      slicerush_stars: JSON.stringify({ 1: 3, 2: 3, 3: 3, 4: 3, 5: 2 }),
+      slicerush_chal: JSON.stringify({ sayi: 10, son: 1, gun: 1 }),
+      slicerush_look: '"flame"',
+      slicerush_looksSeen: JSON.stringify(['classic', 'ice', 'neon', 'cleaver', 'katana', 'flame', 'leaf']),
     },
     run: async pg => {
-      await pg.evaluate(() => document.getElementById('mapBtn').click());
+      await pg.evaluate(() => document.getElementById('looksBtn').click());
       await pg.waitForTimeout(400);
       return null;
     }, menu: true },
@@ -128,11 +153,19 @@ const SHOTS = [
       await pg.waitForTimeout(400);
       return null;
     }, menu: true },
-  { name: '8-menu', lvl: 1, cap: null, run: async () => null, menu: true },
+  // Yeni oyuncunun menüsünde günün parkuru yok; ilerlemiş kayıtla çekiliyor.
+  { name: '8-menu', lvl: 1, cap: null,
+    seed: {
+      slicerush_level: '9', slicerush_combo: '18', slicerush_coins: '1850',
+      slicerush_stars: JSON.stringify({ 1: 3, 2: 3, 3: 2, 4: 3, 5: 2, 6: 3, 7: 1, 8: 2 }),
+      slicerush_looksSeen: JSON.stringify(['classic', 'leaf']),
+    }, run: async () => null, menu: true },
 ];
 
+// `--only=1-cut,3-bars`: hepsini değil yalnızca adı geçenleri çek.
+const yalniz = (process.argv.find(a => a.startsWith('--only=')) || '').slice(7).split(',').filter(Boolean);
 async function shoot(dir, w, h, scale) {
-  for (const s of SHOTS) {
+  for (const s of SHOTS.filter(s => !yalniz.length || yalniz.includes(s.name))) {
     const pg = await browser.newPage({
       viewport: { width: w / scale, height: h / scale }, deviceScaleFactor: scale });
     const errs = [];
@@ -141,8 +174,12 @@ async function shoot(dir, w, h, scale) {
     // `seed` ile sayfa açılmadan önce yazıyor. Sonradan localStorage'a
     // yazmak işe yaramıyor: oyun değerleri açılışta okuyup kendi
     // değişkenlerinde tutuyor.
+    await pg.addInitScript(saat);
     await pg.addInitScript(seed => {
       localStorage.clear();
+      // Mağaza kareleri mevsimden bağımsız: Aralık'ta çekilen kar Mart'ta
+      // yalan olur.
+      window.slYilbasi = false;
       for (const [k, v] of Object.entries(seed || {})) localStorage.setItem(k, v);
     }, s.seed || null);
     await pg.goto('http://localhost:8145/', { waitUntil: 'load' });
@@ -153,13 +190,12 @@ async function shoot(dir, w, h, scale) {
     // pencereyi gösteriyor.
     if (await pg.isVisible('#dOk')) { await pg.click('#dOk'); await pg.waitForTimeout(250); }
     if (!s.menu) {
-      await pg.evaluate(n => window.sliceStart(n), s.lvl);
-      await pg.waitForTimeout(400);
+      await pg.evaluate(([n, look]) => { if (look) window.sliceLook(look); window.sliceStart(n); }, [s.lvl, s.look]);
       // the hint band would be in half the frames
       await pg.evaluate(() => document.getElementById('hint').classList.remove('show'));
     }
     await s.run(pg);
-    await pg.waitForTimeout(200);
+    await pg.waitForTimeout(1500);
     if (s.cap) {
       await pg.evaluate(text => {
         const d = document.createElement('div');
@@ -182,21 +218,19 @@ async function shoot(dir, w, h, scale) {
   }
 }
 
-console.log('telefon 1080x1920:');
-await shoot(OUT, 1080, 1920, 2);
-console.log('tablet 1440x2560:');
-await shoot(`${OUT}/tablet`, 1440, 2560, 2);
+await Promise.all([shoot(OUT, 1080, 1920, 2), shoot(`${OUT}/tablet`, 1440, 2560, 2)]);
 
 // --- öne çıkan grafik ---
 const pg = await browser.newPage({ viewport: { width: 1024, height: 500 }, deviceScaleFactor: 2 });
-await pg.addInitScript(() => localStorage.clear());
+await pg.addInitScript(saat);
+await pg.addInitScript(() => { localStorage.clear(); window.slYilbasi = false; });
 await pg.goto('http://localhost:8145/', { waitUntil: 'load' });
 await pg.waitForFunction(() => typeof window.sliceProbe === 'function', null, { timeout: 30000 });
 await pg.waitForTimeout(400);
 if (await pg.isVisible('#dOk')) { await pg.click('#dOk'); await pg.waitForTimeout(250); }
 await pg.evaluate(() => window.sliceStart(5));
-await pg.waitForTimeout(400);
-await drive(pg, p => p.shards >= 2);
+await drive(pg, 'p.cut >= 3 && taze === 7 && onde > 18 && arka > 14');
+await pg.waitForTimeout(1500);
 await pg.evaluate(() => {
   for (const id of ['hud', 'barWrap', 'hint', 'combo']) {
     const e = document.getElementById(id);

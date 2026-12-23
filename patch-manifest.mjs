@@ -24,6 +24,9 @@ import { fileURLToPath } from 'url';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 
+// Play Games proje kimlikleri tek yerde: build-www.mjs de oradan okuyor.
+const PLAY_GAMES = JSON.parse(readFileSync(join(ROOT, 'play-games.json'), 'utf8'));
+
 const APPS = {
   hole: {
     dir: 'android',
@@ -42,7 +45,7 @@ const APPS = {
     vibrate: true,
     // Play Games Services proje kimliği (Play Console → Play Oyun
     // Hizmetleri → Yapılandırma → "Proje Kimliği").
-    gamesId: '501004425745',
+    gamesId: PLAY_GAMES.fruithole.gamesId,
   },
   slicer: {
     dir: 'android-slicer',
@@ -50,6 +53,8 @@ const APPS = {
     appId: 'ca-app-pub-2542927456156553~2923303466',
     // Kesimde tık, çarpmada buzz.
     vibrate: true,
+    // Boşken manifest'e yazılmıyor. Bulut kayıt için gerekli (BULUT.md).
+    gamesId: PLAY_GAMES.slicer.gamesId,
   },
   tycoon: {
     dir: 'android-tycoon',
@@ -61,8 +66,8 @@ const APPS = {
     // Play Games Services proje kimliği (Play Console → Motor Works →
     // Play Oyun Hizmetleri → Yapılandırma → "Proje Kimliği").
     //
-    // **Boş.** Skor tablosu kodu yazıldı ama Play Console tarafı henüz
-    // kurulmadı. Bu satır dolana kadar `if (app.gamesId)` atlıyor ve
+    // `play-games.json`'da **boş.** Skor tablosu kodu yazıldı ama Play Console
+    // tarafı henüz kurulmadı. O satır dolana kadar `if (app.gamesId)` atlıyor ve
     // manifest'e hiçbir şey yazılmıyor — oyun da `LEADERBOARD_ID` boş
     // olduğu için 🏆 düğmesini hiç göstermiyor, yani eksik kurulum
     // oyuncuya bozuk bir düğme olarak çıkmıyor.
@@ -71,7 +76,7 @@ const APPS = {
     // doldurulmalı; ikisinden biri eksikse giriş sessizce başarısız
     // oluyor ve belirti "hesap test listesinde değil" ile birebir aynı
     // görünüyor.
-    // gamesId: '',
+    gamesId: PLAY_GAMES.tycoon.gamesId,
   },
 };
 

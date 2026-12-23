@@ -93,6 +93,11 @@ const VAKALAR = [
   // telefonun diline düşmeli.
   ['dil kelime',          { slicerush_lang: '"klingon"' }],
   ['dil aralık dışı',     { slicerush_lang: '7' }],
+  ['günün parkuru kelime', { slicerush_chal: '{"sayi":"çok","gun":-4,"yildiz":1.5}' }],
+  ['günün parkuru dizi',  { slicerush_chal: '[1,2]' }],
+  ['görünüm tanınmıyor',  { slicerush_look: '"ejderha"' }],
+  ['görünüm nesne',       { slicerush_look: '{}' }],
+  ['görülen görünümler sayı', { slicerush_looksSeen: '[1,2]' }],
   ['hepsi birden',        { slicerush_blade: '99', slicerush_level: '-5',
                             slicerush_coins: '"muz"', slicerush_blades: 'null',
                             slicerush_stars: '7', slicerush_stats: '[]',
