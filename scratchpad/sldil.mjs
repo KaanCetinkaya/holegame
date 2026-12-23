@@ -52,7 +52,7 @@ async function ac(locale, kayit) {
 const AYNI = new Set([
   'mLevel:id', 'mLevel:de', 'levelsBtn:id', 'levelsBtn:de', 'levelsH:id', 'levelsH:de',
   'levelTag:id', 'levelTag:de', 'b4:de', 'b5:id', 'b5:de',
-  'looksBtn:de', 'l_neon:id', 'l_neon:de',
+  'puan:fr', 'looksBtn:de', 'l_neon:id', 'l_neon:de',
   'l_katana:es', 'l_katana:pt', 'l_katana:id', 'l_katana:de', 'l_katana:fr',
 ]);
 
