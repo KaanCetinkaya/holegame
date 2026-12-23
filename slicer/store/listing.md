@@ -109,6 +109,7 @@ satın alma **yok**.
 ## Veri güvenliği formu
 
 - Toplanan kişisel veri: **yok** (ilerleme `localStorage`'da, cihazda kalıyor)
+- Bulut kayıt açılınca form değişiyor: `BULUT.md`, "Veri güvenliği formu".
 - Üçüncü taraf: **Google AdMob** (reklam kimliği ve ölçüm verisi)
 - Gizlilik politikası: **`docs/privacy-slicerush.html`**
   → `https://kaancetinkaya.github.io/holegame/privacy-slicerush.html`

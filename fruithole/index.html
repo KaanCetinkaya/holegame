@@ -1020,6 +1020,8 @@
   @keyframes yildizDolOrta { 0% { transform: translateY(-8px) scale(.3); }
                              100% { transform: translateY(-8px) scale(1); } }
 </style>
+<!-- Bulut kayıt: oyunun modülünden önce çalışmalı (bulut/bulut.js). -->
+<script src="../bulut/bulut.js"></script>
 </head>
 <body>
 <div id="loading">
@@ -1158,6 +1160,7 @@
     <p class="sect"><span class="sIco" data-icon="trophy"></span><span data-t="achieve">Achievements</span></p>
     <div id="achList"></div>
     <button class="btn ghost" id="collBtn" data-t="collBtn">🧺 Collection</button>
+    <button class="btn ghost" id="bulutBtn" style="display:none">☁️ Cloud save</button>
     <button class="btn ghost" id="goalsClose" data-t="close">Close</button>
   </div>
 
@@ -3727,6 +3730,40 @@ async function openLeaderboard() {
 
 gamesInit();
 
+// ---------------------------------------------------------------------
+// Bulut kayıt (ortak katman: bulut/bulut.js, kurulum: BULUT.md)
+//
+// `BULUT_ACIK`ı derleme çeviriyor, `play-games.json`'dan. Kapalıyken
+// düğme gizli kalıyor ve oyunda hiçbir şey değişmiyor.
+//
+// Buluta gitmeyenler telefona ait olanlar: dil, ses, bildirim izni,
+// performans ve GL günlüğü, ve **satın almalar** — onların sahibi Play,
+// yeni telefonda "Satın alımları geri yükle" oradan getiriyor.
+// ---------------------------------------------------------------------
+const BULUT_ACIK = false;
+const BULUT_HARIC = ['lang', 'muted', 'notif', 'iap', 'gllog', 'perf'].map(k => 'fruithole_' + k);
+if (window.Bulut) window.Bulut.kur({
+  oyun: 'fruithole', eklenti: _Games, acik: BULUT_ACIK && GAMES_ON && !START_LEVEL,
+  dil: () => dil, giris: signInInteractive,
+  dugme: document.getElementById('bulutBtn'),
+  anahtar: k => k.startsWith('fruithole_') && !BULUT_HARIC.includes(k),
+  // Günlük ödül açılışta kendiliğinden çıkıyor; onu beklemek, yeni telefonda
+  // kaydı oyuncunun ilk dokunuşlarından sonraya bırakırdı.
+  rahat: () => state === 'menu'
+    && [...document.querySelectorAll('.screen.show')].every(e => e === menuEl || e.id === 'daily'),
+  ilerleme: kv => {
+    const j = k => { try { return JSON.parse(kv['fruithole_' + k]) || {}; } catch (e) { return {}; } };
+    const topla = o => Object.values(o).reduce((a, n) => a + (Number.isFinite(n) ? n : 0), 0);
+    const bolum = parseInt(kv.fruithole_level, 10) || 1;
+    const yildiz = topla(j('stars')), meyve = topla(j('currency'));
+    // Meyve eşiği satın alınan sepetin altında: ilk bölümde meyve almış
+    // bir oyuncunun kaydı "boş" sayılıp üstüne yazılmasın.
+    if (bolum <= 1 && !yildiz && meyve < 1000) return null;
+    return { puan: bolum * 1000 + yildiz,
+             metin: `${T('levelWord')} ${bolum} · ⭐ ${yildiz} · 🍓 ${fmtCount(meyve)}` };
+  },
+});
+
 let _bannerShown = false;
 let _bannerSub = null;
 // The banner is a native view laid over the web view, so the page has no idea
@@ -5102,6 +5139,7 @@ function resumeGame() {
 //
 // Geri tuşu `goBack()` çağırmayan bir yapıda hiçbir şey değişmiyor.
 const GERI_EKRAN = {
+  bulutPerde: 'bulutKapat',      // hedefler ekranının üstünde açılıyor
   pause: 'resumeBtn',
   levels: 'levelsClose',
   shop: 'shopClose',
@@ -25665,6 +25703,8 @@ const APP_VERSION = 'dev';
       g += row('tablo id', LEADERBOARD_ID || '(boş)', !!LEADERBOARD_ID);
       g += row('🏆 düğme', yn(gamesReady()), gamesReady());
       if (_boardErr) g += row('tablo', _boardErr, /sorunsuz/.test(_boardErr));
+      const bu = window.Bulut && window.Bulut.durum();
+      if (bu && bu.acik) g += row('bulut', `${bu.durum}${bu.hata ? ' · ' + bu.hata : ''}`, !bu.hata);
       return g;
     });
 
