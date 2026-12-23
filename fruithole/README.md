@@ -4667,8 +4667,13 @@ Play'in, kaçırılırsa **gerçekten para kaybettiren** iki kuralı var:
   sayıyor ve oyuncu ikinci kez satın alamıyor. Meyve paketleri tekrar tekrar
   alınsın diye var.
 
-İkisi de satın alma döner dönmez, oyuncuya bir şey verilmeden önce
-hallediliyor. `syncPurchases()` ayrıca her açılışta çalışıyor: yarıda kalmış
+İkisi de içerik oyuncuya **yazıldıktan sonra** hallediliyor, yani Play'de
+kapanmamış bir alım "belki teslim edilmedi" demek. Sıra 24 Aralık'a kadar
+tersti ve eklenti kendiliğinden onaylıyordu: başlangıç paketini ödeyip
+oyunu o anda kapatan oyuncuya reklamsızlık geliyor, meyve hiç gelmiyordu.
+`iap.paid` içeriği verilmiş jetonları tutuyor ki ikinci deneme iki kez
+vermesin. `restorePurchases()` çağrılmıyor, çünkü Android'de her alımı
+onaylayıp o işareti siliyor. `syncPurchases()` ayrıca her açılışta çalışıyor: yarıda kalmış
 bir satın alma, yeniden kurulum ya da ikinci bir cihaz kendiliğinden
 düzeliyor.
 

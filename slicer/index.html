@@ -154,6 +154,21 @@
   .blade .nm { font-size: 12px; font-weight: 800; }
   .blade .pr { font-size: 11px; font-weight: 800; color: #ffd23f; margin-top: 2px; }
 
+  /* Gerçek parayla satılan iki paket, bıçakların altında. */
+  #paketler { width: 100%; max-width: 340px; }
+  .paket { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 54px;
+    margin-bottom: 9px; padding: 9px 13px; border-radius: 15px; font: inherit; color: #fff;
+    text-align: left; cursor: pointer;
+    background: rgba(255,210,63,.14); border: 2px solid rgba(255,210,63,.6); }
+  .paket:disabled { cursor: default; background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.16); }
+  .paket .ic { font-size: 22px; flex: none; }
+  .paket .tx { flex: 1 1 auto; min-width: 0; }
+  .paket .nm { display: block; font-size: 14px; font-weight: 800; }
+  .paket .ds { display: block; font-size: 11px; opacity: .8; }
+  .paket .pv { flex: none; font-size: 13px; font-weight: 800; color: #ffd23f; }
+  #paketNot { font-size: 11px; margin: 0 0 10px; max-width: 340px; }
+  #restoreBtn { font-size: 14px; }
+
   /* Menüde iki sütunluk düğme satırı. Günün parkuru menüye bir satır ekledi;
      yan yana dizilince menü eskisinden uzun değil. */
   .ikili { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
@@ -385,8 +400,11 @@
     <h2 data-t="bladesH">Blades</h2>
     <p data-t="bladesP">A longer blade reaches fruit sooner — and mines sooner too.</p>
     <div id="blades"></div>
+    <div id="paketler"></div>
+    <p id="paketNot"></p>
     <div class="stack">
       <button class="btn alt" id="shopClose" data-t="close">CLOSE</button>
+      <button class="btn alt" id="restoreBtn" data-t="restore">RESTORE PURCHASES</button>
     </div>
   </div>
 
@@ -611,6 +629,18 @@ const METIN = {
   l_candy: ["Candy", "Şeker"],
   l_night: ["Night", "Gece"],
   l_rainbow: ["Rainbow", "Gökkuşağı"],
+  // Satın alma
+  p_remove_ads: ["Remove ads", "Reklamları kaldır"],
+  p_remove_adsd: ["Carry on and take ×2 without watching a video", "Video izlemeden devam et ve ×2 al"],
+  p_starter: ["Starter pack", "Başlangıç paketi"],
+  p_starterd: ["{0} coins, and ads removed", "{0} altın, üstüne reklamlar kalkar"],
+  owned: ["OWNED ✓", "SENDE ✓"],
+  paketYok: ["The store cannot be reached right now. Check your connection.", "Mağazaya şu an ulaşılamıyor. Bağlantını kontrol et."],
+  restore: ["RESTORE PURCHASES", "SATIN ALMALARI GERİ YÜKLE"],
+  restored: ["RESTORED ✓", "GERİ YÜKLENDİ ✓"],
+  restoreNo: ["NOTHING TO RESTORE", "GERİ YÜKLENECEK BİR ŞEY YOK"],
+  reviveFree: ["▶ CARRY ON", "▶ DEVAM ET"],
+  doubleFree: ["🪙 TAKE ×2", "🪙 ×2 AL"],
   // Hedefler
   g_cut100:  ['First hundred', 'İlk yüz'],      gd_cut100:  ['Cut 100 things', '100 şey kes'],
   g_cut1000: ['Thousand cuts', 'Bin kesik'],    gd_cut1000: ['Cut 1000 things', '1000 şey kes'],
@@ -739,6 +769,17 @@ const CEVIRI = {
   l_candy: ["Caramelo","Doce","Permen","Конфета","कैंडी","Bonbon","Bonbon"],
   l_night: ["Noche","Noite","Malam","Ночь","रात","Nacht","Nuit"],
   l_rainbow: ["Arcoíris","Arco-íris","Pelangi","Радуга","इंद्रधनुष","Regenbogen","Arc-en-ciel"],
+  p_remove_ads: ["Quitar anuncios","Remover anúncios","Hapus iklan","Убрать рекламу","विज्ञापन हटाओ","Werbung entfernen","Supprimer les pubs"],
+  p_remove_adsd: ["Sigue y toma ×2 sin ver ningún video","Continue e leve ×2 sem ver vídeo","Lanjut dan ambil ×2 tanpa menonton video","Продолжай и забирай ×2 без просмотра видео","वीडियो देखे बिना जारी रखो और ×2 लो","Weitermachen und ×2 nehmen, ganz ohne Video","Continue et prends ×2 sans regarder de vidéo"],
+  p_starter: ["Paquete inicial","Pacote inicial","Paket pemula","Стартовый набор","शुरुआती पैक","Starterpaket","Pack de départ"],
+  p_starterd: ["{0} monedas y sin anuncios","{0} moedas e sem anúncios","{0} koin, dan iklan dihapus","{0} монет и никакой рекламы","{0} सिक्के, और विज्ञापन भी हटेंगे","{0} Münzen und keine Werbung","{0} pièces, et plus de pubs"],
+  owned: ["COMPRADO ✓","COMPRADO ✓","DIMILIKI ✓","КУПЛЕНО ✓","ख़रीद लिया ✓","GEKAUFT ✓","ACHETÉ ✓"],
+  paketYok: ["No se puede acceder a la tienda ahora. Revisa tu conexión.","Não foi possível acessar a loja agora. Verifique sua conexão.","Toko tidak bisa dijangkau saat ini. Periksa koneksimu.","Магазин сейчас недоступен. Проверь подключение.","अभी स्टोर तक नहीं पहुँच पा रहे। अपना कनेक्शन देखो।","Der Store ist gerade nicht erreichbar. Prüfe deine Verbindung.","Le magasin est injoignable pour le moment. Vérifie ta connexion."],
+  restore: ["RESTAURAR COMPRAS","RESTAURAR COMPRAS","PULIHKAN PEMBELIAN","ВОССТАНОВИТЬ ПОКУПКИ","ख़रीदारी वापस लाओ","KÄUFE WIEDERHERSTELLEN","RESTAURER LES ACHATS"],
+  restored: ["RESTAURADO ✓","RESTAURADO ✓","DIPULIHKAN ✓","ВОССТАНОВЛЕНО ✓","वापस आ गया ✓","WIEDERHERGESTELLT ✓","RESTAURÉ ✓"],
+  restoreNo: ["NADA QUE RESTAURAR","NADA PARA RESTAURAR","TIDAK ADA YANG DIPULIHKAN","НЕЧЕГО ВОССТАНАВЛИВАТЬ","वापस लाने को कुछ नहीं","NICHTS WIEDERHERZUSTELLEN","RIEN À RESTAURER"],
+  reviveFree: ["▶ SEGUIR","▶ CONTINUAR","▶ LANJUTKAN","▶ ДАЛЬШЕ","▶ जारी रखो","▶ WEITER","▶ CONTINUER"],
+  doubleFree: ["🪙 TOMA ×2","🪙 LEVE ×2","🪙 AMBIL ×2","🪙 ЗАБРАТЬ ×2","🪙 ×2 लो","🪙 ×2 NEHMEN","🪙 PRENDS ×2"],
 };
 const DILLER = ['en', 'tr', 'es', 'pt', 'id', 'ru', 'hi', 'de', 'fr'];
 // Varsayılan cihazdan; seçilen dil kayda yazılıyor. Cihazın dili tabloda
@@ -932,12 +973,23 @@ function _odulluReklam() {
 }
 // Ödüllü reklamın tek kapısı, ve analitiğin reklam satırı burada: hangi
 // teklifin (`where`) kaç kez açıldığı ve kaçında ödülün verildiği.
+//
+// Reklamları kaldırmış oyuncu ödülü videosuz alıyor. Oyunda zorunlu reklam
+// yok, yani "reklamları kaldır"ın verdiği şey tam olarak bu. Ayrı bir olay
+// yazılıyor: gösterilmemiş bir reklam `ad_rewarded` sayısını şişirmesin.
 async function showRewarded(where) {
+  if (iap.remove_ads) { analitik('ad_free', { where: where || '?', level }); return true; }
   const ok = await _odulluReklam();
   analitik('ad_rewarded', { where: where || '?', ok: ok ? 1 : 0, level });
   return ok;
 }
 adsInit();
+
+// Oyuncunun parayla aldıkları. Hesabın malı, kaydın değil: Play her açılışta
+// yeniden söylüyor, o yüzden buluta gitmiyor (`BULUT_HARIC`).
+//   remove_ads, starter : sahiplik
+//   odenen              : altını verilmiş son alımın jetonu (iki kez ödemesin)
+const iap = store.nesne('slicerush_iap', {});
 
 // Two different numbers, and conflating them was the bug the level map
 // exposed: `maxLevel` is how far the player has got — the save — and `level`
@@ -3121,6 +3173,146 @@ function refreshGoalsDot() {
 }
 
 // ---------------------------------------------------------------------
+// Satın alma (Google Play, @capgo/native-purchases)
+//
+// Fruit Hole'un katmanından uyarlandı. Kimlikler Play Console'da **birebir**
+// böyle açılmalı (`slicer/store/iap.md`). Fiyat koddan değil Play'den
+// geliyor; buradaki dolar yalnızca tarayıcıda akışı yürümek için.
+//
+// Bıçak görünümleri pakete girmiyor: onlar yalnızca oynayarak açılıyor.
+//
+// Fruit Hole'dan bilerek ayrılan iki yer var, ikisi de aynı kaza için
+// (para alındı, altın verilmeden uygulama kapandı):
+//   * Eklenti alımı kendiliğinden onaylamasın (`autoAcknowledgePurchases`).
+//     Önce altın yazılıyor, sonra onaylanıyor; "onaylanmamış" böylece
+//     "teslim edilmemiş" demek oluyor ve açılışta tamamlanıyor.
+//   * `restorePurchases` çağrılmıyor: Android'de tek yaptığı her alımı
+//     onaylamak, yani tam o işareti silmek. Sahipliği `getPurchases` veriyor.
+// ---------------------------------------------------------------------
+const _Purchases = _Cap && _Cap.Plugins ? _Cap.Plugins.NativePurchases : null;
+const IAP_CIHAZ = !!(_Cap && _Cap.isNativePlatform && _Cap.isNativePlatform());
+// Cihazda eklenti yoksa hiçbir şey satılmıyor. "Eklenti yok" tarayıcı
+// sayılsaydı, eksik derlenmiş bir paket ürünleri bedava dağıtırdı.
+const IAP_ON = IAP_CIHAZ && !!_Purchases;
+const PAKETLER = [
+  { id: 'slicerush_remove_ads', key: 'remove_ads', icon: '🚫', ornek: '$1.99' },
+  { id: 'slicerush_starter',    key: 'starter',    icon: '🎒', ornek: '$2.99', altin: 3000 },
+];
+let _iapSon = '';
+const iapHata = e => { _iapSon = String(e && (e.message || e.errorMessage) || e).slice(0, 80); };
+
+// Ürünü teslim et. İkisi de reklamsızlık veriyor; altın yalnızca `ode`
+// doğruysa ve bu jeton için daha önce verilmemişse.
+function teslimEt(p, ode, jeton) {
+  if (ode && p.altin && !(jeton && iap.odenen === jeton)) {
+    coins += p.altin;
+    store.set('slicerush_coins', coins);
+    if (jeton) iap.odenen = jeton;
+  }
+  iap[p.key] = true;
+  iap.remove_ads = true;
+  store.set('slicerush_iap', iap);
+}
+// Onaylanmayan alımı Google üç gün sonra iade ediyor. Düşerse sahiplik
+// duruyor ve bir sonraki açılış yeniden deniyor.
+async function onayla(jeton) {
+  try { await _Purchases.acknowledgePurchase({ purchaseToken: jeton }); } catch (e) { iapHata(e); }
+}
+
+async function fiyatlariAl() {
+  try {
+    const r = await _Purchases.getProducts({ productIdentifiers: PAKETLER.map(p => p.id), productType: 'inapp' });
+    for (const u of (r && r.products) || []) {
+      const p = PAKETLER.find(x => x.id === u.identifier);
+      if (p && u.priceString) p.fiyat = u.priceString;
+    }
+  } catch (e) { iapHata(e); }
+}
+// Play'in bu hesaba ait dedikleri. Kaç paket bulunduğunu
+// döndürüyor; Play'e ulaşılamadıysa -1.
+async function sahiplikEsitle() {
+  let n = 0;
+  try {
+    const r = await _Purchases.getPurchases({ productType: 'inapp' });
+    for (const a of (r && r.purchases) || []) {
+      const p = PAKETLER.find(x => x.id === a.productIdentifier);
+      // "1" ödendi demek; "0" bekleyen ödeme (nakit gibi), henüz para yok.
+      if (!p || a.purchaseState !== '1') continue;
+      const yarim = a.isAcknowledged === false;
+      teslimEt(p, yarim, a.purchaseToken);
+      if (yarim) await onayla(a.purchaseToken);
+      n++;
+    }
+  } catch (e) { iapHata(e); return -1; }
+  return n;
+}
+// Play çağrıları sıraya giriyor: eklenti her çağrıda bağlantıyı yeniden
+// kuruyor ve üst üste binen ikisi birbirinin bağlantısını kapatıyor.
+let _iapSira = Promise.resolve();
+const iapSirayla = is => (_iapSira = _iapSira.then(is, is));
+const iapYenile = () => iapSirayla(async () => {
+  if (!IAP_ON) return 0;
+  await fiyatlariAl();
+  const n = await sahiplikEsitle();
+  refreshMenu();
+  renderPaketler();
+  return n;
+});
+
+const satinAl = p => iapSirayla(async () => {
+  if (iap[p.key]) return false;
+  if (!IAP_ON) {
+    if (IAP_CIHAZ) return false;
+    teslimEt(p, true);              // tarayıcı: akış yürünebilsin
+    return true;
+  }
+  let a;
+  try {
+    a = await _Purchases.purchaseProduct({ productIdentifier: p.id, productType: 'inapp',
+                                           autoAcknowledgePurchases: false });
+  } catch (e) {
+    // Vazgeçmek de hata da, bekleyen ödeme de buradan geliyor: hiçbirinde
+    // bir şey verilmiyor. Ödeme sonradan geçerse açılışta teslim ediliyor.
+    iapHata(e);
+    analitik('iap_cancel', { product: p.id, level: maxLevel });
+    return false;
+  }
+  teslimEt(p, true, a && a.purchaseToken);
+  analitik('iap_purchase', { product: p.id, level: maxLevel });
+  if (a && a.purchaseToken) await onayla(a.purchaseToken);
+  return true;
+});
+
+function renderPaketler() {
+  const wrap = $('paketler');
+  wrap.innerHTML = '';
+  let kapali = false;
+  for (const p of PAKETLER) {
+    const sahip = !!iap[p.key];
+    // Reklamları ayrıca kaldırmış oyuncuya paket gösterilmiyor: yarısını
+    // ikinci kez ödemiş olurdu.
+    if (p.key === 'starter' && iap.remove_ads && !sahip) continue;
+    const fiyat = IAP_CIHAZ ? p.fiyat : p.ornek;
+    if (!sahip && !fiyat) kapali = true;
+    const b = document.createElement('button');
+    b.className = 'paket';
+    b.dataset.paket = p.key;
+    b.innerHTML = `<span class="ic">${p.icon}</span><span class="tx"><span class="nm">${T('p_' + p.key)}</span>
+      <span class="ds">${T('p_' + p.key + 'd', (p.altin || 0).toLocaleString(DILLER[dil]))}</span></span>
+      <span class="pv">${sahip ? T('owned') : fiyat || '—'}</span>`;
+    b.disabled = sahip || !fiyat;
+    b.onclick = async () => {
+      b.disabled = true;
+      if (await satinAl(p)) sfx.clear();
+      refreshMenu();
+      renderShop();
+    };
+    wrap.appendChild(b);
+  }
+  $('paketNot').textContent = kapali ? T('paketYok') : '';
+}
+
+// ---------------------------------------------------------------------
 // Blade shop
 // ---------------------------------------------------------------------
 function renderShop() {
@@ -3153,6 +3345,7 @@ function renderShop() {
     };
     wrap.appendChild(el);
   });
+  renderPaketler();
 }
 
 // ---------------------------------------------------------------------
@@ -3572,7 +3765,7 @@ function endRun(ok) {
     $('clearAlt').classList.toggle('ikili', !!gunlukGun);
     tabloDugme();
     $('dblBtn').disabled = false;
-    $('dblBtn').textContent = T('double');
+    $('dblBtn').textContent = T(iap.remove_ads ? 'doubleFree' : 'double');
     siradakiYaz();
     state = 'clear';
     showScreen('clear');
@@ -3592,7 +3785,7 @@ function endRun(ok) {
     // patience rather than steering.
     $('reviveBtn').style.display = revived ? 'none' : '';
     $('reviveBtn').disabled = false;
-    $('reviveBtn').textContent = T('revive');
+    $('reviveBtn').textContent = T(iap.remove_ads ? 'reviveFree' : 'revive');
     state = 'over';
     showScreen('over');
     sfx.crash();
@@ -3672,7 +3865,19 @@ $('looksClose').onclick   = () => showScreen('menu');
 // at level 1 no matter how far they had got.
 $('mapBtn').onclick       = () => { showScreen('map'); renderMap(); };
 $('mapClose').onclick     = () => showScreen('menu');
-$('shopBtn').onclick      = () => { renderShop(); showScreen('shop'); };
+$('shopBtn').onclick      = () => {
+  renderShop(); showScreen('shop');
+  // Açılışta internet yoktuysa fiyatlar gelmemiştir; bir daha soruluyor.
+  if (IAP_ON && PAKETLER.some(p => !p.fiyat)) iapYenile();
+};
+$('restoreBtn').onclick   = async () => {
+  const b = $('restoreBtn');
+  b.disabled = true;
+  const n = await iapYenile();
+  b.textContent = T(n > 0 ? 'restored' : n < 0 ? 'restore' : 'restoreNo');
+  if (n < 0) $('paketNot').textContent = T('paketYok');
+  setTimeout(() => { b.disabled = false; b.textContent = T('restore'); }, 2500);
+};
 $('shopClose').onclick    = () => showScreen('menu');
 $('goalsBtn').onclick     = () => { renderGoals(); showScreen('goals'); };
 $('goalsClose').onclick   = () => showScreen('menu');
@@ -3685,7 +3890,7 @@ $('reviveBtn').onclick = async () => {
   const b = $('reviveBtn');
   if (b.disabled || revived) return;
   b.disabled = true;
-  b.textContent = T('opening');
+  if (!iap.remove_ads) b.textContent = T('opening');
   const ok = await showRewarded('revive');
   if (!ok) { b.disabled = false; b.textContent = T('revive'); return; }
   revived = true;
@@ -3707,7 +3912,7 @@ $('dblBtn').onclick = async () => {
   const b = $('dblBtn');
   if (b.disabled) return;
   b.disabled = true;
-  b.textContent = T('opening');
+  if (!iap.remove_ads) b.textContent = T('opening');
   const ok = await showRewarded('double');
   const got = bankCoins(ok ? 2 : 1);
   $('cCoins').textContent = '🪙 ' + got;
@@ -4327,6 +4532,12 @@ function taniMetin() {
     + row('test kipi', ADS_TESTING ? 'EVET' : 'hayır')
     + (_reklamSon ? row('son hata', _reklamSon, false) : row('son hata', 'yok', true)));
 
+  h += bolum('SATIN ALMA', () =>
+    row('eklenti', yn(IAP_ON), IAP_ON)
+    + row('fiyatı gelen', `${PAKETLER.filter(p => p.fiyat).length}/${PAKETLER.length}`)
+    + row('sahip', PAKETLER.filter(p => iap[p.key]).map(p => p.key).join(', ') || 'yok')
+    + row('son hata', _iapSon || 'yok', !_iapSon));
+
   h += bolum('LİDERLİK', () =>
     row('PlayGames', yn(!!_Games), !!_Games)
     + row('tablo id', LEADERBOARD_ID || '(boş)', !!LEADERBOARD_ID)
@@ -4521,7 +4732,7 @@ window.sliceReset = () => {
 // Telefona ait bir şey ekleniyorsa (izin, ses, dil) aşağıdaki listeye yaz.
 // ---------------------------------------------------------------------
 const BULUT_ACIK = false;
-const BULUT_HARIC = ['slicerush_lang', 'slicerush_muted', 'slicerush_notifAsked'];
+const BULUT_HARIC = ['slicerush_lang', 'slicerush_muted', 'slicerush_notifAsked', 'slicerush_iap'];
 if (window.Bulut) window.Bulut.kur({
   oyun: 'slicer', eklenti: _Games, acik: BULUT_ACIK && GAMES_ON,
   giris: () => gamesGiris(false),
@@ -4545,6 +4756,7 @@ sesYaz();
 buildCourse(level);
 refreshMenu();
 checkDaily();
+iapYenile();
 hatirlatAc();
 if (TABLO_VAR) gamesGiris(true);
 fit();

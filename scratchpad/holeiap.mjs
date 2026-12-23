@@ -58,17 +58,26 @@ const fakePlugin = (opts = {}) => `
           return { products: productIdentifiers.map((id, i) => ({
             identifier: id, priceString: '₺' + (i + 1) * 10 + ',00' })) };
         },
-        async purchaseProduct({ productIdentifier }) {
-          log('purchaseProduct', { id: productIdentifier });
+        async purchaseProduct({ productIdentifier, autoAcknowledgePurchases }) {
+          log('purchaseProduct', { id: productIdentifier, auto: autoAcknowledgePurchases !== false });
           ${opts.purchaseThrows ? 'throw new Error("iptal");' : ''}
-          return { purchaseToken: 'tok_' + productIdentifier };
+          // Play her alıma ayrı bir jeton veriyor.
+          return { purchaseToken: 'tok_' + productIdentifier + '_' + window.__iap.calls.length };
         },
         async consumePurchase({ purchaseToken }) {
           log('consumePurchase', { purchaseToken });
+          ${opts.settleThrows ? 'throw new Error("ağ yok");' : ''}
           window.__iap.owned = window.__iap.owned.filter(p => p.purchaseToken !== purchaseToken);
         },
-        async acknowledgePurchase({ purchaseToken }) { log('acknowledgePurchase', { purchaseToken }); },
-        async restorePurchases() { log('restorePurchases', {}); },
+        async acknowledgePurchase({ purchaseToken }) {
+          log('acknowledgePurchase', { purchaseToken, wallet: localStorage.fruithole_currency || '' });
+          ${opts.settleThrows ? 'throw new Error("ağ yok");' : ''}
+        },
+        // Android'deki gerçeği gibi: her alımı onaylıyor.
+        async restorePurchases() {
+          log('restorePurchases', {});
+          window.__iap.owned.forEach(p => { p.isAcknowledged = true; });
+        },
         async getPurchases() { log('getPurchases', {}); return { purchases: window.__iap.owned }; },
       },
       // Reklam eklentisi yok; oyun onsuz da açılmalı.
@@ -102,7 +111,7 @@ console.log('\n1. açılış');
 let pg = await open({});
 let calls = await pg.evaluate(() => window.__iap.calls.map(c => c.name));
 check(calls.includes('getProducts'), 'açılışta mağazadan fiyatlar isteniyor', calls.join(' > '));
-check(calls.includes('restorePurchases') && calls.includes('getPurchases'),
+check(calls.includes('getPurchases'),
   'açılışta sahiplik Play ile eşitleniyor');
 // Ekranda dolar değil mağazanın döndürdüğü fiyat yazmalı: mağaza Türkiye'de
 // de açılacak ve Play zaten yerel para biriminde biçimlenmiş fiyat veriyor.
@@ -213,6 +222,40 @@ check(st.wallet.berry === 0, 'geri yüklemede meyve YENİDEN verilmedi',
 c = await pg.evaluate(() => window.__iap.calls);
 check(c.some(x => x.name === 'acknowledgePurchase'), 'kalıcı ürün acknowledge edildi');
 check(!c.some(x => x.name === 'consumePurchase'), 'kalıcı ürün consume EDİLMEDİ');
+await pg.close();
+
+// ---- 4c: ödendi, meyve verilmeden uygulama kapandı ----
+console.log('\n4c. yarıda kalmış başlangıç paketi');
+// Kalıcı üründe "teslim edilmedi"nin tek işareti onaylanmamış olması.
+// Eskiden eklenti kendiliğinden onaylıyordu ve meyve sessizce kayboluyordu.
+const yarim = [{ productIdentifier: 'fruithole_starter', purchaseToken: 'tok_y', purchaseState: '1', isAcknowledged: false }];
+pg = await open({ owned: yarim });
+check((await pg.evaluate(() => window.fruitHoleWallet().berry)) === 2500, 'meyve açılışta verildi');
+c = await pg.evaluate(() => window.__iap.calls);
+check(c.some(x => x.name === 'acknowledgePurchase' && x.purchaseToken === 'tok_y'), 've onaylandı');
+await pg.close();
+// Onay da düşerse alım bir sonraki açılışta yine onaylanmamış görünüyor.
+for (const [ad, owned, bek] of [['başlangıç paketi', yarim, 2500],
+  ['meyve kamyonu', [{ productIdentifier: 'fruithole_pack_large', purchaseToken: 'tok_k', purchaseState: '1' }], 6000]]) {
+  pg = await open({ owned, settleThrows: true });
+  await pg.reload({ waitUntil: 'load' });
+  await pg.waitForFunction(() => window.fruitHoleWallet, null, { timeout: 30000 });
+  await pg.waitForTimeout(900);
+  const b = await pg.evaluate(() => window.fruitHoleWallet().berry);
+  check(b === bek, `${ad}: onay düşse de ikinci açılışta yeniden verilmiyor`, String(b));
+  await pg.close();
+}
+pg = await open({ owned: [{ productIdentifier: 'fruithole_starter', purchaseToken: 'tok_b', purchaseState: '0', isAcknowledged: false }] });
+check(await pg.evaluate(() => window.fruitHoleWallet().berry === 0 && !JSON.parse(localStorage.fruithole_iap || '{}').remove_ads),
+  'bekleyen ödeme hiçbir şey vermiyor');
+await pg.close();
+pg = await open({});
+await openShop(pg);
+await clickProduct(pg, 'Starter pack');
+await pg.waitForTimeout(700);
+c = await pg.evaluate(() => window.__iap.calls);
+check(c.some(x => x.name === 'purchaseProduct' && !x.auto), 'eklenti kendiliğinden onaylamıyor');
+check(/2500/.test((c.find(x => x.name === 'acknowledgePurchase') || {}).wallet || ''), 'meyve onaydan önce yazıldı');
 await pg.close();
 
 // ---- 5: iptal edilen satın alma hiçbir şey vermiyor ----
