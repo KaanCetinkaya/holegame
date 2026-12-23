@@ -17,9 +17,18 @@ Console adımları, sonra `play-games.json`'da o oyunun `bulutKayit` değeri
    (Grow users) → **Play Oyun Hizmetleri** → **Kurulum ve yönetim** →
    **Yapılandırma** → **Özellikleri düzenle** (Edit properties).
 2. **Kayıtlı oyunlar** (Saved Games) → **AÇIK** → **Kaydet**.
-3. Sayfa yayınlanacak değişiklik gösteriyorsa yayınla.
+3. **Önce** telefonda test hesabıyla dene, **sonra** yayınla. Yayınlamak
+   herkese açıyor ve "Kayıtlı oyunlar" ondan sonra bir daha kapatılamıyor.
+   (23 Aralık: açıldı ve kaydedildi, yayınlanmadı.)
 
 ### Slice Rush ve Motor Works (baştan)
+
+**Durum (23 Aralık):** üç oyunda da "Kayıtlı oyunlar" açık, hiçbiri
+yayınlanmadı. Slice Rush ve Motor Works'ün projeleri ve kimlikleri var
+(aşağıda 1, 2 ve 5 tamam). Kalan: 3 (izin ekranı ve kimlik bilgisi), 4'ün
+kontrolü ve 6. Her oyunun **kendi** Google Cloud projesi var, çünkü bir bulut
+projesi tek bir Play Oyun Hizmetleri projesine bağlanabiliyor; "Peelo Games"
+Firebase'in projesi, oyuna bağlanmaz.
 
 Her oyun için ayrı ayrı:
 
