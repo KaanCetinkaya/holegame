@@ -104,18 +104,20 @@ değil ve Fruit Hole'un 3.989'u bir erdem değil.
 
 Şiddet yok (kesilen şeyler meyve ve kutu), korku yok, kumar yok, kullanıcılar
 arası etkileşim yok. **Reklam içeriyor** (yalnızca ödüllü video). Uygulama içi
-satın alma **yok**.
+satın alma **var** (sürüm 9'dan itibaren, iki kalıcı ürün: `iap.md`).
 
 ## Veri güvenliği formu
 
 - Toplanan kişisel veri: **yok** (ilerleme `localStorage`'da, cihazda kalıyor)
 - Bulut kayıt açılınca form değişiyor: `BULUT.md`, "Veri güvenliği formu".
+- **Finansal bilgiler → Satın alma geçmişi**: satın almalı ilk sürümle
+  birlikte eklenmeli (`iap.md`, 3. adım).
 - Üçüncü taraf: **Google AdMob** (reklam kimliği ve ölçüm verisi)
 - Gizlilik politikası: **`docs/privacy-slicerush.html`**
   → `https://kaancetinkaya.github.io/holegame/privacy-slicerush.html`
 
-Fruit Hole'unki kullanılmıyor: o sayfa banner, geçiş reklamı ve uygulama içi
-satın almadan bahsediyor, Slice Rush'ta üçü de yok. Yanlış beyan Play'in veri
+Fruit Hole'unki kullanılmıyor: o sayfa banner ve geçiş reklamından
+bahsediyor, Slice Rush'ta ikisi de yok. Yanlış beyan Play'in veri
 güvenliği formunu yalanlar.
 
 ## Hazır görseller (bu klasörde)

@@ -28,7 +28,7 @@ const OYUN = {
   slicer: {
     A: { slicerush_level: '12', slicerush_stars: '{"1":3}', slicerush_coins: '900', slicerush_blades: '[0,1]' },
     B: { slicerush_level: '20', slicerush_stars: '{"1":2}', slicerush_coins: '50', slicerush_blades: '[0]' },
-    haric: { slicerush_lang: '0', slicerush_muted: 'true' },
+    haric: { slicerush_iap: '{"remove_ads":true}', slicerush_lang: '0', slicerush_muted: 'true' },
     bak: 'slicerush_level',
   },
   tycoon: {
