@@ -838,13 +838,11 @@
   /* Dar telefonlarda dört sayaç ve iki tuş 44px'lik tuşlarla yan yana
      sığmıyor; tuşlar birkaç piksel küçülünce dördü de görünüyor. Parmakla
      basılabilir en küçük ölçünün (yaklaşık 38px) altına inilmiyor. */
-  @media (max-width: 385px) {
-    .topKey { width: 38px; height: 38px; border-radius: 12px; font-size: 16px; }
-    /* Dördüncü booster gelince bar dar telefonda kenara dayandı: 320 pikselde
-       iki yanda dörder piksel kalıyordu. Ölçüldü, taşmıyordu ama o payla
-       yaşamak, bir sonraki eklemede taşmak demek. */
-    #boosterBar { gap: 10px; }
-    .slot { width: 58px; height: 58px; border-radius: 17px; font-size: 26px; }
+  /* Dil tuşu gelince satır yeniden taştı: beş haneli bakiyede 360'ta 2,
+     386-411 arasında (393'lük telefonlar dahil) 21 piksele kadar. O aralıkta
+     tuşlar 44'te kalıyor (`holekucuk`), sayaçlar sıkışıyor. */
+  @media (max-width: 411px) {
+    #menuSound { margin-left: 0; }
     /* Dört sayacın dördü de görünsün diye sıkıştırma.
        Ölçüldü (`scratchpad/holetop.mjs`): 360 pikselde beş haneli
        bakiyede dördüncü sayaç satırın dışında kalıyordu. Cüzdan
@@ -859,6 +857,14 @@
     #menuWallet .mw b { font-size: 10.5px; }
     #menuWallet .mw { padding: 3px 5px 3px 2px; gap: 2px; }
     #menuWallet .mw i { width: 13px; height: 13px; border-width: 1px; }
+  }
+  @media (max-width: 385px) {
+    .topKey { width: 38px; height: 38px; border-radius: 12px; font-size: 16px; }
+    /* Dördüncü booster gelince bar dar telefonda kenara dayandı: 320 pikselde
+       iki yanda dörder piksel kalıyordu. Ölçüldü, taşmıyordu ama o payla
+       yaşamak, bir sonraki eklemede taşmak demek. */
+    #boosterBar { gap: 10px; }
+    .slot { width: 58px; height: 58px; border-radius: 17px; font-size: 26px; }
   }
 
   /* bottom bar, so the secondary screens stop competing with Play */

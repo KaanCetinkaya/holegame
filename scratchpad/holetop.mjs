@@ -52,7 +52,7 @@ const PURSES = {
   'altı hane': { berry: 123456, lychee: 234567, banana: 345678, melon: 456789 },
 };
 
-for (const w of [360, 412]) {
+for (const w of [360, 386, 393, 412]) {
   for (const [ad, purse] of Object.entries(PURSES)) {
     const pg = await br.newPage({ viewport: { width: w, height: 800 } });
     pg.on('pageerror', e => { console.log('  SAYFA HATASI: ' + e); fails.push(String(e)); });
