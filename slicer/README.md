@@ -451,7 +451,7 @@ kaldığını yazıyor; yeni açılan varsa hedeften önce onu gösteriyor.
 Görünümler eklenirken bıçağın **ters uçtuğu** görüldü: sarmalayıcının
 dönüşü -90 dereceydi, yani uç kameraya, sap parkura bakıyordu. Şimdi uç
 parkurda ve yarım radyan yana dönük, yani gövdenin yüzü görünüyor.
-Mağazadaki ekran görüntüleri eski hâli gösteriyor.
+Mağaza görselleri buna göre yeniden çekildi; `store/clips/` hâlâ eski.
 
 ## Kayıt
 
