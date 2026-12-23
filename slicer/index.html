@@ -303,6 +303,8 @@
                        padding: 10px 14px; font: inherit; font-weight: 700;
                        background: #243049; color: #fff; }
 </style>
+<!-- Bulut kayıt: oyunun modülünden önce çalışmalı (bulut/bulut.js). -->
+<script src="../bulut/bulut.js"></script>
 </head>
 <body>
 <div id="app">
@@ -336,6 +338,9 @@
       </div>
     </div>
     <div id="kayitUyari" data-t="noSave">Progress is not saving — the phone's storage is full.</div>
+    <div class="stack" style="margin-top:12px">
+      <button class="btn alt" id="bulutBtn" style="display:none">☁️ Cloud save</button>
+    </div>
     <span id="verTag">dev</span>
     <div class="pill" id="muteBtn">🔊</div>
   </div>
@@ -2781,6 +2786,7 @@ let geriDerin = false;
 // doğuruyor. Bayrak olmasa oyun o olayı "oyuncu geri bastı" sanardı.
 let geriAtiyor = false;
 function geriDerinMi() {
+  if (document.querySelector('#bulutPerde.show')) return true;
   // Teşhis perdesi bir `.screen` değil, o yüzden burada ayrıca
   // soruluyor: sorulmazsa menünün üstünde açık bir perdeyken geri
   // tuşu uygulamadan çıkıyor — testçi ekranı okurken.
@@ -2805,6 +2811,7 @@ function geriGuncelle() {
   }
 }
 function geriBas() {
+  if (document.querySelector('#bulutPerde.show')) { $('bulutKapat').click(); return; }
   // Teşhis perdesi her şeyin üstünde duruyor, o yüzden ilk sırada:
   // açıkken geri tuşu onu kapatıyor, altındaki ekrana dokunmuyor.
   const perde = document.getElementById('tani');
@@ -4090,7 +4097,9 @@ function taniMetin() {
       + row('son yazma', store.yazmaAn
           ? `${new Date(store.yazmaAn).toTimeString().slice(0, 8)} · ` +
             `${Math.round((Date.now() - store.yazmaAn) / 1000)} sn önce`
-          : 'bu açılışta hiç', !!store.yazmaAn);
+          : 'bu açılışta hiç', !!store.yazmaAn)
+      + (window.Bulut && window.Bulut.durum().acik
+        ? row('bulut', window.Bulut.durum().durum + ' ' + window.Bulut.durum().hata, !window.Bulut.durum().hata) : '');
   });
 
   h += bolum('OYUN', () => {
@@ -4287,6 +4296,33 @@ window.sliceReset = () => {
   for (const k of silinecek) localStorage.removeItem(k);
   location.reload();
 };
+
+// ---------------------------------------------------------------------
+// Bulut kayıt (ortak katman: bulut/bulut.js, kurulum: BULUT.md)
+//
+// `BULUT_ACIK`ı derleme çeviriyor, `play-games.json`'dan. Buluta önekle
+// gidiliyor: yeni bir `slicerush_` anahtarı kendiliğinden kapsama giriyor.
+// Telefona ait bir şey ekleniyorsa (izin, ses, dil) aşağıdaki listeye yaz.
+// ---------------------------------------------------------------------
+const BULUT_ACIK = false;
+const BULUT_HARIC = ['slicerush_lang', 'slicerush_muted', 'slicerush_notifAsked'];
+if (window.Bulut) window.Bulut.kur({
+  oyun: 'slicer', eklenti: _Cap && _Cap.Plugins ? _Cap.Plugins.PlayGames : null,
+  acik: BULUT_ACIK && !!(_Cap && _Cap.isNativePlatform && _Cap.isNativePlatform()),
+  dil: () => dil, dugme: $('bulutBtn'), degisti: geriGuncelle,
+  anahtar: k => k.startsWith('slicerush_') && !BULUT_HARIC.includes(k),
+  // Günlük ödül açılışta kendiliğinden çıkıyor; onu beklemek, yeni telefonda
+  // kaydı oyuncunun ilk dokunuşlarından sonraya bırakırdı.
+  rahat: () => state === 'menu' && screens.menu.classList.contains('show'),
+  ilerleme: kv => {
+    const j = (k, d) => { try { return JSON.parse(kv['slicerush_' + k]) ?? d; } catch { return d; } };
+    const bolum = +j('level', 1) || 1, para = +j('coins', 0) || 0;
+    const yildiz = Object.values(j('stars', {})).reduce((a, n) => a + (+n || 0), 0);
+    const gunluk = +j('chal', {}).sayi || 0;      // günlük meydan okuma
+    if (bolum <= 1 && !yildiz && !gunluk && j('blades', [0]).length <= 1) return null;
+    return { puan: bolum * 1000 + yildiz, metin: `${T('mLevel')} ${bolum} · ⭐ ${yildiz} · 🪙 ${para}` };
+  },
+});
 
 dilUygula();
 sesYaz();
