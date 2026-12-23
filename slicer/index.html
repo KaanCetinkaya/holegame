@@ -154,6 +154,27 @@
   .blade .nm { font-size: 12px; font-weight: 800; }
   .blade .pr { font-size: 11px; font-weight: 800; color: #ffd23f; margin-top: 2px; }
 
+  /* Menüde iki sütunluk düğme satırı. Günün parkuru menüye bir satır ekledi;
+     yan yana dizilince menü eskisinden uzun değil. */
+  .ikili { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+  .ikili .btn { font-size: 16px; padding: 14px 4px; }
+  #chalBtn { font-size: 17px; }
+  #chalBtn[hidden] { display: none; }
+
+  /* Görünüm koleksiyonu. Kutular dükkânınkiyle aynı, içindeki resim
+     bıçağın gerçek dış çizgisi (bkz. `gorunumSvg`). */
+  #looks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px;
+           width: 100%; max-width: 340px; margin-bottom: 16px; padding: 2px;
+           max-height: 54vh; overflow-y: auto; touch-action: pan-y; }
+  .blade svg, #chalLook svg { display: block; width: 86%; height: 34px; margin: 0 auto 4px; }
+  .blade.yeni { border-color: #ff4d5e; }
+  #chalLook { display: flex; align-items: center; gap: 12px; }
+  #chalLook svg { width: 84px; flex: none; margin: 0; }
+  #chalLook .tx { flex: 1 1 auto; min-width: 0; font-size: 14px; font-weight: 800; }
+  #chalLook .yol { display: block; height: 9px; margin-top: 8px; border-radius: 9px;
+    background: rgba(0,0,0,.35); overflow: hidden; }
+  #chalLook .yol i { display: block; height: 100%; background: #ffc44d; border-radius: 9px; }
+
   /* ---- level map ------------------------------------------------------
      Scrolls inside itself rather than growing the screen: at level 60 the
      grid is taller than the phone and the KAPAT button has to stay put. */
@@ -216,8 +237,8 @@
   .goal .bar i { display: block; height: 100%; background: #ffd23f; }
   .goal .pv { flex: none; font-size: 11px; font-weight: 800; color: #ffd23f; }
   /* Menüdeki düğmede bekleyen ödül varken bir nokta. */
-  #goalsBtn { position: relative; }
-  #goalsBtn.alert::after { content: ''; position: absolute; top: 7px; right: 11px;
+  #goalsBtn, #looksBtn { position: relative; }
+  #goalsBtn.alert::after, #looksBtn.alert::after { content: ''; position: absolute; top: 7px; right: 11px;
     width: 9px; height: 9px; border-radius: 50%; background: #ff4d5e;
     border: 2px solid #1b1230; }
 
@@ -306,9 +327,13 @@
     </div>
     <div class="stack">
       <button class="btn" id="playBtn" data-t="play">PLAY</button>
-      <button class="btn alt" id="mapBtn" data-t="levelsBtn">LEVELS</button>
-      <button class="btn alt" id="shopBtn" data-t="bladesBtn">BLADES</button>
-      <button class="btn alt" id="goalsBtn" data-t="goalsBtn">GOALS</button>
+      <button class="btn alt" id="chalBtn" hidden>📅 DAILY CHALLENGE</button>
+      <div class="ikili">
+        <button class="btn alt" id="mapBtn" data-t="levelsBtn">LEVELS</button>
+        <button class="btn alt" id="shopBtn" data-t="bladesBtn">BLADES</button>
+        <button class="btn alt" id="looksBtn" data-t="looksBtn">LOOKS</button>
+        <button class="btn alt" id="goalsBtn" data-t="goalsBtn">GOALS</button>
+      </div>
     </div>
     <div id="kayitUyari" data-t="noSave">Progress is not saving — the phone's storage is full.</div>
     <span id="verTag">dev</span>
@@ -351,6 +376,30 @@
     </div>
   </div>
 
+  <div class="screen" id="chal">
+    <h2 data-t="chalH">Daily challenge 📅</h2>
+    <p data-t="chalP">One course a day, the same for everyone.</p>
+    <div class="card">
+      <div class="row"><span data-t="chalBest">Best today</span><span id="chalBest">—</span></div>
+      <div class="row"><span data-t="chalCount">Challenges finished</span><span id="chalCount">0</span></div>
+      <div class="row"><span data-t="chalNew">Next course in</span><span id="chalNew">0:00</span></div>
+    </div>
+    <div class="card" id="chalLook"></div>
+    <div class="stack">
+      <button class="btn" id="chalPlay" data-t="play">PLAY</button>
+      <button class="btn alt" id="chalClose" data-t="close">CLOSE</button>
+    </div>
+  </div>
+
+  <div class="screen" id="lookbook">
+    <h2 data-t="looksH">Blade looks</h2>
+    <p data-t="looksP">Only the look changes. Daily challenges and stars unlock them.</p>
+    <div id="looks"></div>
+    <div class="stack">
+      <button class="btn alt" id="looksClose" data-t="close">CLOSE</button>
+    </div>
+  </div>
+
   <div class="screen" id="pause">
     <h2 data-t="pausedH">Paused</h2>
     <div class="stack">
@@ -372,7 +421,7 @@
   </div>
 
   <div class="screen" id="clear">
-    <h2 data-t="clearH">Level clear! 🎉</h2>
+    <h2 id="clearTitle" data-t="clearH">Level clear! 🎉</h2>
     <div class="stars" id="clearStars"></div>
     <div class="card">
       <div class="row"><span data-t="cCut">Cut</span><span id="cCut">0 / 0</span></div>
@@ -498,7 +547,8 @@ const METIN = {
   bladeNext: ['{0} blade', '{0} bıçak'],
   getIt:    ['GET IT ›', 'AL ›'],
   notifT:   ['Your daily reward is ready', 'Günlük ödülün hazır'],
-  notifB:   ['Day {0}: {1} coins are waiting.', '{0}. gün: {1} altın seni bekliyor.'],
+  notifB:   ['Day {0}: {1} coins and a new challenge are waiting.',
+             '{0}. gün: {1} altın ve yeni parkur seni bekliyor.'],
   // Yeni parçaların tanıtımı
   t_mine:     ['Do not cut the mines', 'Mayınları kesme'],
   t_squeeze:  ['Two bars, one gap — find the height', 'İki demir, bir boşluk — yüksekliği bul'],
@@ -509,6 +559,33 @@ const METIN = {
   // Bıçaklar
   b0: ['Steel', 'Çelik'], b1: ['Copper', 'Bakır'], b2: ['Emerald', 'Zümrüt'],
   b3: ['Sapphire', 'Safir'], b4: ['Gold', 'Altın'], b5: ['Obsidian', 'Obsidyen'],
+  // Günün parkuru ve bıçak görünümleri
+  looksBtn: ["LOOKS", "GÖRÜNÜM"],
+  looksH: ["Blade looks", "Bıçak görünümleri"],
+  looksP: ["Only the look changes. Daily challenges and stars unlock them.", "Yalnızca görünüş değişir. Günün parkuru ve yıldızlarla açılır."],
+  chalBtn: ["DAILY CHALLENGE", "GÜNÜN PARKURU"],
+  chalH: ["Daily challenge 📅", "Günün parkuru 📅"],
+  chalP: ["One course a day, the same for everyone.", "Her gün yeni bir parkur, herkese aynısı."],
+  chalBest: ["Best today", "Bugünün en iyisi"],
+  chalCount: ["Challenges finished", "Biten parkur"],
+  chalNew: ["Next course in", "Yeni parkura kalan"],
+  chalTag: ["📅 DAILY", "📅 GÜNLÜK"],
+  chalDone: ["Challenge done! 📅", "Parkur tamam! 📅"],
+  lookNext: ["Next look: {0}", "Sıradaki görünüm: {0}"],
+  lookNew: ["New look: {0}", "Yeni görünüm: {0}"],
+  lookAll: ["You have every look!", "Bütün görünümler sende!"],
+  l_classic: ["Classic", "Klasik"],
+  l_leaf: ["Leaf", "Yaprak"],
+  l_saw: ["Saw", "Testere"],
+  l_royal: ["Royal", "Kraliyet"],
+  l_ice: ["Ice", "Buz"],
+  l_neon: ["Neon", "Neon"],
+  l_cleaver: ["Cleaver", "Satır"],
+  l_katana: ["Katana", "Katana"],
+  l_flame: ["Flame", "Alev"],
+  l_candy: ["Candy", "Şeker"],
+  l_night: ["Night", "Gece"],
+  l_rainbow: ["Rainbow", "Gökkuşağı"],
   // Hedefler
   g_cut100:  ['First hundred', 'İlk yüz'],      gd_cut100:  ['Cut 100 things', '100 şey kes'],
   g_cut1000: ['Thousand cuts', 'Bin kesik'],    gd_cut1000: ['Cut 1000 things', '1000 şey kes'],
@@ -575,7 +652,7 @@ const CEVIRI = {
   bladeNext: ["Hoja de {0}","Lâmina de {0}","Pisau {0}","Клинок: {0}","{0} ब्लेड","Klinge: {0}","Lame {0}"],
   getIt: ["CONSEGUIR ›","PEGAR ›","AMBIL ›","ВЗЯТЬ ›","लो ›","HOLEN ›","OBTENIR ›"],
   notifT: ["Tu premio diario está listo","Seu prêmio diário está pronto","Hadiah harianmu sudah siap","Ежедневная награда готова","तुम्हारा रोज़ का इनाम तैयार है","Deine tägliche Belohnung ist bereit","Ta récompense du jour est prête"],
-  notifB: ["Día {0}: te esperan {1} monedas.","Dia {0}: {1} moedas esperando por você.","Hari {0}: {1} koin menunggumu.","День {0}: тебя ждут монеты — {1}.","दिन {0}: {1} सिक्के तुम्हारा इंतज़ार कर रहे हैं।","Tag {0}: {1} Münzen warten auf dich.","Jour {0} : {1} pièces t’attendent."],
+  notifB: ["Día {0}: te esperan {1} monedas y un reto nuevo.","Dia {0}: {1} moedas e um novo desafio esperam por você.","Hari {0}: {1} koin dan tantangan baru menunggumu.","День {0}: тебя ждут {1} монет и новое испытание.","दिन {0}: {1} सिक्के और नई चुनौती इंतज़ार में हैं।","Tag {0}: {1} Münzen und eine neue Challenge warten.","Jour {0} : {1} pièces et un nouveau défi t’attendent."],
   t_mine: ["No cortes las minas","Não corte as minas","Jangan potong ranjau","Не режь мины","बारूदी सुरंगें मत काटो","Schneide keine Minen","Ne coupe pas les mines"],
   t_squeeze: ["Dos barras, un hueco — encuentra la altura","Duas barras, um vão — ache a altura","Dua palang, satu celah — temukan tingginya","Два бруса, один проход — найди высоту","दो सलाखें, एक जगह — सही ऊँचाई ढूँढो","Zwei Balken, eine Lücke — finde die Höhe","Deux barres, un passage — trouve la hauteur"],
   t_sweep: ["Puertas desde el techo y desde el suelo, por turnos","Portões do teto e do chão, um de cada vez","Gerbang dari atap dan lantai, bergantian","Ворота сверху и снизу, по очереди","छत और फ़र्श से बारी-बारी दरवाज़े","Tore von der Decke und vom Boden, abwechselnd","Des portes du plafond et du sol, tour à tour"],
@@ -606,6 +683,32 @@ const CEVIRI = {
   gd_blades3: ["Ten 3 hojas","Tenha 3 lâminas","Punya 3 pisau","Собери 3 клинка","3 ब्लेड रखो","Besitze 3 Klingen","Possède 3 lames"],
   g_day7: ["Siete días","Sete dias","Tujuh hari","Семь дней","सात दिन","Sieben Tage","Sept jours"],
   gd_day7: ["Logra una racha de 7 días","Faça uma sequência de 7 dias","Capai 7 hari berturut-turut","Заходи 7 дней подряд","लगातार 7 दिन आओ","Schaffe eine 7-Tage-Serie","Fais une série de 7 jours"],
+  looksBtn: ["ASPECTOS","VISUAIS","TAMPILAN","ОБЛИКИ","रूप","LOOKS","STYLES"],
+  looksH: ["Aspectos de la hoja","Visuais da lâmina","Tampilan pisau","Облики клинка","ब्लेड के रूप","Klingen-Looks","Styles de lame"],
+  looksP: ["Solo cambia el aspecto. Se desbloquean con retos diarios y estrellas.","Só muda o visual. Desafios diários e estrelas desbloqueiam.","Hanya tampilannya yang berubah. Buka dengan tantangan harian dan bintang.","Меняется только вид. Открываются за испытания дня и звёзды.","सिर्फ़ रूप बदलता है। रोज़ की चुनौती और सितारों से खुलते हैं।","Nur das Aussehen ändert sich. Tägliche Challenges und Sterne schalten sie frei.","Seule l’apparence change. Les défis du jour et les étoiles les débloquent."],
+  chalBtn: ["RETO DIARIO","DESAFIO DIÁRIO","TANTANGAN HARIAN","ИСПЫТАНИЕ ДНЯ","रोज़ की चुनौती","TAGES-CHALLENGE","DÉFI DU JOUR"],
+  chalH: ["Reto diario 📅","Desafio diário 📅","Tantangan harian 📅","Испытание дня 📅","रोज़ की चुनौती 📅","Tages-Challenge 📅","Défi du jour 📅"],
+  chalP: ["Un recorrido al día, igual para todos.","Um percurso por dia, igual para todos.","Satu lintasan per hari, sama untuk semua.","Одна трасса в день, одинаковая для всех.","हर दिन एक नया रास्ता, सबके लिए एक जैसा।","Eine Strecke pro Tag, für alle dieselbe.","Un parcours par jour, le même pour tous."],
+  chalBest: ["Mejor de hoy","Melhor de hoje","Terbaik hari ini","Лучший за сегодня","आज का सबसे अच्छा","Heute am besten","Meilleur du jour"],
+  chalCount: ["Retos completados","Desafios concluídos","Tantangan selesai","Пройдено испытаний","पूरी की गई चुनौतियाँ","Geschaffte Challenges","Défis terminés"],
+  chalNew: ["Próximo recorrido en","Próximo percurso em","Lintasan baru dalam","Новая трасса через","अगला रास्ता","Nächste Strecke in","Prochain parcours dans"],
+  chalTag: ["📅 RETO","📅 DESAFIO","📅 HARIAN","📅 ДЕНЬ","📅 चुनौती","📅 HEUTE","📅 DÉFI"],
+  chalDone: ["¡Reto superado! 📅","Desafio concluído! 📅","Tantangan selesai! 📅","Испытание пройдено! 📅","चुनौती पूरी! 📅","Challenge geschafft! 📅","Défi réussi ! 📅"],
+  lookNext: ["Próximo: {0}","Próximo: {0}","Berikutnya: {0}","Дальше: {0}","अगला रूप: {0}","Nächster Look: {0}","Prochain : {0}"],
+  lookNew: ["¡Nuevo! {0}","Novo: {0}","Baru: {0}","Новинка: {0}","नया रूप: {0}","Neuer Look: {0}","Nouveau : {0}"],
+  lookAll: ["¡Tienes todos los aspectos!","Você tem todos os visuais!","Semua tampilan sudah terbuka!","Все облики открыты!","सारे रूप तुम्हारे पास हैं!","Du hast alle Looks!","Tu as tous les styles !"],
+  l_classic: ["Clásico","Clássico","Klasik","Классика","क्लासिक","Klassisch","Classique"],
+  l_leaf: ["Hoja verde","Folha","Daun","Лист","पत्ता","Blatt","Feuille"],
+  l_saw: ["Sierra","Serra","Gergaji","Пила","आरी","Säge","Scie"],
+  l_royal: ["Real","Realeza","Kerajaan","Королевский","शाही","Königlich","Royale"],
+  l_ice: ["Hielo","Gelo","Es","Лёд","बर्फ़","Eis","Glace"],
+  l_neon: ["Neón","Néon","Neon","Неон","नियॉन","Neon","Néon"],
+  l_cleaver: ["Machete","Cutelo","Golok","Тесак","चापड़","Hackbeil","Hachoir"],
+  l_katana: ["Katana","Katana","Katana","Катана","कटाना","Katana","Katana"],
+  l_flame: ["Llama","Chama","Api","Пламя","ज्वाला","Flamme","Flamme"],
+  l_candy: ["Caramelo","Doce","Permen","Конфета","कैंडी","Bonbon","Bonbon"],
+  l_night: ["Noche","Noite","Malam","Ночь","रात","Nacht","Nuit"],
+  l_rainbow: ["Arcoíris","Arco-íris","Pelangi","Радуга","इंद्रधनुष","Regenbogen","Arc-en-ciel"],
 };
 const DILLER = ['en', 'tr', 'es', 'pt', 'id', 'ru', 'hi', 'de', 'fr'];
 // Varsayılan cihazdan; seçilen dil kayda yazılıyor. Cihazın dili tabloda
@@ -832,7 +935,66 @@ ownedBlades = ownedBlades.filter(i => i < BLADES.length);
 if (!ownedBlades.length) ownedBlades = [0];
 if (!ownedBlades.includes(activeBlade)) activeBlade = ownedBlades[0];
 
+// Oynanan tur günün parkuruysa o günün numarası, değilse 0. Gün turun
+// başında sabitleniyor: gece yarısını geçen bir tur başladığı güne yazılıyor.
+let gunlukGun = 0;
+
 const totalStars = () => Object.values(starsByLvl).reduce((a, b) => a + b, 0);
+
+// Günün parkurunun kaydı. `sayi` bugüne kadar kaç ayrı günün parkurunun
+// bitirildiği, `son` sayılan son gün; ötekiler yalnızca `gun`e ait.
+// Seri değil **toplam** tutuluyor: bir gün atlayan oyuncu hiçbir şey
+// kaybetmiyor, yoksa ikinci günü kaçıran için geri dönmenin anlamı kalmaz.
+const chal = store.nesne('slicerush_chal', {});
+for (const k of ['gun', 'yuzde', 'yildiz', 'deneme', 'son', 'sayi'])
+  if (!Number.isInteger(chal[k]) || chal[k] < 0) chal[k] = 0;
+
+// Bıçak görünümleri. Dükkândaki bıçak **menzil** satıyor, bunlar yalnızca
+// görünüş: çarpışma `BLADES[activeBlade].reach`e bakıyor ve buraya hiç
+// uğramıyor. Parayla satılmıyorlar, çünkü para zaten bıçaklara gidiyor;
+// açan şey geri gelmek (`gun`: bitirilen günün parkuru) ve eski bölümleri
+// yeniden oynamak (`yildiz`). İlk ikisi bilerek art arda günlerde: ilk
+// günün sonunda bir şey açılıyor, ikinci günün sonunda bir tane daha.
+//
+// `ust` ve `alt` gövdenin dış çizgisi, arkadan uca doğru; `alt` aynı
+// zamanda parlayan kenarın yolu. Dükkân kutusundaki resim de aynı
+// noktalardan çiziliyor, yani kutuda görünen şey oyundaki bıçağın kendisi.
+const LOOKS = [
+  { id: 'classic' },
+  { id: 'ice',     gun: 1,  steel: '#a9e6ff', edge: '#ffffff', grip: '#2f6fa8', iz: '#bff2ff',
+    ust: [[-.5, .2], [-.12, .36], [.42, .2], [.92, 0]], alt: [[-.5, -.2], [-.02, -.36], [.5, -.2], [.92, 0]] },
+  { id: 'neon',    gun: 2,  steel: '#2a1450', edge: '#39ffb0', grip: '#ff3fa4', iz: '#ff3fa4',
+    ust: [[-.5, .17], [.66, .17], [.92, 0]], alt: [[-.5, -.17], [.66, -.17], [.92, 0]] },
+  { id: 'cleaver', gun: 4,  steel: '#d3dbe2', edge: '#fff0c2', grip: '#5a3018', iz: '#ffe3a0',
+    ust: [[-.5, .34], [.84, .34], [.92, .26]], alt: [[-.5, -.16], [-.4, -.36], [.92, -.36]] },
+  { id: 'katana',  gun: 7,  steel: '#e8edf5', edge: '#ff4d5e', grip: '#20202c', iz: '#ff6b78',
+    ust: [[-.5, .04], [0, .07], [.45, .18], [.98, .4]], alt: [[-.5, -.18], [0, -.15], [.5, -.03], [.84, .14], [.98, .4]] },
+  { id: 'flame',   gun: 10, steel: '#ff7a2e', edge: '#ffe45c', grip: '#6b1a12', iz: '#ff8a1e',
+    ust: [[-.5, .22], [-.26, .34], [-.02, .18], [.22, .3], [.46, .12], [.68, .18], [.96, 0]],
+    alt: [[-.5, -.22], [-.26, -.12], [-.02, -.3], [.22, -.14], [.46, -.24], [.68, -.06], [.96, 0]] },
+  { id: 'candy',   gun: 14, steel: '#ffffff', edge: '#ff9ed0', grip: '#3fb68b', iz: '#ffb3dc', serit: '#e8324f',
+    ust: [[-.5, .24], [.6, .24], [.82, .14], [.92, 0]], alt: [[-.5, -.24], [.6, -.24], [.82, -.14], [.92, 0]] },
+  { id: 'night',   gun: 21, steel: '#2b2f52', edge: '#a98bff', grip: '#12131f', iz: '#8f6bff',
+    ust: [[-.5, .1], [-.1, .3], [.4, .36], [.98, .2]], alt: [[-.5, -.2], [-.1, -.08], [.36, -.02], [.98, .2]] },
+  { id: 'rainbow', gun: 30, steel: '#ffffff', edge: '#ffd23f', grip: '#6f49d6', iz: 'renkli', serit: 'renkli',
+    ust: [[-.5, .3], [.3, .3], [.92, 0]], alt: [[-.5, -.3], [.3, -.3], [.92, 0]] },
+  { id: 'leaf',    yildiz: 10, steel: '#6fcf5f', edge: '#d8ff9a', grip: '#6b4a24', iz: '#a8f07a',
+    ust: [[-.5, .06], [-.2, .28], [.2, .33], [.6, .2], [.94, 0]], alt: [[-.5, -.06], [-.2, -.28], [.2, -.33], [.6, -.2], [.94, 0]] },
+  { id: 'saw',     yildiz: 40, steel: '#b9c4cf', edge: '#ff9a3d', grip: '#c0392b', iz: '#ffc38a',
+    ust: [[-.5, .3], [.92, .16]],
+    alt: [[-.5, -.16], [-.32, -.34], [-.24, -.14], [-.06, -.32], [.02, -.11], [.2, -.29], [.28, -.08], [.46, -.25], [.54, -.04], [.72, -.2], [.92, .02]] },
+  { id: 'royal',   yildiz: 90, steel: '#ffd257', edge: '#ffffff', grip: '#7a1f3d', iz: '#ffe27a',
+    ust: [[-.5, .18], [-.34, .34], [-.18, .2], [.58, .27], [.94, 0]], alt: [[-.5, -.18], [-.34, -.34], [-.18, -.2], [.58, -.27], [.94, 0]] },
+];
+const gorunumVar = l => l.gun ? chal.sayi >= l.gun : l.yildiz ? totalStars() >= l.yildiz : true;
+// Açık olmayan ya da tanınmayan bir kimlik kendi bıçağına düşüyor.
+let activeLook = store.get('slicerush_look', 'classic');
+if (!LOOKS.some(l => l.id === activeLook && gorunumVar(l))) activeLook = 'classic';
+// Oyuncunun koleksiyonda gördüğü görünümler; menüdeki nokta kalanlar için.
+let gorulenLook = store.dizi('slicerush_looksSeen', ['classic'], x => typeof x === 'string');
+const yeniGorunum = () => LOOKS.find(l => gorunumVar(l) && !gorulenLook.includes(l.id));
+// Günün parkurunun açacağı bir sonraki görünüm.
+const siradakiGorunum = () => LOOKS.find(l => l.gun && !gorunumVar(l));
 
 // ---------------------------------------------------------------------
 // Renderer, camera, lights
@@ -996,7 +1158,9 @@ function yilbasiMi(d = new Date()) {
   const ay = d.getMonth(), gun = d.getDate();
   return ay === 11 || (ay === 0 && gun <= 7);
 }
-const yilbasiBolumu = n => n > 4 && Math.floor((n - 1) / 4) % 3 === 1 && yilbasiMi();
+// Günün parkurunda sayılan bölüm değil gün: mevsimde iki günde bir karlı.
+const yilbasiBolumu = n => yilbasiMi() &&
+  (gunlukGun ? gunlukGun % 2 === 0 : n > 4 && Math.floor((n - 1) / 4) % 3 === 1);
 
 function skyTexture(t = TEMALAR[0]) {
   const W = 512, H = 512, [c, ctx] = newCanvas(W, H);
@@ -1166,7 +1330,9 @@ let temaNo = -1;
 // önceki bölümle aynı tema" kısayolu onu da tanısın.
 const YILBASI_NO = -2;
 function temaUygula(n) {
-  const i = yilbasiBolumu(n) ? YILBASI_NO : Math.floor((n - 1) / 4) % TEMALAR.length;
+  const i = yilbasiBolumu(n) ? YILBASI_NO
+    : gunlukGun ? gunlukGun % TEMALAR.length
+    : Math.floor((n - 1) / 4) % TEMALAR.length;
   const t = i === YILBASI_NO ? YILBASI_TEMA : TEMALAR[i];
   kar.visible = !!t.kar;
   if (i === temaNo) return t;
@@ -1203,42 +1369,8 @@ function temaUygula(n) {
 // pitch and yaw in one Euler cannot both be had: 'XYZ' turns the object
 // before it tips it, so a single rotation that aimed the knife down the
 // course could no longer nose it up and down.
-function buildBlade(spec) {
-  const g = new THREE.Group();
-  // Yatırma burada, parçaları saran bir grupta yapılıyor.
-  //
-  // İlk deneme `bladeModel.rotation.x` ile denendi ve bıçağı **yukarı
-  // doğrulttu**: Euler sırası yüzünden X dönüşü yaw'dan önce uygulanıyor,
-  // yani modelin uzun ekseni etrafında değil dünyanın X'i etrafında
-  // dönüyordu. İç grup bu belirsizliği ortadan kaldırıyor — parçalar burada
-  // kendi uzun ekseni (+X) etrafında yatıyor, dışarıdaki yaw sonra onu
-  // koridora doğrultuyor.
-  const roll = new THREE.Group();
-  // Yatırma denendi ve **geri alındı**. 0.5 radyanda bıçağın yüzü gerçekten
-  // görünüyor, ama onunla birlikte parlayan kenarın da geniş yüzü kameraya
-  // dönüyor ve ekranda bıçak değil, bıçağın üstüne yapışmış kocaman bir cam
-  // levha duruyor (ölçüm: scratchpad/slblade.mjs, blade-sonra3-oyun.png).
-  // Sıfırda bırakıldı; grup yerinde duruyor çünkü asıl belirsizlik dönüş
-  // ekseniydi ve onu çözen şey bu.
-  roll.rotation.x = 0;
-  g.add(roll);
-  // Metalness 0.55'ti ve sahnede ortam haritası yok. Metal, yansıtacak bir
-  // şey olmadığında parlamıyor — **kararıyor**: çelik kısım mor zeminin
-  // önünde neredeyse siyah bir üçgen olarak duruyordu ve oyuncunun gördüğü
-  // şey bıçak değil, altındaki parlak kutuydu. Pürüz artırılıp metal
-  // düşürüldü, üstüne hafif bir kendi ışığı kondu: karanlık koridorda
-  // silueti taşıyan şey o.
-  // Ortam haritası geldiği için metal yeniden metal olabiliyor: 0.12'ye
-  // düşürülmüştü çünkü yansıma yokken yüzeyi karartıyordu. Kendi ışığına da
-  // gerek kalmadı — parlaklık artık yansımadan geliyor.
-  // Metalness 0.85 / yoğunluk 1.35 ile bıçak gökyüzünü o kadar çok
-  // yansıtıyordu ki kendi rengi kayboluyordu — altı bıçağın altısı da aynı
-  // mor görünürdü ve dükkân anlamsız olurdu. Yarı metal, ölçülü yansıma:
-  // hem parlıyor hem bakır bakır, altın altın duruyor.
-  const steel = new THREE.MeshStandardMaterial({
-    color: spec.steel, roughness: 0.26, metalness: 0.62,
-    envMapIntensity: 0.85 });
-
+// Klasik bıçak: dükkândaki altı bıçağın ortak gövdesi.
+function klasikGovde(steel, edgeMat, roll) {
   // Kalınlık 0.06'ydı. Kamera bıçağın arkasında duruyor, yani ona neredeyse
   // tam profilden bakıyor: o kalınlıkta ekranda birkaç piksellik bir çizgi
   // kalıyordu ve oyuncunun yönettiği tek şey görünmüyordu.
@@ -1276,13 +1408,90 @@ function buildBlade(spec) {
   // eğrinin dışında bırakıyor, yani kenar yine kendi rengiyle parlıyor.
   // Gölgelenmeye de ihtiyacı yok: parlayan bir şeyin üstüne düşen ışık
   // görünmez.
-  const edgeMat = new THREE.MeshBasicMaterial({ color: spec.edge });
-  edgeMat.toneMapped = false;
   const edge = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.05, 0.16), edgeMat);
   edge.position.set(0.16, -0.235, 0);
   edge.rotation.z = 0.17;
   roll.add(edge);
+}
+// Görünümün gövdesi: dış çizgisi `ust`/`alt`, kalınlığı ve parlayan kenarı
+// klasik bıçağınkiyle aynı. Sap, bilezik ve topuz ortak.
+function gorunumGovde(spec, steel, edgeMat, roll) {
+  const [bas, ...uc] = [...spec.ust, ...[...spec.alt].reverse()];
+  const s = new THREE.Shape();
+  s.moveTo(...bas);
+  for (const p of uc) s.lineTo(...p);
+  const geo = new THREE.ExtrudeGeometry(s, { depth: 0.26, bevelEnabled: false });
+  geo.translate(0, 0, -0.13);
+  if (spec.serit) {
+    const [c, ctx] = newCanvas(64);
+    const renk = spec.serit === 'renkli' ? GOKKUSAGI : [spec.steel, spec.serit];
+    renk.forEach((k, i) => { ctx.fillStyle = k; ctx.fillRect(i * 64 / renk.length, 0, 64 / renk.length + 1, 64); });
+    steel.map = finish(c);
+    steel.map.wrapS = steel.map.wrapT = THREE.RepeatWrapping;
+    steel.map.repeat.set(spec.serit === 'renkli' ? 0.75 : 3.2, 1);
+    steel.map.rotation = spec.serit === 'renkli' ? 0 : 0.5;
+  }
+  // Düz yan yüz gökyüzünü ayna gibi yansıtıp her rengi mora çeviriyordu;
+  // görünümün satacak tek şeyi rengi, o yüzden daha az metal ve hafif ışık.
+  steel.metalness = 0.12;
+  steel.envMapIntensity = 0.4;
+  steel.emissive.set(spec.serit ? '#ffffff' : spec.steel);
+  steel.emissiveMap = steel.map;
+  steel.emissiveIntensity = 0.32;
+  const govde = new THREE.Mesh(geo, steel);
+  govde.castShadow = true;
+  roll.add(govde);
+  for (let i = 1; i < spec.alt.length; i++) {
+    const [x0, y0] = spec.alt[i - 1], [x1, y1] = spec.alt[i];
+    const k = new THREE.Mesh(
+      new THREE.BoxGeometry(Math.hypot(x1 - x0, y1 - y0) + 0.02, 0.05, 0.28), edgeMat);
+    k.position.set((x0 + x1) / 2, (y0 + y1) / 2, 0);
+    k.rotation.z = Math.atan2(y1 - y0, x1 - x0);
+    roll.add(k);
+  }
+}
+const GOKKUSAGI = ['#ff4d5e', '#ff9a3d', '#ffd23f', '#5fd068', '#4aa8ff', '#9b6bff'];
 
+function buildBlade(spec) {
+  const g = new THREE.Group();
+  // Yatırma burada, parçaları saran bir grupta yapılıyor.
+  //
+  // İlk deneme `bladeModel.rotation.x` ile denendi ve bıçağı **yukarı
+  // doğrulttu**: Euler sırası yüzünden X dönüşü yaw'dan önce uygulanıyor,
+  // yani modelin uzun ekseni etrafında değil dünyanın X'i etrafında
+  // dönüyordu. İç grup bu belirsizliği ortadan kaldırıyor — parçalar burada
+  // kendi uzun ekseni (+X) etrafında yatıyor, dışarıdaki yaw sonra onu
+  // koridora doğrultuyor.
+  const roll = new THREE.Group();
+  // Yatırma denendi ve **geri alındı**. 0.5 radyanda bıçağın yüzü gerçekten
+  // görünüyor, ama onunla birlikte parlayan kenarın da geniş yüzü kameraya
+  // dönüyor ve ekranda bıçak değil, bıçağın üstüne yapışmış kocaman bir cam
+  // levha duruyor (ölçüm: scratchpad/slblade.mjs, blade-sonra3-oyun.png).
+  // Sıfırda bırakıldı; grup yerinde duruyor çünkü asıl belirsizlik dönüş
+  // ekseniydi ve onu çözen şey bu.
+  roll.rotation.x = 0;
+  g.add(roll);
+  // Metalness 0.55'ti ve sahnede ortam haritası yok. Metal, yansıtacak bir
+  // şey olmadığında parlamıyor — **kararıyor**: çelik kısım mor zeminin
+  // önünde neredeyse siyah bir üçgen olarak duruyordu ve oyuncunun gördüğü
+  // şey bıçak değil, altındaki parlak kutuydu. Pürüz artırılıp metal
+  // düşürüldü, üstüne hafif bir kendi ışığı kondu: karanlık koridorda
+  // silueti taşıyan şey o.
+  // Ortam haritası geldiği için metal yeniden metal olabiliyor: 0.12'ye
+  // düşürülmüştü çünkü yansıma yokken yüzeyi karartıyordu. Kendi ışığına da
+  // gerek kalmadı — parlaklık artık yansımadan geliyor.
+  // Metalness 0.85 / yoğunluk 1.35 ile bıçak gökyüzünü o kadar çok
+  // yansıtıyordu ki kendi rengi kayboluyordu — altı bıçağın altısı da aynı
+  // mor görünürdü ve dükkân anlamsız olurdu. Yarı metal, ölçülü yansıma:
+  // hem parlıyor hem bakır bakır, altın altın duruyor.
+  const steel = new THREE.MeshStandardMaterial({
+    color: spec.steel, roughness: 0.26, metalness: 0.62,
+    envMapIntensity: 0.85 });
+
+  const edgeMat = new THREE.MeshBasicMaterial({ color: spec.edge });
+  edgeMat.toneMapped = false;
+  if (spec.ust) gorunumGovde(spec, steel, edgeMat, roll);
+  else klasikGovde(steel, edgeMat, roll);
 
   // Sap ve bileziği gövdenin **arkasına** al, hizasına değil.
   //
@@ -1317,10 +1526,33 @@ function buildBlade(spec) {
 }
 const blade = new THREE.Group();
 let bladeModel = null;
+// İzin rengi; boşsa klasik camgöbeği. Birden çok renk iz boyunca dağılıyor.
+let izRengi = [];
 function fitBlade() {
-  if (bladeModel) blade.remove(bladeModel);
-  bladeModel = buildBlade(BLADES[activeBlade]);
-  bladeModel.rotation.y = -Math.PI / 2;    // nose down the course
+  if (bladeModel) {
+    blade.remove(bladeModel);
+    // Koleksiyonda gezinen oyuncu bıçağı peş peşe değiştiriyor; eskisi
+    // GPU'da kalmasın.
+    bladeModel.traverse(o => {
+      if (!o.isMesh) return;
+      o.geometry.dispose();
+      if (o.material.map) o.material.map.dispose();
+      o.material.dispose();
+    });
+  }
+  const gorunum = LOOKS.find(l => l.id === activeLook);
+  bladeModel = buildBlade(gorunum.steel ? gorunum : BLADES[activeBlade]);
+  izRengi = (gorunum.iz === 'renkli' ? GOKKUSAGI : gorunum.iz ? [gorunum.iz] : [])
+    .map(k => new THREE.Color(k));
+  // Burun parkura, biraz da sağa bakıyor.
+  //
+  // Burada -90 derece yazıyordu ve o, +X'i -Z'ye değil **+Z'ye** çeviriyor:
+  // bıçak sapı önde, ucu kameraya dönük uçuyordu ve ekranda görünen şey bir
+  // bıçak değil, mor bir kamaydı. Tam +90 da yetmedi: kamera arkada, yani
+  // sap gövdeyi örtüyor. Yarım radyanlık açı gövdenin yanını gösteriyor;
+  // görünümler ancak orada birbirinden ayırt ediliyor. Çarpışma modele hiç
+  // bakmıyor, `dist` ile `bladeY`ye bakıyor.
+  bladeModel.rotation.y = Math.PI / 2 - 0.5;
   bladeModel.scale.setScalar(1.22);
   blade.add(bladeModel);
 }
@@ -1359,8 +1591,10 @@ function pushTrail(y, z) {
     ];
     for (const n of quad) trailPos[p++] = n;
     const f = 1 - i / TRAIL;
+    const renk = izRengi[Math.floor(i / TRAIL * izRengi.length)];
+    const [kr, kg, kb] = renk ? [renk.r, renk.g, renk.b] : [0.5, 0.82, 1.0];
     for (let k = 0; k < 6; k++) {
-      trailCol[c++] = 0.5 * f; trailCol[c++] = 0.82 * f; trailCol[c++] = 1.0 * f;
+      trailCol[c++] = kr * f; trailCol[c++] = kg * f; trailCol[c++] = kb * f;
     }
   }
   trailGeo.attributes.position.needsUpdate = true;
@@ -1876,16 +2110,30 @@ const shadowMat = new THREE.MeshBasicMaterial({
 //
 // Her parça nereden başladığını ve nerede bittiğini biliyor, böylece bir
 // sonraki parça oradan devam edebiliyor ve engel aralığı kuralı bozulmuyor.
+// Parkuru kuran bütün zarlar buradan atılıyor. Sıradan bölümde
+// `Math.random`, günün parkurunda günün tohumu: aynı gün herkeste aynı
+// tahta, sunucusuz. Yalnızca parkurun kurulumu bunu kullanıyor — savrulan
+// yarımlar ve kıvılcım tohumlansaydı bir şey kazanılmazdı.
+let rast = () => Math.random();
+function tohumlu(t) {
+  let a = Math.imul(t, 0x9E3779B1) >>> 0;
+  return () => {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let x = Math.imul(a ^ (a >>> 15), a | 1);
+    x ^= x + Math.imul(x ^ (x >>> 7), x | 61);
+    return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+  };
+}
 const PIECES = [
   // Aynı hizada sıra: kombonun yeri.
   { id: 'run', minLevel: 1, weight: 3, build(c) {
-      const n = 5 + ((Math.random() * 4) | 0);
+      const n = 5 + ((rast() * 4) | 0);
       for (let k = 0; k < n; k++) c.fruit(c.y);
       return c.y;
     } },
   // Merdiven: tek yönde düzenli tırmanış ya da iniş.
   { id: 'stair', minLevel: 1, weight: 3, build(c) {
-      const n = 5 + ((Math.random() * 4) | 0);
+      const n = 5 + ((rast() * 4) | 0);
       const up = c.y < (LANE_LOW + LANE_HIGH) / 2 ? 1 : -1;
       const step = (LANE_HIGH - LANE_LOW) / (n + 2);
       for (let k = 0; k < n; k++) c.fruit(c.clamp(c.y + up * step * (k + 1)));
@@ -1893,9 +2141,9 @@ const PIECES = [
     } },
   // Zikzak: yukarı aşağı, ama her adım bıçağın yetişebileceği kadar.
   { id: 'zig', minLevel: 3, weight: 2, build(c) {
-      const n = 4 + ((Math.random() * 3) | 0);
+      const n = 4 + ((rast() * 3) | 0);
       const span = Math.min(2.2, c.reach(SPACING) * 0.9);
-      let up = Math.random() < 0.5 ? 1 : -1, at = c.y;
+      let up = rast() < 0.5 ? 1 : -1, at = c.y;
       for (let k = 0; k < n; k++) {
         at = c.clamp(at + up * span);
         c.fruit(at);
@@ -1906,18 +2154,18 @@ const PIECES = [
   // Kapı: bir demir, hemen ardından boşluk hizasında birkaç meyve. Doğru
   // yerde olmanın ödülü hemen geliyor.
   { id: 'gate', minLevel: 2, weight: 3, build(c) {
-      const fromTop = Math.random() < 0.5;
+      const fromTop = rast() < 0.5;
       const gapY = fromTop ? LANE_LOW + 0.55 : LANE_HIGH - 0.55;
       if (!c.bar(fromTop, gapY)) { c.fruit(c.y); return c.y; }
-      for (let k = 0; k < 3 + ((Math.random() * 3) | 0); k++) c.fruit(gapY);
+      for (let k = 0; k < 3 + ((rast() * 3) | 0); k++) c.fruit(gapY);
       return gapY;
     } },
   // Tünel: iki demir aynı taraftan, arada uzun düz bir koşu.
   { id: 'tunnel', minLevel: 5, weight: 2, build(c) {
-      const fromTop = Math.random() < 0.5;
+      const fromTop = rast() < 0.5;
       const gapY = fromTop ? LANE_LOW + 0.55 : LANE_HIGH - 0.55;
       if (!c.bar(fromTop, gapY)) { c.fruit(c.y); return c.y; }
-      for (let k = 0; k < 4 + ((Math.random() * 3) | 0); k++) c.fruit(gapY);
+      for (let k = 0; k < 4 + ((rast() * 3) | 0); k++) c.fruit(gapY);
       c.bar(fromTop, gapY);
       for (let k = 0; k < 2; k++) c.fruit(gapY);
       return gapY;
@@ -1958,7 +2206,7 @@ const PIECES = [
       for (let k = 0; k < 2; k++) c.fruit(c.y);
       c.skip(1);                       // tırmanacak yer
       c.mine(c.y);
-      for (let k = 0; k < 3 + ((Math.random() * 3) | 0); k++) c.fruit(kaçış);
+      for (let k = 0; k < 3 + ((rast() * 3) | 0); k++) c.fruit(kaçış);
 
       // 14. bölümden sonra ikinci mayın: kaçış hattı da güvenli değil, geri
       // dönmek gerekiyor. İçerik 17. bölümde tükeniyordu (ölçüm:
@@ -1978,7 +2226,7 @@ const PIECES = [
           // bilen otomatik sürücü 14, 26 ve 30. bölümlerde mayına öldü.
           c.skip(2);
           c.mine(kaçış);
-          for (let k = 0; k < 2 + ((Math.random() * 3) | 0); k++) c.fruit(geri);
+          for (let k = 0; k < 2 + ((rast() * 3) | 0); k++) c.fruit(geri);
           return geri;
         }
       }
@@ -2001,7 +2249,7 @@ const PIECES = [
       const orta = (LANE_LOW + LANE_HIGH) / 2;
       // Açıklık şeridin tam ortasında değil, kaydırılmış: ortada olsa
       // oyuncu hiç kıpırdamadan geçer ve parça bir şey sormamış olur.
-      const yer = c.clamp(orta + (Math.random() < 0.5 ? -0.7 : 0.7));
+      const yer = c.clamp(orta + (rast() < 0.5 ? -0.7 : 0.7));
       // Açıklık bölümle daralıyor.
       //
       // Zorluk eğrisi ölçüldü (`scratchpad/slegri.mjs`) ve oyunun en sert
@@ -2013,7 +2261,7 @@ const PIECES = [
       // yalnızca tanışma yumuşadı.
       const acik = Math.max(1.6, 2.15 - (c.lvl - 12) * 0.055);
       if (!c.window(yer, acik)) { for (let k = 0; k < 4; k++) c.fruit(c.y); return c.y; }
-      for (let k = 0; k < 3 + ((Math.random() * 3) | 0); k++) c.fruit(yer);
+      for (let k = 0; k < 3 + ((rast() * 3) | 0); k++) c.fruit(yer);
       return yer;
     } },
   // Salınım: sırayla tavandan ve yerden üç kapı, her birinin boşluğunda
@@ -2024,7 +2272,7 @@ const PIECES = [
   // olduğunu gösterdi. Yeni parça, tavanları yükseltmeden yeni şey söyleyen
   // tek yol.
   { id: 'sweep', minLevel: 18, weight: 2, build(c) {
-      let üst = Math.random() < 0.5;
+      let üst = rast() < 0.5;
       let son = c.y;
       for (let i = 0; i < 3; i++) {
         const gap = üst ? LANE_LOW + 0.55 : LANE_HIGH - 0.55;
@@ -2043,7 +2291,7 @@ const PIECES = [
   // kaçarak geçilemeyen ilk parça.
   { id: 'weave', minLevel: 23, weight: 2, build(c) {
       const orta = (LANE_LOW + LANE_HIGH) / 2;
-      const bir = c.clamp(orta + (Math.random() < 0.5 ? -0.9 : 0.9));
+      const bir = c.clamp(orta + (rast() < 0.5 ? -0.9 : 0.9));
       if (!c.window(bir)) { for (let k = 0; k < 4; k++) c.fruit(c.y); return c.y; }
       for (let k = 0; k < 3; k++) c.fruit(bir);
       // İkincisi öbür tarafta — ama bıçağın aradaki parkurda
@@ -2071,7 +2319,7 @@ const PIECES = [
         return c.y;
       }
       const orta = (LANE_LOW + LANE_HIGH) / 2;
-      const gap = c.clamp(orta + (Math.random() < 0.5 ? -0.8 : 0.8));
+      const gap = c.clamp(orta + (rast() < 0.5 ? -0.8 : 0.8));
       const yön = gap > orta ? -1 : 1;
       const kaçış = c.clamp(gap + yön * Math.min(yer, GEREKEN + 0.5));
       if (Math.abs(kaçış - gap) < GEREKEN) {
@@ -2082,7 +2330,7 @@ const PIECES = [
       for (let k = 0; k < 2; k++) c.fruit(gap);
       c.skip(1);                       // tırmanacak yer
       if (!c.mine(gap)) { for (let k = 0; k < 3; k++) c.fruit(gap); return gap; }
-      for (let k = 0; k < 3 + ((Math.random() * 3) | 0); k++) c.fruit(kaçış);
+      for (let k = 0; k < 3 + ((rast() * 3) | 0); k++) c.fruit(kaçış);
       return kaçış;
     } },
   // Kayan pencere: açıklık duruyor değil, yukarı aşağı salınıyor.
@@ -2126,7 +2374,7 @@ const PIECES = [
       // pencerenin **gittiği yön** okunabiliyor ama "şu an nerede"
       // cevabı yetmiyor.
       const hiz = 1.5;
-      const salinim = { genlik, hiz, faz: Math.random() * Math.PI * 2 };
+      const salinim = { genlik, hiz, faz: rast() * Math.PI * 2 };
       // İki yuvalık giriş, yarı yolda. Pencere şeridin ortasında kuruluyor
       // ve bıçak bir önceki parçadan iki birim uzakta olabiliyor: `bar()`
       // ulaşılabilirliği **bir önceki engele** göre ölçüyor, bıçağın o
@@ -2141,12 +2389,12 @@ const PIECES = [
       // bandın merkezi orası. Salınımı izleyen bir meyve dizisi kurmak
       // mümkün değil — meyvenin yeri tahta kurulurken belli, pencerenin
       // yeri ise oyuncunun oraya **kaç saniyede** vardığına bağlı.
-      for (let k = 0; k < 3 + ((Math.random() * 3) | 0); k++) c.fruit(orta);
+      for (let k = 0; k < 3 + ((rast() * 3) | 0); k++) c.fruit(orta);
       return orta;
     } },
   // Nefes: kısa bir boşluk. Her yuvası dolu bir parkur okunmuyor.
   { id: 'rest', minLevel: 1, weight: 1, build(c) {
-      c.skip(1 + ((Math.random() * 2) | 0));
+      c.skip(1 + ((rast() * 2) | 0));
       return c.y;
     } },
 ];
@@ -2284,11 +2532,11 @@ function buildCourse(n) {
       if (slot >= slots) return;
       const d = slot++ * SPACING;
       // Yılbaşı bölümünde yarı yarıya; başka her yerde yalnızca meyveler.
-      const havuz = c.yilbasi && Math.random() < 0.5 ? YILBASI_KESILIR : MEYVELER;
-      const spec = havuz[(Math.random() * havuz.length) | 0];
+      const havuz = c.yilbasi && rast() < 0.5 ? YILBASI_KESILIR : MEYVELER;
+      const spec = havuz[(rast() * havuz.length) | 0];
       const mesh = new THREE.Mesh(GEO[spec.id], SKIN_MAT[spec.id]);
       mesh.position.set(0, at, -d);
-      mesh.rotation.y = Math.random() * Math.PI * 2;
+      mesh.rotation.y = rast() * Math.PI * 2;
       mesh.castShadow = true;
       scene.add(mesh);
 
@@ -2455,7 +2703,7 @@ function buildCourse(n) {
   const havuz = n === 2 ? pool.filter(p => p.id !== 'gate') : pool;
   const total = havuz.reduce((a, p) => a + agirlik(p, n), 0);
   while (slot < slots && guard++ < 200) {
-    let roll = Math.random() * total, pick = havuz[0];
+    let roll = rast() * total, pick = havuz[0];
     for (const p of havuz) { roll -= agirlik(p, n); if (roll <= 0) { pick = p; break; } }
     const once = sayac();
     c.y = c.clamp(pick.build(c));
@@ -2496,7 +2744,8 @@ let last = performance.now();
 // hiçbirini göstermiyor, yani düğme çalışıyor gibi görünüp boş bir sahne
 // bırakıyor. Hedef ekranı bir tur böyle unutuldu.
 const screens = { menu: $('menu'), map: $('map'), shop: $('shop'), pause: $('pause'),
-                  over: $('over'), clear: $('clear'), goals: $('goals') };
+                  over: $('over'), clear: $('clear'), goals: $('goals'),
+                  chal: $('chal'), lookbook: $('lookbook') };
 function showScreen(name) {
   for (const k in screens) screens[k].classList.toggle('show', k === name);
   $('hud').classList.toggle('show', name === null);
@@ -2562,7 +2811,8 @@ function geriBas() {
   if (perde.classList.contains('show')) { perde.classList.remove('show'); return; }
   const a = document.querySelector('.screen.show');
   const id = a ? a.id : null;
-  if (id === 'map' || id === 'shop' || id === 'goals' || id === 'daily') {
+  if (id === 'map' || id === 'shop' || id === 'goals' || id === 'daily' ||
+      id === 'chal' || id === 'lookbook') {
     showScreen('menu'); return;
   }
   if (id === 'pause') { state = 'playing'; showScreen(null); last = performance.now(); return; }
@@ -2587,6 +2837,127 @@ function refreshMenu() {
   $('mCombo').textContent = bestCombo;
   $('mCoins').textContent = '🪙 ' + coins;
   refreshGoalsDot();
+  $('looksBtn').classList.toggle('alert', !!yeniGorunum());
+  chalDugme();
+}
+
+// ---------------------------------------------------------------------
+// Günün parkuru
+// ---------------------------------------------------------------------
+// Günde bir parkur, tarihten tohumlanıyor ve herkeste aynı. Bölümler
+// sonsuz ama yarın açmak için bir sebep değildi; bu yarın değişen tek şey.
+//
+// Zorluğu oyuncunun bölümünden değil **haftanın gününden** geliyor, yoksa
+// "herkese aynı" doğru olmazdı: Pazartesi 4. bölüm kadar, Pazar 10. bölüm
+// kadar. Tavan bilerek alçak — kapalı testteki oyuncuların çoğu ilk
+// bölümlerde ve mengene (12) onlara daha hiç gösterilmedi.
+//
+// Bölüm ilerlemesine dokunmuyor: ne yıldız ne en uzak bölüm yazılıyor.
+const CHAL_BOLUM = 3;          // ilk iki bölüm ders; günün parkuru ondan sonra
+const chalAcik = () => maxLevel >= CHAL_BOLUM;
+// Gün 0 Perşembe'ydi (1 Ocak 1970); +3 haftayı Pazartesi'den başlatıyor.
+const chalZorluk = gun => 4 + (gun + 3) % 7;
+const yildizYaz = n => '★'.repeat(n) + '☆'.repeat(3 - n);
+const chalBugun = () => chal.gun === dayNumber() && chal.deneme > 0;
+
+function chalDugme() {
+  const b = $('chalBtn');
+  // Kapalıyken hiç görünmüyor: ilk ekranda kilitli bir şey durmamalı
+  // (`slilk` bunu ölçüyor).
+  b.hidden = !chalAcik();
+  b.textContent = '📅 ' + T('chalBtn') + (chalBugun() ? ' ✓' : '');
+}
+function chalKalan(t = new Date()) {
+  const dk = Math.ceil((new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1) - t) / 60000);
+  return Math.floor(dk / 60) + ':' + String(dk % 60).padStart(2, '0');
+}
+function renderChal() {
+  $('chalBest').textContent = chalBugun() ? `${yildizYaz(chal.yildiz)} ${chal.yuzde}%` : '—';
+  $('chalCount').textContent = chal.sayi;
+  $('chalNew').textContent = '⏳ ' + chalKalan();
+  const l = siradakiGorunum();
+  $('chalLook').innerHTML = l
+    ? `${gorunumSvg(l)}<div class="tx">${T('lookNext', T('l_' + l.id))} · ${chal.sayi}/${l.gun}
+        <span class="yol"><i style="width:${Math.round(chal.sayi / l.gun * 100)}%"></i></span></div>`
+    : `<div class="tx">${T('lookAll')}</div>`;
+}
+// Bitirilen parkuru yaz. Aynı gün ikinci kez bitirmek yalnızca rekoru
+// yükseltiyor; toplamı günde bir kez artırıyor.
+function chalYaz(yuzde, yildiz) {
+  if (chal.gun !== gunlukGun) { chal.gun = gunlukGun; chal.yuzde = chal.yildiz = chal.deneme = 0; }
+  chal.deneme++;
+  chal.yuzde = Math.max(chal.yuzde, yuzde);
+  chal.yildiz = Math.max(chal.yildiz, yildiz);
+  if (chal.son !== gunlukGun) { chal.son = gunlukGun; chal.sayi++; }
+  store.set('slicerush_chal', chal);
+}
+function chalBaslat() {
+  if (!chalAcik()) return;
+  gunlukGun = dayNumber();
+  level = chalZorluk(gunlukGun);
+  startLevel();
+}
+// Sıradan bir bölüm aç. Günün parkurundan çıkışın tek yolu bu.
+function bolumBaslat(n) {
+  gunlukGun = 0;
+  level = n;
+  startLevel();
+}
+
+// ---------------------------------------------------------------------
+// Bıçak görünümleri
+// ---------------------------------------------------------------------
+// Görünümün resmi, oyundaki gövdenin noktalarından. Klasikte oyuncunun
+// takılı bıçağının renkleri: o görünüm "kendi bıçağın" demek.
+function gorunumSvg(l) {
+  const r = l.steel ? l : { ...BLADES[activeBlade],
+    ust: [[-.5, .3], [.92, 0]], alt: [[-.5, -.3], [.92, 0]] };
+  const yaz = p => p.map(([x, y]) => `${(x * 100).toFixed(0)},${(-y * 100).toFixed(0)}`).join(' ');
+  const serit = r.serit === 'renkli' ? GOKKUSAGI : r.serit ? [r.steel, r.serit, r.steel, r.serit, r.steel, r.serit] : null;
+  const dolgu = serit ? `<linearGradient id="gs_${l.id}">${serit.map((k, i) =>
+    `<stop offset="${i / serit.length}" stop-color="${k}"/><stop offset="${(i + 1) / serit.length}" stop-color="${k}"/>`
+  ).join('')}</linearGradient>` : '';
+  return `<svg viewBox="-130 -46 232 92">${dolgu}
+    <rect x="-125" y="-10" width="72" height="26" rx="4" fill="${r.grip}"/>
+    <polygon points="${yaz([...r.ust, ...[...r.alt].reverse()])}" fill="${serit ? `url(#gs_${l.id})` : r.steel}"/>
+    <polyline points="${yaz(r.alt)}" fill="none" stroke="${r.edge}" stroke-width="6" stroke-linejoin="round"/>
+    <rect x="-60" y="-20" width="9" height="42" fill="#d8b64a"/></svg>`;
+}
+function renderLooks() {
+  const wrap = $('looks');
+  wrap.innerHTML = '';
+  for (const l of LOOKS) {
+    const acik = gorunumVar(l), takili = l.id === activeLook;
+    const el = document.createElement('div');
+    el.className = 'blade' + (takili ? ' on' : '') + (acik ? '' : ' locked') +
+      (acik && !gorulenLook.includes(l.id) ? ' yeni' : '');
+    el.dataset.look = l.id;
+    el.innerHTML = `${gorunumSvg(l)}<div class="nm">${T('l_' + l.id)}</div>
+      <div class="pr">${acik ? T(takili ? 'equipped' : 'equip')
+        : l.gun ? `📅 ${chal.sayi}/${l.gun}` : `⭐ ${totalStars()}/${l.yildiz}`}</div>`;
+    if (acik) el.onclick = () => {
+      if (activeLook === l.id) return;
+      activeLook = l.id;
+      store.set('slicerush_look', activeLook);
+      analitik('look_wear', { look: l.id, level: maxLevel });
+      fitBlade();
+      sfx.clear();
+      renderLooks();
+    };
+    wrap.appendChild(el);
+  }
+}
+function looksAc() {
+  showScreen('lookbook');
+  renderLooks();
+  // Çizildikten sonra görüldü sayılıyor: yeni olanın çerçevesi bu açılışta
+  // duruyor, menüdeki nokta sönüyor.
+  const acik = LOOKS.filter(gorunumVar).map(l => l.id);
+  if (acik.some(id => !gorulenLook.includes(id))) {
+    gorulenLook = [...new Set([...gorulenLook, ...acik])];
+    store.set('slicerush_looksSeen', gorulenLook);
+    refreshMenu();
+  }
 }
 
 // ---------------------------------------------------------------------
@@ -2689,7 +3060,7 @@ function renderMap() {
       ? `<div class="n">${n}</div><div class="s">${
           [0, 1, 2].map(i => `<span class="${i < stars ? '' : 'off'}">★</span>`).join('')}</div>`
       : `<div class="n">🔒</div><div class="s"></div>`;
-    if (open) el.onclick = () => { audio(); level = n; startLevel(); };
+    if (open) el.onclick = () => { audio(); bolumBaslat(n); };
     if (n === maxLevel) frontier = el;
     wrap.appendChild(el);
   }
@@ -2868,6 +3239,13 @@ const TANITIM = {
 };
 let ipucuGoruldu = store.nesne('slicerush_hints', {});
 function ipucuSec(n) {
+  // Günün parkurunda oyuncunun kendi bölümlerinde daha görmediği bir parça
+  // çıkabiliyor (Cuma'dan sonra mayın). Söyleniyor ama **görüldü**
+  // yazılmıyor: kendi bölümünde ilk kez çıktığında yine tanıtılacak.
+  if (gunlukGun) {
+    const yabanci = PIECES.find(p => TANITIM[p.id] && p.minLevel <= n && p.minLevel > maxLevel);
+    return yabanci ? T('t_' + yabanci.id) : null;
+  }
   // Açılış bölümü **oyundan** okunuyor, buraya ikinci kez yazılmıyor:
   // bir parçanın açılışı kaydığında tanıtımı da onunla kayar.
   const yeni = PIECES.find(p => TANITIM[p.id] && p.minLevel === n && !ipucuGoruldu[p.id]);
@@ -2883,9 +3261,14 @@ function ipucuSec(n) {
   return null;
 }
 
+// Analitikte bölümle günün parkurunu ayıran alan; Fruit Hole'unkiyle aynı.
+const turKipi = () => gunlukGun ? 'daily' : 'story';
+
 function startLevel() {
   temaUygula(level);
+  if (gunlukGun) rast = tohumlu(gunlukGun);
   totalCuts = buildCourse(level);
+  rast = () => Math.random();
   cutCount = 0; streak = 0; runBest = 0;
   runCoins = 0; revived = false; hitItem = null; paidOut = false;
   dist = START_D;
@@ -2899,13 +3282,13 @@ function startLevel() {
     for (const gg of s.geos) gg.dispose();
   }
   shards.length = 0;
-  $('levelTag').textContent = T('levelTag', level);
+  $('levelTag').textContent = gunlukGun ? T('chalTag') : T('levelTag', level);
   $('scoreTag').textContent = '🔪 0';
   $('coinTag').textContent = '🪙 0';
   $('bar').style.width = '0%';
   state = 'playing';
   showScreen(null);
-  analitik('level_start', { level, max: maxLevel });
+  analitik('level_start', { level, mode: turKipi(), max: maxLevel });
   const ipucu = ipucuSec(level);
   if (ipucu) {
     $('hint').textContent = ipucu;
@@ -2941,8 +3324,17 @@ function bankCoins(mult) {
 // Turun parası bu ekranda henüz kasada değil (`bankCoins` çıkışta
 // yazıyor), o yüzden banka edilmemişse üstüne ekleniyor.
 function siradakiNe() {
-  const g = GOALS.find(goalClaimable);
+  // Günün parkurundan sonra önce görünüm: alınmamış bir hedef varken açılan
+  // görünüm hiç söylenmiyordu (ölçüldü, `slgunluk`).
+  const g = !(gunlukGun && yeniGorunum()) && GOALS.find(goalClaimable);
   if (g) return { tur: 'goals', ad: g.icon + ' ' + T('g_' + g.id), sayi: '🪙 ' + g.pay + ' ›', oran: 1, hazir: true };
+  const yeni = yeniGorunum();
+  if (yeni) return { tur: 'looks', ad: T('lookNew', T('l_' + yeni.id)), sayi: T('equip') + ' ›', oran: 1, hazir: true };
+  // Günün parkurundan sonra yarın gelmenin sebebi bıçağın fiyatı değil,
+  // bir sonraki görünüme kaç gün kaldığı.
+  const l = gunlukGun ? siradakiGorunum() : null;
+  if (l) return { tur: 'looks', ad: T('lookNext', T('l_' + l.id)), sayi: `📅 ${chal.sayi} / ${l.gun}`,
+                  oran: chal.sayi / l.gun, hazir: false };
   const i = BLADES.findIndex((b, k) => !ownedBlades.includes(k));
   if (i < 0) return null;
   const kasa = coins + (paidOut ? 0 : runCoins), p = BLADES[i].price;
@@ -2972,20 +3364,24 @@ function endRun(ok) {
   // Kaybetmenin sebebi de gidiyor: çubuk mu mayın mı. Bir bölümde
   // düşüş varsa hangisinin yaptığını ayırmak için.
   analitik('level_end', {
-    level, success: ok ? 1 : 0, revived: revived ? 1 : 0,
+    level, mode: turKipi(), success: ok ? 1 : 0, revived: revived ? 1 : 0,
     cut_pct: totalCuts ? Math.round(cutCount / totalCuts * 100) : 0,
     ...(ok ? {} : { reason: hitItem && hitItem.kind === 'mine' ? 'mine' : 'bar' }),
   });
   if (ok) {
     const pct = totalCuts ? cutCount / totalCuts : 0;
     const stars = pct >= 0.9 ? 3 : pct >= 0.7 ? 2 : pct >= 0.4 ? 1 : 0;
-    starsByLvl[level] = Math.max(starsByLvl[level] || 0, stars);
-    store.set('slicerush_stars', starsByLvl);
+    if (gunlukGun) chalYaz(Math.round(pct * 100), stars);
+    else {
+      starsByLvl[level] = Math.max(starsByLvl[level] || 0, stars);
+      store.set('slicerush_stars', starsByLvl);
+    }
     if (runBest > bestCombo) { bestCombo = runBest; store.set('slicerush_combo', bestCombo); }
     // Only the frontier moves here. `level` advances when the player asks
     // for the next one, so clearing an old level again does not skip them
     // forward through levels they were replaying past.
-    if (level + 1 > maxLevel) { maxLevel = level + 1; store.set('slicerush_level', maxLevel); }
+    if (!gunlukGun && level + 1 > maxLevel) { maxLevel = level + 1; store.set('slicerush_level', maxLevel); }
+    $('clearTitle').textContent = T(gunlukGun ? 'chalDone' : 'clearH');
     $('clearStars').innerHTML = [0, 1, 2].map(i =>
       `<span class="${i < stars ? '' : 'off'}">★</span>`).join('');
     $('cCut').textContent = `${cutCount} / ${totalCuts}`;
@@ -3076,7 +3472,12 @@ addEventListener('keydown', e => {
 // ---------------------------------------------------------------------
 // OYNA goes straight to the level the player has not cleared yet — one tap
 // from cold start to playing. The map is the second button, for going back.
-$('playBtn').onclick      = () => { audio(); level = maxLevel; startLevel(); };
+$('playBtn').onclick      = () => { audio(); bolumBaslat(maxLevel); };
+$('chalBtn').onclick      = () => { renderChal(); showScreen('chal'); };
+$('chalPlay').onclick     = () => { audio(); chalBaslat(); };
+$('chalClose').onclick    = () => { refreshMenu(); showScreen('menu'); };
+$('looksBtn').onclick     = looksAc;
+$('looksClose').onclick   = () => showScreen('menu');
 // Shown before it is filled: a hidden element measures zero, so working out
 // where to scroll while the screen was still display:none put every player
 // at level 1 no matter how far they had got.
@@ -3139,7 +3540,7 @@ $('pauseBtn').onclick     = () => { if (state === 'playing') { state = 'paused';
 $('resumeBtn').onclick    = () => { state = 'playing'; showScreen(null); last = performance.now(); };
 $('quitBtn').onclick      = () => {
   // Turu ortasında bırakmak: "bitirmedi" ile "kaybetti" ayrı şeyler.
-  analitik('level_quit', { level, cut_pct: totalCuts ? Math.round(cutCount / totalCuts * 100) : 0 });
+  analitik('level_quit', { level, mode: turKipi(), cut_pct: totalCuts ? Math.round(cutCount / totalCuts * 100) : 0 });
   state = 'menu'; refreshMenu(); showScreen('menu'); };
 // Every way out of a finished run banks the coins first. Leaving that to
 // the clear screen's own button meant quitting to the menu threw the level's
@@ -3147,13 +3548,16 @@ $('quitBtn').onclick      = () => {
 const leaveRun = () => { bankCoins(1); };
 $('retryBtn').onclick     = () => { leaveRun(); startLevel(); };
 $('overQuitBtn').onclick  = () => { leaveRun(); state = 'menu'; refreshMenu(); showScreen('menu'); };
-$('nextBtn').onclick      = () => { leaveRun(); level = Math.min(level + 1, maxLevel); startLevel(); };
+$('nextBtn').onclick      = () => { leaveRun();
+  // Günün parkurundan sonra oyuncunun kaldığı bölüm.
+  bolumBaslat(gunlukGun ? maxLevel : Math.min(level + 1, maxLevel)); };
 $('siradaki').onclick = () => {
   const s = siradakiNe();
   // Reklam açılırken çıkmak turun parasını iki kat yerine bir kat yazardı.
   if (!s || !s.hazir || $('dblBtn').textContent === T('opening')) return;
   leaveRun(); state = 'menu'; refreshMenu();
   if (s.tur === 'goals') { renderGoals(); showScreen('goals'); }
+  else if (s.tur === 'looks') looksAc();
   else { renderShop(); showScreen('shop'); }
 };
 $('clearQuitBtn').onclick = () => { leaveRun(); state = 'menu'; refreshMenu(); showScreen('menu'); };
@@ -3695,6 +4099,7 @@ function taniMetin() {
       + row('yıldız', String(totalStars()))
       + row('para', String(coins))
       + row('bıçak', `${BLADES[activeBlade].name} · ${ownedBlades.length}/${BLADES.length} açık`)
+      + row('görünüm', `${activeLook} · günün parkuru ${chal.sayi}`)
       + row('durum', p.state)
       + row('ses', muted ? 'kapalı' : 'açık');
   });
@@ -3754,7 +4159,7 @@ window.sliceTani = () => ({
   acik: $('tani').classList.contains('show'),
   satir: document.querySelectorAll('#taniBody .trow').length,
   hata: _taniHata.map(h => ({ ...h })),
-  metin: $('taniBody').innerText.slice(0, 400),
+  metin: $('taniBody').innerText.slice(0, 1200),
 });
 
 window.sliceIpucu = () => ({
@@ -3776,7 +4181,20 @@ window.sliceMix = (n = 1) => ({
 window.sliceMines = () => items.filter(i => i.kind === 'mine').map(i => ({
   d: +i.d.toFixed(2), y: +i.y.toFixed(2), r: i.r,
 })).sort((a, b) => a.d - b.d);
-window.sliceStart = n => { if (n) level = n; startLevel(); };
+window.sliceStart = n => bolumBaslat(n || level);
+// Günün parkuru ve görünümler. `gun` verilirse o günün parkuru kuruluyor.
+window.sliceChal = () => ({ ...chal, acik: chalAcik(), bugun: dayNumber(), oynanan: gunlukGun,
+                            zorluk: chalZorluk(gunlukGun || dayNumber()) });
+window.sliceChalStart = (gun = dayNumber()) => {
+  gunlukGun = gun; level = chalZorluk(gun); startLevel();
+  return window.sliceChal();
+};
+window.sliceLooks = () => ({
+  takili: activeLook, nokta: $('looksBtn').classList.contains('alert'),
+  liste: LOOKS.map(l => ({ id: l.id, gun: l.gun || 0, yildiz: l.yildiz || 0, acik: gorunumVar(l) })),
+});
+// Kilide bakmadan tak: görüntü alan betikler için, kayda yazmıyor.
+window.sliceLook = id => { activeLook = id; fitBlade(); };
 // Engellerin yeri ve bıraktıkları boşluk — dizinin geçilebilir olduğunu
 // dışarıdan doğrulamak için.
 window.sliceBars = () => items.filter(i => i.kind === 'bar').map(i => ({

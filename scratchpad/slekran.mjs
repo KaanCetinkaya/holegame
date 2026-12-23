@@ -53,7 +53,7 @@ const TAP = 44;
 // Ekranlar ve onları açan yol. Menü zaten açık; ötekiler düğmeyle
 // geliyor. `over` ile `clear` oynayarak geliyor, çünkü onları açan
 // düğme yok.
-const EKRANLAR = ['menu', 'map', 'shop', 'goals', 'over', 'clear'];
+const EKRANLAR = ['menu', 'map', 'shop', 'goals', 'chal', 'lookbook', 'over', 'clear'];
 
 async function ekranAc(pg, ad) {
   if (ad === 'menu') return pg.evaluate(() => {
@@ -64,6 +64,8 @@ async function ekranAc(pg, ad) {
   if (ad === 'map')   return pg.evaluate(() => document.getElementById('mapBtn').click());
   if (ad === 'shop')  return pg.evaluate(() => document.getElementById('shopBtn').click());
   if (ad === 'goals') return pg.evaluate(() => document.getElementById('goalsBtn').click());
+  if (ad === 'chal')  return pg.evaluate(() => document.getElementById('chalBtn').click());
+  if (ad === 'lookbook') return pg.evaluate(() => document.getElementById('looksBtn').click());
   if (ad === 'clear') return pg.evaluate(() => {
     window.sliceStart(3);
     window.sliceRun(6000);
@@ -89,7 +91,13 @@ for (const b of BOYUTLAR) {
   const pg = await ctx.newPage();
   const hata = [];
   pg.on('pageerror', e => hata.push(String(e).split('\n')[0]));
-  await pg.addInitScript(() => localStorage.clear());
+  // Yalnızca ilk açılışta temizleniyor. Her açılışta siliniyordu ve aşağıda
+  // kurulan "60. bölümdeki oyuncu" yeniden yüklemede uçuyordu: ölçüm en kötü
+  // hâl diye 1. bölümün menüsüne bakıyordu.
+  await pg.addInitScript(() => {
+    if (sessionStorage.getItem('temiz')) return;
+    sessionStorage.setItem('temiz', '1'); localStorage.clear();
+  });
   await pg.goto('http://localhost:8731/', { waitUntil: 'load', timeout: 90000 });
   await pg.waitForFunction(() => typeof window.sliceProbe === 'function', null, { timeout: 60000 });
   // Gerçekçi en kötü hâl: ileri gitmiş oyuncu. Haplar en genişken,

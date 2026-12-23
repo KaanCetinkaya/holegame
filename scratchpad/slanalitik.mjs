@@ -63,7 +63,7 @@ const pg = await ac();
   const son = await pg.evaluate(() => { window.sliceStart(1); return window.sliceRun().state; });
   const l = await olaylar(pg);
   console.log('     ' + l.map(e => e.n).join(', ') + `   (durum: ${son})`);
-  ok(bul(l, 'level_start', p => p.level === 1).length === 1, 'level_start level=1');
+  ok(bul(l, 'level_start', p => p.level === 1 && p.mode === 'story').length === 1, 'level_start level=1 mode=story');
   ok(son !== 'clear' || bul(l, 'level_end', p => p.level === 1 && p.success === 1 && p.cut_pct > 0).length === 1,
      'level_end success=1, kesim yüzdesiyle', JSON.stringify(bul(l, 'level_end').map(e => e.p)));
   ok(son === 'clear', 'otomatik sürücü 1. bölümü geçti (ölçümün ön şartı)', son);

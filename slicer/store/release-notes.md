@@ -9,13 +9,33 @@ beri değişti, ve kapalı testteki kişinin neye bakacağını söyleyen tek
 
 ---
 
-## Bu sürüm (sürüm kodu 8) — üretime giden ilk paket
+## Bu sürüm (sürüm kodu 9)
+
+### İngilizce — `en-US` (172 karakter)
+
+```
+• Daily Challenge: a new course every day, the same for everyone
+• 11 new blade looks to collect: ice, katana, flame, rainbow and more
+• The blade now points where it flies
+```
+
+### Türkçe — `tr-TR` (166 karakter)
+
+```
+• Günün Parkuru: her gün yeni bir parkur, herkese aynısı
+• Toplanacak 11 yeni bıçak görünümü: buz, katana, alev, gökkuşağı ve dahası
+• Bıçak artık uçtuğu yöne bakıyor
+```
+
+---
+
+## Sürüm kodu 8 — üretime giden ilk paket
 
 Oyuncuya görünen tek fark yok; eklenen şey analitik (`ANALITIK.md`).
 Üretimde ilk kez görülecek not bu, yani "küçük düzeltmeler" yerine
 oyunun mevsimlik olayını söylüyor.
 
-### İngilizce — `en-US` (85 karakter)
+### İngilizce — `en-US` (86 karakter)
 
 ```
 Small fixes and improvements.
@@ -23,7 +43,7 @@ Small fixes and improvements.
 • Holiday Lights: snowy night levels until January 7 🎄
 ```
 
-### Türkçe — `tr-TR` (86 karakter)
+### Türkçe — `tr-TR` (87 karakter)
 
 ```
 Küçük düzeltmeler ve iyileştirmeler.
@@ -144,4 +164,4 @@ Kapalı testte bakılacak şeyler (4'te çıkanlar; 5'in yenileri 8-10):
 10. **Hatırlatma** — üçüncü bölüm geçilince izin bir kez soruluyor, 19:00'a
     tek bildirim kuruluyor. Telefonda henüz denenmedi (1 Aralık).
 
-Ölçümler: `npm run test:slicer` (27 ölçüm betiği).
+Ölçümler: `npm run test:slicer` (28 ölçüm betiği).
