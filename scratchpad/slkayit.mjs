@@ -95,6 +95,8 @@ const VAKALAR = [
   ['dil aralık dışı',     { slicerush_lang: '7' }],
   ['günün parkuru kelime', { slicerush_chal: '{"sayi":"çok","gun":-4,"yildiz":1.5}' }],
   ['günün parkuru dizi',  { slicerush_chal: '[1,2]' }],
+  ['puan isteği kelime',   { slicerush_rate: '{"son":"dün","sayi":-1}' }],
+  ['puan isteği dizi',     { slicerush_rate: '[1,2]' }],
   ['görünüm tanınmıyor',  { slicerush_look: '"ejderha"' }],
   ['görünüm nesne',       { slicerush_look: '{}' }],
   ['görülen görünümler sayı', { slicerush_looksSeen: '[1,2]' }],

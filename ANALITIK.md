@@ -172,6 +172,7 @@ geriye dönük girmez — sürümle aynı gün kaydet). Ölçümü
 | `ad_free` | Reklamları kaldırmış oyuncu ödülü videosuz aldı | `where`, `level` |
 | `iap_purchase` / `iap_cancel` | Satın alma (`iap_cancel` hata ve bekleyen ödemeyi de sayıyor) | `product`, `level` (en ileri bölüm) |
 | `blade_buy` | Parayla bıçak alındı | `blade`, `price`, `level` |
+| `rate_ask` | Play'den puan kartı istendi (gösterildiği ya da puan verildiği bilinmiyor) | `level`, `mode`, `count` |
 | `look_wear` | Koleksiyondan görünüm takıldı | `look`, `level` |
 
 Bölüm hunisine bakarken `mode = story` süz: günün parkurunda `level`

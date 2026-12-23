@@ -493,6 +493,24 @@ dönüşü -90 dereceydi, yani uç kameraya, sap parkura bakıyordu. Şimdi uç
 parkurda ve yarım radyan yana dönük, yani gövdenin yüzü görünüyor.
 Mağaza görselleri buna göre yeniden çekildi; `store/clips/` hâlâ eski.
 
+## Puan isteme
+
+Üç yıldızla biten bir turdan sonra Play'in kendi puan kartı isteniyor
+(`@capacitor-community/in-app-review`). Şartlar: en az beş bitiş, turda
+devam reklamı kullanılmamış, son istekten bu yana otuz gün geçmiş, ve aynı
+ekranda bildirim izni sorulmuyor.
+
+[Google'ın kuralları](https://developer.android.com/guide/playcore/in-app-review)
+üç şeyi yasaklıyor ya da istemiyor: karttan önce soru sormak ("beğendin
+mi?" dahil), kartı bir düğmeye bağlamak, sık istemek. Kartın gösterilip
+gösterilmediğini Google söylemiyor; `rate_ask` olayı yalnızca istendiğini
+sayıyor. Kapalı testte yazılan yorum herkese açık olmuyor, yalnızca
+geliştiriciye gidiyor.
+
+Telefonda denemek için uygulamanın Play'den (test kanalından) kurulmuş
+olması gerekiyor. Teşhis perdesindeki "puan isteği" satırı isteğin gidip
+gitmediğini yazıyor.
+
 ## Kayıt
 
 `slicerush_level`, `slicerush_stars`, `slicerush_combo`, `slicerush_coins`,
@@ -579,6 +597,7 @@ ikisini birden). Tek tek de koşturulabilir:
     node scratchpad/slilk.mjs     # yeni oyuncunun ilk yarım dakikası
     node scratchpad/slipucu.mjs   # tur başındaki satır: doğru anda mı, bir kez mi
     node scratchpad/sltani.mjs    # teşhis perdesi: el hareketi, beş bölüm, oyun bozukken
+    node scratchpad/slpuan.mjs    # puan isteği: doğru anda mı, sık mı, turun üstüne biniyor mu
     node scratchpad/slbelge.mjs    # bu dosya oyunla aynı şeyi mi anlatıyor
 
 Sonuncusu belgenin bayatlayan kısımlarını ölçüyor: parça tablosu, betik

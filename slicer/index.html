@@ -3527,6 +3527,71 @@ window.sliceHatirlat = t => ({ acik: HATIRLAT_ON, soruldu: hatirlatSoruldu, izin
                                hata: hatirlatHata, ...hatirlatNe(t ? new Date(t) : undefined) });
 window.sliceSiradaki = () => siradakiNe();
 
+// ---------------------------------------------------------------------
+// Puan isteme (Google Play In-App Review)
+// ---------------------------------------------------------------------
+// Fruit Hole kendi kartını açıp mağazaya yolluyor; burada Play'in kendi
+// kartı oyunun içinde açılıyor. Google'ın kuralları düzeni belirliyor:
+//
+//   * Karttan önce soru yok ("beğendin mi?" dahil), o yüzden bizden tek
+//     kelime metin çıkmıyor.
+//   * Kartı açan bir düğme yok: kota dolmuşsa düğme boşa basılırdı.
+//   * Kartın çıkıp çıkmadığı ve puan verilip verilmediği **söylenmiyor**.
+//     Kayda ve analitiğe yazılan yalnızca "istendi".
+//
+// Ne zaman: devam reklamı kullanılmadan üç yıldızla biten bir turdan sonra,
+// en erken beşinci bitişte. İki istek arası en az otuz gün; Google bir aydan
+// sık isteğin gösterilmeyebileceğini yazıyor.
+const _Puan = _Cap && _Cap.Plugins ? _Cap.Plugins.InAppReview : null;
+const PUAN_ON = !!(_Cap && _Cap.isNativePlatform && _Cap.isNativePlatform() && _Puan);
+const PUAN_BOLUM = 5, PUAN_ARA = 30 * 86400000, PUAN_BEKLE = 1200;
+const puan = store.nesne('slicerush_rate', {});
+for (const k of ['son', 'sayi']) if (!Number.isFinite(puan[k]) || puan[k] < 0) puan[k] = 0;
+let puanBekliyor = false, puanHata = '';
+
+function puanZamani(yildiz) {
+  if (!PUAN_ON || puanBekliyor || revived || yildiz < 3) return false;
+  if (stats.cleared < PUAN_BOLUM) return false;
+  const gecen = Date.now() - puan.son;
+  // Eksi: telefonun saati geri alınmış. Yoksa istek yıllarca susabilirdi.
+  return !puan.son || gecen < 0 || gecen >= PUAN_ARA;
+}
+// Yıldızlar görünsün diye kısa bir bekleme var. O arada oyuncu ekrandan
+// çıktıysa, ×2 reklamını ya da liderlik tablosunu açtıysa istek hiç yapılmıyor, hakkı da yanmıyor.
+function puanPlanla(yildiz) {
+  if (!puanZamani(yildiz)) return;
+  const tur = stats.runs;
+  setTimeout(() => {
+    if (state !== 'clear' || stats.runs !== tur || document.hidden) return;
+    // Reklamları kaldıran oyuncuda ×2 video açmıyor, araya giren bir şey yok.
+    if ($('dblBtn').disabled && !iap.remove_ads) return;
+    if (!screens.clear.classList.contains('show') || tabloHal === 'boardWait') return;
+    puanIste();
+  }, PUAN_BEKLE);
+}
+async function puanIste() {
+  const once = { ...puan };
+  puanBekliyor = true;
+  puan.son = Date.now(); puan.sayi++;
+  store.set('slicerush_rate', puan);
+  analitik('rate_ask', { level, mode: turKipi(), count: puan.sayi });
+  try { await _Puan.requestReview(); puanHata = ''; }
+  catch (e) {
+    // Açılamadı (internet yok, Play yok): otuz günü boşuna yakma.
+    puanHata = String((e && e.message) || e).slice(0, 80);
+    Object.assign(puan, once);
+    store.set('slicerush_rate', puan);
+  }
+  puanBekliyor = false;
+}
+// Play kartı ağdan geliyor ve oyuncu o arada yeni tura başlamış olabilir.
+// Kart oyunun üstüne açılınca sayfa gizlenmiyor, yalnızca odağı kaybediyor.
+addEventListener('blur', () => {
+  if (puanBekliyor && state === 'playing') { state = 'paused'; showScreen('pause'); }
+});
+window.slicePuan = () => ({ acik: PUAN_ON, bekliyor: puanBekliyor, hata: puanHata, ...puan,
+                            bolum: PUAN_BOLUM, ara: PUAN_ARA, bekle: PUAN_BEKLE });
+
 // Tur başındaki tek satır.
 //
 // Her turda aynı cümle yazıyordu: "Slide your finger up and down".
@@ -3707,7 +3772,10 @@ function endRun(ok) {
     state = 'clear';
     showScreen('clear');
     sfx.clear();
+    // Bir ekranda tek istek: bildirim izni sorulacaksa puan başka tura.
+    const izinSirasi = HATIRLAT_ON && !hatirlatSoruldu;
     hatirlatIzin();
+    if (!izinSirasi) puanPlanla(stars);
   } else {
     // Başlık neye çarpıldığını söylüyor. "You hit a bar!" yazarken mayına
     // basmak, oyuncuya yanlış şeyi öğretirdi: bir daha aynı hatayı yapmamak
@@ -4455,7 +4523,10 @@ function taniMetin() {
       + row('bıçak', `${BLADES[activeBlade].name} · ${ownedBlades.length}/${BLADES.length} açık`)
       + row('görünüm', `${activeLook} · günün parkuru ${chal.sayi}`)
       + row('durum', p.state)
-      + row('ses', muted ? 'kapalı' : 'açık');
+      + row('ses', muted ? 'kapalı' : 'açık')
+      + row('puan isteği', `${PUAN_ON ? 'var' : 'yok'} · ${puan.sayi} kez`
+          + (puan.son ? ' · son ' + new Date(puan.son).toLocaleDateString('tr-TR') : '')
+          + (puanHata ? ' · ' + puanHata : ''), !puanHata);
   });
 
   h += bolum('REKLAM', () =>
