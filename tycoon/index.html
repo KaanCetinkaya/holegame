@@ -2207,15 +2207,16 @@ const GAMES_ON = !!(_Cap && _Cap.isNativePlatform && _Cap.isNativePlatform() && 
 // ---- Play Console'dan alınacak tek yer ----
 //
 // Play Console → Motor Works → Play Oyun Hizmetleri → Kurulum → Skor
-// tabloları → yeni tablo ("Lifetime earned", biçim: tam sayı). Oluşunca
-// verdiği kimlik buraya.
+// tabloları → "Lifetime earned" (tam sayı, önce en büyük; 24 Aralık'ta
+// açıldı, taslak). Kimliği aşağıda. Play Oyun Hizmetleri yayınlanana kadar
+// tablo yalnızca test kullanıcılarında açılıyor (BULUT.md).
 //
-// Ayrıca `patch-manifest.mjs` içindeki `tycoon.gamesId` de doldurulmalı:
+// Ayrıca `play-games.json` içindeki `tycoon.gamesId` dolu olmalı:
 // proje kimliği manifest'te **zorunlu** ve yoksa giriş sessizce
 // başarısız oluyor — hesap seçme ekranı hiç açılmıyor ve belirti,
 // hesabın test listesinde olmamasıyla birebir aynı görünüyor. Fruit
 // Hole'da bu günler aldı.
-const LEADERBOARD_ID = '';
+const LEADERBOARD_ID = 'CgkI2evLzZIWEAIQAw';
 
 let _gamesIn = false;
 let _gamesErr = '';
@@ -2294,12 +2295,20 @@ if (window.Bulut) window.Bulut.kur({
 //
 // Play Games skorları 64 bit tam sayı. Üstel bir ekonomide bu taşabilir,
 // ve taşan bir skor tabloyu kalıcı olarak bozar.
-const SCORE_MAX = 9.0e18;
+//
+// Asıl sınır daha aşağıda. Capacitor 8'in `getDouble`'ı `Long` tanımıyor:
+// 2.147.483.647'den büyük bir **tam sayı** köprüden `Long` olarak geçiyor,
+// eklenti "missing score" deyip reddediyor. O kazanca altıncı şube
+// civarında varılıyor, yani en iyi oyuncuların skoru hiç gitmezdi. Skor bu
+// yüzden yarım ekli gidiyor: kesirli sayı `Double` oluyor, eklenti
+// `toLong()` ile kesri atıyor ve tabloya tam sayı yazılıyor. Kesir
+// 2^52'nin altında tutulabiliyor, sınır o.
+const SCORE_MAX = 2 ** 52 - 1;
 async function gamesSubmit() {
   if (!gamesReady()) return;
   const skor = Math.min(SCORE_MAX, Math.floor(G.lifetime + G.totalEarned));
   if (!(skor > 0) || !Number.isFinite(skor)) return;
-  try { await _Games.submitScore({ leaderboardId: LEADERBOARD_ID, score: skor }); }
+  try { await _Games.submitScore({ leaderboardId: LEADERBOARD_ID, score: skor + 0.5 }); }
   catch (e) { _gamesErr = 'submitScore: ' + String((e && (e.message || e.errorMessage)) || e); }
 }
 

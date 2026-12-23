@@ -68,9 +68,8 @@ const APPS = {
     // Play Games Services proje kimliği (Play Console → Motor Works →
     // Play Oyun Hizmetleri → Yapılandırma → "Proje Kimliği").
     //
-    // Kimlik 23 Aralık'ta bulut kayıt için dolduruldu (BULUT.md). Skor
-    // tablosu ayrı: `tycoon/index.html` içindeki `LEADERBOARD_ID` hâlâ boş
-    // ve boş olduğu sürece 🏆 düğmesi hiç görünmüyor.
+    // Bulut kayıt da skor tablosu da (`tycoon/index.html` içindeki
+    // `LEADERBOARD_ID`) bu kimliği istiyor.
     gamesId: PLAY_GAMES.tycoon.gamesId,
   },
 };
