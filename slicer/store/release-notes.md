@@ -164,4 +164,4 @@ Kapalı testte bakılacak şeyler (4'te çıkanlar; 5'in yenileri 8-10):
 10. **Hatırlatma** — üçüncü bölüm geçilince izin bir kez soruluyor, 19:00'a
     tek bildirim kuruluyor. Telefonda henüz denenmedi (1 Aralık).
 
-Ölçümler: `npm run test:slicer` (28 ölçüm betiği).
+Ölçümler: `npm run test:slicer` (29 ölçüm betiği).

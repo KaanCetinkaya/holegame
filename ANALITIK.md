@@ -162,6 +162,7 @@ geriye dönük girmez — sürümle aynı gün kaydet). Ölçümü
 | `level_quit` | Duraklatıp menüye çıktı | `level`, `mode`, `cut_pct` |
 | `ad_rewarded` | `revive` ya da `double` | `where`, `ok`, `level` |
 | `blade_buy` | Parayla bıçak alındı | `blade`, `price`, `level` |
+| `rate_ask` | Play'den puan kartı istendi (gösterildiği ya da puan verildiği bilinmiyor) | `level`, `mode`, `count` |
 | `look_wear` | Koleksiyondan görünüm takıldı | `look`, `level` |
 
 Bölüm hunisine bakarken `mode = story` süz: günün parkurunda `level`
