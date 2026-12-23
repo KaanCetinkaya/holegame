@@ -418,7 +418,7 @@ listenin dışında tut.
 hız kasayla uyuşuyor mu), `tyduvar` (devir ne zaman açılıyor),
 `tykademe` (araç kademeleri ulaşılabilir mi), `tydonanim` (fabrikanın beş
 kaplaması görülüyor mu, ve altını araştırma mı açıyor), `tyuzun` (on beş devir:
-NaN, taşma, tavan), `tytasi` (elle taşımanın sınırı), `tyblock` (tıkalı
+NaN, taşma, tavan), `tytasi` (elle taşımanın sınırı), `tytasma` (yüzen yazılar ekranda), `tyblock` (tıkalı
 hat).
 
 **Çevrimdışı ve zaman** — `tycevrimdisi` (kapalıyken kazanılan, açıkken
