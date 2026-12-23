@@ -365,6 +365,8 @@
     100% { opacity: 0; transform: translate(-50%, -64px) scale(1); }
   }
 </style>
+<!-- Bulut kayıt: oyunun modülünden önce çalışmalı (bulut/bulut.js). -->
+<script src="../bulut/bulut.js"></script>
 </head>
 <body>
 <div id="app">
@@ -452,6 +454,9 @@
 
   <div class="screen" id="backup">
     <h2 data-t="backup">Backup 💾</h2>
+    <div class="stack" style="margin-bottom:14px">
+      <button class="btn" id="bulutBtn" style="display:none">☁️ Cloud save</button>
+    </div>
     <p data-t="backupP1">Your factory lives on this device only.</p>
     <textarea id="buCode" class="code" readonly rows="4"></textarea>
     <div class="stack">
@@ -2234,6 +2239,37 @@ async function gamesInit() {
   } catch (e) { _gamesErr = String((e && (e.message || e.errorMessage)) || e); }
   gamesSubmit();
 }
+
+// ---------------------------------------------------------------------
+// Bulut kayıt (ortak katman: bulut/bulut.js, kurulum: BULUT.md)
+//
+// `BULUT_ACIK`ı derleme çeviriyor, `play-games.json`'dan. Giden tek anahtar
+// ana kayıt: satın almalar (`tycoon_iap`) Play'in, bildirim izni telefonun.
+//
+// `imza`: fabrika oynanmadan da kazanıyor, yani "bu telefonda ilerlenmiş
+// mi" sorusu kasaya bakılarak cevaplanamıyor. Bakılan, satın alınanlar.
+// ---------------------------------------------------------------------
+const BULUT_ACIK = false;
+if (window.Bulut) window.Bulut.kur({
+  oyun: 'tycoon', eklenti: _Games, acik: BULUT_ACIK && GAMES_ON,
+  dil: () => dil, giris: gamesSignIn, dugme: $('bulutBtn'),
+  anahtar: k => k === KEY,
+  sade: (k, ham) => { try { const o = JSON.parse(ham); delete o.seen; return JSON.stringify(o); } catch { return ham; } },
+  imza: kv => { const o = JSON.parse(kv[KEY]);
+    return JSON.stringify([o.lvl, o.mgr, o.res, o.branches, (o.claimed || []).length]); },
+  yaz: () => { G.seen = Date.now(); saveNow(); },
+  // Dönüş ve günlük ödül ekranları açılışta kendiliğinden çıkıyor; onları
+  // beklemek kaydı oyuncunun ilk dokunuşlarından sonraya bırakırdı.
+  rahat: () => [null, 'welcome', 'daily'].includes(geriAcikPerde()),
+  ilerleme: kv => {
+    const o = JSON.parse(kv[KEY]);
+    if (!kayitGecerli(o)) return null;
+    const kazanc = (o.lifetime || 0) + (o.totalEarned || 0);
+    const sube = o.branches || 0;
+    if (!sube && kazanc < 1e4 && o.lvl.reduce((a, n) => a + n, 0) <= 12) return null;
+    return { puan: kazanc, metin: `${T('branch')} ${sube + 1} · 🏭 ${o.lvl.join('/')} · 💰 ${fmt(o.cash || 0)}` };
+  },
+});
 
 // Tabloya giden sayı: bu fabrikanın **ömür boyu** kazancı, dallar dahil.
 // Anlık para değil — o prestijde sıfırlanıyor ve tabloyu, oyunu en son
@@ -4402,6 +4438,7 @@ const GERI_PERDE = {
   // döndürüyor. Altta kalsaydı geri tuşu perdeyi değil menüyü
   // kapatır, perde ekranda asılı kalırdı.
   tani: 'taniClose',
+  bulutPerde: 'bulutKapat',
   welcome: 'wOk',
   daily: 'dOk',
   prestige: 'pNo',
@@ -5362,6 +5399,8 @@ function taniMetin() {
 
   h += bolum('PLAY', () =>
     row('tablo id', LEADERBOARD_ID || '(boş)', !!LEADERBOARD_ID)
+    + (window.Bulut && window.Bulut.durum().acik
+      ? row('bulut', window.Bulut.durum().durum + ' ' + window.Bulut.durum().hata, !window.Bulut.durum().hata) : '')
     + (_gamesErr ? row('tablo sebep', _gamesErr, false) : '')
     + (_notifErr ? row('bildirim sebep', _notifErr, false) : ''));
 

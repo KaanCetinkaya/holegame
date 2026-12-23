@@ -25,6 +25,27 @@ function swap(text, from, to, label) {
   return text.split(from).join(to);
 }
 
+// Bulut kayıt: ortak dosya sayfaya gömülüyor, ve özellik ancak
+// `play-games.json` o oyun için hazır diyorsa açılıyor. Play Console'da
+// "Kayıtlı oyunlar" açılmadan çıkan bir paket, oyuncuya her seferinde hata
+// veren bir düğme gösterirdi.
+const PLAY_GAMES = JSON.parse(readFileSync(r('play-games.json'), 'utf8'));
+const BULUT = readFileSync(r('bulut', 'bulut.js'), 'utf8');
+function bulutKoy(html, app) {
+  const p = PLAY_GAMES[app];
+  html = swap(html, '<script src="../bulut/bulut.js"></script>',
+    `<script>\n${BULUT}</script>`, `${app}/index.html (bulut.js)`);
+  if (p.bulutKayit && !p.gamesId) {
+    throw new Error(`play-games.json: ${app}.bulutKayit true ama gamesId boş.`);
+  }
+  if (p.bulutKayit) {
+    html = swap(html, 'const BULUT_ACIK = false;', 'const BULUT_ACIK = true;',
+      `${app}/index.html (BULUT_ACIK)`);
+  }
+  console.log(`${app}: bulut kayıt ${p.bulutKayit ? 'AÇIK' : 'kapalı (play-games.json)'}.`);
+  return html;
+}
+
 // ---- Hole -> www/ ----
 mkdirSync(r('www'), { recursive: true });
 let hole = readFileSync(r('index.html'), 'utf8');
@@ -87,7 +108,7 @@ if (START_LEVEL > 0) {
   fruit = fruit.replace(`const APP_VERSION = '${V.versionName} (${V.versionCode})';`,
     `const APP_VERSION = '${V.versionName} — test L${START_LEVEL}';`);
 }
-writeFileSync(r('www-fruithole', 'index.html'), fruit);
+writeFileSync(r('www-fruithole', 'index.html'), bulutKoy(fruit, 'fruithole'));
 
 // menu-bg.png deliberately does NOT travel with the build any more.
 //
@@ -133,7 +154,7 @@ if (LIVE_ADS) {
   slicer = swap(slicer, 'const ADS_TESTING = true;', 'const ADS_TESTING = false;',
     'slicer/index.html (LIVE_ADS)');
 }
-writeFileSync(r('www-slicer', 'index.html'), slicer);
+writeFileSync(r('www-slicer', 'index.html'), bulutKoy(slicer, 'slicer'));
 
 if (existsSync(r('www', 'three.module.js'))) {
   copyFileSync(r('www', 'three.module.js'), r('www-slicer', 'three.module.js'));
@@ -166,7 +187,7 @@ if (LIVE_ADS) {
   tycoon = swap(tycoon, 'const ADS_TESTING = true;', 'const ADS_TESTING = false;',
     'tycoon/index.html (LIVE_ADS)');
 }
-writeFileSync(r('www-tycoon', 'index.html'), tycoon);
+writeFileSync(r('www-tycoon', 'index.html'), bulutKoy(tycoon, 'tycoon'));
 
 if (existsSync(r('www', 'three.module.js'))) {
   copyFileSync(r('www', 'three.module.js'), r('www-tycoon', 'three.module.js'));

@@ -83,7 +83,7 @@ const URETEN = ['tyshots', 'tyfeature', 'slshots', 'slframe', 'slblade',
 // Slice Rush, yaklaşık yirmi dakika. Fruit Hole'un doksan üç betiği
 // ayrı bir komutta (`npm run test:fruithole`) ve saatler sürüyor —
 // `npm test` yazan birinin beklediği şey o değil.
-const VARSAYILAN = ['ty', 'sl', 'slice'];
+const VARSAYILAN = ['bulut', 'ty', 'sl', 'slice'];
 const arg = process.argv.slice(2).filter(a => !a.startsWith('-'));
 const onek = arg.length ? arg : VARSAYILAN;
 const hepsi = readdirSync(HERE)
