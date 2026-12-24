@@ -27,8 +27,6 @@ pg.on('pageerror', e => console.log('HATA ' + e));
 await pg.addInitScript(() => localStorage.clear());
 await pg.goto('http://localhost:8579/', { waitUntil: 'load', timeout: 90000 });
 await pg.waitForFunction(() => typeof window.jeProbe === 'function', null, { timeout: 60000 });
-const claim = pg.locator('text=CLAIM').first();
-if (await claim.count()) { await claim.click(); await pg.waitForTimeout(400); }
 
 let fail = 0;
 const ok = (c, ad, not = '') => { if (!c) fail++; console.log(`  ${c ? 'OK  ' : 'FAIL'} ${ad}   ${not}`); };
@@ -113,7 +111,7 @@ console.log('\n6) Müdür ipucu — parası yettiği an');
 // kendi kurgusunun yüzünden düştü.
 await pg.evaluate(() => {
   window.jeWipeProgress();
-  window.jeGive(1e4);
+  window.jeGive(1e3);
   window.jeBuy(0, 10);                    // 8. seviyeyi geç, ama müdür pahalı
   // Öğretici bitmeden ipucu gelmiyor — ikisi aynı şeridi kullanıyor ve
   // sıra öğreticinin. Burada dört adımı da geçmiş bir oyuncu kuruluyor.
