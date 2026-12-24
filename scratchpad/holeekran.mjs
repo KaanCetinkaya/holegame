@@ -36,6 +36,16 @@ pg.on('pageerror', e => console.log('HATA ' + e));
 await pg.goto('http://localhost:8481/', { waitUntil: 'load' });
 await pg.waitForFunction(() => typeof window.fruitHoleProbe === 'function', null, { timeout: 30000 });
 
+// Pencere **menü** kamerasıyla ölçülüyor, eşikler de o pencereyle seçildi.
+//
+// Eskiden bu kendiliğinden oluyordu: oyun menüyle açılıyordu. 24 Aralık'tan
+// beri temiz profil ilk bölümün içinde açılıyor ve kamera oyun açısında
+// başlıyor. Menü kamerası daha yatık, derinlikte %15 fazla hücre görüyor
+// (22.0'a karşı 19.2). Oyun açısıyla üç tahta (31 Horseshoe, 49 Boomerang,
+// 51 Key) "en az üç tür" eşiğinin hemen altında kalıyor: 2.6-2.9. Tahtalar
+// değişmedi, bakılan pencere değişti; o yüzden pencere burada sabitleniyor.
+await pg.evaluate(() => { window.fruitHoleShowMenu(); });
+await pg.waitForTimeout(1500);
 const gor = await pg.evaluate(() => {
   window.fruitHoleProbe(107);
   window.fruitHoleStartLevel();
