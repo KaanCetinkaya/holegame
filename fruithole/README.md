@@ -7192,3 +7192,22 @@ gösterilmiyor. Basışlar `cross_promo` olayı; kurulumlar Play Console'da
 `utm_source=fruithole` ile geliyor.
 
 **Ölçen dosya `scratchpad/holediger.mjs`.**
+
+## İlk açılış doğrudan ilk bölüm (24 Aralık)
+
+Hiç bölüm geçmemiş oyuncu menüyü görmüyor: oyun açılınca ilk bölüm
+kendiliğinden başlıyor. Sebep analitikteki iki kurulum: 3 ve 27 saniyede,
+hiç bölüm başlatmadan silinmişler (zayıf bir ipucu, kanıt değil).
+
+- **Saat ilk hamleyi bekliyor.** Oyuncu "Oyna"ya basmadı; ekrana bakarken
+  süre kaybetmiyor. Yeniden denemede ve sonraki bölümlerde saat eskisi gibi.
+- Menü duraklat ekranında ve bölüm sonunda. İlk bölüm geçildikten sonra her
+  açılış yine menüyle; ilerlemesi olan oyuncu için hiçbir şey değişmedi.
+- Banner reklam katmanının hazır olmasını bekliyor (`_adsHazir`): bölüm artık
+  sayfayla aynı anda başlıyor.
+- Bulut kayıt açıldığında, telefon değiştiren oyuncunun kaydı bu ilk bölümün
+  başında da yerine konabiliyor (`rahat`).
+- `level_start` artık dokunuşsuz gidiyor; oynamaya başlayanı `first_move`
+  sayıyor (bkz. ANALITIK.md).
+
+**Ölçen dosyalar `scratchpad/holeaudit.mjs` (1. bölüm) ve `holefirst.mjs`.**

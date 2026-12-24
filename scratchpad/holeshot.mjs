@@ -59,8 +59,8 @@ await pg.waitForFunction(() => window.fruitHoleLean, null, { timeout: 30000 });
 if (await pg.isVisible('#dailyBtn')) await pg.click('#dailyBtn');
 // **Asıl satır bu.** Oyunu menüden çıkarıyor; diorama dönüşü ancak burada
 // duruyor.
-await pg.waitForSelector('#playBtn', { state: 'visible', timeout: 20000 });
-await pg.click('#playBtn');
+// Temiz profil menüyü görmüyor, ilk bölüm kendiliğinden başlıyor.
+await pg.evaluate(() => window.fruitHoleStartLevel());
 await pg.waitForTimeout(500);
 
 let i = 0;

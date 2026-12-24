@@ -77,8 +77,8 @@ for (const sahte of [false, true]) {
         return !l || getComputedStyle(l).display === 'none';
       }, null, { timeout: 30000 });
     } catch (e) { acildi = false; }
-    // Menüye kadar git. Birinci bölümdeki yeni profil doğrudan menüye
-    // düşüyor, ilerlemiş bir kayıtta önce günlük meydan okuma ekranı geliyor
+    // Menüye kadar git. Birinci bölümdeki yeni profil menüyü görmüyor, ilk
+    // bölümün içinde açılıyor; orada aranan şey işleyen oyun. İlerlemiş bir kayıtta önce günlük meydan okuma ekranı geliyor
     // — yani "Play düğmesi görünüyor mu" sorusu, ekranı kapatmadan sorulursa
     // oyunda olmayan bir hata uydurur.
     let oynanir = false;
@@ -88,12 +88,14 @@ for (const sahte of [false, true]) {
         await pg.click('#dailyBtn');
         if (sahte) for (let i = 0; i < 10; i++) await pg.evaluate(() => window.__step(1000 / 30));
       }
-      oynanir = await pg.isVisible('#playBtn');
+      oynanir = lvl === 1
+        ? await pg.evaluate(() => window.fruitHoleWhere().state === 'playing')
+        : await pg.isVisible('#playBtn');
     }
     console.log(`  ${acildi && oynanir && !errs.length ? 'OK  ' : 'FAIL'} bölüm ${String(lvl).padStart(2)} — ${not}` +
       (errs.length ? `   ${errs[0]}` : acildi ? '' : '   perde kalkmadı'));
     if (!acildi) fails.push(`bölüm ${lvl} açılmadı (${sahte ? 'sahte' : 'gerçek'} saat)`);
-    if (!oynanir && acildi) fails.push(`bölüm ${lvl}: Play düğmesi yok`);
+    if (!oynanir && acildi) fails.push(`bölüm ${lvl}: ${lvl === 1 ? 'kendiliğinden başlamadı' : 'Play düğmesi yok'}`);
     if (errs.length) fails.push(`bölüm ${lvl}: ${errs[0]}`);
     await ctx.close();
   }

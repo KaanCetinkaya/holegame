@@ -70,9 +70,36 @@ await pg.waitForTimeout(1500);
 // ve en üstteki yeşil düğme oyunun ilk isteğini bir reklam izlemek yapıyordu.
 // Artık oyuncu bir şey bitirene kadar beklıyor; ödül kaybolmuyor, ertesi
 // açılışta bir anlamı olduğu yerde duruyor.
+//
+// Menü de aynı yola girdi: yeni oyuncu dokunmadan ilk bölümün içinde.
 console.log('\n1. sıfırdan kurulum');
 check(!(await pg.isVisible('#daily')), 'ilk açılışta günlük ödül ekranı YOK');
-check(await pg.isVisible('#playBtn'), 'doğrudan menü geliyor, Play görünüyor');
+check(await pg.evaluate(() => window.fruitHoleWhere().state === 'playing'),
+  'dokunmadan ilk bölüm başlıyor');
+check(!(await pg.isVisible('#menu')), 'menü önde değil');
+check(await pg.evaluate(() => window.__fa.some(([n, p]) => n === 'level_start' && p.level === 1)),
+  'level_start gidiyor');
+// Saat ilk hamleyi bekliyor: oyuncu "Oyna"ya basmadı.
+const saat = () => pg.evaluate(() => window.fruitHoleWhere().timeLeft);
+const hamle = () => pg.evaluate(() => window.__fa.filter(([n]) => n === 'first_move').length);
+await pg.waitForTimeout(3000);
+const saat0 = await saat();
+await pg.waitForTimeout(3000);
+check(await saat() === saat0, 'dokunulmadan saat işlemiyor', `${saat0}sn`);
+check(await hamle() === 0, 'dokunulmadan first_move gitmiyor');
+await pg.mouse.move(206, 600);
+await pg.mouse.down();
+await pg.mouse.move(206, 500, { steps: 4 });
+await pg.waitForFunction(() => window.__fa.some(([n]) => n === 'first_move'), null, { timeout: 15000 }).catch(() => {});
+await pg.waitForTimeout(3000);
+await pg.mouse.up();
+check(await saat() < saat0, 'ilk hamleyle saat başlıyor', `${saat0} -> ${await saat()}sn`);
+check(await hamle() === 1, 'first_move bir kez gidiyor', String(await hamle()));
+// Menü kaybolmadı: duraklat ekranından ulaşılıyor.
+await pg.click('#pauseBtn');
+await pg.click('#pauseMenu');
+await pg.waitForTimeout(600);
+check(await pg.isVisible('#playBtn'), 'duraklat ekranından menüye çıkılıyor');
 // Menü sahnesi de kurulmuş olmalı. showMenu() bir zamanlar yalnızca günlük
 // ekranı kapatılınca çağrılıyordu, yani o ekranın çıkmadığı her açılışta
 // menünün arkasında 1. bölümün tarlası duruyordu.
@@ -173,8 +200,6 @@ await pg.waitForFunction(() => window.fruitHoleProbe, null, { timeout: 30000 });
 if (await pg.isVisible('#daily')) {
   await pg.click('#dailyBtn');
 }
-await pg.waitForSelector('#playBtn', { state: 'visible', timeout: 20000 });
-await pg.click('#playBtn');
 await pg.waitForTimeout(2500);
 check(await pg.evaluate(() => window.fruitHoleWhere().state === 'playing'), 'bölüm başladı');
 await pg.evaluate(() => window.fruitHoleClear());
@@ -200,6 +225,8 @@ await pg.reload({ waitUntil: 'load' });
 await pg.waitForFunction(() => window.fruitHoleProbe, null, { timeout: 30000 });
 await pg.waitForTimeout(1600);
 check(await pg.isVisible('#daily'), 'oynadıktan sonraki açılışta günlük ödül çıkıyor');
+check(await pg.evaluate(() => window.fruitHoleWhere().state === 'menu'),
+  'bölüm geçmiş oyuncu menüyle açılıyor, bölüm kendiliğinden başlamıyor');
 const order = await pg.evaluate(() => {
   const d = document.getElementById('daily');
   const ids = [...d.querySelectorAll('button')].map(b => b.id);

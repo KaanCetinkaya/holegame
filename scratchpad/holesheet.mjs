@@ -45,8 +45,8 @@ await pg.waitForFunction(() => window.fruitHoleTopDown, null, { timeout: 30000 }
 // çekilen her kare tahtayı eğik gösteriyor — `holeshot.mjs`'in başındaki
 // uzun not bunun hikâyesi.
 if (await pg.isVisible('#dailyBtn')) await pg.click('#dailyBtn');
-await pg.waitForSelector('#playBtn', { state: 'visible', timeout: 20000 });
-await pg.click('#playBtn');
+// Temiz profil menüyü görmüyor, ilk bölüm kendiliğinden başlıyor.
+await pg.evaluate(() => window.fruitHoleStartLevel());
 await pg.waitForTimeout(400);
 await pg.evaluate(() => {
   for (const s of document.querySelectorAll('.screen')) s.classList.remove('show');

@@ -38,8 +38,8 @@ await pg.goto('http://localhost:8173/', { waitUntil: 'domcontentloaded' });
 await pg.waitForFunction(() => window.fruitHoleWhere, null, { timeout: 60000 });
 await pg.waitForTimeout(2500);
 if (await pg.isVisible('#dailyBtn')) await pg.click('#dailyBtn');
-await pg.waitForSelector('#playBtn', { state: 'visible', timeout: 30000 });
-await pg.click('#playBtn');
+// Temiz profil menüyü görmüyor, ilk bölüm kendiliğinden başlıyor.
+await pg.evaluate(() => window.fruitHoleStartLevel());
 await pg.waitForTimeout(2500);
 
 const fails = [];
