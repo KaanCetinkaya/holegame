@@ -283,7 +283,7 @@ const CLIPS = [
   // tahtada üç tane, mancınık ve silindir birer tane. Tek olanlar
   // kliplerde sürekli kadraj dışında diye düştü." Üçü artık çamur vaat
   // ediyor. `academy` (Key) tek engelli kaldı, o yüzden düzen klibi.
-  { id: 'cubes',     pattern: 'Cubes',     engel: 'silindir', note: 'Cube World · küp bloklar · ızgara tahta' },
+  { id: 'cubes',     pattern: 'Cubes',     engel: 'mancınık', note: 'Cube World · küp bloklar · ızgara tahta' },
   { id: 'redplanet', pattern: 'Dial',      engel: 'çamur',    note: 'Red Planet · kızıl toz, kadran düzeni · 216 meyve · tahtada üç çamur' },
   // jardin çıkarıldı: Maze 35. bölümde ve orası bir **görev bölümü**.
   //
@@ -591,6 +591,9 @@ if (!ffmpeg) {
     'rakip': window.fruitHoleRival().ilkBolum,
   }));
   for (const c of CLIPS) {
+    // Yalnızca çekilecek klipler: listedeki bir tahta değişince (`cubes`,
+    // 25 Aralık) araç onunla ilgisi olmayan çekimi de reddediyordu.
+    if (ONLY && !ONLY.includes(c.id)) continue;
     // `engel: null` düzen klibi demek ve bilerek yazılıyor; `undefined`
     // ise unutulmuş demektir. İkisini ayırmak gerekiyor, yoksa "engel
     // alanını silerim, kontrolden kurtulurum" yolu açılır.
