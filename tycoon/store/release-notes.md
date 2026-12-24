@@ -79,16 +79,19 @@ Bu sürüm yayına girerken mağaza açıklaması da dokuz dilde yenilenmeli
 Hizmetleri yayınlanmalı (`BULUT.md`), yoksa düğme test kullanıcısı olmayan
 oyuncuda tabloyu açamaz. Not metnine tablo yayınlandıktan sonra eklenir.
 
-### İngilizce — `en-US` (97 karakter)
+İki dil, kapalı test için. Üretime çıkarken dokuz dile çevrilecek.
 
 ```
-• The last three milestones are now within reach: 360, 375 and 390. Each one doubles the station.
-```
-
-### Türkçe — `tr-TR` (91 karakter)
-
-```
-• Son üç kilometre taşı artık ulaşılabilir: 360, 375 ve 390. Her biri tezgâhı ikiye katlar.
+<en-US>
+• A faster start: your first shipment pays a big bonus, and the first manager costs only 5K
+• Goal rewards now grow with what you have earned
+• The last three milestones are within reach: 360, 375 and 390
+</en-US>
+<tr-TR>
+• Daha hızlı başlangıç: ilk sevkiyat büyük bir ödül veriyor, ilk müdür yalnızca 5K
+• Görev ödülleri artık kazandığın parayla büyüyor
+• Son üç kilometre taşı ulaşılabilir: 360, 375 ve 390
+</tr-TR>
 ```
 
 ---

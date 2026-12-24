@@ -36,7 +36,15 @@ const ok = (c, ad, not = '') => { if (!c) fail++; console.log(`  ${c ? 'OK  ' : 
 // kendi turu kullanılıyor.
 const tur = async (n = 3) => {
   for (let i = 0; i < n; i++) await pg.evaluate(() => window.jeStep(0.13));
-  await pg.waitForTimeout(220);
+  // Sabit 220 ms bekliyordu ve açılışın ilk karesi bazı makinelerde ondan
+  // geç geliyor (25 Aralık, Kaan'ın makinesi: ~500 ms): şerit çıkmadan
+  // okunuyor, oyun sağlamken kapı düşüyordu. Beklenen süre değil, **kare**:
+  // önce sayfa gerçekten çizmeye başlasın, sonra arayüz turu dönsün.
+  await pg.evaluate(() => new Promise(r => {
+    let k = 0, t0 = 0;
+    const f = t => { if (!t0) t0 = t; if (++k >= 4 && t - t0 >= 300) r(); else requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+  }));
   return pg.evaluate(() => window.jeTut());
 };
 

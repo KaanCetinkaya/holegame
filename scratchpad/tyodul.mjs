@@ -149,6 +149,42 @@ ok(halka.kez <= 1, 'ödül yeni hedef açmıyor', `${halka.kez} hedef alındı`)
 ok(halka.sonraPuan - halka.oncePuan < 1, 'ödül prestij puanı üretmiyor',
    `+${(halka.sonraPuan - halka.oncePuan).toFixed(0)} puan`);
 
+// --- 4) Ödül oyunu atlatıyor mu? ---
+//
+// Hedefler "kendi gelirinin N saniyesi" ödüyor ama yolun başında o gelir
+// teorik: ödüllerini alan bot ilk **dakikada** dört müdürü topluyor ve
+// kazandığının 11.6 katını ödülden alıyordu (5. dakika). Tavandan
+// (`ODUL_PAY`) sonra ölçülen: tek ödül kazancın en çok yarısı, dördüncü
+// müdür 5.5. dakikada. Günlük görevler rastgele seçiliyor, o yüzden müdür
+// eşiği ölçülenin altında: 3 dakika. Tavan kaldırılınca ikisi de düşüyor.
+console.log('\n4) Ödül oyunu atlatıyor mu?');
+const tempo = await pg.evaluate(() => {
+  window.jeWipeProgress(); window.jeTutSkip(); window.jeDrawOff(true);
+  window.jeAutoCarry(true); window.jeGive(18000);
+  const AD = ['Foundry', 'Stamping', 'Assembly', 'Dispatch'];
+  let odul = 0, enBuyuk = 0, mgr4 = null, bes = null;
+  for (let sn = 1; sn <= 600; sn++) {
+    window.jeRun(1);
+    const al = p => {
+      if (!p) return;
+      odul += p;
+      if (p > 2001) enBuyuk = Math.max(enBuyuk, p / window.jeProbe().total);
+    };
+    for (const g of window.jeGoals()) if (g.done && !g.taken) al(window.jeClaimGoal(g.id));
+    for (let p; (p = window.jeClaimGorev()); ) al(p);
+    for (let i = 0; i < 4; i++) if (!window.jeProbe().mgr[i]) window.jeBuyManager(i);
+    window.jeBuy(AD.indexOf(window.jeProbe().neck), 'max');
+    const q = window.jeProbe();
+    if (mgr4 === null && q.mgr.every(Boolean)) mgr4 = sn;
+    if (sn === 300) bes = odul / q.total;
+  }
+  window.jeAutoCarry(false); window.jeDrawOff(false);
+  return { enBuyuk, mgr4, bes };
+});
+console.log(`     5. dakikada ödül / kazanç ${tempo.bes.toFixed(2)} · en büyük tek ödül kazancın ${tempo.enBuyuk.toFixed(2)} katı · 4. müdür ${tempo.mgr4}. sn`);
+ok(tempo.enBuyuk <= 0.51, 'tek ödül kazancın yarısını geçmiyor', `${tempo.enBuyuk.toFixed(2)}`);
+ok(tempo.mgr4 === null || tempo.mgr4 >= 180, 'dört müdür ilk üç dakikada toplanmıyor', `${tempo.mgr4} sn`);
+
 console.log('\n6) Tümünü al');
 // Devirden ya da uzun bir yokluktan sonra sekiz ödül birden bekliyor
 // olabiliyor; sekiz düğmeye tek tek basmak ödülü angaryaya çeviriyor.

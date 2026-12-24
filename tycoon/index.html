@@ -4023,7 +4023,29 @@ const goalReady = () => GOALS.some(g => goalDone(g) && !goalTaken(g));
 // Donmuş değer kayda yazılıyor. Eski kayıtlarda yok, o yüzden ilk soruluşta
 // hesaplanıp oraya kondu: eski bir oyuncu bir kerelik bugünkü hızından
 // ödeniyor, sonrası sabit.
-const goalPayNow = g => g.pay * chain().income / boostMult();
+//
+// ## Tavan: o ana kadar kazandığının yarısı
+//
+// "Bir saatlik gelirin" yolun başında kendi gelirin değil: `chain().income`
+// zincirin teorik hızı ve hedefler dakikalar içinde bitiyor. Ölçüldü (25
+// Aralık, taşıyan bot, bir saat): ödüllerini alan oyuncu **ilk dakikada**
+// 100. seviyeyi geçip dört müdürü birden alıyordu; "100. seviye" hedefi o
+// ana kadar kazandığının 433 katını ödüyordu. Saniyeleri yarıya indirmek
+// yetmedi (müdürler yine ilk dakikada), çünkü bozuk olan sayı değil ölçek.
+//
+//   tavan        | 2. 3. 4. müdür (dk) | 5. dakikada ödül / kazanç
+//   yok          | 0.7  0.7  0.7       | 11.6
+//   kazancın 2×  | 1.7  1.7  1.7       | 0.37
+//   kazancın 1×  | 1.8  1.8  1.8       | 0.20
+//   kazancın ½   | 2.0  2.0  5.5       | 0.11
+//   ödül almayan | 3.6  5.0  7.3       | 0
+//
+// Taban 2.000: henüz hiç kazanmamış oyuncunun ödülü sıfır yazmasın.
+// Geç oyunda tavan bağlamıyor; orada saniye hesabı zaten küçük olan.
+const ODUL_PAY = 0.5, ODUL_TABAN = 2000;
+const odulSn = sn => Math.min(sn * chain().income / boostMult(),
+  Math.max(ODUL_TABAN, ODUL_PAY * (G.lifetime + G.totalEarned)));
+const goalPayNow = g => odulSn(g.pay);
 const goalPay = g => {
   if (!G.goalVal) G.goalVal = {};
   if (G.goalVal[g.id] == null) {
@@ -4337,7 +4359,7 @@ const GOREVLER = [
 // fabrika prestij puanı kazanıyordu.
 const GOREV_SN = 300;
 function gorevOdul(g) {
-  if (G.gun.odul[g.id] == null) G.gun.odul[g.id] = GOREV_SN * chain().income / boostMult();
+  if (G.gun.odul[g.id] == null) G.gun.odul[g.id] = odulSn(GOREV_SN);
   return G.gun.odul[g.id];
 }
 function gorevBitti(g) { return g.say() >= G.gun.hedef[g.id]; }

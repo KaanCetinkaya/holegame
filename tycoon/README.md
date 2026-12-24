@@ -286,6 +286,11 @@ saatlik kazancın" iki uçta da aynı şeyi ifade ediyor, böylece liste oyun
 boyunca açmaya değer kalıyor. Ödül hesabı boost'suz gelirle yapılıyor —
 yoksa reklam izlerken görev almak bütün listeyi üçe katlardı.
 
+Ödülün bir de tavanı var: o ana kadar kazanılanın **yarısı** (en az 2.000).
+Onsuz ilk hedefler oyuncunun bütün kazancının yüzlerce katını ödüyor ve
+ödüllerini alan oyuncu dört müdürü ilk dakikada topluyordu. Günlük görevler
+de aynı tavandan geçiyor (`odulSn`, ölçümü `tyodul` 4. bölüm).
+
 Alınacak ödül varken sağ üstte kırmızı bir nokta çıkıyor. Onsuz görevler
 ekranı ikinci kez açılmayan bir oda oluyor.
 
