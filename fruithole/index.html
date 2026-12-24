@@ -3806,6 +3806,9 @@ gamesInit();
 // performans ve GL günlüğü, ve **satın almalar** — onların sahibi Play,
 // yeni telefonda "Satın alımları geri yükle" oradan getiriyor.
 // ---------------------------------------------------------------------
+// Kendiliğinden başlayan ilk bölüm: 0 değil, 1 başladı, 2 oyuncu deliği
+// oynattı. Dosyanın sonundaki açılışta 1 oluyor, sonraki her koşuda 0.
+let ilkTur = 0;
 const BULUT_ACIK = false;
 const BULUT_HARIC = ['lang', 'muted', 'notif', 'iap', 'gllog', 'perf', 'diger'].map(k => 'fruithole_' + k);
 if (window.Bulut) window.Bulut.kur({
@@ -3815,7 +3818,13 @@ if (window.Bulut) window.Bulut.kur({
   anahtar: k => k.startsWith('fruithole_') && !BULUT_HARIC.includes(k),
   // Günlük ödül açılışta kendiliğinden çıkıyor; onu beklemek, yeni telefonda
   // kaydı oyuncunun ilk dokunuşlarından sonraya bırakırdı.
-  rahat: () => state === 'menu'
+  //
+  // Yeni kurulum menüyü görmeden ilk bölüme giriyor (`ilkTur`). Telefonunu
+  // değiştiren oyuncu da burada "yeni" görünüyor: menü beklenseydi kaydı ilk
+  // bölüm bitene kadar gelmez, sonra da "iki farklı kayıt var" diye
+  // sorulurdu. İlk saniyelerde kaybedilecek bir şey yok, o yüzden orası da
+  // uygun an; oyuncu oynamaya daldıktan sonra değil.
+  rahat: () => (ilkTur && state === 'playing' && clockRun < 15) || state === 'menu'
     && [...document.querySelectorAll('.screen.show')].every(e => e === menuEl || e.id === 'daily'),
   ilerleme: kv => {
     const j = k => { try { return JSON.parse(kv['fruithole_' + k]) || {}; } catch (e) { return {}; } };
@@ -3830,7 +3839,7 @@ if (window.Bulut) window.Bulut.kur({
   },
 });
 
-let _bannerShown = false;
+let _bannerShown = false, _bannerBekliyor = false;
 let _bannerSub = null;
 // The banner is a native view laid over the web view, so the page has no idea
 // it is there and lays out into the space underneath it. An adaptive banner
@@ -3840,7 +3849,13 @@ let _bannerSub = null;
 const setAdPad = px =>
   document.documentElement.style.setProperty('--adPad', Math.max(0, px | 0) + 'px');
 async function showBanner() {
-  if (!ADS_ON || adsRemoved() || _bannerShown) return;
+  if (!ADS_ON || adsRemoved() || _bannerShown || _bannerBekliyor) return;
+  // İlk açılışta bölüm sayfayla birlikte başlıyor, yani banner reklam
+  // katmanı daha hazır değilken isteniyor. Menü varken arada saniyeler vardı.
+  _bannerBekliyor = true;
+  await _adsHazir;
+  _bannerBekliyor = false;
+  if (adsRemoved()) return;
   try {
     if (!_bannerSub) {
       _bannerSub = await _AdMob.addListener('bannerAdSizeChanged',
@@ -3860,7 +3875,7 @@ async function hideBanner() {
   if (!ADS_ON || !_bannerShown) return;
   try { await _AdMob.hideBanner(); _bannerShown = false; setAdPad(0); } catch (e) { }
 }
-adsInit();
+const _adsHazir = adsInit();
 
 // ---------------------------------------------------------------------
 // In-app purchases
@@ -27580,6 +27595,7 @@ function durakKartiKapat() {
 // and an ordinary level cannot drift apart in the hundred small ways a
 // second copy of this would eventually drift.
 function startRun() {
+  ilkTur = 0;
   resetHole();
   camX = holeX; camZ = holeZ;
   // Açılış: kamera tahtanın ortasından başlıyor, deliğe iniyor.
@@ -31340,8 +31356,19 @@ refreshTchestBtn();
 //
 // Building it here and letting the daily screen cover it afterwards means
 // the menu is correct on every path into it.
-showMenu();
-maybeShowDaily();
+//
+// Yeni oyuncu menüyü hiç görmüyor: henüz bir bölüm geçmemişse oyun doğrudan
+// ilk bölümle açılıyor. Menüdeki her şey (dükkân, görevler, koleksiyon)
+// oynamış birine bir şey söylüyor; oynamamış birine yalnızca bir dokunuş
+// daha istiyordu. Menü kaybolmuyor: duraklat ekranından ve bölüm sonundan
+// açılıyor, ve ilk bölüm geçildikten sonra her açılışta yine ilk ekran.
+if (playedBefore()) {
+  showMenu();
+  maybeShowDaily();
+} else {
+  startLevel();
+  ilkTur = 1;
+}
 
 let lastT = performance.now();
 
@@ -31420,7 +31447,10 @@ function tick(now) {
     // countdown follows wall-clock so it is not slowed by a low frame rate,
     // but a backgrounded tab must not drain the whole clock at once
     // Bulmacada saat hiç işlemiyor: kaybettiren şey süre değil sıra.
-    if (missionKind !== 'puzzle') {
+    if (ilkTur === 1) {
+      // Kendiliğinden başlayan ilk bölümde saat ilk hamleyi bekliyor: oyuncu
+      // "Oyna"ya basmadı, ekrana bakıp ne olduğunu anlamaya çalışıyor.
+    } else if (missionKind !== 'puzzle') {
       timeLeft -= Math.min(0.25, elapsed);
       clockRun += Math.min(0.25, elapsed);
       if (timeLeft <= 0) { timeLeft = 0; updateTimeUI(); onTimeUp(); }
@@ -31434,6 +31464,9 @@ function tick(now) {
     }
 
     if (joyX || joyY) {
+      // `level_start` ilk açılışta kendiliğinden gidiyor, yani artık "oyuncu
+      // başladı" demek değil. Onu bu olay söylüyor.
+      if (ilkTur === 1) { ilkTur = 2; analitik('first_move', { level }); }
       const speed = BASE_MOVE_SPEED * (1 + upg('speed') * 0.08) * mudFactor();
       holeX += joyX * speed * dt;
       holeZ += joyY * speed * dt;

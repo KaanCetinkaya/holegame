@@ -142,11 +142,17 @@ her olayda boş; o kayıtlar geri gelmiyor. Fruit Hole 62, Slice Rush 9 ve Motor
 | Olay | Ne zaman | Parametreler |
 |---|---|---|
 | `level_start` | Bölüm başladı (yeniden deneme dahil) | `level`, `mode` (`story`/`daily`), `try` |
+| `first_move` | İlk açılışta kendiliğinden başlayan bölümde oyuncu deliği ilk kez oynattı (Fruit Hole 63'ten itibaren) | `level` |
 | `level_end` | Bölüm bitti | `level`, `mode`, `success`, `stars`, `reason` (`time`/`stuck`), `revived`, günlükte `score`; hikâyede geçince ve süre bitince `time_given`, `time_used` (sn), `time_pct` (bulmacada yok) |
 | `ad_rewarded` | Ödüllü reklam teklifi | `where` (`revive` ya da düğme kimliği), `ok`, `level` |
 | `ad_interstitial` | Geçiş reklamı gösterildi | `level` |
 | `iap_purchase` / `iap_cancel` | Satın alma | `product`, `level` |
 | `cross_promo` | Menü → Oyunlar'da öteki oyunun **İndir**'ine basıldı | `game` (`slicerush`/`motorworks`), `level` |
+
+**`level_start` ilk açılışta artık "oyuncu başladı" demek değil (24 Aralık).**
+Bölüm geçmemiş oyuncuda oyun doğrudan ilk bölümle açılıyor ve olay dokunuş
+olmadan gidiyor, yalnızca bakıp çıkan için de. Oynamaya başlayanı
+`first_move` sayıyor: `first_open` → `first_move` → `level_end`.
 
 **Saat alanları (16 Aralık, Fruit Hole 61'den itibaren).** `holesaat` bot
 oynayarak "saat gereğinin 3.3 katı" diyor ve süreyi kısma kararı Kaan'ın.

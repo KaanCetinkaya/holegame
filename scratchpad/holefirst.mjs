@@ -139,10 +139,11 @@ if (await pg.isVisible('#dailyBtn')) {
   await pg.screenshot({ path: `${OUT}/2-menu.png` });
 }
 
-await pg.waitForSelector('#playBtn', { state: 'visible', timeout: 30000 });
-not('Play düğmesi göründü');
-await pg.click('#playBtn'); dokunus++;
-not(`DOKUNUŞ ${dokunus}: Play`);
+// İlk bölüm kendiliğinden başlıyor; Play'e yalnızca menü çıkarsa basılıyor.
+if (await pg.isVisible('#playBtn')) {
+  await pg.click('#playBtn'); dokunus++;
+  not(`DOKUNUŞ ${dokunus}: Play`);
+}
 
 // Oyun gerçekten oynanabilir hâle ne zaman geliyor? Tarla düşerken delik
 // parmağa cevap vermiyor; oyuncunun ilk hamlesini yapabildiği an bu.
@@ -152,7 +153,7 @@ await pg.waitForFunction(() => {
   return w && w.state === 'playing' && w.timeLeft > 0;
 }, null, { timeout: 30000 });
 await pg.waitForTimeout(1900);   // düşüş
-not('oynanabilir', `Play'e basıldıktan ${((Date.now() - oynanirT) / 1000).toFixed(1)}s sonra`);
+not('oynanabilir', `beklemeden ${((Date.now() - oynanirT) / 1000).toFixed(1)}s sonra`);
 await pg.screenshot({ path: `${OUT}/3-oyun.png` });
 
 const ilk = await pg.evaluate(() => window.fruitHoleWhere());
@@ -295,10 +296,10 @@ console.log('\nkapılar');
 //    anlatıyordu; düzeltildi, ve bu satır onu koruyor.
 check(karsilama.kilitliMetin.length === 0, 'ilk ekranda kilitli öğe yok',
   karsilama.kilitliMetin.join(' | ') || '0 öğe');
-// 2) Oynamaya başlamak için iki dokunuştan fazlası istenmiyor (günlük
-//    ödül ekranı bir, Play bir). 2.34 saniyede kaydırılan bir videodan
-//    gelen insan üçüncü dokunuşu yapmıyor.
-check(dokunus <= 2, 'oynamak için en çok iki dokunuş', `${dokunus} dokunuş`);
+// 2) Oynamaya başlamak için hiç dokunuş istenmiyor: menü de günlük ödül de
+//    ilk bölümden önce çıkmıyor. 2.34 saniyede kaydırılan bir videodan gelen
+//    insan düğme aramıyor.
+check(dokunus === 0, 'oynamak için dokunuş gerekmiyor', `${dokunus} dokunuş`);
 // 3) İlk on lokmada delik bir rozet kademesi büyüyor.
 const buyume = +(onLokma.sonR - onLokma.basR).toFixed(3);
 console.log(`     ilk on lokma: r ${onLokma.basR} -> ${onLokma.sonR} (+${buyume}) · ` +
