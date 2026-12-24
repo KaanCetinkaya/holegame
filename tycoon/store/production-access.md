@@ -174,3 +174,11 @@ Seçimler: "Ne zor ne de kolay", "Bilmiyorum". Metinler yukarıdakilerle
 aynı, bir farkla: etkileşim cevabının ilk cümlesi 21 Aralık'taki Play
 sayısına göre "12 devices were active in the last 28 days, up from 4."
 oldu (17 Aralık'ta 11 ve 3'tü). Play Console hesabı artık `/u/0/`.
+
+## İlk ret — 21 Aralık (Pazartesi) 19:52
+
+"Oyununuzun daha fazla test edilmesi gerekiyor." 25 Aralık'ta panelde
+sayaç "12 test kullanıcısı kesintisiz olarak 3 gündür kayıtlı"; inceleme
+tarihinden 14 gün sonrası, yani düğme en erken **4 Ocak** civarı açılır.
+Kapalı teste 25 Aralık'ta sürüm 12 gönderildi. Slice Rush'ın reddi
+(17 Aralık) ayrı: `slicer/store/production-access.md`.

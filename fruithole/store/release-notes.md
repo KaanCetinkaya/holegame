@@ -746,7 +746,7 @@ Des chronos plus justes !
 
 Sürüm adı (yalnızca panoda görünür): `62 (1.18)`
 
-**Derlendi, 24 Aralık; 25 Aralık'ta dahili teste yüklendi, üretimde değil.** `release:fruithole`, gerçek
+**Derlendi, 24 Aralık; 25 Aralık'ta dahili teste
+yüklendi, Kaan telefonda denedi ve aynı gün üretim incelemesine gönderildi (%100).** `release:fruithole`, gerçek
 reklamlar, `aeaa72b` üstünden (PR 17 ve sonrası içinde değil). 26 yükleme
-öncesi ölçüm geçti; telefonda denenmedi. Paketin kopyası:
-`paketler/fruithole-62-1.18.aab`. Kaan'a haber verilmeden Play'e gönderilmiyor.
+öncesi ölçüm geçti. Paketin kopyası: `paketler/fruithole-62-1.18.aab`.

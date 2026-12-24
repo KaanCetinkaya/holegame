@@ -2175,3 +2175,20 @@ a red hole is stealing my fruit 😤 so I ate the biggest thing on the board
 ```
 
 Her videoda son kareye küçük yazı: `Peelo: Fruit Hole – Google Play`.
+
+## Hızlandırılmış dört klip — 25 Aralık 2026  *(hazır, atılmadı)*
+
+Dokuz çekimin dokuzu düşmüştü ve sebep tahta değil otomatik oyuncuydu:
+"en kalabalık kova"ya varamadan etrafında dönüyordu. En yakın parçaya giden
+sürüşle beş tahtanın beşi de klip verdi (`make-clips.mjs`, tablo orada).
+Hepsi 9 sn, 1080×1920, sessiz, karede ⏩ 3x rozeti var. `hizsogan` elendi:
+son iki saniyesi boş zemin. Son kareler tek tek bakıldı.
+
+| klip | bölüm | sonda ne oluyor | açıklama |
+|---|---|---|---|
+| `hiztulip.mp4` | 37 | lale tarlası, dev muz yutuluyor (Size 8) | `the banana was bigger than the hole. was 🍌🕳️` |
+| `hizbloom.mp4` | 42 | en kalabalık tahta, Size 2'den 7'ye | `size 2 to size 7. how much fruit does that take? 🍓🍉🕳️` |
+| `hizkapi.mp4` | 41 | tabakların altındaki dev elma yutuluyor | `there is a giant apple under those plates. can the hole take both? 🍎🕳️` |
+| `hizcapraz.mp4` | 52 | futbol sahası, Size 2'den 7'ye, rakip delik kadrajda | `one pitch, two holes. who eats more? ⚽🕳️` |
+
+Etiketler: `#satisfying #holegame #mobilegame #oddlysatisfying #indiedev`

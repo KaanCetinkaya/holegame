@@ -52,8 +52,10 @@ const WWW = join(ROOT, 'www-fruithole');
 const OUT = join(HERE, 'store', 'clips');
 // `os.tmpdir()` bulutta da Windows'ta da doğru yeri veriyor (/tmp, ya da
 // Windows'un kendi geçici klasörü) — sabit bir Unix yolu yazmaya gerek yok.
-const TMP = join(tmpdir(), 'fhclips');
-const PORT = 8232;
+// `--port` iki çekimi yan yana koşturmak için: sunucu da geçici klasör de
+// ona bağlı, yoksa biri ötekinin karelerini siliyor.
+const PORT = (i => i < 0 ? 8232 : Number(process.argv[i + 1]))(process.argv.indexOf('--port'));
+const TMP = join(tmpdir(), 'fhclips' + (PORT === 8232 ? '' : PORT));
 
 const FPS = 30;
 const CAP_W = 720, CAP_H = 1280;          // çizim boyutu
@@ -356,6 +358,14 @@ const CLIPS = [
   // saniyede gerçek hızda tutulamadı; klip 3x hızlı (`hiz`), dev
   // başlangıçta deliğin 2.5 katına kadar olabilir.
   { id: 'devler',    level: 50,         engel: null,      hiz: 3, near: 2.5, note: 'Küçükten devasaya · 50. bölüm · kadrajda beş dev' },
+  // 25 Aralık: `yaris`, `sonsaniye` ve `boss` gerçek hızda dokuz denemede
+  // bir klip vermedi (dev yutulmadı). Tutan tek kurgu hızlandırılmış olan;
+  // aynı tarif başka tahtalarda.
+  { id: 'hizbloom',  pattern: 'Bloom',  engel: null, hiz: 3, near: 2.5, note: 'Küçükten devasaya · Bloom' },
+  { id: 'hiztulip',  pattern: 'Comb',   engel: null, hiz: 3, near: 2.5, note: 'Küçükten devasaya · Comb' },
+  { id: 'hizcapraz', pattern: 'Cross',  engel: null, hiz: 3, near: 2.5, note: 'Küçükten devasaya · Cross' },
+  { id: 'hizkapi',   pattern: 'Gate',   engel: null, hiz: 3, near: 2.5, note: 'Küçükten devasaya · Gate' },
+  { id: 'hizsogan',  pattern: 'Onion',  engel: null, hiz: 3, near: 2.5, note: 'Küçükten devasaya · Onion' },
   // Rakip yarışı: rakip 31'den başlıyor, 61'de tahta dolu (345 meyve).
   { id: 'yaris',     level: 61,         engel: 'rakip',   premax: 24, note: 'Rakip yarışı · 61. bölüm · kırmızı rakip delik' },
   // Son saniyede kazanma. Saat zaten çekimden önce kısılıyor
@@ -849,121 +859,39 @@ for (const clip of CLIPS) {
       // biraz uzaklaşıyor, geri geliyor — ve şartın tutabileceği pencere
       // açık kalıyor.
     }
-    // En yakın meyve değil, **en kalabalık yer**.
+    // **Yutulabilen en yakın parça**, ve sıkışınca yandan dolaşma.
     //
-    // `fruitHoleNearest` deliği kendi açtığı boşlukta tutuyordu: çevresini
-    // yiyor, geriye tek tük parçalar kalıyor, en yakın olan da onlardan biri
-    // oluyor. Arama "çevrede 50 meyve" şartını beklerken delik oradan hiç
-    // çıkmıyor ve sayı yükselmek yerine düşüyor. Ölçüldü: on üç denemenin
-    // on ikisi "çevrede meyve 2-43 < 50" diye düştü, oysa her tahtada 62 ile
-    // 267 arası parça alan bir daire var (`holeyogun`).
+    // Burada bir ara "en kalabalık 3 birimlik kova" vardı; delik kovaya
+    // varamadan etrafında dönüyor ve hiçbir şey yemiyordu (25 Aralık: dokuz
+    // çekimin dokuzu düştü). Aynı tohumlu beş tahta, çizimsiz, yenen parça:
     //
-    // Hedef artık o daire: parçalar 3 birimlik kovalara bölünüyor, en dolu
-    // kova seçiliyor. Uzaklık cezası, deliği tahtanın öbür ucuna
-    // göndermemek için — yakındaki iyi yer, uzaktaki en iyi yerden değerli.
-    // Seçilen kova hedefi **varılana kadar korunuyor**.
+    //   bölüm            37    42    44    50    52
+    //   kova, 36 sn       4    45    26    15     2   dev hiç yutulmadı
+    //   en yakın, 36 sn 154   279    91   195   156   dev 15-23. saniyede
     //
-    // Taban tek başına yetmiyor: hedef her karede yeniden seçilince, iki
-    // birim ötede karşılıklı duran iki kova sırayla öne geçiyor ve delik
-    // yine ters dönüyor. Ölçüldü — yalnız tabanla çekilen `hourglass`
-    // 135.9 derece/kare ve %76 geri dönüş verdi.
-    //
-    // Düzenekteki "taban 2 birim" kipi aslında taban **ve** tutmaydı
-    // (`korunan = u !== 0`); araca yalnız tabanı koymak, ölçülenden
-    // başka bir şey kurmak oldu.
-    //
-    // Sıra önemli: tutulan hedef dev ve engelden **sonra** bakılıyor,
-    // yoksa engele yönelmenin önüne geçiyor ve klip engeli kadraja
-    // sokamıyor.
-    if (!hedef) hedef = window.__kovaHedef || null;
-    if (hedef && hedef.kova &&
-        Math.hypot(hedef.x - w.x, hedef.z - w.z) < 2.5) hedef = null;
-    if (!hedef) {
-      // Yalnızca **yutulabilen** parçalar. `fruitHoleFruitSpots` delikten
-      // büyükleri de veriyor, ve iri meyveli tahtada en kalabalık kova
-      // onlardan oluşuyordu: 64 ve 45'te delik (Size 1-3) çilek ve elma
-      // yığınının içinde durdu, kaydedilen 7.8 saniyede **sıfır** parça
-      // yedi (6 Kasım, beş çekim). Kupa ön ısınmasında da aynısı ölçüldü:
-      // 135 saniye, sıfır parça.
-      const p = window.fruitHoleFruitSpots().filter(f => f.r <= w.r * 0.92);
-      const kova = new Map();
-      for (const f of p) {
-        const k = Math.round(f.x / 3) + ',' + Math.round(f.z / 3);
-        const v = kova.get(k);
-        if (v) { v.n++; v.x += f.x; v.z += f.z; }
-        else kova.set(k, { n: 1, x: f.x, z: f.z });
-      }
-      // Hedef en az **iki birim** ötede olmalı.
-      //
-      // Delik parçaların içinde duruyor ve puanlamanın uzaklık cezası
-      // (`n / (1 + d/12)`) yüzünden kendi kovası neredeyse her zaman
-      // kazanıyordu: ölçülen ortalama uzaklık 0.04 birim. O mesafede
-      // `dx / d` yön değil, gürültü — delik ilerlemek yerine saniyede
-      // altmış kez ters dönüyordu (170 derece/kare, %96 geri dönüş).
-      //
-      // İki birim, altı kip taranarak seçildi (`scratchpad/holesuru.mjs`):
-      //
-      //   bugünkü (taban yok)  166.7 derece    3 parça
-      //   yön tutma (d<1)        5.9 derece   24 parça
-      //   taban 1.5 birim        8.4 derece   11 parça
-      //   taban 2 birim         14.2 derece   30 parça   <- seçilen
-      //   taban 3 birim          3.1 derece   28 parça
-      //   taban 4 birim          2.0 derece   26 parça
-      //
-      // En pürüzsüzü 4 birim ama o taban deliği parçaların arasından
-      // çıkardı: `track` kendi bekçisine takıldı (çevrede 37 meyve < 50)
-      // ve `hourglass` 400 karede tek parça yemedi. Yön tutma da denendi,
-      // hızlı düzenekte en iyilerdendi, ama gerçek çekimde delik duvara
-      // dayanıp orada sabit yön sürdü — 150 karelik düzenekte duvara
-      // varmaya vakit olmadığı için görünmemişti.
-      //
-      // İki birim en çok yiyen kip, ve titreşimin onda birine iniyor.
-      const KOVA_MIN = 2;
-      let en = null;
-      for (const v of kova.values()) {
-        const cx = v.x / v.n, cz = v.z / v.n;
-        const d = Math.hypot(cx - w.x, cz - w.z);
-        if (d < KOVA_MIN) continue;
-        const puan = v.n / (1 + d / 12);
-        if (!en || puan > en.puan) en = { puan, x: cx, z: cz };
-      }
-      // Tahtanın sonunda iki birim ötede kova kalmayabiliyor; o zaman
-      // şart gevşiyor, yoksa delik tamamen duruyor.
-      if (!en) {
-        for (const v of kova.values()) {
-          const cx = v.x / v.n, cz = v.z / v.n;
-          const d = Math.hypot(cx - w.x, cz - w.z);
-          if (d < 0.5) continue;
-          const puan = v.n / (1 + d / 12);
-          if (!en || puan > en.puan) en = { puan, x: cx, z: cz };
-        }
-      }
-      if (en) hedef = { x: en.x, z: en.z, kova: true };
-    }
-    window.__kovaHedef = (hedef && hedef.kova) ? hedef : null;
+    // Yön değişimi 6-10 derece/kare, yani titreme de yok. Sıkışma kuralı
+    // `holekartsaat`teki botun aynısı: bir saniyede yer değişmediyse 1.5
+    // saniye engelin yanından, her seferinde öbür taraftan.
     if (!hedef) hedef = window.fruitHoleNearest();
     if (!hedef) window.fruitHoleSteer(0, 0);
     else {
-      const dx = hedef.x - w.x, dz = hedef.z - w.z;
-      const d = Math.hypot(dx, dz);
-      // Sıfıra yakın bir vektör **normalize edilmiyor**.
-      //
-      // Hedef, parçaların en kalabalık kovası; delik parçaların içinde
-      // durduğu için kendi kovası neredeyse her zaman kazanıyor ve
-      // ölçülen ortalama uzaklık 0.04 birim. O mesafede `dx / d` bir yön
-      // değil, kayan noktalı gürültü: delik ilerlemek yerine saniyede
-      // altmış kez ters dönüyor. Ölçüldü (`scratchpad/holesuru.mjs`):
-      // kare başına 170 derece, %96 geri dönüş.
-      //
-      // İlk düzeltme hedefi en az 4 birim öteye zorladı. Titreşim gitti
-      // ama delik parçaların arasından çıktı: `track` bekçiye takıldı
-      // ("çevrede 37 meyve < 50") ve `hourglass` 400 karede tek parça
-      // yemedi. Hedefin yerini değiştirmek yanlış ilaçtı.
-      //
-      // Doğrusu, hedef çok yakınken **son iyi yönü sürdürmek**: delik
-      // kalabalığın içinden düz geçiyor, yiyerek, ve öbür ucuna
-      // varınca yeni bir kova seçiliyor.
-      if (d > 0) window.fruitHoleSteer(dx / d, dz / d);
+      let dx = hedef.x - w.x, dz = hedef.z - w.z;
+      const d = Math.hypot(dx, dz) || 1;
+      dx /= d; dz /= d;
+      const S = window.__surus || (window.__surus = { k: 0, son: null, kac: 0, yan: 1 });
+      if (S.k++ % 30 === 0) {
+        if (S.son && Math.hypot(w.x - S.son.x, w.z - S.son.z) < 0.05 && !S.kac) {
+          S.kac = 45; S.yan = -S.yan;
+        }
+        S.son = { x: w.x, z: w.z };
+      }
+      if (S.kac > 0) {
+        S.kac--;
+        const ex = dx, ez = dz;
+        dx = -ez * S.yan + ex * 0.2; dz = ex * S.yan + ez * 0.2;
+        const n = Math.hypot(dx, dz); dx /= n; dz /= n;
+      }
+      window.fruitHoleSteer(dx, dz);
     }
     window.__step(dt);
     // `kartPay`: kartların ne kadarı tamamlandı. Av penceresinin ikinci
