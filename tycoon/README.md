@@ -296,6 +296,34 @@ kendi saat diliminde** hesaplanıyor: gece 3'te sıfırlanan bir ödülü kimse
 anlamıyor. Bir gün kaçırınca seri başa dönüyor, aynı gün ikinci kez ödeme
 yapmıyor.
 
+## İlk dakika
+
+Oyun yeni oyuncuyu günlük ödül penceresiyle karşılıyordu: daha hiçbir şey
+yapmadan 18.000. Pencere öğreticinin ilk cümlesinin altında kalıyordu, ve
+kasa baştan dolu olduğu için öğreticinin "arabaları Sevkiyat'a götür, para
+oradan geliyor" adımı kendiliğinden kapanıyordu. Dediğini yapan oyuncu
+arabaları sevk etmeden "parayı harca"ya geçiyordu.
+
+Aynı 18.000 artık **ilk araba sevk edilince** geliyor (`ILK_SEVK`), kısa bir
+şeritle. Seri yine 1'den başlıyor, ikinci günün ödülü aynı. Yalnızca hiç
+oynanmamış kayıtta; eski kayıtlar etkilenmiyor.
+
+İkinci değişiklik ilk müdür: Derya 40.000'den **5.000**'e indi. Aşağıdaki
+sürelerde oyuncu zinciri elle yürüyor, darboğazı alıyor, hedef ödüllerini ve
+müşteriyi **kullanmıyor** (dokunuş 0.4 sn, gerçek acemi daha yavaş):
+
+| | önce | sonra |
+|---|---|---|
+| ilk müdür | 16-21 dk | 1 dakikanın içinde |
+| toplam 10.000 kazanç | 3-4 dk | 1-2 dk |
+| SUV | 7-8 dk | 4-5 dk |
+| ilk devir hakkı | 25-29 dk | 15-17 dk |
+
+Hedef ödüllerini alan oyuncuda devir hakkı ve 30. dakikanın seviyeleri
+yaklaşık aynı kaldı: onun ilk müdürü zaten ilk dakikada geliyordu. Öteki üç
+müdürün fiyatı, yükseltme maliyetleri, ürün eşikleri ve kilometre taşları
+değişmedi.
+
 ## Reklamlar
 
 Yalnızca **ödüllü video**. Idle oyunun ekranı bir yanda izlenen fabrika, bir
@@ -425,7 +453,9 @@ hat).
 kazanılanla aynı mı), `tydurdu` (fabrika durduysa oyuncu öğreniyor mu),
 `tyhizkutusu` (×3 gerçekten üç kat mı), `tybildirim` (depo dolunca).
 
-**Oyuncunun ilk saatleri** — `tyacilis` (ilk on dakika), `tyogretici`,
+**Oyuncunun ilk saatleri** — `tyilkdakika` (ilk
+sevkiyat hediyesi, ilk müdür, eski kayıtlar), `tyacilis` (ilk on
+dakika), `tyogretici`,
 `tygorev` (günlük görevler), `tyodul` (hedef ödülleri), `tyodulhiz`
 (ödülün okuduğu teorik hız ile kasaya giren, tablo), `tymudur`,
 `tyisci` / `tyworker` (işçi yürüyor mu, taşıyor mu), `tynezaret`,
@@ -457,7 +487,7 @@ oynatanlar: `jeGive`, `jeRun`, `jeStep`, `jeBuy`, `jeSetLevel`,
 Fabrikanın görünüşünü okuyanlar: `jeDonanim` (istasyon başına taş sayısı,
 kademe ve kaplama adı), `jeKaplamalar` (kaplama listesi — ölçüm "beş tane
 var" diye bir sayı tutmasın diye).
-Ekranı kuranlar: `jeTutSkip`, `jeGunGoster`, `jeIapSim`, `jeReklamSim`,
+Ekranı kuranlar: `jeTutSkip`, `jeIlkSevk`, `jeGunGoster`, `jeIapSim`, `jeReklamSim`,
 `jeDonus`, `jeKayitBoz`, `jeKayitDur`, `jeSave`, `jeTani` (teşhis
 perdesi açık mı, kaç satır, hata kutusunda ne var).
 

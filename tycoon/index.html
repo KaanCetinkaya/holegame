@@ -326,6 +326,14 @@
     width: 26px; height: 26px; border-radius: 7px;
     vertical-align: -7px; margin-right: 5px;
   }
+  /* Dar telefon (360px): iki düğme yan yana gelince müdür düğmesinin sağı
+     ekranın dışında kalıyordu. İlk müdür artık ilk dakikada alınıyor,
+     yani o düğme oyunun ilk büyük kararı. */
+  @media (max-width: 392px) {
+    .st { gap: 7px; padding: 9px 8px; }
+    .st .ico { width: 40px; height: 40px; flex-basis: 40px; }
+    .buy { min-width: 74px; padding: 9px 6px; }
+  }
 
   /* Öğretici şeridi. Panelin hemen üstünde duruyor: oyuncunun bakacağı
      yer ile söylenen şey arasında mesafe olmamalı. */
@@ -723,6 +731,8 @@ const METIN = {
              'Son durak: arabaları <b>Montaj</b>dan <b>Sevkiyat</b>a götür. Para oradan geliyor.'],
   tut3: ['Now spend the money: upgrade the station marked <b>BOTTLENECK</b>.',
          'Şimdi parayı harca: <b>DARBOĞAZ</b> yazan istasyonu yükselt.'],
+  ilkSevk: ['First shipment! <b>+{0}</b> to grow your factory.',
+            'İlk sevkiyat! Fabrikanı büyütmen için <b>+{0}</b>.'],
   tipMgr: ['You can afford a <b>manager</b>. A station with one runs itself — and keeps running while the app is closed.',
            'Bir <b>müdür</b> alabilirsin. Müdürü olan istasyon kendi kendine çalışıyor — hem de uygulama kapalıyken.'],
   tipNez: ['Your worker has nothing left to carry. Park him on the station marked <b>BOTTLENECK</b> — it runs ×{0} while he stands there.',
@@ -967,6 +977,7 @@ const CEVIRI = {
   tutPanel: ["Ahora los paneles: recógelos en <b>Estampado</b> y llévalos a <b>Montaje</b>.","Agora os painéis: pegue-os na <b>Estamparia</b> e leve para a <b>Montagem</b>.","Sekarang panelnya: ambil di <b>Pencetakan</b> dan bawa ke <b>Perakitan</b>.","Теперь панели: возьми их на <b>Штамповке</b> и отнеси на <b>Сборку</b>.","अब पैनल: इन्हें <b>प्रेस</b> से उठाओ और <b>असेंबली</b> तक ले जाओ।","Jetzt die Bleche: Nimm sie im <b>Presswerk</b> auf und bring sie zur <b>Montage</b>.","Maintenant les panneaux : prends-les à l’<b>Emboutissage</b> et porte-les à l’<b>Assemblage</b>."],
   tutAraba: ["Última parada: lleva los coches de <b>Montaje</b> a <b>Envíos</b>. De ahí sale el dinero.","Última parada: leve os carros da <b>Montagem</b> para a <b>Expedição</b>. É de lá que vem o dinheiro.","Pemberhentian terakhir: bawa mobil dari <b>Perakitan</b> ke <b>Pengiriman</b>. Dari sanalah uang datang.","Последний шаг: отвези машины со <b>Сборки</b> на <b>Отгрузку</b>. Именно там появляются деньги.","आख़िरी पड़ाव: कारें <b>असेंबली</b> से <b>डिस्पैच</b> तक ले जाओ। पैसा वहीं से आता है।","Letzte Station: Bring die Autos von der <b>Montage</b> zum <b>Versand</b>. Dort kommt das Geld her.","Dernière étape : emmène les voitures de l’<b>Assemblage</b> à l’<b>Expédition</b>. C’est de là que vient l’argent."],
   tut3: ["Ahora gasta el dinero: mejora la estación marcada <b>CUELLO DE BOTELLA</b>.","Agora gaste o dinheiro: melhore a estação marcada como <b>GARGALO</b>.","Sekarang pakai uangnya: tingkatkan stasiun bertanda <b>HAMBATAN</b>.","Теперь трать деньги: улучши станцию с пометкой <b>УЗКОЕ МЕСТО</b>.","अब पैसा खर्च करो: <b>रुकावट</b> वाले स्टेशन को अपग्रेड करो।","Jetzt gib das Geld aus: Verbessere die Station mit <b>ENGPASS</b>.","Maintenant dépense l’argent : améliore la station marquée <b>GOULOT</b>."],
+  ilkSevk: ["¡Primer envío! <b>+{0}</b> para hacer crecer tu fábrica.","Primeiro envio! <b>+{0}</b> para fazer sua fábrica crescer.","Pengiriman pertama! <b>+{0}</b> untuk mengembangkan pabrikmu.","Первая отгрузка! <b>+{0}</b> на развитие завода.","पहली डिलीवरी! फ़ैक्टरी बढ़ाने के लिए <b>+{0}</b>.","Erste Lieferung! <b>+{0}</b> für den Ausbau deiner Fabrik.","Première expédition ! <b>+{0}</b> pour agrandir ton usine."],
   tipMgr: ["Puedes pagar un <b>gerente</b>. Una estación con gerente funciona sola — y sigue funcionando con la app cerrada.","Você pode pagar um <b>gerente</b>. Uma estação com gerente funciona sozinha — e continua com o app fechado.","Kamu mampu membayar <b>manajer</b>. Stasiun dengan manajer berjalan sendiri — dan tetap berjalan saat aplikasi ditutup.","Тебе хватает на <b>менеджера</b>. Станция с менеджером работает сама — даже когда приложение закрыто.","तुम <b>मैनेजर</b> रख सकते हो। मैनेजर वाला स्टेशन खुद चलता है — और ऐप बंद होने पर भी चलता रहता है।","Du kannst dir einen <b>Manager</b> leisten. Eine Station mit Manager läuft von selbst — auch wenn die App geschlossen ist.","Tu peux te payer un <b>gérant</b>. Une station avec gérant tourne toute seule — même appli fermée."],
   tipNez: ["Tu trabajador ya no tiene nada que cargar. Déjalo en la estación marcada <b>CUELLO DE BOTELLA</b> — va ×{0} mientras esté ahí.","Seu trabalhador não tem mais nada para carregar. Deixe-o na estação marcada como <b>GARGALO</b> — ela roda ×{0} enquanto ele estiver lá.","Pekerjamu tidak punya apa-apa lagi untuk dibawa. Tempatkan dia di stasiun bertanda <b>HAMBATAN</b> — stasiun itu jalan ×{0} selama dia di sana.","Рабочему больше нечего носить. Поставь его на станцию с пометкой <b>УЗКОЕ МЕСТО</b> — пока он там, она работает ×{0}.","तुम्हारे मज़दूर के पास ढोने को कुछ नहीं बचा। उसे <b>रुकावट</b> वाले स्टेशन पर खड़ा करो — जब तक वह वहाँ है, स्टेशन ×{0} चलता है।","Dein Arbeiter hat nichts mehr zu tragen. Stell ihn auf die Station mit <b>ENGPASS</b> — sie läuft ×{0}, solange er dort steht.","Ton ouvrier n’a plus rien à porter. Place-le sur la station marquée <b>GOULOT</b> — elle tourne ×{0} tant qu’il y reste."],
   notifFullT: ["El patio está lleno","O pátio está cheio","Halaman sudah penuh","Площадка заполнена","आँगन भर गया है","Der Hof ist voll","La cour est pleine"],
@@ -1419,7 +1430,7 @@ adsInit();
 // past it.
 const STATIONS = [
   { id: 'foundry',  name: 'Foundry',  icon: '🔥', unit: 'ingot', nameT: 'st0', unitT: 'u0',
-    baseRate: 1, baseCost: 15, costGrow: 1.090, mgrCost: 4.0e4, cap: 1000 },
+    baseRate: 1, baseCost: 15, costGrow: 1.090, mgrCost: 5.0e3, cap: 1000 },
   { id: 'stamping', name: 'Stamping', icon: '🔩', unit: 'panel', nameT: 'st1', unitT: 'u1',
     baseRate: 1, baseCost: 22, costGrow: 1.085, mgrCost: 1.1e5, cap: 1000 },
   { id: 'assembly', name: 'Assembly', icon: '🤖', unit: 'car', nameT: 'st2', unitT: 'u2',
@@ -1610,6 +1621,8 @@ const G = Object.assign({
   boostReady: 0,
   dayLast: 0,             // gün numarası, ardışıklığı bundan buluyoruz
   dayStreak: 0,
+  // İlk sevkiyat hediyesi: 0 = yok (eski kayıtlar), 1 = bekliyor, 2 = ödendi.
+  ilkSevk: 0,
   boosts: 0,
   claimed: [],            // alınan görev ödülleri
   // Öğreticinin kaçıncı adımda olduğu, ve müdür ipucunun gösterilip
@@ -2350,7 +2363,7 @@ function refreshBoardBtn() {
 // Altı adım, ve hiçbiri "tamam"a basarak geçilmiyor: her adım oyuncunun o
 // şeyi **yapmasıyla** kapanıyor. Okunmayan bir öğretici, öğretici değil.
 //
-// Müdür buraya girmiyor: Foundry'nin müdürü 40.000 ve düğmesi 8. seviyeden
+// Müdür buraya girmiyor: Foundry'nin müdürü 5.000 ve düğmesi 8. seviyeden
 // önce görünmüyor bile. Onun yerine tek seferlik bir ipucu var ve tam
 // parası yettiği an çıkıyor — öğretilecek şeyin işe yarayacağı an.
 const TUT = [
@@ -2359,7 +2372,9 @@ const TUT = [
   { id: 'al',    metinT: 'tut1',
     bitti: g => g.carry > 0 },
   { id: 'birak', metinT: 'tut2',
-    bitti: g => g.buf0 > 0 },
+    // İlk yük tek külçe olabiliyor ve Pres onu bir saniyede işliyor; eldeki
+    // panel de bırakıldığının kanıtı.
+    bitti: g => g.buf0 > 0 || g.tur === 1 || g.kazandi },
   // Bu ikisi yoktu: "Pres'e bırak"tan sonra "şimdi parayı harca" geliyordu,
   // oysa para ancak Sevkiyat'ta kazanılıyor. Öğreticinin dediğini yapıp
   // durmayan bir oyuncu otuz dakikada **sıfır** kazanıyordu (1 Aralık).
@@ -2369,7 +2384,8 @@ const TUT = [
     bitti: g => g.buf1 > 0 || g.pile2 > 0 || g.tur === 2 || g.kazandi || g.lvlToplam > 4 },
   { id: 'araba', metinT: 'tutAraba',
     // Tek araba 10, en ucuz yükseltme 16: "harca" ancak yetince deniyor.
-    bitti: g => g.yetiyor || g.lvlToplam > 4 },
+    // Kazanmadan dolu bir kasa da (ikinci günün ödülü) bu dersi geçmiyor.
+    bitti: g => (g.kazandi && g.yetiyor) || g.lvlToplam > 4 },
   { id: 'al2',   metinT: 'tut3',
     bitti: g => g.lvlToplam > 4, isaret: 0 },
 ];
@@ -4347,9 +4363,48 @@ function gorevHazir() {
   });
 }
 
+// Hiç oynanmamış kayıt mı? Eski bir yapımın kaydında `dayLast` olmayabilir
+// ama ilerlemesi vardır; o oyuncu günlük ödülünü eskisi gibi alıyor.
+const yeniOyuncu = () => !G.dayLast && !G.totalEarned && !G.lifetime &&
+  !G.branches && !G.cash && G.lvl.every(l => l <= 1);
+
+// İlk sevkiyat hediyesi.
+//
+// Oyun, yeni oyuncuyu günlük ödül penceresiyle karşılıyordu: daha hiçbir
+// şey yapmadan 18.000. İki bedeli vardı. Pencere öğreticinin ilk cümlesinin
+// altında kalıyordu; ve kasa baştan dolu olduğu için öğreticinin "arabaları
+// Sevkiyat'a götür, para oradan geliyor" adımı kendiliğinden kapanıyordu,
+// yani oyuncu paranın nereden geldiğini hiç duymuyordu.
+//
+// Aynı para artık ilk araba sevk edilince geliyor. Tutar değişmedi: ilk
+// günün ödülü, 1. seviyedeki hattın yarım saati (10/sn × 1800). Seri de
+// başlıyor, yani ikinci günün ödülü eskisiyle aynı.
+const ILK_SEVK = 18000;
+const ILK_SEVK_SURE = 4000;
+function ilkSevkiyat() {
+  if (G.ilkSevk !== 1 || G.totalEarned <= 0) return;
+  G.ilkSevk = 2;
+  G.cash += ILK_SEVK;          // ödül `totalEarned`'a yazılmıyor, ötekiler gibi
+  analitik('first_shipment');
+  saveNow();
+  ping(880, 0.22);
+  floatCash('+' + fmt(ILK_SEVK));
+  const el = $('tut');
+  el.innerHTML = T('ilkSevk', fmt(ILK_SEVK));
+  el.classList.add('show');
+  tipUntil = Date.now() + ILK_SEVK_SURE;
+}
+
 function checkDaily() {
   const d = dayNumber();
   if (G.dayLast === d) return;
+  if (yeniOyuncu()) {
+    G.dayStreak = 1;
+    G.dayLast = d;
+    G.ilkSevk = 1;
+    saveNow();
+    return;
+  }
   G.dayStreak = (d - G.dayLast === 1) ? G.dayStreak + 1 : 1;
   G.dayLast = d;
   saveNow();
@@ -5107,7 +5162,7 @@ function tick(now) {
   sinceUI += dt;
   if (sinceUI > 0.12) {
     sinceUI = 0; refreshPanel(); refreshBoost(); lockGoals(); refreshGoalDot();
-    askNotif(); tutGuncelle(); tutMudurIpucu(); tutNezaretIpucu(); gunuKur();
+    askNotif(); ilkSevkiyat(); tutGuncelle(); tutMudurIpucu(); tutNezaretIpucu(); gunuKur();
   }
   sinceFloat += dt;
   if (sinceFloat > 0.55 && floatAcc > 0) {
@@ -5216,6 +5271,7 @@ window.jeStep = sec => {
   let t = 0;
   while (t < sec) { const d = Math.min(h, sec - t); runFactory(d); stepWorker(d); t += d; }
   lockGoals();                 // oyunun kare döngüsü de bunu yapıyor
+  ilkSevkiyat();
   return window.jeProbe();
 };
 // Yürüyüşü dışarıdan sürmek ve uzuvları okumak — ölçüm için.
@@ -5242,6 +5298,7 @@ window.jeAutoCarry = on => { AUTO_CARRY = !!on; return AUTO_CARRY; };
 // çağırıyor, yani tek bir testin içinde iki kez kullanılamıyor.
 window.jeSoftReset = () => {
   G.cash = 0;
+  G.ilkSevk = 0;
   G.buf = G.buf.map(() => 0);
   G.pile = G.pile.map(() => 0);
   G.mgr = G.mgr.map(() => false);
@@ -5287,6 +5344,8 @@ window.jeWipeProgress = () => {
   G.claimed = []; G.goalVal = {}; G.res = {}; G.boosts = 0;
   G.boostUntil = 0; G.boostReady = 0;
   G.tut = 0; G.tipMgr = 0; tutYurudu = false;
+  // Hediye ölçümlerin kasasına karışmasın; onu ölçen betik kendisi kuruyor.
+  G.ilkSevk = 0;
   G.gun = null; gunuKur();
   for (const k of Object.keys(iap)) delete iap[k];
   saveIap();
@@ -5757,13 +5816,15 @@ window.jeMgrKimlik = () => MGRS.map((m, i) => ({
   dugme: rows[i].mgr.textContent,
   meta: rows[i].meta.textContent,
 }));
-window.jeTutSkip = () => { G.tut = TUT.length; tutGuncelle(); return G.tut; };
+// İlk sevkiyat hediyesinin hâli; değer verilirse kuruluyor.
+window.jeIlkSevk = v => { if (v != null) G.ilkSevk = v; return { hal: G.ilkSevk, tutar: ILK_SEVK }; };
+window.jeTutSkip = () => { G.tut = TUT.length; G.ilkSevk = 0; tutGuncelle(); return G.tut; };
 // Tek seferlik ipuçlarını görülmüş say ve şeridi kapat. `jeTutSkip`
 // bunu yapmıyor, bilerek: öğreticiyi bitirmiş bir oyuncu nezaret
 // ipucunu **görmeli**. Ama mağaza karesi için o kutu, aramada görünen
 // tek karenin ortasına oturan dört satırlık siyah bir dikdörtgen.
 window.jeTipSus = () => {
-  G.tipMgr = 1; G.tipNez = 1;
+  G.tipMgr = 1; G.tipNez = 1; G.ilkSevk = 0;
   $('tut').classList.remove('show');
   return true;
 };

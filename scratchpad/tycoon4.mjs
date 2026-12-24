@@ -22,7 +22,8 @@ await pg.waitForFunction(() => typeof window.jeProbe === 'function', null, { tim
 await pg.evaluate(() => window.jeAutoCarry(true));
 await pg.waitForTimeout(600);
 
-// first launch: daily should be showing
+// İlk açılışta pencere yok (hediye ilk sevkiyatta); burada elle açılıyor.
+await pg.evaluate(() => window.jeGunGoster());
 const d0 = await pg.evaluate(() => ({
   daily: window.jeDaily(),
   shown: document.getElementById('daily').classList.contains('show'),

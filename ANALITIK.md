@@ -185,6 +185,7 @@ Bölüm yok; ilerleme istasyon seviyeleri ve şubeler.
 | Olay | Ne zaman | Parametreler |
 |---|---|---|
 | `tutorial_step` / `tutorial_complete` | Öğreticinin adımı geçildi | `step` |
+| `first_shipment` | İlk araba sevk edildi, hediye ödendi (yalnız yeni oyuncu) | yok |
 | `level_up` | Seviyeler toplamı her 25'i geçince | `level` (25, 50, …), `branch` |
 | `manager_hire` | Müdür alındı | `station`, `branch` |
 | `prestige` | Yeni şube açıldı | `branch`, `points` |
