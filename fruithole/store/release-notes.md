@@ -657,3 +657,96 @@ klavyeyle (Play "10/10 dil"). Tek uyarı "kod gösterme dosyası yok" (R8
 bilerek kapalı); desteklenen cihaz sayısı değişmedi (telefon 12.708).
 Firebase'de `time_pct` (standart) ve `time_used` (saniye) özel metrik
 olarak aynı gün kaydedildi.
+
+## 62 (1.18)
+
+Tek blok, on dil etiketi; klavyeyle gir (61'deki kural). 7 Ocak'tan sonra
+yüklenirse son satırı her dilden sil.
+
+Oyuncunun göreceği iki şey: kart saatinin tabanı (`CARD_SWEEP_FLOOR` 0.7;
+198 kartlı bölümün 36'sında süre uzadı, 57/124/172 artık kaybettirmiyor) ve
+dar telefonlarda menüde kesilen dördüncü meyve sayacı. Nota **yazılmayanlar**:
+"Oyunlar" düğmesi (`docs/oyunlar.json` ikisini de `false` tutuyor, görünmüyor),
+bulut kayıt (`play-games.json` kapalı), analitikte boyutların metin gitmesi
+ve ödeme sırasının düzeltilmesi (başlangıç paketi ödenip oyun o an kapanınca
+meyve kaybolmuyor; eski kayıpları geri getirmiyor).
+
+```
+<en-US>
+Fairer clocks!
+
+- Some card levels gave too little time: they now give you more
+- All four fruit counters fit in the menu on narrow phones again
+- Holiday Lights is on until January 7 🎄
+</en-US>
+<tr-TR>
+Daha adil süreler!
+
+- Bazı kartlı bölümlerde süre çok azdı: artık daha fazla vaktin var
+- Dar telefonlarda menüdeki dört meyve sayacı yeniden tam görünüyor
+- Yılbaşı tahtaları 7 Ocak'a kadar sürüyor 🎄
+</tr-TR>
+<es-419>
+¡Tiempos más justos!
+
+- Algunos niveles con tarjetas daban muy poco tiempo: ahora tienes más
+- Los cuatro contadores de frutas vuelven a caber en el menú en teléfonos angostos
+- Luces navideñas hasta el 7 de enero 🎄
+</es-419>
+<es-ES>
+¡Tiempos más justos!
+
+- Algunos niveles con tarjetas daban muy poco tiempo: ahora tienes más
+- Los cuatro contadores de frutas vuelven a caber en el menú en móviles estrechos
+- Luces navideñas hasta el 7 de enero 🎄
+</es-ES>
+<pt-BR>
+Tempos mais justos!
+
+- Algumas fases com cartões davam pouco tempo: agora você tem mais
+- Os quatro contadores de frutas voltaram a caber no menu em celulares estreitos
+- Luzes de Natal até 7 de janeiro 🎄
+</pt-BR>
+<id>
+Waktu yang lebih adil!
+
+- Beberapa level kartu memberi waktu terlalu sedikit: sekarang waktunya lebih banyak
+- Keempat penghitung buah kembali muat di menu pada ponsel sempit
+- Lampu Liburan sampai 7 Januari 🎄
+</id>
+<ru-RU>
+Время стало честнее!
+
+- На некоторых уровнях с карточками времени было слишком мало: теперь его больше
+- Все четыре счётчика фруктов снова помещаются в меню на узких телефонах
+- Новогодние огни до 7 января 🎄
+</ru-RU>
+<hi-IN>
+अब समय ज़्यादा सही!
+
+- कुछ कार्ड वाले लेवल में समय बहुत कम था: अब ज़्यादा समय मिलेगा
+- पतले फ़ोन पर मेनू में चारों फल काउंटर फिर से पूरे दिखते हैं
+- छुट्टियों की रोशनी 7 जनवरी तक 🎄
+</hi-IN>
+<de-DE>
+Fairere Zeiten!
+
+- Manche Kartenlevel gaben zu wenig Zeit: jetzt hast du mehr
+- Alle vier Fruchtzähler passen auf schmalen Handys wieder ins Menü
+- Festtagslichter bis zum 7. Januar 🎄
+</de-DE>
+<fr-FR>
+Des chronos plus justes !
+
+- Certains niveaux à cartes laissaient trop peu de temps : tu en as maintenant plus
+- Les quatre compteurs de fruits tiennent à nouveau dans le menu sur les téléphones étroits
+- Lumières des fêtes jusqu'au 7 janvier 🎄
+</fr-FR>
+```
+
+Sürüm adı (yalnızca panoda görünür): `62 (1.18)`
+
+**Derlendi, 24 Aralık; henüz yüklenmedi.** `release:fruithole`, gerçek
+reklamlar, `aeaa72b` üstünden (PR 17 ve sonrası içinde değil). 26 yükleme
+öncesi ölçüm geçti; telefonda denenmedi. Paketin kopyası:
+`paketler/fruithole-62-1.18.aab`. Kaan'a haber verilmeden Play'e gönderilmiyor.
