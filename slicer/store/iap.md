@@ -1,7 +1,13 @@
 # Play Console'daki iki ürün — Slice Rush
 
 **Durum: ikisi de etkin, 25 Aralık 2026.** Satın alma seçeneği kimliği
-ikisinde de `buy`, bütün ülkelerde açık. Kalan tek adım 5: telefonda deneme.
+ikisinde de `buy`, bütün ülkelerde açık.
+
+Aynı gün telefonda, sürüm 9 ve lisans testçisi hesabıyla denendi: iki fiyat
+da görünüyor (124,99 ve 184,99 TL), `slicerush_remove_ads` test kartıyla
+alındı, oyun kapatılıp açılınca duruyor, ×2 ve "▶ DEVAM ET" videosuz.
+Denenmedi: başlangıç paketinin alımı (reklamsızlık alınınca satır bilerek
+gizleniyor) ve silip kurunca geri gelmesi (cihazdaki ilerlemeyi siler).
 
 İkisi de **tek seferlik ürün**, kalıcı, abonelik değil.
 
