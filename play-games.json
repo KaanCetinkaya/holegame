@@ -1,0 +1,6 @@
+{
+  "_comment": "Play Games ayarları. gamesId: Play Console > Play Oyun Hizmetleri > Yapılandırma sayfasının üstündeki Proje Kimliği. bulutKayit: aynı sayfada 'Kayıtlı oyunlar' AÇIK yapıldıktan sonra true yapılır; false iken bulut kayıt oyunda hiç görünmez. Adımlar: BULUT.md",
+  "fruithole": { "gamesId": "501004425745", "bulutKayit": false },
+  "slicer": { "gamesId": "1086038553044", "bulutKayit": false },
+  "tycoon": { "gamesId": "760908805593", "bulutKayit": false }
+}
