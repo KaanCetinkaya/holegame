@@ -2243,8 +2243,8 @@ const PIECES = [
     } },
   // Kapı: bir demir, hemen ardından boşluk hizasında birkaç meyve. Doğru
   // yerde olmanın ödülü hemen geliyor.
-  { id: 'gate', minLevel: 2, weight: 3, build(c) {
-      const fromTop = rast() < 0.5;
+  { id: 'gate', minLevel: 2, weight: 3, build(c, yan = null) {
+      const fromTop = yan ?? rast() < 0.5;
       const gapY = fromTop ? LANE_LOW + 0.55 : LANE_HIGH - 0.55;
       if (!c.bar(fromTop, gapY)) { c.fruit(c.y); return c.y; }
       for (let k = 0; k < 3 + ((rast() * 3) | 0); k++) c.fruit(gapY);
@@ -2792,11 +2792,44 @@ function buildCourse(n) {
   }
   const havuz = n === 2 ? pool.filter(p => p.id !== 'gate') : pool;
   const total = havuz.reduce((a, p) => a + agirlik(p, n), 0);
+  // Her tahtada en az bir üstten, bir alttan demir.
+  //
+  // Parça seçimi zar olduğu için tahtaların bir kısmı hiç soru sormuyordu.
+  // Ölçüldü (`scratchpad/slsabit.mjs`, 60'ar tahta): 3. bölümün %20'sinde,
+  // 10. bölümün %15'inde tek demir yoktu, ve 3-4. bölümlerin yarısı parmağı
+  // hep dipte (ya da tepede) tutarak bitiyordu. Tek taraftan demir yetmiyor:
+  // cevabı "bir uca git ve bekle". Eksik kalan taraf parkurun üçte birinde ve
+  // üçte ikisinde bir kapıyla tamamlanıyor; zarın kendisi yettiyse hiçbir şey
+  // eklenmiyor. Günün parkuru dışarıda: tablodaki puanlar aynı tahtada
+  // kazanılıyor, sürümler ayrı tahta kurarsa sıralama bozulur.
+  //
+  // `SERT_BAS`tan sonra da dışarıda: orada zor parçalar kendiliğinden sık
+  // (20. bölümde tek uçta bekleyen %5'in altında) ve eklenen kapı yalnızca
+  // geliri kesiyordu — en pahalı bıçak 87-91. bölümden 105-113'e kaymıştı.
+  const orta = (LANE_LOW + LANE_HIGH) / 2;
+  const gate = havuz.find(p => p.id === 'gate');
+  const eksikYan = () => {
+    if (n < 3 || n > SERT_BAS || gunlukGun || slot < slots * 0.3) return null;
+    const demir = items.filter(i => i.kind === 'bar');
+    // Pencerenin iki gövdesi aynı `d`'de ama dipten ya da tepeden geçilebilen
+    // bir yanı kalabiliyor; hangi ucu kapattığını boşluğun yeri söylüyor.
+    const pencere = i => demir.some(j => j !== i && j.d === i.d);
+    const dip = demir.some(i => !i.fromTop && (!pencere(i) || i.gapY > orta));
+    const tepe = demir.some(i => i.fromTop && (!pencere(i) || i.gapY < orta));
+    if (!dip && !tepe) return rast() < 0.5;
+    if (slot < slots * 0.6 || (dip && tepe)) return null;
+    return !tepe;
+  };
   while (slot < slots && guard++ < 200) {
-    let roll = rast() * total, pick = havuz[0];
-    for (const p of havuz) { roll -= agirlik(p, n); if (roll <= 0) { pick = p; break; } }
+    const yan = eksikYan();
+    let pick = gate;
+    if (yan === null) {
+      let roll = rast() * total;
+      pick = havuz[0];
+      for (const p of havuz) { roll -= agirlik(p, n); if (roll <= 0) { pick = p; break; } }
+    }
     const once = sayac();
-    c.y = c.clamp(pick.build(c));
+    c.y = c.clamp(pick.build(c, yan));
     const sonra = sayac();
     sonParcalar.push({
       id: pick.id,

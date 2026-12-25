@@ -9,7 +9,29 @@ beri değişti, ve kapalı testteki kişinin neye bakacağını söyleyen tek
 
 ---
 
-## Bu sürüm (sürüm kodu 9)
+## Bu sürüm (sürüm kodu 10)
+
+3-17. bölümlerde her tahtada en az bir üstten, bir alttan demir var.
+Önceden bölümlerin bir kısmı dokunmadan ya da parmağı tek uçta tutarak
+bitiyordu (`scratchpad/slsabit.mjs`). Günün parkuru değişmedi.
+
+### İngilizce — `en-US` (168 karakter)
+
+```
+• Early levels got livelier: gates now come from above and below, so waiting in one spot no longer works
+• Empty courses without a single gate are gone from levels 3-17
+```
+
+### Türkçe — `tr-TR` (155 karakter)
+
+```
+• İlk bölümler canlandı: kapılar artık hem üstten hem alttan geliyor, tek yerde beklemek işe yaramıyor
+• 3-17. bölümlerde kapısız, boş geçen parkur kalmadı
+```
+
+---
+
+## Sürüm kodu 9
 
 ### İngilizce — `en-US` (255 karakter)
 
@@ -166,4 +188,4 @@ Kapalı testte bakılacak şeyler (4'te çıkanlar; 5'in yenileri 8-10):
 10. **Hatırlatma** — üçüncü bölüm geçilince izin bir kez soruluyor, 19:00'a
     tek bildirim kuruluyor. Telefonda henüz denenmedi (1 Aralık).
 
-Ölçümler: `npm run test:slicer` (31 ölçüm betiği).
+Ölçümler: `npm run test:slicer` (32 ölçüm betiği).

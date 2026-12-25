@@ -180,12 +180,12 @@ Levels 1-2 teach sliding, the clear screen shows the next goal, and there is an 
 
 *Üretime hazır olduğuna nasıl karar verdiniz?* (287 karakter)
 ```
-Complete and stable: endless levels, six blades, nine goals, a daily challenge, offline play. Each release goes through 31 automated check scripts on the packaged game. Rewarded video is always optional, and two one-time purchases (remove ads, starter pack) are never needed to progress.
+Complete and stable: endless levels, six blades, nine goals, a daily challenge, offline play. Each release goes through 32 automated check scripts on the packaged game. Rewarded video is always optional, and two one-time purchases (remove ads, starter pack) are never needed to progress.
 ```
 
-*Bu sefer neleri farklı yaptınız?* (260 karakter)
+*Bu sefer neleri farklı yaptınız?* (281 karakter)
 ```
-Since the 17 December review, build 9 shipped to testers. It targets the reason people left: a new daily challenge, a leaderboard and more to collect. Anonymous analytics show which level players stop at, so I can keep fixing the exact places where they leave.
+Since the 17 December review, builds 9 and 10 shipped to testers. They target the reason people left: a daily challenge, a leaderboard, more to collect, and early levels that no longer clear by holding still. Anonymous analytics show where players stop, so I can keep fixing it.
 ```
 
 Başvurudan önce:

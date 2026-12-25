@@ -594,6 +594,7 @@ ikisini birden). Tek tek de koşturulabilir:
     node scratchpad/slekran.mjs    # küçük telefonlarda ekranlar duruyor mu
     node scratchpad/slyildiz.mjs   # yıldız ekonomisi: üç yıldız alınabiliyor mu
     node scratchpad/slparca.mjs    # her parça tahtaya çıkıyor ve engelini koyuyor mu
+    node scratchpad/slsabit.mjs   # dokunmadan ya da tek uçta bekleyerek bölüm bitiyor mu
     node scratchpad/slilk.mjs     # yeni oyuncunun ilk yarım dakikası
     node scratchpad/slipucu.mjs   # tur başındaki satır: doğru anda mı, bir kez mi
     node scratchpad/sltani.mjs    # teşhis perdesi: el hareketi, beş bölüm, oyun bozukken
