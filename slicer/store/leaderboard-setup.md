@@ -23,5 +23,5 @@ Puanın tavanı değişecekse (`PUAN_TAVAN`) önce burası.
    girebiliyor; ötekiler düğmeyi görür ama açamaz. Yayın bütün Oyun
    Hizmetleri yapılandırmasını kapsıyor ve "Kayıtlı oyunlar"ı **kalıcı**
    yapıyor (`BULUT.md`), o yüzden 1. adımdan ve Kaan'ın onayından sonra.
-3. **Veri güvenliği formu**, sürüm 9 ile birlikte: Play Games oyuncu
-   kimliği ve puan Google'a gidiyor. Maddeler `BULUT.md`'dekiyle aynı.
+3. ~~Veri güvenliği formu~~: 25 Aralık 2026'da oyuncu kimliği ve puan
+   eklendi, incelemeye gönderildi (`listing.md`, "Veri güvenliği formu").

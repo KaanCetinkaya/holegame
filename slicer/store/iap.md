@@ -1,11 +1,11 @@
 # Play Console'daki iki ürün — Slice Rush
 
-**Durum: açılmadı.** Fiyatlar öneri; Kaan onaylamadan ürün açılmıyor.
-Açılana kadar oyundaki satırlar fiyat yerine "—" gösteriyor ve basılamıyor.
+**Durum: ikisi de etkin, 25 Aralık 2026.** Satın alma seçeneği kimliği
+ikisinde de `buy`, bütün ülkelerde açık. Kalan tek adım 5: telefonda deneme.
 
 İkisi de **tek seferlik ürün**, kalıcı, abonelik değil.
 
-| Ürün kimliği | Ad | Açıklama | Önerilen fiyat |
+| Ürün kimliği | Ad | Açıklama | Fiyat |
 |---|---|---|---|
 | `slicerush_remove_ads` | Remove ads | Carry on after a crash and take double coins without watching a video. | $1.99 |
 | `slicerush_starter` | Starter pack | 3,000 coins to spend on blades, and all the rewarded videos are skipped. | $2.99 |
@@ -14,7 +14,7 @@ Açılana kadar oyundaki satırlar fiyat yerine "—" gösteriyor ve basılamıy
 kez kullanılan kimlik geri alınamıyor.
 
 Fiyatların gerekçesi: Fruit Hole'un aynı iki ürünü bu fiyatlarda. Play'in
-Motor Works'te verdiği TL karşılıkları $1.99 için 119,99, $2.99 için 184,99.
+verdiği TL karşılıkları $1.99 için 124,99, $2.99 için 184,99.
 
 3.000 altın, ilk üç bıçağın ikisini hemen alıyor (Bakır 300 + Zümrüt 900 ya
 da tek başına Safir 2.200). Altın (5.000) ve Obsidyen (11.000) hâlâ oynayarak
@@ -31,6 +31,8 @@ geliyor.
    kaydediyor). Motor Works'teki girişle aynı.
 4. İki ürünü yukarıdaki kimliklerle aç ve etkinleştir. Konsolun Türkçe
    arayüzünde fiyat **virgülle** giriliyor: `2.99` yazınca 299 oluyor.
+   Satın alma seçeneği kimliği boş kalırsa sebep söylemeden "Değişiklikleriniz
+   kaydedilemedi" diyor.
 5. Lisans testçisi hesabıyla telefonda dene: Bıçaklar ekranında iki fiyat
    da görünüyor mu, alınca çarpma ekranındaki düğme "▶ DEVAM ET" oluyor mu,
    uygulama silinip kurulunca reklamsızlık geri geliyor mu.

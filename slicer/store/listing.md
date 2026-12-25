@@ -108,10 +108,16 @@ satın alma **var** (sürüm 9'dan itibaren, iki kalıcı ürün: `iap.md`).
 
 ## Veri güvenliği formu
 
-- Toplanan kişisel veri: **yok** (ilerleme `localStorage`'da, cihazda kalıyor)
+- İlerleme `localStorage`'da, cihazda kalıyor; forma girmiyor.
 - Bulut kayıt açılınca form değişiyor: `BULUT.md`, "Veri güvenliği formu".
-- **Finansal bilgiler → Satın alma geçmişi**: satın almalı ilk sürümle
-  birlikte eklenmeli (`iap.md`, 3. adım).
+- 25 Aralık 2026'da üç satır eklendi ve incelemeye gönderildi; hiçbiri
+  paylaşılmıyor:
+  - **İşlem geçmişi** (satın alma geçmişinin Türkçe konsoldaki adı): zorunlu,
+    amaç Analiz
+  - **Kullanıcı kimlikleri** (Play Games oyuncu kimliği): isteğe bağlı, amaç
+    uygulama işlevi
+  - **Diğer işlemler** (liderlik tablosuna giden puan): isteğe bağlı, amaç
+    uygulama işlevi
 - Üçüncü taraf: **Google AdMob** (reklam kimliği ve ölçüm verisi)
 - Gizlilik politikası: **`docs/privacy-slicerush.html`**
   → `https://kaancetinkaya.github.io/holegame/privacy-slicerush.html`
