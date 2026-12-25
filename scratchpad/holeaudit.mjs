@@ -59,9 +59,19 @@ pg.on('response', r => {
   }
 });
 
-await pg.goto('http://localhost:8215/', { waitUntil: 'load' });
-await pg.waitForFunction(() => window.fruitHoleProbe, null, { timeout: 30000 });
-await pg.waitForTimeout(1500);
+// Yük altında SwiftShader'ın bağlamı açılışta bir saniyeliğine kopabiliyor.
+// Oyun o zaman kendini duraklatıyor (doğru davranış) ve aşağıdaki kapılar
+// bunu "ilk bölüm başlamadı" diye okuyordu. Bağlamı kopan açılış ölçüm
+// sayılmıyor: kayıt silinip baştan açılıyor.
+for (let deneme = 1; ; deneme++) {
+  await pg.goto('http://localhost:8215/', { waitUntil: 'load', timeout: 90000 });
+  await pg.waitForFunction(() => window.fruitHoleProbe, null, { timeout: 60000 });
+  await pg.waitForTimeout(3000);
+  if (!(await pg.evaluate(() => window.fruitHoleGl().logged))) break;
+  if (deneme === 4) { check(false, 'ÖLÇÜM YAPILAMADI: bağlam dört açılışta da koptu'); break; }
+  console.log(`  açılış ${deneme}: WebGL bağlamı koptu, baştan açılıyor`);
+  await pg.evaluate(() => localStorage.clear());
+}
 
 // Yeni oyuncunun gördüğü ilk ekran.
 //

@@ -60,7 +60,9 @@ const BOLUMLER = [
 
 for (const sahte of [false, true]) {
   console.log(`\n--- ${sahte ? 'sahte saatle' : 'gerçek saatle'} ---`);
-  for (const [lvl, not] of BOLUMLER) {
+  let deneme = 0;
+  for (let sira = 0; sira < BOLUMLER.length; sira++) {
+    const [lvl, not] = BOLUMLER[sira];
     const ctx = await br.newContext({ viewport: { width: 412, height: 915 } });
     const pg = await ctx.newPage();
     const errs = [];
@@ -91,6 +93,14 @@ for (const sahte of [false, true]) {
       oynanir = lvl === 1
         ? await pg.evaluate(() => window.fruitHoleWhere().state === 'playing')
         : await pg.isVisible('#playBtn');
+      // Bağlam açılışta koptuysa oyun kendini duraklatıyor (doğru davranış):
+      // o açılış ölçüm değil, aynı bölüm yeni profille baştan deneniyor.
+      if (!oynanir && deneme < 3 && await pg.evaluate(() => window.fruitHoleGl?.().logged)) {
+        console.log(`  bölüm ${lvl}: WebGL bağlamı koptu, baştan açılıyor`);
+        await ctx.close(); deneme++; sira--;
+        continue;
+      }
+      deneme = 0;
     }
     console.log(`  ${acildi && oynanir && !errs.length ? 'OK  ' : 'FAIL'} bölüm ${String(lvl).padStart(2)} — ${not}` +
       (errs.length ? `   ${errs[0]}` : acildi ? '' : '   perde kalkmadı'));
