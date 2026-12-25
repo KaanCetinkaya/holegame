@@ -146,3 +146,52 @@ açılır. Üç retin ortak noktası 16 Aralık'taki "Risk" maddesi: aylık etki
 cihaz 3, yani testçiler kayıtlı ama oyunu açmıyor. Cevapları yeniden
 yazmak bunu değiştirmez; bir sonraki başvurudan önce testçilerin oyunu
 gerçekten açması gerekiyor (`testers.md`, "oyunu aç" mesajı).
+
+## Dördüncü başvuru — 25 Aralık'ta hazırlandı, gönderilmedi
+
+Düğme en erken **1 Ocak** civarı açılıyor; Kaan "başvur" demeden
+gönderilmiyor. Seçimler eskisi gibi: "Ne zor ne de kolay", "Bilmiyorum".
+Hedef kitle ve "sizi ayıran ne" cevapları değişmiyor. Eski taslaktaki
+**"no purchases" artık yanlış**: 9'dan beri iki ürün var.
+
+`[N]` başvuru günü Play Console'dan okunacak (son 28 günün aylık etkin
+cihazı). 16 Aralık'ta 3'tü. Hâlâ 3 civarındaysa başvuru büyük ihtimalle
+yine döner ve sayaç 14 gün daha başa sarar; önce bunu Kaan'a söyle.
+
+*Testçileri nereden buldunuz?* (283 karakter)
+```
+Developer test-exchange groups on Telegram, where independent Android developers test each other's apps, plus friends in Turkey I asked directly. All joined through the Google Group linked to the closed test and installed from Play. Twelve have stayed opted in since the last review.
+```
+
+*Etkileşim beklentiyle tutarlı mı?* (267 karakter)
+```
+[N] devices were active in the last 28 days. Before the last review most testers opened the game once or twice and left, which was below what we expected. That is why the newest build adds a reason to come back every day: a daily course that is the same for everyone.
+```
+
+*Geri bildirim ve nasıl toplandı?* (276 karakter)
+```
+Via direct messages with screenshots, Play Console engagement data and my own play on a phone. The clearest finding was that people did not return after the first session; Turkish players also wanted their own language. The game is now in nine languages and has daily content.
+```
+
+*Ne değiştirdiniz?* (273 karakter)
+```
+Levels 1-2 teach sliding, the clear screen shows the next goal, and there is an optional daily reminder. New in build 9: a daily challenge with a fresh course each day, a leaderboard, 11 more blade looks to collect, and a fix for the blade pointing the wrong way in flight.
+```
+
+*Üretime hazır olduğuna nasıl karar verdiniz?* (287 karakter)
+```
+Complete and stable: endless levels, six blades, nine goals, a daily challenge, offline play. Each release goes through 31 automated check scripts on the packaged game. Rewarded video is always optional, and two one-time purchases (remove ads, starter pack) are never needed to progress.
+```
+
+*Bu sefer neleri farklı yaptınız?* (260 karakter)
+```
+Since the 17 December review, build 9 shipped to testers. It targets the reason people left: a new daily challenge, a leaderboard and more to collect. Anonymous analytics show which level players stop at, so I can keep fixing the exact places where they leave.
+```
+
+Başvurudan önce:
+
+- [ ] `[N]` doldurulmuş, cümle o sayıyla hâlâ doğru.
+- [ ] Sayaç 14 günü geçmiş, düğme açık.
+- [ ] Üretime terfi günü: Play Oyun Hizmetleri yayınlanmamışsa liderlik
+      tablosu test kullanıcısı olmayan oyuncuda açılmaz
+      (`leaderboard-setup.md`, "Kalan" 2). Yayın Kaan'ın onayıyla.

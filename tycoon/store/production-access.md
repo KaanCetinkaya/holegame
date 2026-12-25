@@ -182,3 +182,44 @@ sayaç "12 test kullanıcısı kesintisiz olarak 3 gündür kayıtlı"; inceleme
 tarihinden 14 gün sonrası, yani düğme en erken **4 Ocak** civarı açılır.
 Kapalı teste 25 Aralık'ta sürüm 12 gönderildi. Slice Rush'ın reddi
 (17 Aralık) ayrı: `slicer/store/production-access.md`.
+
+## İkinci başvuru — 25 Aralık'ta hazırlandı, gönderilmedi
+
+Düğme en erken **4 Ocak** civarı açılıyor; Kaan "başvur" demeden
+gönderilmiyor. Seçimler, hedef kitle, "ayıran ne" ve "testçileri nereden
+buldunuz" cevapları ilk başvurudakiyle aynı. Bu sefer **"Ek test" adımı
+çıkar** (Slice Rush'ta retten sonra çıktı).
+
+`[N]` başvuru günü Play Console'dan okunacak; 21 Aralık'ta 12'ydi.
+
+*Etkileşim beklentiyle tutarlı mı?* (251 karakter)
+```
+[N] devices were active in the last 28 days. Idle games are played in short visits, so that matched my expectation. What a small group could not show is the branch restart loop, which takes days of play; analytics now measure how far each player gets.
+```
+
+*Geri bildirim ve nasıl toplandı?* (275 karakter)
+```
+Via direct messages with screenshots, Play Console engagement data and my own play on a phone. The problems found: the tutorial stopped too early, the cash counter was cut off on small screens in Turkish, goods could get stuck, and the first minutes were too slow. All fixed.
+```
+
+*Ne değiştirdiniz?* (274 karakter)
+```
+The first shipment now pays a big bonus and the first manager costs only 5K, so the factory gets going sooner. Goal rewards grow with earnings, and the last three milestones, once out of reach, can be earned. Earlier builds fixed the tutorial, small screens and stuck goods.
+```
+
+*Üretime hazır olduğuna nasıl karar verdiniz?* (285 karakter)
+```
+Complete and stable: four stations, upgrades, managers, research, daily tasks, offline earnings and branches, with a backup code. Each release goes through 45 automated check scripts on the packaged game, including economy balance. Optional rewarded video and three one-time purchases.
+```
+
+*Bu sefer neleri farklı yaptınız?* (246 karakter)
+```
+After the 21 December review I reworked the first minutes and the end of the game: a quicker start, rewards that scale with earnings, reachable final milestones and a leaderboard. Build 12 went to the closed test on 25 December with all of these.
+```
+
+Başvurudan önce:
+
+- [ ] `[N]` doldurulmuş, cümle o sayıyla hâlâ doğru.
+- [ ] Sayaç 14 günü geçmiş, düğme açık.
+- [ ] Üretime terfi günü: liderlik tablosu için Play Oyun Hizmetleri
+      yayınlanmış olmalı (`BULUT.md`). Yayın Kaan'ın onayıyla.
