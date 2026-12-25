@@ -68,12 +68,33 @@ console.log('\n2) Ekran onu adıyla söylüyor');
 const yazi = await pg.evaluate(() => ({
   etiket: document.getElementById('prodTag').textContent.trim(),
   satir: [...document.querySelectorAll('.st .meta')].map(e => e.textContent.trim()),
+  altin: [...document.querySelectorAll('.st')].map((e, i) => e.classList.contains('neck') ? i : -1).filter(i => i >= 0),
 }));
 console.log(`     üst etiket: "${yazi.etiket}"`);
 yazi.satir.forEach((t, i) => console.log(`     satır ${i}: ${t}`));
 ok(/Foundry|Döküm/.test(yazi.etiket), 'üst etiket tutan istasyonu adıyla veriyor', yazi.etiket);
 ok(/HOLDING BACK|BEKLİYOR/i.test(yazi.satir[0]), 'Döküm satırında uyarı var', yazi.satir[0]);
+// 205'ten 240'a çıkmak burada yirmi dakikalık gelirden pahalı: çerçeve
+// darboğazda kalmalı, yoksa oyuncu parasını uzak bir kapıya gömer.
+ok(yazi.altin.join() === '1', 'kapı uzakken altın çerçeve darboğazda', yazi.altin.join());
 ok(!/HOLDING BACK|BEKLİYOR/i.test(yazi.satir.slice(1).join(' ')), 'diğer satırlarda uyarı yok');
+
+// Kapı yakınken (Pickup'a altı seviye) çerçeve Döküm'e geçiyor ve ne kazandıracağını
+// söylüyor; ekranda ikinci bir altın talimat kalmıyor.
+const yakin = await pg.evaluate(() => {
+  window.jeTutSkip();              // kayıt silmek öğreticiyi de geri alıyor
+  window.jeSetLevel(0, 104);
+  for (let i = 1; i < 4; i++) window.jeSetLevel(i, 118);
+  window.jeRefresh();
+  return { neck: window.jeProbe().neck,
+    satir: [...document.querySelectorAll('.st .meta')].map(e => e.textContent.trim()),
+    altin: [...document.querySelectorAll('.st')].map((e, i) => e.classList.contains('neck') ? i : -1).filter(i => i >= 0),
+    em: document.querySelectorAll('.st .meta em').length };
+});
+console.log(`     kapı yakınken satır 0: ${yakin.satir[0]}`);
+ok(yakin.neck !== 'Foundry' && yakin.altin.join() === '0', 'kapı yakınken altın çerçeve Döküm’de', yakin.altin.join());
+ok(/(UPGRADE|YÜKSELT) ▸ .+ ×3/.test(yakin.satir[0]), 've ne kazandıracağını yazıyor', yakin.satir[0]);
+ok(yakin.em === 1, 'ekranda tek altın talimat', `${yakin.em}`);
 
 // Oyuncu taklidi: `kural` hangi istasyonun alınacağına karar veriyor.
 // İkisi de **ekranda yazanı** okuyor, yani ölçülen şey oyunun verdiği

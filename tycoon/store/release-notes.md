@@ -69,6 +69,24 @@ Bienvenue dans Motor Works ! 🏭
 
 ---
 
+## Sürüm kodu 13 — yeni araç nerede
+
+Altın çerçeve artık yeni aracı tutan istasyonu gösteriyor: çerçeveyi
+izleyen oyuncu Pickup'ı 50. dakika yerine 4. dakikada görüyor
+(`scratchpad/tybosluk.mjs`). İki dil, kapalı test için. Üretime 13 ya da
+sonrası çıkarken 12'nin altındaki tablo ve mağaza notları burada da geçerli.
+
+```
+<en-US>
+• The gold frame now points to the station that unlocks your next car, and shows how much more it sells for
+• New cars arrive much sooner if you follow it
+</en-US>
+<tr-TR>
+• Altın çerçeve artık yeni aracı açacak istasyonu gösteriyor ve kaç kat fazlaya satılacağını yazıyor
+• Onu izlersen yeni araçlar çok daha erken geliyor
+</tr-TR>
+```
+
 ## Sürüm kodu 12 — kilometre taşları
 
 Bu sürüm yayına girerken mağaza açıklaması da dokuz dilde yenilenmeli

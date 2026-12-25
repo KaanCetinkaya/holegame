@@ -839,6 +839,7 @@ const METIN = {
   nextTier: [' · <b>{0}</b>: all at lv {1}', ' · <b>{0}</b>: hepsi {1}. seviyede'],
   nextTierOne: [' · <b>{0}</b>: {1} at lv {2}', ' · <b>{0}</b>: {1} {2}. seviyede'],
   tierHold:    ['<u>HOLDING BACK {0}</u>', '<u>{0} BEKLİYOR</u>'],
+  tierGo:      ['<em>UPGRADE ▸ {0} ×{1}</em>', '<em>YÜKSELT ▸ {0} ×{1}</em>'],
   topTier:  [' · top tier', ' · en üst kademe'],
   tier0:    ['iron', 'demir'],
   tier1:    ['steel', 'çelik'],
@@ -1069,6 +1070,7 @@ const CEVIRI = {
   nextTier: [" · <b>{0}</b>: todas en nv {1}"," · <b>{0}</b>: todas no nv {1}"," · <b>{0}</b>: semua di lv {1}"," · <b>{0}</b>: все на ур. {1}"," · <b>{0}</b>: सब लेवल {1} पर"," · <b>{0}</b>: alle auf St. {1}"," · <b>{0}</b> : toutes au niv {1}"],
   nextTierOne: [" · <b>{0}</b>: {1} en nv {2}"," · <b>{0}</b>: {1} no nv {2}"," · <b>{0}</b>: {1} di lv {2}"," · <b>{0}</b>: {1} на ур. {2}"," · <b>{0}</b>: {1} लेवल {2} पर"," · <b>{0}</b>: {1} auf St. {2}"," · <b>{0}</b> : {1} au niv {2}"],
   tierHold: ["<u>FRENA {0}</u>","<u>SEGURANDO {0}</u>","<u>MENAHAN {0}</u>","<u>ТОРМОЗИТ {0}</u>","<u>{0} रोक रहा है</u>","<u>BREMST {0}</u>","<u>BLOQUE {0}</u>"],
+  tierGo: ["<em>MEJORA ▸ {0} ×{1}</em>","<em>MELHORE ▸ {0} ×{1}</em>","<em>TINGKATKAN ▸ {0} ×{1}</em>","<em>УЛУЧШИ ▸ {0} ×{1}</em>","<em>अपग्रेड ▸ {0} ×{1}</em>","<em>AUSBAUEN ▸ {0} ×{1}</em>","<em>AMÉLIORER ▸ {0} ×{1}</em>"],
   topTier: [" · nivel máximo"," · nível máximo"," · tingkat tertinggi"," · высший класс"," · सबसे ऊँचा दर्जा"," · höchste Stufe"," · niveau maximal"],
   tier0: ["hierro","ferro","besi","железо","लोहा","Eisen","fer"],
   tier1: ["acero","aço","baja","сталь","स्टील","Stahl","acier"],
@@ -1557,6 +1559,31 @@ const tierHolders = () => {
   return G.lvl.map((l, i) => (l < nx.at ? i : -1)).filter(i => i >= 0);
 };
 const nextProduct = () => PRODUCTS[productTier() + 1] || null;
+
+// Altın çerçevenin durduğu istasyon: oyunun "şimdi bunu al" dediği yer.
+//
+// Eskiden her zaman darboğazdı ve o tavsiye yanlıştı. Ölçüldü (26 Aralık
+// 2026, `scratchpad/tybosluk.mjs`): yalnızca darboğazı alan oyuncu SUV'u
+// 1:41'de, Pickup'ı **49:47'de** görüyor — arada kırk altı dakika yeni
+// hiçbir şey yok. En zayıf istasyonu alan 3:29'da görüyor, çünkü kapı ona
+// bakıyor ve yeni araç satışı üçe katlıyor. "PICKUP BEKLİYOR" yazısı zaten
+// vardı ama küçük bir satırdı; çerçeve başka istasyonu gösteriyordu.
+//
+// Kural: kapıyı tutan istasyonları eşiğe çıkarmanın toplam bedeli
+// `KAPI_SN` saniyelik geliri geçmiyorsa çerçeve en zayıfa geçiyor. Sınır
+// ölçüldü (iki saat, 15 dakikada bir devir): 60 sn'de Luxury hiç açılmıyor,
+// 180'de 1:52, 600'de 1:00, 1200'de 0:55; 1800 ve 3600 bir şey katmıyor.
+const KAPI_SN = 1200;
+// Yeni aracın satış fiyatı şimdikinin kaç katı.
+const kapiKat = () => +(nextProduct().mult / product().mult).toFixed(1);
+function tavsiye(ch) {
+  if (G.tut < TUT.length || !(ch.income > 0)) return ch.neck;
+  const nx = nextProduct(), tutan = tierHolders();
+  if (!nx || !tutan.length) return ch.neck;
+  const bedel = tutan.reduce((a, i) => a + costOf(i, nx.at - G.lvl[i]), 0);
+  if (!(bedel <= ch.income * KAPI_SN)) return ch.neck;
+  return tutan.reduce((a, i) => G.lvl[i] < G.lvl[a] ? i : a, tutan[0]);
+}
 // `paidMult()` satın alınan çifte gelir. Burada çarpılıyor, `rateOf`'ta
 // değil: hız darboğaza ve tampon doluluğuna giriyor, para yalnızca
 // kasaya. Satılan bir çarpan oyunun dengesini yeniden şekillendirmemeli.
@@ -3712,12 +3739,13 @@ function metaSigdir(el, bits) {
 function refreshPanel() {
   const ch = chain();
   const tutanlar = tierHolders();
+  const al = tavsiye(ch);          // altın çerçeve: darboğaz ya da kapı
   for (let i = 0; i < STATIONS.length; i++) {
     const s = STATIONS[i], r = rows[i];
     const n = buyCount(i);
     const cost = n > 0 ? costOf(i, n) : Infinity;
     r.lvl.textContent = G.lvl[i];
-    r.el.classList.toggle('neck', i === ch.neck);
+    r.el.classList.toggle('neck', i === al);
     const hits = milestonesHit(i), nxt = nextMilestone(i);
     r.sub.textContent = `${fmt(rateOf(i))} ${T(s.unitT)}${T('perSec')}`;
     // A full bar turning red was meant to be self-explanatory and it was not:
@@ -3748,12 +3776,16 @@ function refreshPanel() {
     //   4. taş çarpanı — hedef
     //   5. müdür       — bir kez okunur, sonra dekor
     const bits = [];
-    if (i === ch.neck) bits.push(`<em>${T('bottleneck')}</em>`);
+    // Tek altın talimat: çerçeve kapıya geçtiyse darboğaz yazısı kalıyor
+    // ama rengi düşüyor, yoksa ekranda iki ayrı "bunu al" olurdu.
+    if (i === al && i !== ch.neck)
+      bits.push(T('tierGo', T(nextProduct().nameT), kapiKat()));
+    else if (i === ch.neck) bits.push(al === i ? `<em>${T('bottleneck')}</em>` : T('bottleneck'));
     else if (blocked) bits.push(`<u>${T('full', T(STATIONS[ch.neck].nameT))}</u>`);
     // Kademeyi tutan istasyon: darboğaz değilse oyuncunun onu
     // yükseltmesi için hiçbir sebebi yok ve kapı orada kilitli kalıyor.
     if (tutanlar.length && tutanlar.length < STATIONS.length &&
-        tutanlar.includes(i) && i !== ch.neck && !blocked)
+        tutanlar.includes(i) && i !== ch.neck && i !== al && !blocked)
       bits.push(T('tierHold', T(nextProduct().nameT)));
     if (i === nezaret) bits.push(T('nezaret', SUPERVISE));
     // Taş çarpanı tabandan değil, araştırmanın büyüttüğü **gerçek**
@@ -3772,6 +3804,13 @@ function refreshPanel() {
         : `<b>${MGRS[i].ad}</b>`);
     }
     metaSigdir(r.meta, bits);
+    // Müdür düğmesi dururken satır ~104 piksel ve tam cümle sığmıyor
+    // (`tyekran`): o zaman yalnızca hangi aracın açılacağı kalıyor,
+    // "Geländewagen" gibi uzun adlarda kat sayısı da düşüyor.
+    if (i === al && i !== ch.neck)
+      for (const kat of [` ×${kapiKat()}`, ''])
+        if (r.meta.scrollWidth > r.meta.clientWidth + 1)
+          r.meta.innerHTML = `<em>🔓 ${T(nextProduct().nameT)}${kat}</em>`;
     if (i < LAST) {
       const p = Math.min(100, (G.buf[i] / roomOf(i)) * 100);
       r.buf.style.width = p + '%';
@@ -5745,7 +5784,7 @@ window.jeTier = () => {
   const nx = nextProduct();
   return { kademe: productTier(), ad: T(product().nameT),
            sonraki: nx ? T(nx.nameT) : null, esik: nx ? nx.at : null,
-           tutan: tierHolders(), lvl: [...G.lvl] };
+           tutan: tierHolders(), tavsiye: tavsiye(chain()), lvl: [...G.lvl] };
 };
 // Çizim yükü. Ucuz bir Android'de kare hızını belirleyen şey bu:
 // kaç çizim çağrısı, kaç üçgen, kaç cisim. Konteynerde GPU yok, o

@@ -78,8 +78,8 @@ cd C:\Users\HP\holegame
 npm test
 ```
 
-Bu, geliştirilen iki oyunu koşturuyor: Motor Works (45 ölçüm, 5 dakika) ve
-Slice Rush (32, 18 dakika), toplam **77 ölçüm, ~23 dakika**. Tek tek:
+Bu, geliştirilen iki oyunu koşturuyor: Motor Works (46 ölçüm, 5 dakika) ve
+Slice Rush (32, 18 dakika), toplam **78 ölçüm, ~23 dakika**. Tek tek:
 `npm run test:tycoon`,
 `npm run test:slicer`. İkisinden önce `bulut` da koşuyor (üç oyunun bulut
 kaydı, ~1.5 dakika; tek başına `npm run test:bulut`). Fruit Hole ayrı, çünkü 92 ölçümü var:

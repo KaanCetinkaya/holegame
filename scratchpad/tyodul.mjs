@@ -157,7 +157,13 @@ ok(halka.sonraPuan - halka.oncePuan < 1, 'ödül prestij puanı üretmiyor',
 // (`ODUL_PAY`) sonra ölçülen: tek ödül kazancın en çok yarısı, dördüncü
 // müdür 5.5. dakikada. Günlük görevler rastgele seçiliyor, o yüzden müdür
 // eşiği ölçülenin altında: 3 dakika. Tavan kaldırılınca ikisi de düşüyor.
+//
+// Taze sayfada: `jeWipeProgress` önceki bölümlerin her izini silmiyor ve
+// ölçüm onlarla 173-206 sn arasında geziniyordu (eşik 180, yani zar).
+// Temiz sayfada elli ölçümün hepsi 287-325 sn, iki yapımda da.
 console.log('\n4) Ödül oyunu atlatıyor mu?');
+await pg.reload({ waitUntil: 'load', timeout: 90000 });
+await pg.waitForFunction(() => typeof window.jeProbe === 'function', null, { timeout: 60000 });
 const tempo = await pg.evaluate(() => {
   window.jeWipeProgress(); window.jeTutSkip(); window.jeDrawOff(true);
   window.jeAutoCarry(true); window.jeGive(18000);

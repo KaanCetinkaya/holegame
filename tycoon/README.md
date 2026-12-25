@@ -134,7 +134,7 @@ Kademe **zincirin en zayıf halkasına** bakıyor, en güçlüsüne değil. Tek 
 istasyonu 200. seviyeye çıkarıp yeni ürün açabilmek, oyunun bütün öğrettiği
 "dengeli büyüt" fikrinin tam tersi olurdu. Ölçüldü: 201/1/1/1 hâlâ Şehir.
 
-Eşikler en zayıf istasyonun seviyesi: **0 / 45 / 110 / 220 / 400**.
+Eşikler en zayıf istasyonun seviyesi: **0 / 45 / 110 / 175 / 240**.
 
 İlk hali 0/60/150/300/520'ydi ve ölçünce oyuncunun SUV'da takıldığı görüldü:
 otuz dakikada 119. seviyeye geliyor, üç saatte ancak 148'e — Kamyonet için
@@ -147,8 +147,32 @@ açılıyor, üçüncüsü prestijden sonrasına kalan havuç oluyor.
 | 1 | Şehir | 10 | 10 |
 | 45 | SUV | 32 | — |
 | 110 | Kamyonet | 100 | — |
-| 220 | Spor | 340 | — |
-| 400 | Lüks | 1.1K | — |
+| 175 | Spor | 340 | — |
+| 240 | Lüks | 1.1K | — |
+
+### Altın çerçeve yeni aracı gösteriyor
+
+Çerçeve her zaman darboğazdaydı. Onu dinleyen oyuncu SUV'u 1:41'de,
+Pickup'ı **49:47'de** görüyordu: ilk üç dakikada her şey açılıyor, sonra
+kırk altı dakika yeni hiçbir şey gelmiyordu (26 Aralık 2026'da ölçüldü).
+En zayıf istasyonu yükselten 3:29'da varıyordu.
+
+Artık kapıyı tutan istasyonları eşiğe çıkarmak yirmi dakikalık gelirden
+ucuzsa (`KAPI_SN`) çerçeve en zayıfına geçiyor ve satırda "YÜKSELT ▸
+Kamyonet ×3.1" yazıyor. Maliyet, eşik ve çarpanların hiçbiri değişmedi.
+Yalnızca çerçeveyi izleyen oyuncu, 15 dakikada bir devirle:
+
+| sınır | Pickup | Sports | Luxury |
+|---|---|---|---|
+| yok (eski) | 33:33 | 49:35 | 2 saatte yok |
+| 60 sn | 3:21 | 31:26 | 2 saatte yok |
+| 180 sn | 3:27 | 21:15 | 1:52:33 |
+| 600 sn | 4:16 | 22:09 | 59:36 |
+| **1200 sn** (seçilen) | 4:17 | 22:26 | 55:25 |
+| 3600 sn | 4:17 | 22:03 | 55:40 |
+
+Kapıda tutan: `tybosluk` (çerçeveyi izleyen oyuncu) ve `tykademe` (kapı
+uzakken çerçeve darboğazda, yakınken kapıda, ekranda tek altın talimat).
 
 ## Kilometre taşları
 
@@ -449,7 +473,8 @@ listenin dışında tut.
 `tycoon2` (üç saatlik eğri), `tycoon3` (prestij döngüsü), `tycoon5`
 (ürün kademeleri ve fiyat), `tycoon6` (MAKS alımı), `tyhiz` (ekrandaki
 hız kasayla uyuşuyor mu), `tyduvar` (devir ne zaman açılıyor),
-`tykademe` (araç kademeleri ulaşılabilir mi), `tydonanim` (fabrikanın beş
+`tykademe` (araç kademeleri ulaşılabilir mi), `tybosluk` (altın çerçeveyi
+izleyen oyuncu yeni araçları ne zaman görüyor), `tydonanim` (fabrikanın beş
 kaplaması görülüyor mu, ve altını araştırma mı açıyor), `tyuzun` (on beş devir:
 NaN, taşma, tavan), `tytasi` (elle taşımanın sınırı), `tytasma` (yüzen yazılar ekranda), `tyblock` (tıkalı
 hat).

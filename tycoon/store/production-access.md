@@ -209,12 +209,12 @@ The first shipment now pays a big bonus and the first manager costs only 5K, so 
 
 *Üretime hazır olduğuna nasıl karar verdiniz?* (285 karakter)
 ```
-Complete and stable: four stations, upgrades, managers, research, daily tasks, offline earnings and branches, with a backup code. Each release goes through 45 automated check scripts on the packaged game, including economy balance. Optional rewarded video and three one-time purchases.
+Complete and stable: four stations, upgrades, managers, research, daily tasks, offline earnings and branches, with a backup code. Each release goes through 46 automated check scripts on the packaged game, including economy balance. Optional rewarded video and three one-time purchases.
 ```
 
-*Bu sefer neleri farklı yaptınız?* (246 karakter)
+*Bu sefer neleri farklı yaptınız?* (273 karakter)
 ```
-After the 21 December review I reworked the first minutes and the end of the game: a quicker start, rewards that scale with earnings, reachable final milestones and a leaderboard. Build 12 went to the closed test on 25 December with all of these.
+After the 21 December review I reworked the start and the pacing: a quicker start, reachable final milestones, and the game now points to the station that unlocks the next car, so new cars come in minutes instead of nearly an hour. Builds 12 and 13 went to the closed test.
 ```
 
 Başvurudan önce:
