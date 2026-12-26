@@ -82,9 +82,9 @@ Bu, geliştirilen iki oyunu koşturuyor: Motor Works (46 ölçüm, 5 dakika) ve
 Slice Rush (32, 18 dakika), toplam **78 ölçüm, ~23 dakika**. Tek tek:
 `npm run test:tycoon`,
 `npm run test:slicer`. İkisinden önce `bulut` da koşuyor (üç oyunun bulut
-kaydı, ~1.5 dakika; tek başına `npm run test:bulut`). Fruit Hole ayrı, çünkü 92 ölçümü var:
-`npm run test:fruithole` yükleme öncesi bakılacak **26 ölçüm, ~41 dakika
-(Kaan'ın makinesinde ~47)**,
+kaydı, ~1.5 dakika; tek başına `npm run test:bulut`). Fruit Hole ayrı, çünkü 93 ölçümü var:
+`npm run test:fruithole` yükleme öncesi bakılacak **27 ölçüm, ~42 dakika
+(Kaan'ın makinesinde ~48)**,
 `npm run test:fruithole:tam` hepsi (saatler). Hepsi birden:
 `npm run test:all`.
 
@@ -122,6 +122,12 @@ yani oyuncu kaybedebilirdi. Kararı ölçen `holesaat` yalnızca tam takımda
 koşuyor ve her üç bölümden birine bakıyor, o üçü aradan kaçmıştı. Betik
 iki kapı kuruyor: hiçbir bölüm %90'ı geçmiyor (tabanla %84) ve ortanca
 %35'in altına düşmüyor, yani saat 2.8'in bolluğuna dönmüyor (%29).
+
+Listeye `holeok` da eklendi (26 Aralık, ~1 dakika). Öteki bütün botlar
+tahtanın tamamını biliyor; bu bot **yalnızca kadrajı** görüyor, oyuncu gibi.
+İlk koşuda çıkan: 5. bölümde 127 saniyenin 92'sinde ekranda hedef yoktu ve
+bölüm kaybediliyordu. Yol gösteren ok o gün bütün bölümlere açıldı.
+Oyuncunun ne yaşadığını soran bir ölçüm yazarken bu botu kullan.
 
 Takımın süresinin neredeyse tamamı tek betikte: `holeboot` ~1000 saniye,
 kalan on yedisi toplam ~720. Sebebi ölçtüğü şey değil, **çizim**: altmış

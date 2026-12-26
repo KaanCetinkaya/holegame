@@ -836,8 +836,100 @@ Directement dans le jeu !
 
 Sürüm adı (yalnızca panoda görünür): `63 (1.19)`
 
-**Derlendi, 25 Aralık; henüz yüklenmedi.** 62 aynı gün yayına girdi, birkaç
+**Yüklenmedi, yerini 64 aldı** (aşağıda). 25 Aralık'ta derlenmişti; 62 aynı gün yayına girdi, birkaç
 gün çökmesine bakılıp sonra gönderilecek. `release:fruithole`, gerçek
 reklamlar. 26 yükleme öncesi ölçüm geçti; dördü ilk koşuda makine yükünden
 düştü, tek başına geçti (`holeboot`un açılış kısmı). Paketin kopyası:
 `paketler/fruithole-63-1.19.aab`.
+
+## 64 (1.19)
+
+63 hiç yüklenmedi; bu paket onu da içeriyor ve onun yerine gidiyor. Tek ek:
+ekranda gidilecek meyve kalmayınca yol gösteren ok, bütün bölümlerde
+(README, "Yol gösteren ok bütün bölümlerde"). 7 Ocak'tan sonra yüklenirse
+son satırı her dilden sil.
+
+```
+<en-US>
+Straight into the game!
+
+- Can't see the fruit you need? An arrow now points the way
+- New players now start right in the first level, and the clock waits for your first move
+- Some card levels gave too little time: they now give you more
+- Holiday Lights is on until January 7 🎄
+</en-US>
+<tr-TR>
+Doğrudan oyuna!
+
+- Aradığın meyve ekranda yok mu? Artık bir ok yolu gösteriyor
+- Yeni oyuncular artık doğrudan ilk bölümde başlıyor, saat ilk hamleni bekliyor
+- Bazı kartlı bölümlerde süre çok azdı: artık daha fazla vaktin var
+- Yılbaşı tahtaları 7 Ocak'a kadar sürüyor 🎄
+</tr-TR>
+<es-419>
+¡Directo al juego!
+
+- ¿No ves la fruta que buscas? Ahora una flecha te muestra el camino
+- Quien juega por primera vez empieza directo en el primer nivel, y el reloj espera tu primer movimiento
+- Algunos niveles con tarjetas daban muy poco tiempo: ahora tienes más
+- Luces navideñas hasta el 7 de enero 🎄
+</es-419>
+<es-ES>
+¡Directo al juego!
+
+- ¿No ves la fruta que buscas? Ahora una flecha te muestra el camino
+- Quien juega por primera vez empieza directamente en el primer nivel, y el reloj espera tu primer movimiento
+- Algunos niveles con tarjetas daban muy poco tiempo: ahora tienes más
+- Luces navideñas hasta el 7 de enero 🎄
+</es-ES>
+<pt-BR>
+Direto para o jogo!
+
+- Não vê a fruta que procura? Agora uma seta mostra o caminho
+- Quem joga pela primeira vez já começa na primeira fase, e o relógio espera seu primeiro movimento
+- Algumas fases com cartões davam pouco tempo: agora você tem mais
+- Luzes de Natal até 7 de janeiro 🎄
+</pt-BR>
+<id>
+Langsung bermain!
+
+- Buah yang kamu cari tidak terlihat? Kini ada panah penunjuk arah
+- Pemain baru kini langsung mulai di level pertama, dan waktu menunggu gerakan pertamamu
+- Beberapa level kartu memberi waktu terlalu sedikit: sekarang waktunya lebih banyak
+- Lampu Liburan sampai 7 Januari 🎄
+</id>
+<ru-RU>
+Сразу в игру!
+
+- Не видно нужного фрукта? Теперь дорогу показывает стрелка
+- Новые игроки начинают прямо с первого уровня, а время ждёт вашего первого хода
+- На некоторых уровнях с карточками времени было слишком мало: теперь его больше
+- Новогодние огни до 7 января 🎄
+</ru-RU>
+<hi-IN>
+सीधे खेल में!
+
+- ज़रूरी फल नहीं दिख रहा? अब एक तीर रास्ता दिखाता है
+- नए खिलाड़ी अब सीधे पहले लेवल से शुरू करते हैं, और घड़ी आपकी पहली चाल का इंतज़ार करती है
+- कुछ कार्ड वाले लेवल में समय बहुत कम था: अब ज़्यादा समय मिलेगा
+- छुट्टियों की रोशनी 7 जनवरी तक 🎄
+</hi-IN>
+<de-DE>
+Direkt ins Spiel!
+
+- Gesuchte Frucht nicht im Bild? Jetzt zeigt dir ein Pfeil den Weg
+- Neue Spieler starten jetzt direkt im ersten Level, und die Uhr wartet auf deine erste Bewegung
+- Manche Kartenlevel gaben zu wenig Zeit: jetzt hast du mehr
+- Festtagslichter bis zum 7. Januar 🎄
+</de-DE>
+<fr-FR>
+Directement dans le jeu !
+
+- Le fruit cherché n'est pas à l'écran ? Une flèche t'indique le chemin
+- Les nouveaux joueurs commencent directement au premier niveau, et le chrono attend ton premier geste
+- Certains niveaux à cartes laissaient trop peu de temps : tu en as maintenant plus
+- Lumières des fêtes jusqu'au 7 janvier 🎄
+</fr-FR>
+```
+
+Sürüm adı (yalnızca panoda görünür): `64 (1.19)`

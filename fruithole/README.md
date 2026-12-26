@@ -725,8 +725,8 @@ birleştiriyor (yirmi parçalı araba yedi çizim). İki tuzak çıktı:
 
 ## Ölçümler
 
-    npm run test:fruithole        # yükleme öncesi küme, 21 betik, ~29 dakika
-    npm run test:fruithole:tam    # doksan iki betik, saatler
+    npm run test:fruithole        # yükleme öncesi küme, 27 betik, ~42 dakika
+    npm run test:fruithole:tam    # doksan üç betik, saatler
 
 Kümenin ayrı olmasının sebebi ölçülerek öğrenildi. Günlük meydan okuma
 **1 Ekim'den beri** herkese aynı tahtayı vermiyordu (aşağıda) ve bunu
@@ -7211,3 +7211,33 @@ hiç bölüm başlatmadan silinmişler (zayıf bir ipucu, kanıt değil).
   sayıyor (bkz. ANALITIK.md).
 
 **Ölçen dosyalar `scratchpad/holeaudit.mjs` (1. bölüm) ve `holefirst.mjs`.**
+
+## Yol gösteren ok bütün bölümlerde (26 Aralık)
+
+Ekranda gidilecek meyve kalmadığında kenarda bir ok çıkıyor: ortasında
+aranan meyvenin rengi (kartın noktasıyla aynı), ucunda yönü. Eskiden
+yalnızca devler görevinde vardı.
+
+Sebep ölçüldü. Oyunun bütün botları tahtanın tamamını biliyordu; bu kez
+**yalnızca kadrajı gören** bir bot 1-60'ı oynadı. Hedef tahtada olup
+ekranda olmadığında tahtayı yukarı aşağı geziyor:
+
+| bölüm | saat | oksuz | hedefsiz geçen | okla |
+|---|---|---|---|---|
+| 1 (kart) | 73 | 48 | 17 | 16 |
+| 5 (sipariş) | 51 | **127, kayıp** | 92 | 26 |
+| 6 (şerit) | 126 | **145, kayıp** | 44 | 102 |
+| 16 (şerit) | 165 | **182, kayıp** | 50 | 138 |
+| 59 (kart) | 121 | 103 | 59 | 44 |
+
+5. bölüm en kötüsü ve sebebi ekran görüntüsünde görünüyor: "her karpuzu
+ye" diyor, açılışta kadrajda tek karpuz yok.
+
+- **Ekranda yenebilir hedef varken ok yok**; 0.4 saniye bekliyor ki
+  meyveler arasında yanıp sönmesin.
+- Önce **şimdi yutulabilen** en yakın hedefi gösteriyor. Yalnızca büyükler
+  kaldıysa ok soluk: önce büyü.
+- Bulmacada yok (sırayı söylerdi). Günlük koşuda var, herkese aynı.
+- Saatler ve yıldız eşikleri değişmedi.
+
+**Ölçen dosyalar `scratchpad/holeok.mjs` ve `holedevok.mjs` (devler).**

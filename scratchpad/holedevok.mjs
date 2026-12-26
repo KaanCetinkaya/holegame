@@ -14,7 +14,9 @@
 //
 // Ölçülen dört şey:
 //
-//   1. Ok yalnızca devler görevinde çıkıyor — sıradan bir bölümde yok.
+//   1. Sıradan bir bölümün başında ok yok: hedef ekranda duruyor. (26
+//      Aralık'tan beri ok bütün bölümlerde var, ama yalnızca ekranda hedef
+//      kalmayınca; onu `holeok.mjs` ölçüyor.)
 //   2. Dev ekran dışındayken çıkıyor.
 //   3. Dev kadraja girince **kayboluyor**: görülen şeyi işaret etmiyor.
 //   4. Ok her zaman ekranın içinde duruyor — kenara sabitlenmesinin anlamı
@@ -94,7 +96,7 @@ console.log(`devler görevi: bölüm ${devBlm} · görevsiz ızgara: bölüm ${d
     return a;
   }, [duzBlm, 30]);
   console.log(`\ngörevsiz bölüm ${duzBlm} · görev ${o.gorev}`);
-  check(!o.gorunur, `${duzBlm}: görevsiz bölümde ok yok`, String(o.gorunur));
+  check(!o.gorunur, `${duzBlm}: hedef ekrandayken ok yok`, String(o.gorunur));
 }
 
 // 2-4. Devler görevi.
