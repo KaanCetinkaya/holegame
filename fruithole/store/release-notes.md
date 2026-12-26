@@ -933,3 +933,7 @@ Directement dans le jeu !
 ```
 
 Sürüm adı (yalnızca panoda görünür): `64 (1.19)`
+
+**Derlendi, 26 Aralık; henüz yüklenmedi.** `release:fruithole`, gerçek
+reklamlar. 27 yükleme öncesi ölçümün hepsi geçti. Telefonda denenmedi.
+Paketin kopyası: `paketler/fruithole-64-1.19.aab`.
