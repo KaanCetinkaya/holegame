@@ -27130,6 +27130,16 @@ const CARD_SWEEP_FLOOR = 0.7;
 // 1.6'ya indi, kart payıyla aynı gün ve aynı ölçümle (`CARD_SLACK`).
 const SWEEP_SLACK = 1.6;
 
+// Üç şerit tahtasının ek süresi (Kaan'ın kararı, 26 Aralık).
+//
+// Şeritte kart yok, tahtadaki her şey yenmek zorunda. Komşu bölümler 20
+// saniyede biterken yalnızca kadrajı gören ve çubuğu %70 iten bot (okla
+// birlikte) burada kaybediyordu: 6'da 134/126, 16'da 170/165, 56'da
+// 158/153 saniye. Öteki şeritler (26, 36, 46) aynı saatin yarısını bile
+// harcamıyor, yani `SWEEP_SLACK` doğru; dar olan bu üç tahta.
+// ×1.35 ile bot saatin %76-79'unu kullanıyor (`scratchpad/holeok.mjs`).
+const SERIT_EK = { 6: 1.35, 16: 1.35, 56: 1.35 };
+
 function levelTime() {
   if (!dailyRun && isPictureLevel(level)) {
     return Math.round(sweepSeconds() * PICTURE_SLACK * ease()) + upg('time') * 5;
@@ -27220,7 +27230,8 @@ function levelTime() {
     // üçüncü çağrı gözden kaçmıştı. Günlük koşuda `tahtaLvl()` günün
     // kendi sayısı, yani herkeste aynı.
     : 1 - Math.min(0.28, tierOf(tahtaLvl()) * 0.07);
-  return Math.round(base * squeeze * ease()) + upg('time') * 5;
+  const serit = dailyRun ? 1 : SERIT_EK[level] || 1;
+  return Math.round(base * squeeze * serit * ease()) + upg('time') * 5;
 }
 
 // İlk bölümler için ek süre, dördüncüden sonra sönüyor.

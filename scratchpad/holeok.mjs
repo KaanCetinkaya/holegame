@@ -18,9 +18,10 @@
 //   2. Ekranda hedef görünmeyen en uzun kesintisiz süre kısa.
 //   3. Ok yalnızca ekranda yenebilir hedef yokken var, gösterdiği parça
 //      gerçekten hedef, ve kendisi ekranın içinde.
-//   4. Bulmacada ok yok (sırayı söylerdi).
+//   4. Çubuğu %70 iten yavaş bot dar üç şerit tahtasını saatinde bitiriyor.
+//   5. Bulmacada ok yok (sırayı söylerdi).
 //
-// Bot elini kusursuz tutmuyor: çubuğu %85 itiyor. Çizim kapalı.
+// Bot elini kusursuz tutmuyor: çubuğu %85 itiyor (yavaş koşuda %70). Çizim kapalı.
 import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';
 import { createServer } from 'http';
 import { readFileSync } from 'fs';
@@ -50,13 +51,13 @@ const br = await chromium.launch({
   args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'],
 });
 
-async function oyna(lv, tohum) {
+async function oyna(lv, tohum, hiz = .85) {
   // Her koşu kendi sayfasında: bağlam uzun sayfada düşebiliyor (CLAUDE.md).
   const pg = await br.newPage({ viewport: { width: W, height: H } });
   await pg.addInitScript(FAKE);
   await pg.goto('http://localhost:8641/', { waitUntil: 'load' });
   await pg.waitForFunction(() => typeof window.fruitHoleHedefler === 'function', null, { timeout: 60000 });
-  const o = await pg.evaluate(([l, t, W, H]) => {
+  const o = await pg.evaluate(([l, t, W, H, hiz]) => {
     const F = 30;
     window.fruitHoleDrawOff(true);
     window.fruitHoleSeedField(t + l);
@@ -110,13 +111,13 @@ async function oyna(lv, tohum) {
         dx = -ez * yan + ex * .2; dz = ex * yan + ez * .2;
         const n = Math.hypot(dx, dz); dx /= n; dz /= n;
       }
-      window.fruitHoleSteer(dx * .85, dz * .85);
+      window.fruitHoleSteer(dx * hiz, dz * hiz);
       window.__step(1000 / F);
     }
     return { lv: l, dal, tur: pr.kind, saat: w0.timeLeft, bot: +(k / F).toFixed(1),
       bitti: window.fruitHoleWhere().state === 'won', kor: +kor.toFixed(1), enk: +enk.toFixed(1),
       okVar, gereksiz, yanlis, disarda, yutulan: window.__yutulan, gl: window.fruitHoleGl().logged };
-  }, [lv, tohum, W, H]);
+  }, [lv, tohum, W, H, hiz]);
   await pg.close();
   return o;
 }
@@ -126,6 +127,8 @@ const is = [];
 const TOHUM = (process.env.TOHUM || '4242,9000').split(',').map(Number);
 for (const t of TOHUM) for (const l of [1, 5, 6, 15, 16, 37, 52, 55, 59]) is.push([l, t]);
 is.push([18, 4242]);
+// Yavaş oyuncu: çubuğu %70 itiyor, dar üç şerit tahtasında (`SERIT_EK`).
+for (const l of [6, 16, 56]) is.push([l, 4242, .7]);
 const sonuc = [], dusen = [];
 // Üç sayfa ilk anda birden açılınca tarayıcının WebGL bağlamı düşüyor, oyun
 // da (doğru davranarak) duraklıyor. Isınma sayfası onu önlüyor; yine de
@@ -133,10 +136,10 @@ const sonuc = [], dusen = [];
 await oyna(1, 1);
 await Promise.all([0, 1, 2].map(async () => {
   while (is.length) {
-    const [l, t] = is.shift();
+    const [l, t, hiz] = is.shift();
     let o = null;
-    for (let i = 0; i < 3 && (!o || o.gl); i++) o = await oyna(l, t);
-    if (o.gl) dusen.push(`${l}/${t}`); else sonuc.push({ t, ...o });
+    for (let i = 0; i < 3 && (!o || o.gl); i++) o = await oyna(l, t, hiz);
+    if (o.gl) dusen.push(`${l}/${t}`); else sonuc.push({ t, hiz, ...o });
   }
 }));
 await br.close(); srv.close();
@@ -147,13 +150,16 @@ const check = (ok, ne, ek = '') => {
   console.log(`  ${ok ? 'OK  ' : 'FAIL'} ${ne}${ek ? '   ' + ek : ''}`);
   if (!ok) fails.push(ne);
 };
-for (const r of sonuc) console.log(`  ${String(r.lv).padStart(3)} ${r.dal.padEnd(8)} saat ${String(r.saat).padStart(6)} · bot ${String(r.bot).padStart(5)}` +
+for (const r of sonuc) console.log(`  ${String(r.lv).padStart(3)} ${r.dal.padEnd(8)}${r.hiz ? ' yavaş' : ''} saat ${String(r.saat).padStart(6)} · bot ${String(r.bot).padStart(5)}` +
   `${r.bitti ? '' : ' bitmedi'} · hedefsiz ${r.kor} (en uzun ${r.enk}) · ok ${r.okVar} kez`);
-const bulmaca = sonuc.filter(r => r.tur === 'bulmaca'), oyun = sonuc.filter(r => r.tur !== 'bulmaca');
+const bulmaca = sonuc.filter(r => r.tur === 'bulmaca'), oyun = sonuc.filter(r => r.tur !== 'bulmaca' && !r.hiz), yavas = sonuc.filter(r => r.hiz);
 const ad = rs => rs.map(r => `${r.lv}/${r.t}`).join(' ');
 check(!dusen.length, 'her koşu ölçülebildi', dusen.join(' '));
 const gec = oyun.filter(r => !r.bitti || r.bot > r.saat);
 check(!gec.length, 'kadrajı bilen bot her bölümü saatinde bitiriyor', ad(gec));
+// Ek süreden önce %103-107, ek süreyle %76-79. Koşu tohumlu, gürültüsüz.
+check(yavas.length === 3 && yavas.every(r => r.bitti && r.bot <= r.saat * .9), 'yavaş oyuncu 6, 16 ve 56\'yı saatin %90\'ında bitiriyor',
+  yavas.map(r => `${r.lv}:%${Math.round(100 * r.bot / r.saat)}`).join(' '));
 // Devler görevi dışarıda: orada bot devi yutacak kadar büyümek için başka
 // meyve yiyor, yani hedefin ekranda olmaması aramak demek değil.
 // Ölçülen (dört tohum) en çok 9.6; ok kapatılınca 62.

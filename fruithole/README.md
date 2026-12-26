@@ -7238,6 +7238,22 @@ ye" diyor, açılışta kadrajda tek karpuz yok.
 - Önce **şimdi yutulabilen** en yakın hedefi gösteriyor. Yalnızca büyükler
   kaldıysa ok soluk: önce büyü.
 - Bulmacada yok (sırayı söylerdi). Günlük koşuda var, herkese aynı.
-- Saatler ve yıldız eşikleri değişmedi.
+- Ok saatleri ve yıldız eşiklerini değiştirmedi.
 
 **Ölçen dosyalar `scratchpad/holeok.mjs` ve `holedevok.mjs` (devler).**
+
+## 6, 16 ve 56'ya ek süre (26 Aralık)
+
+Şerit tahtasında kart yok, her şey yenmek zorunda. Aynı bot çubuğu %70
+itince (yavaş oyuncu) okla bile kaybediyordu; komşu bölümler 20 saniyede
+bitiyor. Kaan üç tahtaya ek süre verdi (`SERIT_EK`, ×1.35):
+
+| bölüm | önce | bot | şimdi |
+|---|---|---|---|
+| 6 | 126 | 134 | 170 |
+| 16 | 165 | 170 | 223 |
+| 56 | 153 | 158 | 207 |
+
+Öteki şeritler (26, 36, 46) aynı saatle rahat bitiyor, onlara ve kartlı
+bölümlerin 1.6 kararına dokunulmadı. **Ölçen dosya
+`scratchpad/holeok.mjs`** (yavaş koşu).

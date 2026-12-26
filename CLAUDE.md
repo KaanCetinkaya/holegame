@@ -127,6 +127,7 @@ Listeye `holeok` da eklendi (26 Aralık, ~1 dakika). Öteki bütün botlar
 tahtanın tamamını biliyor; bu bot **yalnızca kadrajı** görüyor, oyuncu gibi.
 İlk koşuda çıkan: 5. bölümde 127 saniyenin 92'sinde ekranda hedef yoktu ve
 bölüm kaybediliyordu. Yol gösteren ok o gün bütün bölümlere açıldı.
+Aynı botun yavaşı 6, 16 ve 56'da okla da kaybediyordu; o üç tahta ek süre aldı.
 Oyuncunun ne yaşadığını soran bir ölçüm yazarken bu botu kullan.
 
 Takımın süresinin neredeyse tamamı tek betikte: `holeboot` ~1000 saniye,
