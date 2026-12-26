@@ -2579,6 +2579,18 @@ const agirlik = (p, n) => {
 
 // Son kurulan parkurun parça dökümü (ölçüm okuyor, oyun yazmıyor).
 let sonParcalar = [];
+// Tepki payı: iki engel arasında, tırmanma süresinin üstüne kaç saniye.
+//
+// Üreteç yalnızca "bıçak yetişir mi" diye soruyordu, yani iki demir tam
+// yetişme süresi arayla gelebiliyordu: kusursuz sürücü geçiyor, gözü ve
+// parmağı olan geçemiyor. Ölçüldü (27 Aralık 2026, `scratchpad/slyavas.mjs`):
+// çeyrek saniye geç tepki veren oyuncu 18, 20 ve 26. bölümlerde 48 koşunun
+// 18'ini bitiriyordu; bu payla 43'ünü. 30'dan sonrası bilerek zor kalıyor.
+// 0.5→0.15 denendi ve bırakıldı: aynı oyuncu 40. bölümde bile hiç
+// kaybetmiyordu.
+const PAY_AYAR = { bas: 0.3, son: 0.1, bit: 30 };
+const tepkiPayi = n => PAY_AYAR.son + (PAY_AYAR.bas - PAY_AYAR.son) *
+  Math.max(0, Math.min(1, (PAY_AYAR.bit - n) / (PAY_AYAR.bit - 3)));
 function buildCourse(n) {
   for (const it of items) { scene.remove(it.mesh); if (it.shadow) scene.remove(it.shadow); }
   items = [];
@@ -2590,6 +2602,14 @@ function buildCourse(n) {
   // The blade crosses the four-unit lane in about eight tenths of a second,
   // so call it five units a second and leave a little margin.
   const CLIMB = 5;
+  // Tepki payı (saniye): boşluğun yeri değişiyorsa iki engel arasına
+  // tırmanma süresinin üstüne ekleniyor. Bkz. `tepkiPayi`.
+  const PAY = tepkiPayi(n);
+  const yetisir = (d, gapY, oynak) => {
+    if (!lastBar) return true;
+    const yol = Math.abs(gapY - lastBar.gapY) + oynak;
+    return (d - lastBar.d) / runSpeed >= yol / CLIMB + (yol > 0.4 ? PAY : 0);
+  };
 
   let slot = 0;
   let lastBar = null;               // { d, gapY } — where the last bar forced it
@@ -2655,9 +2675,7 @@ function buildCourse(n) {
       // slots: at level 1 that is four tenths of a second to cross a lane
       // that takes a full second, which is not difficulty, it is a wall with
       // no way through.
-      if (lastBar && (d - lastBar.d) / runSpeed <
-          (Math.abs(gapY - lastBar.gapY) + oynak) / CLIMB)
-        return false;
+      if (!yetisir(d, gapY, oynak)) return false;
       const edge = fromTop ? gapY + 0.55 : gapY - 0.55;
       const h = fromTop ? (LANE_HIGH + 2.2) - edge : edge - (LANE_LOW - 2.2);
       if (h <= 0.6) return false;
@@ -2687,9 +2705,7 @@ function buildCourse(n) {
       const d = slot * SPACING;
       const g = salinim ? salinim.genlik : 0;
       const oynak = g + (lastBar ? lastBar.genlik || 0 : 0);
-      if (lastBar && (d - lastBar.d) / runSpeed <
-          (Math.abs(gapY - lastBar.gapY) + oynak) / CLIMB)
-        return false;
+      if (!yetisir(d, gapY, oynak)) return false;
       const ustKenar = gapY + aciklik / 2;
       const altKenar = gapY - aciklik / 2;
       // Salınan pencere şeritten taşmamalı: açıklık en yukarıdayken alt
@@ -4652,6 +4668,7 @@ window.sliceMix = (n = 1) => ({
 window.sliceMines = () => items.filter(i => i.kind === 'mine').map(i => ({
   d: +i.d.toFixed(2), y: +i.y.toFixed(2), r: i.r,
 })).sort((a, b) => a.d - b.d);
+window.slicePayAyar = o => ({ ...Object.assign(PAY_AYAR, o || {}) });
 window.sliceStart = n => bolumBaslat(n || level);
 // Günün parkuru ve görünümler. `gun` verilirse o günün parkuru kuruluyor.
 window.sliceChal = () => ({ ...chal, acik: chalAcik(), bugun: dayNumber(), oynanan: gunlukGun,

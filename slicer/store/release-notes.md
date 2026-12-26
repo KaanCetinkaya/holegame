@@ -9,7 +9,25 @@ beri değişti, ve kapalı testteki kişinin neye bakacağını söyleyen tek
 
 ---
 
-## Bu sürüm (sürüm kodu 10)
+## Bu sürüm (sürüm kodu 11)
+
+İki engel arasına tepki payı eklendi (`scratchpad/slyavas.mjs`).
+
+### İngilizce — `en-US` (156 karakter)
+
+```
+• Fairer gates: when two gates come back to back, you now get time to react between them
+• The sudden jump in difficulty around levels 18-26 is smoothed out
+```
+
+### Türkçe — `tr-TR` (143 karakter)
+
+```
+• Kapılar daha adil: arka arkaya gelen iki kapı arasında artık tepki verecek zamanın var
+• 18-26. bölümlerdeki ani zorluk sıçraması yumuşatıldı
+```
+
+## Önceki sürüm (sürüm kodu 10)
 
 3-17. bölümlerde her tahtada en az bir üstten, bir alttan demir var.
 Önceden bölümlerin bir kısmı dokunmadan ya da parmağı tek uçta tutarak
@@ -188,4 +206,4 @@ Kapalı testte bakılacak şeyler (4'te çıkanlar; 5'in yenileri 8-10):
 10. **Hatırlatma** — üçüncü bölüm geçilince izin bir kez soruluyor, 19:00'a
     tek bildirim kuruluyor. Telefonda henüz denenmedi (1 Aralık).
 
-Ölçümler: `npm run test:slicer` (32 ölçüm betiği).
+Ölçümler: `npm run test:slicer` (33 ölçüm betiği).

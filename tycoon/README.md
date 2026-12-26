@@ -244,6 +244,31 @@ Bu tablo bir öncekinin iki-üç katı. Sebebi oyunun kolaylaşması değil,
 ×2 hiç hesaba girmiyordu ve tablo gerçek oyunu olduğundan zayıf gösteriyordu.
 Gerçek oyuncu müdürü görür görmez alıyor, çünkü ×2 her zaman kârlı.
 
+### Oyun devri söylüyor
+
+Devir düğmesi 30 puanda açılıyordu ama menünün içindeydi ve oyun ondan hiç
+söz etmiyordu. Devretmeyen oyuncu Pickup'ı 5-7. dakikada, bir sonraki aracı
+38-41. dakikada görüyordu (27 Aralık 2026). Puanlar geliri kaça katlayınca
+devredilirse Sports ne zaman geliyor:
+
+| kat | sık bakan | seyrek bakan |
+|---|---|---|
+| hiç | 38:35 | 41:30 |
+| 1.5 | 21:45 | 33:45 |
+| 2 | 15:05 | 27:45 |
+| **3** (seçilen, `DEVIR_KAT`) | 15:30 | 21:00 |
+| 5 | 15:05 | 19:00 |
+| 8 | 18:25 | 22:00 |
+| 12 | 30:35 | 34:30 |
+
+×3 seçildi: ×5 ile neredeyse aynı, ama Luxury daha erken geliyor (34:30 /
+44:15) ve ilk devir 6-7. dakikaya, yani boşluğun başına düşüyor. O anda
+menü düğmesi altın oluyor; hiç devretmemiş oyuncuya bir kez de şerit çıkıyor.
+
+Devirden sonra araştırma ekranı kendiliğinden açılıyor: puanlar harcanmadan
+hiçbir işe yaramıyor ve harcama ekranı menünün içindeydi. Kapısı
+`tydevir`; tablo `node scratchpad/tydevir.mjs tablo` ile yeniden basılıyor.
+
 ## Müdürler devirde duruyor
 
 Müdür bir istasyonu ikiye katlıyor ve yükseltme gibi değil, kilometre taşı
@@ -474,7 +499,8 @@ listenin dışında tut.
 (ürün kademeleri ve fiyat), `tycoon6` (MAKS alımı), `tyhiz` (ekrandaki
 hız kasayla uyuşuyor mu), `tyduvar` (devir ne zaman açılıyor),
 `tykademe` (araç kademeleri ulaşılabilir mi), `tybosluk` (altın çerçeveyi
-izleyen oyuncu yeni araçları ne zaman görüyor), `tydonanim` (fabrikanın beş
+izleyen oyuncu yeni araçları ne zaman görüyor), `tydevir` (oyun şube
+devrini doğru anda söylüyor mu), `tydonanim` (fabrikanın beş
 kaplaması görülüyor mu, ve altını araştırma mı açıyor), `tyuzun` (on beş devir:
 NaN, taşma, tavan), `tytasi` (elle taşımanın sınırı), `tytasma` (yüzen yazılar ekranda), `tyblock` (tıkalı
 hat).

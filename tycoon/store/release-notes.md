@@ -8,6 +8,25 @@ altında; karakter sayıları başlıkların yanında.
 
 ---
 
+## Bu sürüm (sürüm kodu 14)
+
+Şube devri doğru anda söyleniyor, araştırma ekranı kendiliğinden açılıyor
+(`scratchpad/tydevir.mjs`).
+
+### İngilizce — `en-US` (186 karakter)
+
+```
+• The game now tells you when a new branch is worth opening: the menu button turns gold
+• After opening a branch, the research screen opens by itself so your points go to work right away
+```
+
+### Türkçe — `tr-TR` (159 karakter)
+
+```
+• Yeni şube açmaya değdiği anı artık oyun söylüyor: menü düğmesi altın oluyor
+• Şube açınca araştırma ekranı kendiliğinden geliyor, puanların hemen işe yarıyor
+```
+
 ## Üretime taşıma günü (sürüm kodu 11, 21 Aralık hazırlandı)
 
 Google üretim erişimini verince 11 kapalı testten **üretime terfi**

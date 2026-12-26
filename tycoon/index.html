@@ -54,6 +54,10 @@
              max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
   #prodTag b { color: #ffc44d; }
   #menuBtn { pointer-events: auto; cursor: pointer; padding: 7px 12px; flex: 0 0 auto; }
+  /* Şube devri değecek hâle geldiğinde menü düğmesi altın, içindeki devir
+     düğmesi de çerçeveli (`devirHazir`). */
+  #menuBtn.devir { background: #d8a13a; color: #2a1c05; }
+  #prestigeBtn.devir { outline: 3px solid #ffc44d; outline-offset: 2px; }
 
   /* ---- station panel -------------------------------------------------- */
   #panel {
@@ -737,6 +741,8 @@ const METIN = {
            'Bir <b>müdür</b> alabilirsin. Müdürü olan istasyon kendi kendine çalışıyor — hem de uygulama kapalıyken.'],
   tipNez: ['Your worker has nothing left to carry. Park him on the station marked <b>BOTTLENECK</b> — it runs ×{0} while he stands there.',
            'İşçinin taşıyacak malı kalmadı. Onu <b>DARBOĞAZ</b> yazan istasyonun başına park et — orada durduğu sürece o istasyon ×{0} çalışıyor.'],
+  tipDevir: ['You can open a <b>new branch</b>: tap ☰. The factory starts over, your managers stay, and <b>+{0} points</b> make the new one up to ×{1} faster.',
+             '<b>Yeni şube</b> açabilirsin: ☰ düğmesine dokun. Fabrika baştan başlar, müdürlerin kalır, <b>+{0} puan</b> yenisini ×{1} kata kadar hızlandırır.'],
   // Bildirim
   notifFullT: ['The yard is full', 'Önlük doldu'],
   notifFullB: ['{0} hours of production is waiting, and the line has stopped stacking.',
@@ -981,6 +987,7 @@ const CEVIRI = {
   ilkSevk: ["¡Primer envío! <b>+{0}</b> para hacer crecer tu fábrica.","Primeiro envio! <b>+{0}</b> para fazer sua fábrica crescer.","Pengiriman pertama! <b>+{0}</b> untuk mengembangkan pabrikmu.","Первая отгрузка! <b>+{0}</b> на развитие завода.","पहली डिलीवरी! फ़ैक्टरी बढ़ाने के लिए <b>+{0}</b>.","Erste Lieferung! <b>+{0}</b> für den Ausbau deiner Fabrik.","Première expédition ! <b>+{0}</b> pour agrandir ton usine."],
   tipMgr: ["Puedes pagar un <b>gerente</b>. Una estación con gerente funciona sola — y sigue funcionando con la app cerrada.","Você pode pagar um <b>gerente</b>. Uma estação com gerente funciona sozinha — e continua com o app fechado.","Kamu mampu membayar <b>manajer</b>. Stasiun dengan manajer berjalan sendiri — dan tetap berjalan saat aplikasi ditutup.","Тебе хватает на <b>менеджера</b>. Станция с менеджером работает сама — даже когда приложение закрыто.","तुम <b>मैनेजर</b> रख सकते हो। मैनेजर वाला स्टेशन खुद चलता है — और ऐप बंद होने पर भी चलता रहता है।","Du kannst dir einen <b>Manager</b> leisten. Eine Station mit Manager läuft von selbst — auch wenn die App geschlossen ist.","Tu peux te payer un <b>gérant</b>. Une station avec gérant tourne toute seule — même appli fermée."],
   tipNez: ["Tu trabajador ya no tiene nada que cargar. Déjalo en la estación marcada <b>CUELLO DE BOTELLA</b> — va ×{0} mientras esté ahí.","Seu trabalhador não tem mais nada para carregar. Deixe-o na estação marcada como <b>GARGALO</b> — ela roda ×{0} enquanto ele estiver lá.","Pekerjamu tidak punya apa-apa lagi untuk dibawa. Tempatkan dia di stasiun bertanda <b>HAMBATAN</b> — stasiun itu jalan ×{0} selama dia di sana.","Рабочему больше нечего носить. Поставь его на станцию с пометкой <b>УЗКОЕ МЕСТО</b> — пока он там, она работает ×{0}.","तुम्हारे मज़दूर के पास ढोने को कुछ नहीं बचा। उसे <b>रुकावट</b> वाले स्टेशन पर खड़ा करो — जब तक वह वहाँ है, स्टेशन ×{0} चलता है।","Dein Arbeiter hat nichts mehr zu tragen. Stell ihn auf die Station mit <b>ENGPASS</b> — sie läuft ×{0}, solange er dort steht.","Ton ouvrier n’a plus rien à porter. Place-le sur la station marquée <b>GOULOT</b> — elle tourne ×{0} tant qu’il y reste."],
+  tipDevir: ["Puedes abrir una <b>nueva sucursal</b>: toca ☰. La fábrica empieza de cero, tus gerentes se quedan y <b>+{0} puntos</b> hacen la nueva hasta ×{1} más rápida.","Você pode abrir uma <b>nova filial</b>: toque em ☰. A fábrica recomeça, seus gerentes ficam e <b>+{0} pontos</b> deixam a nova até ×{1} mais rápida.","Kamu bisa membuka <b>cabang baru</b>: ketuk ☰. Pabrik mulai dari awal, manajermu tetap, dan <b>+{0} poin</b> membuat yang baru hingga ×{1} lebih cepat.","Можно открыть <b>новый филиал</b>: нажми ☰. Завод начнётся заново, менеджеры останутся, а <b>+{0} очк.</b> ускорят новый до ×{1}.","तुम <b>नई ब्रांच</b> खोल सकते हो: ☰ दबाओ। फ़ैक्टरी शुरू से चलेगी, मैनेजर साथ रहेंगे, और <b>+{0} पॉइंट</b> नई फ़ैक्टरी को ×{1} तक तेज़ करेंगे।","Du kannst eine <b>neue Filiale</b> öffnen: Tippe auf ☰. Die Fabrik beginnt neu, deine Manager bleiben, und <b>+{0} Punkte</b> machen die neue bis zu ×{1} schneller.","Tu peux ouvrir une <b>nouvelle filiale</b> : touche ☰. L’usine repart de zéro, tes gérants restent, et <b>+{0} points</b> rendent la nouvelle jusqu’à ×{1} plus rapide."],
   notifFullT: ["El patio está lleno","O pátio está cheio","Halaman sudah penuh","Площадка заполнена","आँगन भर गया है","Der Hof ist voll","La cour est pleine"],
   notifFullB: ["Te esperan {0} horas de producción y la línea dejó de acumular.","{0} horas de produção esperam por você, e a linha parou de acumular.","{0} jam produksi menunggu, dan jalur berhenti menumpuk.","Тебя ждёт производство за {0} ч., и линия больше не копит.","{0} घंटे का उत्पादन इंतज़ार कर रहा है, और लाइन ने जमा करना बंद कर दिया है।","{0} Stunden Produktion warten, und die Linie stapelt nicht mehr.","{0} heures de production t’attendent, et la ligne n’empile plus."],
   notifIdleT: ["Tu línea está parada","Sua linha está parada","Jalurmu menganggur","Твоя линия стоит","तुम्हारी लाइन रुकी है","Deine Linie steht still","Ta ligne est à l’arrêt"],
@@ -1661,6 +1668,7 @@ const G = Object.assign({
   tutV: 0,                // öğreticinin sürümü (adım sayısı değişince)
   tipMgr: 0,
   tipNez: 0,              // nezaret ipucu gösterildi mi
+  tipDevir: 0,            // şube devri ipucu gösterildi mi
   // Günlük görevler: gün numarası, sayaçlar, seçilen üç görev.
   gun: null,
   res: {},                // araştırma seviyeleri, puanla alınıyor
@@ -1705,6 +1713,25 @@ const pointsFor = t => {
 const MIN_POINTS = 30;                   // do not offer a reset worth less
 const bankedPoints = () => pointsFor(G.lifetime);
 const pendingPoints = () => pointsFor(G.lifetime + G.totalEarned) - bankedPoints();
+
+// Devir ne zaman söylenmeli?
+//
+// Düğme 30 puanda açılıyor ama menünün içinde duruyordu ve oyun ondan hiç
+// söz etmiyordu. Pickup 5-7. dakikada geliyor; devretmeyen oyuncu bir
+// sonraki yeni aracı 38-41. dakikada görüyordu. Ölçüldü (27 Aralık 2026,
+// `scratchpad/tydevir.mjs`): puanlar geliri kaça katlayınca devredilirse
+// Sports ne zaman geliyor (sık bakan / seyrek bakan oyuncu):
+//
+//   ×1.5  21:45 / 33:45      ×5   15:05 / 19:00
+//   ×2    15:05 / 27:45      ×8   18:25 / 22:00
+//   ×3    15:30 / 21:00      ×12  30:35 / 34:30
+//
+// Kat, puanların hepsi hat hızına konursa çıkan sayı; o yüzden metinde
+// "kata kadar" yazıyor.
+const DEVIR_KAT = 3;
+const devirKat = () =>
+  (1 + (bankedPoints() + pendingPoints()) * 0.02) / (1 + bankedPoints() * 0.02);
+const devirHazir = () => pendingPoints() >= MIN_POINTS && devirKat() >= DEVIR_KAT;
 
 // ---------------------------------------------------------------------
 // Research — what the points are actually for
@@ -2500,6 +2527,23 @@ function tutNezaretIpucu() {
   saveNow();
   const el = $('tut');
   el.innerHTML = T('tipNez', SUPERVISE);
+  el.classList.add('show');
+  tipUntil = Date.now() + TIP_SURE;
+  setTimeout(() => { el.classList.remove('show'); }, TIP_SURE);
+}
+
+// Şube devri ipucu. Bir kez, ve yalnızca hiç devretmemiş oyuncuya; sonraki
+// şubelerde altın menü düğmesi yetiyor.
+function tutDevirIpucu() {
+  const hazir = devirHazir();
+  $('menuBtn').classList.toggle('devir', hazir);
+  $('prestigeBtn').classList.toggle('devir', hazir);
+  if (!hazir || G.tipDevir || G.branches > 0 || G.tut < TUT.length) return;
+  if (Date.now() < tipUntil) return;                  // şerit şu an başkasının
+  G.tipDevir = 1;
+  saveNow();
+  const el = $('tut');
+  el.innerHTML = T('tipDevir', fmt(pendingPoints()), Math.floor(devirKat()));
   el.classList.add('show');
   tipUntil = Date.now() + TIP_SURE;
   setTimeout(() => { el.classList.remove('show'); }, TIP_SURE);
@@ -3880,6 +3924,9 @@ const PRESTIGE_AT = () => {
 };
 
 $('menuBtn').onclick = () => {
+  // İpucu şeridi ekranların üstünde duruyor ve devir ipucu "☰'ye dokun"
+  // diyor: menü açılınca kalkmazsa menünün düğmelerini örtüyor.
+  if (G.tut >= TUT.length) $('tut').classList.remove('show');
   const ch = chain();
   $('kBranch').textContent = `${G.branches + 1} · ${T(yerSec().adT)}`;
   $('kBonus').textContent = `×${fmt(branchMult())}  (${T('unspent', fmt(freePoints()))})`;
@@ -4010,6 +4057,11 @@ $('pGo').onclick = () => {
   $('menu').classList.remove('show');
   refreshPanel();
   ping(660, 0.3);
+  // Puanlar harcanmadan hiçbir işe yaramıyor ve harcama ekranı menünün
+  // içinde: devreden oyuncu yeni fabrikaya çıplak başlıyordu.
+  renderResearch();
+  resDevirden = true;
+  $('research').classList.add('show');
 };
 
 // ---------------------------------------------------------------------
@@ -4267,14 +4319,19 @@ function renderResearch() {
   }
 }
 
+// Devirden sonra kendiliğinden açılan ekran kapanınca menüye değil,
+// yeni fabrikaya dönüyor.
+let resDevirden = false;
 $('resBtn').onclick = () => {
+  resDevirden = false;
   renderResearch();
   $('menu').classList.remove('show');
   $('research').classList.add('show');
 };
 $('resClose').onclick = () => {
   $('research').classList.remove('show');
-  $('menuBtn').onclick();
+  if (!resDevirden) $('menuBtn').onclick();
+  resDevirden = false;
 };
 
 // ---------------------------------------------------------------------
@@ -5223,7 +5280,7 @@ function tick(now) {
   sinceUI += dt;
   if (sinceUI > 0.12) {
     sinceUI = 0; refreshPanel(); refreshBoost(); lockGoals(); refreshGoalDot();
-    askNotif(); ilkSevkiyat(); tutGuncelle(); tutMudurIpucu(); tutNezaretIpucu(); gunuKur();
+    askNotif(); ilkSevkiyat(); tutGuncelle(); tutMudurIpucu(); tutNezaretIpucu(); tutDevirIpucu(); gunuKur();
   }
   sinceFloat += dt;
   if (sinceFloat > 0.55 && floatAcc > 0) {
@@ -5721,6 +5778,19 @@ window.jeTasSayisi = () => milestonesHit(0);
 // Nezaret: hangi bölmenin başındayız, çarpan ne, bölmeler nerede, ve
 // halkanın rengi. Çarpanın görünür olup olmadığı da ölçülüyor.
 window.jeNezaret = () => nezaret;
+window.jeDevir = () => ({
+  hazir: devirHazir(), kat: +devirKat().toFixed(2), soylendi: G.tipDevir,
+  altin: $('menuBtn').classList.contains('devir'),
+  arastirma: $('research').classList.contains('show'),
+  serit: $('tut').classList.contains('show') ? $('tut').textContent : '',
+});
+// Ölçüm için: ipucunun daha önce çıkıp çıkmadığını ve şeridi elle kur.
+window.jeDevirKur = ({ soylendi, sure, sube } = {}) => {
+  if (soylendi != null) G.tipDevir = soylendi;
+  if (sure != null) tipUntil = sure;
+  if (sube != null) G.branches = sube;
+};
+window.jeTutDevir = () => { tutDevirIpucu(); return window.jeDevir(); };
 window.jeTutNezaret = () => { tutNezaretIpucu(); return !!G.tipNez; };
 window.jeSupervise = () => SUPERVISE;
 window.jeBayZ = () => [...BAY_Z];
@@ -5885,7 +5955,7 @@ window.jeTutSkip = () => { G.tut = TUT.length; G.ilkSevk = 0; tutGuncelle(); ret
 // ipucunu **görmeli**. Ama mağaza karesi için o kutu, aramada görünen
 // tek karenin ortasına oturan dört satırlık siyah bir dikdörtgen.
 window.jeTipSus = () => {
-  G.tipMgr = 1; G.tipNez = 1; G.ilkSevk = 0;
+  G.tipMgr = 1; G.tipNez = 1; G.tipDevir = 1; G.ilkSevk = 0;
   $('tut').classList.remove('show');
   return true;
 };

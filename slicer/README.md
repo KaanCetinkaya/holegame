@@ -373,6 +373,29 @@ oran zaten %20'ye inmişken %23'ten %11'e düşmek "−%53" yazıyor, ve üç
 koşunun ikisi rastgele düşüyordu. Eşik de seçilerek değil ölçülerek
 kondu — aynı yapım üç kez koşturulup gürültünün beş puan olduğu görüldü.
 
+### İki engel arasında tepki payı
+
+Üreteç yalnızca "bıçak yetişir mi" diye soruyordu, yani iki demir tam
+yetişme süresi arayla gelebiliyordu. Kusursuz sürücü bunu geçiyor, insan
+geçemiyor. `slyavas.mjs` çeyrek saniye geç tepki veren, parmağı sınırlı
+hızda giden bir oyuncuyla oynuyor (27 Aralık 2026, 16 koşuda bitirilen):
+
+| bölüm | paysız | 0.3 → 0.1 sn (seçilen) |
+|---|---|---|
+| 3 | 16 | 16 |
+| 18 | 6 | 16 |
+| 20 | 7 | 13 |
+| 26 | 5 | 14 |
+| 30 | 5 | 4 |
+| 40 | 5 | 7 |
+
+Pay 3. bölümde 0.3, 30'da 0.1 saniye ve yalnızca boşluğun yeri
+değişiyorsa isteniyor. 0.5 → 0.15 bırakıldı: sürücünün kendi bakışıyla
+oynayan aynı oyuncu 40. bölümde bile hiç kaybetmiyordu.
+
+Yukarıdaki "ölçüsü yok" bölümüyle çelişmiyor: orada denenen iki acemi
+modelinde parmak hızı sınırsızdı. Fark, ikisi birlikte gelince çıkıyor.
+
 ## Hızlı yürütme
 
 `sliceStep(dt)` ve `sliceRun()` oyunu kare beklemeden ilerletiyor.
@@ -582,6 +605,7 @@ ikisini birden). Tek tek de koşturulabilir:
     node scratchpad/sldil.mjs      # dokuz dil: tablo tam mı, ekranda İngilizce kalıyor mu, taşıyor mu
     node scratchpad/slanalitik.mjs # analitik: her bölüm sonu, reklam ve bıçak alımı doğru olayla gidiyor mu
     node scratchpad/slegri.mjs     # zorluk düzgün mü artıyor, uçurum var mı
+    node scratchpad/slyavas.mjs    # gözü ve parmağı olan oyuncu nerede takılıyor
     node scratchpad/slkayit.mjs    # bozuk kayıt anahtarı oyunu öldürüyor mu
     node scratchpad/slsurucu.mjs   # bölüm bitirilebiliyor mu, geçilen engel öldürüyor mu
     node scratchpad/slses.mjs      # ses kapatılabiliyor mu, kapanınca susuyor mu
