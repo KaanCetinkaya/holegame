@@ -934,7 +934,7 @@ Directement dans le jeu !
 
 Sürüm adı (yalnızca panoda görünür): `65 (1.19)`
 
-**Derlendi, 26 Aralık; henüz yüklenmedi.** `release:fruithole`, gerçek
+**Gönderildi, 26 Aralık:** üretim kanalı, tam kullanıma sunma, "10/10 dil". `release:fruithole`, gerçek
 reklamlar. 27 yükleme öncesi ölçümün hepsi geçti. Telefonda denenmedi.
 Tam takımdaki `holesaat` bir kapıda düşüyor (saat yayılımı ×4.2, sınır ×3):
 7. bölüm fazla kolay, bot 60 saniyenin 10'unda bitiriyor. Bu sürümden önceki
