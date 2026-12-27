@@ -74,6 +74,38 @@ for (const [ad, d, a, sinir] of [['sık bakan', 3, 5, 1200], ['seyrek bakan', 1,
      `ilk devir ${f(o.devir)} · Sports ${f(o.ilk.Sports)}`);
 }
 
+console.log('\n1b) Günde dört kez dörder dakika giren oyuncu');
+// Boş oturum: dört dakikada en çok beş alım. Eşik hep ×3 iken 20
+// oturumun 10'undan çoğu boştu; şubeyle inen eşikle 2'si.
+const bos = await pg.evaluate(() => {
+  window.jeWipeProgress(); window.jeTutSkip(); window.jeAutoCarry(true);
+  const satir = [...document.querySelectorAll('.st')]; let bos = 0, devir = 0;
+  for (let ot = 1; ot <= 20; ot++) {
+    let al = 0;
+    if (ot > 1) {
+      window.jeOffline(6 * 3600);
+      for (const b of document.querySelectorAll('#welcome button')) if (/COLLECT|GOT/.test(b.textContent)) { b.click(); break; }
+      for (const s of document.querySelectorAll('.screen')) s.classList.remove('show');
+    }
+    for (let sn = 3; sn <= 240; sn += 3) {
+      window.jeRun(3);
+      for (let i = 0; i < 4; i++) window.jeBuyManager(i);
+      window.jeRefresh();
+      const once = '' + window.jeProbe().lvl;
+      window.jeBuy(satir.findIndex(e => e.classList.contains('neck')), 'max');
+      if ('' + window.jeProbe().lvl !== once) al++;
+      for (const g of window.jeGoals()) window.jeClaimGoal(g.id);
+      if (window.jeDevir().hazir) {
+        window.jePrestige(); window.jeAutoCarry(true); devir++;
+        for (let k = 0; k < 200; k++) for (const id of ['price', 'cheap', 'start', 'tas', 'line']) window.jeResBuy(id, 1);
+      }
+    }
+    if (al <= 5) bos++;
+  }
+  return { bos, devir };
+});
+ok(bos.bos <= 5, '20 oturumun en çok 5\'i boş geçiyor', `${bos.bos} boş · ${bos.devir} devir`);
+
 console.log('\n2) Ne zaman ve kaç kez söylüyor');
 const hal = (kat, oncekiler = {}) => pg.evaluate(({ kat, oncekiler }) => {
   window.jeWipeProgress(); window.jeTutSkip();

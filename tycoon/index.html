@@ -1728,10 +1728,14 @@ const pendingPoints = () => pointsFor(G.lifetime + G.totalEarned) - bankedPoints
 //
 // Kat, puanların hepsi hat hızına konursa çıkan sayı; o yüzden metinde
 // "kata kadar" yazıyor.
-const DEVIR_KAT = 3;
+//
+// Bu ilk şubeler için doğru. Sonrasında banka büyüdükçe ×3 günler
+// alıyor: günde dört kez dört dakika giren oyuncunun 36 oturumunun 26'sı
+// boş geçiyordu (oturumda en çok 5 alım). Eşik şubeyle iniyor.
+const DEVIR_KATLAR = [3, 3, 3, 2, 1.5, 1.25];
 const devirKat = () =>
   (1 + (bankedPoints() + pendingPoints()) * 0.02) / (1 + bankedPoints() * 0.02);
-const devirHazir = () => pendingPoints() >= MIN_POINTS && devirKat() >= DEVIR_KAT;
+const devirHazir = () => pendingPoints() >= MIN_POINTS && devirKat() >= DEVIR_KATLAR[Math.min(G.branches, DEVIR_KATLAR.length - 1)];
 
 // ---------------------------------------------------------------------
 // Research — what the points are actually for

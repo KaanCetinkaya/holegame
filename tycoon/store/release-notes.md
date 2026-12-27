@@ -8,7 +8,26 @@ altında; karakter sayıları başlıkların yanında.
 
 ---
 
-## Bu sürüm (sürüm kodu 14)
+## Bu sürüm (sürüm kodu 15)
+
+Yeni şubenin eşiği şube sayısıyla iniyor: ×3, 3, 3, 2, 1.5, 1.25
+(`scratchpad/tydevir.mjs`).
+
+### İngilizce — `en-US` (169 karakter)
+
+```
+• After your third branch, the game tells you sooner when a new one is worth opening
+• Short daily visits have more to do: far fewer sessions spent just waiting for cash
+```
+
+### Türkçe — `tr-TR` (166 karakter)
+
+```
+• Üçüncü şubeden sonra oyun yeni şubeye değdiği anı daha erken söylüyor
+• Günde kısa kısa girince yapacak daha çok şey var: para beklemekle geçen oturumlar çok azaldı
+```
+
+## Önceki sürüm (sürüm kodu 14)
 
 Şube devri doğru anda söyleniyor, araştırma ekranı kendiliğinden açılıyor
 (`scratchpad/tydevir.mjs`).

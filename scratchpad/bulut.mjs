@@ -92,7 +92,7 @@ async function olc(oyun, cikti) {
         submitScore: async () => {}, showLeaderboard: async () => {},
       } } };
     }, [girisli, hesap]);
-    ctx.setDefaultTimeout(15000);
+    ctx.setDefaultTimeout(60000);
     f.pg = await ctx.newPage();
     f.pg.on('pageerror', e => f.hata.push(String(e)));
     await f.pg.goto(kok + '/bos');
@@ -109,7 +109,7 @@ async function olc(oyun, cikti) {
       }, g);
     };
     f.kapat = async () => { await f.gizle(true); await f.pg.waitForTimeout(300); await f.pg.goto(kok + '/bos'); };
-    f.bekle = d => f.pg.waitForFunction(d => window.Bulut && window.Bulut.durum().durum === d, d, { timeout: 15000 })
+    f.bekle = d => f.pg.waitForFunction(d => window.Bulut && window.Bulut.durum().durum === d, d, { timeout: 60000 })
       .then(() => true, () => false);
     f.depo = () => f.pg.evaluate(() => ({ ...localStorage }));
     f.koy = kv => f.pg.evaluate(kv => { for (const k in kv) localStorage.setItem(k, kv[k]); }, kv);
@@ -148,7 +148,7 @@ async function olc(oyun, cikti) {
   await b.kapat();
   await a.ac();
   await a.pg.waitForFunction(([k, v, ty]) => { const h = localStorage.getItem(k);
-    return h && (ty ? JSON.parse(h).lvl[0] : h) === v; }, [O.bak, izB, oyun === 'tycoon'], { timeout: 15000 }).catch(() => {});
+    return h && (ty ? JSON.parse(h).lvl[0] : h) === v; }, [O.bak, izB, oyun === 'tycoon'], { timeout: 60000 }).catch(() => {});
   ok(await yerelIz(a) === izB, 'birinci telefon yetişti', `${await yerelIz(a)}`);
   const satin = Object.entries(O.haric).filter(([k]) => /iap/.test(k));
   const da = await a.depo();
@@ -168,7 +168,7 @@ async function olc(oyun, cikti) {
   await y.pg.click('#bulutKapat');
   await y.gizle(true); await y.gizle(false); await y.pg.waitForTimeout(500);
   ok(b4.data === once, '"sonra" denince buluta yazılmıyor');
-  await y.ac(); await y.pg.waitForSelector('#bulutBulut', { timeout: 15000 });
+  await y.ac(); await y.pg.waitForSelector('#bulutBulut', { timeout: 60000 });
   await Promise.all([y.pg.waitForEvent('load'), y.pg.click('#bulutBulut')]);
   ok(await y.bekle('tamam') && await yerelIz(y) === izB, 'bulut seçildi, o geldi', `${await yerelIz(y)}`);
   const sakli = oz((await y.depo()).bulut_onceki || '{"kv":{}}');
@@ -187,7 +187,7 @@ async function olc(oyun, cikti) {
   baslik('6) Aynı durumda "bu telefon" seçilirse');
   const b6 = yeniBulut(); b6.data = once;
   const z = await telefon(b6, O.A); await z.ac();
-  await z.pg.waitForSelector('#bulutTelefon', { timeout: 15000 });
+  await z.pg.waitForSelector('#bulutTelefon', { timeout: 60000 });
   await z.pg.click('#bulutTelefon');
   ok(await z.bekle('tamam') && bulutIz(b6) === izA && await yerelIz(z) === izA, 'telefondaki buluta çıktı');
   ok(iz(oz((await z.depo()).bulut_onceki || '{"kv":{}}').kv[O.bak]) === izB, 'buluttaki eski kayıt saklandı');

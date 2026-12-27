@@ -256,7 +256,7 @@ devredilirse Sports ne zaman geliyor:
 | hiç | 38:35 | 41:30 |
 | 1.5 | 21:45 | 33:45 |
 | 2 | 15:05 | 27:45 |
-| **3** (seçilen, `DEVIR_KAT`) | 15:30 | 21:00 |
+| **3** (seçilen, `DEVIR_KATLAR`) | 15:30 | 21:00 |
 | 5 | 15:05 | 19:00 |
 | 8 | 18:25 | 22:00 |
 | 12 | 30:35 | 34:30 |
@@ -264,6 +264,15 @@ devredilirse Sports ne zaman geliyor:
 ×3 seçildi: ×5 ile neredeyse aynı, ama Luxury daha erken geliyor (34:30 /
 44:15) ve ilk devir 6-7. dakikaya, yani boşluğun başına düşüyor. O anda
 menü düğmesi altın oluyor; hiç devretmemiş oyuncuya bir kez de şerit çıkıyor.
+
+×3 ilk üç şubenin eşiği; sonra 2, 1.5 ve 1.25'e iniyor. Banka büyüdükçe
+geliri üçe katlamak günler alıyordu. Günde dört kez dörder dakika giren,
+altın çerçeveyi izleyen oyuncunun 36 oturumu (boş = en çok 5 alım):
+
+| eşik | boş oturum | devir | son çarpan |
+|---|---|---|---|
+| hep ×3 | 26 | 6 | 21× |
+| **×3, 3, 3, 2, 1.5, 1.25** | 9 | 11 | 41× |
 
 Devirden sonra araştırma ekranı kendiliğinden açılıyor: puanlar harcanmadan
 hiçbir işe yaramıyor ve harcama ekranı menünün içindeydi. Kapısı

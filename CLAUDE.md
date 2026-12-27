@@ -164,6 +164,12 @@ kopya başka klasörde koşuyor. Eskiden bunu ayrı bir `kosu-win.mjs`
 yapıyordu ve betik listesini kendisi tutuyordu — takıma eklenen bir betik
 Windows'ta koşmuyordu. Kaldırıldı.
 
+**Takımı kısaltmanın yolu `--esanli=3`** (27 Aralık): `node
+scratchpad/kosu.mjs sl slice --esanli=3` betikleri yan yana koşturuyor. Aynı
+portu dinleyenler üst üste gelmiyor, kare süresi ölçenler ve `holeboot`
+sonda tek başına koşuyor. Varsayılan 1; bayraksız komutlar eskisi gibi
+sırayla.
+
 **İki takım aynı anda koşturulmaz.** `kosu.mjs` başlarken
 `scratchpad/ciktilar`'ı siliyor, yani ikinci koşu birincinin bütün
 çıktılarını götürüyor — ve kötü ihtimalde birincinin yazmaya

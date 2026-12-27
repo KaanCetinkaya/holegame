@@ -1,6 +1,6 @@
 // Gözü ve parmağı olan bir oyuncu nerede takılıyor?
 //
-//   node build-www.mjs && node scratchpad/slyavas.mjs        (eski: payı kapatır)
+//   node build-www.mjs && node scratchpad/slyavas.mjs        (eski: payı kapatır, eski30: son payı 0.1)
 //
 // Öteki ölçümler kusursuz sürücüyle oynuyor: gördüğü karede tepki veriyor
 // ve hedefe ışınlanıyor. O sürücü 40. bölüme kadar demire hiç çarpmıyordu.
@@ -29,13 +29,12 @@ await pg.waitForFunction(() => typeof window.sliceProbe === 'function', null, { 
 await pg.evaluate(eski => {
   window.sliceDrawOff(true);
   for (const e of document.querySelectorAll('.screen')) e.classList.remove('show');
-  if (eski) window.slicePayAyar({ bas: 0, son: 0 });
-}, process.argv[2] === 'eski');
+  if (eski) window.slicePayAyar(eski);
+}, { eski: { bas: 0, son: 0 }, eski30: { son: 0.1 } }[process.argv[2]] || null);
 
 let fail = 0;
 const ok = (c, ad, not = '') => { if (!c) fail++; console.log(`  ${c ? 'OK  ' : 'FAIL'} ${ad}   ${not}`); };
-const KOSU = 16;
-const oyna = n => pg.evaluate(({ n, KOSU }) => {
+const oyna = (n, KOSU) => pg.evaluate(({ n, KOSU }) => {
   const GEC = 15, HIZ = 6 / 60, GORUS = 1.8;      // kare, birim/kare, saniye
   let bitti = 0;
   for (let t = 0; t < KOSU; t++) {
@@ -57,17 +56,19 @@ const oyna = n => pg.evaluate(({ n, KOSU }) => {
   }
   return bitti;
 }, { n, KOSU });
-const grup = async (ad, liste) => {
+const grup = async (ad, liste, KOSU = 16) => {
   let b = 0; const s = [];
-  for (const n of liste) { const x = await oyna(n); b += x; s.push(`${n}: ${x}/${KOSU}`); }
+  for (const n of liste) { const x = await oyna(n, KOSU); b += x; s.push(`${n}: ${x}/${KOSU}`); }
   const o = b / (liste.length * KOSU);
   console.log(`     ${ad.padEnd(6)} %${Math.round(o * 100)}   ${s.join(' · ')}`);
   return o;
 };
-const ilk = await grup('ilk', [3, 4]), orta = await grup('orta', [18, 20, 26]), gec = await grup('geç', [36, 40]);
+const ilk = await grup('ilk', [3, 4]), orta = await grup('orta', [18, 20, 26]), duvar = await grup('30-33', [30, 31, 32, 33], 48), gec = await grup('geç', [36, 40]);
 ok(ilk >= 0.85, 'ilk demirli bölümler insanı durdurmuyor', `%${Math.round(ilk * 100)}`);
 // Ölçülen: payla %90, paysız %38.
 ok(orta >= 0.7, '18-26 arasında uçurum yok', `%${Math.round(orta * 100)}`);
+// Kapan 28'de geliyor, pay 30'da dibe iniyor: ikisi birleşince duvardı.
+ok(duvar >= 0.6, '30-33 arasında duvar yok', `%${Math.round(duvar * 100)}`);
 ok(gec <= 0.9, 'geç bölümler hâlâ zor', `%${Math.round(gec * 100)}`);
 console.log(fail ? `\n${fail} kontrol düştü` : '\nhepsi geçti');
 await br.close(); srv.close(); process.exit(fail ? 1 : 0);

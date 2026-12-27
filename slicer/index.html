@@ -2586,9 +2586,12 @@ let sonParcalar = [];
 // parmağı olan geçemiyor. Ölçüldü (27 Aralık 2026, `scratchpad/slyavas.mjs`):
 // çeyrek saniye geç tepki veren oyuncu 18, 20 ve 26. bölümlerde 48 koşunun
 // 18'ini bitiriyordu; bu payla 43'ünü. 30'dan sonrası bilerek zor kalıyor.
+// Ama son değer 0.1 iken 30-33 kendinden sonraki bölümlerden de zordu:
+// kapan 28'de geliyor, pay 30'da dibe iniyor. 0.2 ile çukur kapanıyor,
+// 40'lar zor kalıyor (tablo README'de).
 // 0.5→0.15 denendi ve bırakıldı: aynı oyuncu 40. bölümde bile hiç
 // kaybetmiyordu.
-const PAY_AYAR = { bas: 0.3, son: 0.1, bit: 30 };
+const PAY_AYAR = { bas: 0.3, son: 0.2, bit: 30 };
 const tepkiPayi = n => PAY_AYAR.son + (PAY_AYAR.bas - PAY_AYAR.son) *
   Math.max(0, Math.min(1, (PAY_AYAR.bit - n) / (PAY_AYAR.bit - 3)));
 function buildCourse(n) {

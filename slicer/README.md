@@ -380,7 +380,7 @@ yetişme süresi arayla gelebiliyordu. Kusursuz sürücü bunu geçiyor, insan
 geçemiyor. `slyavas.mjs` çeyrek saniye geç tepki veren, parmağı sınırlı
 hızda giden bir oyuncuyla oynuyor (27 Aralık 2026, 16 koşuda bitirilen):
 
-| bölüm | paysız | 0.3 → 0.1 sn (seçilen) |
+| bölüm | paysız | 0.3 → 0.1 sn |
 |---|---|---|
 | 3 | 16 | 16 |
 | 18 | 6 | 16 |
@@ -389,8 +389,20 @@ hızda giden bir oyuncuyla oynuyor (27 Aralık 2026, 16 koşuda bitirilen):
 | 30 | 5 | 4 |
 | 40 | 5 | 7 |
 
-Pay 3. bölümde 0.3, 30'da 0.1 saniye ve yalnızca boşluğun yeri
-değişiyorsa isteniyor. 0.5 → 0.15 bırakıldı: sürücünün kendi bakışıyla
+Pay 3. bölümde 0.3, 30'da 0.2 saniye ve yalnızca boşluğun yeri
+değişiyorsa isteniyor. İlk hâli 30'da 0.1'e iniyordu ve kapanın geldiği
+28. bölümle birleşince bir duvar kuruyordu (aynı oyuncu, 24 koşu, bitirilen):
+
+| bölüm | 0.1 | 0.2 (seçilen) | 0.25 | 0.3 |
+|---|---|---|---|---|
+| 28 | %79 | %79 | %83 | %71 |
+| 30 | %38 | %63 | %71 | %83 |
+| 31 | %54 | %67 | %75 | %71 |
+| 33 | %58 | %75 | %83 | %88 |
+| 36 | %33 | %88 | %88 | %79 |
+| 40 | %54 | %67 | %67 | %79 |
+
+0.2 yeten en küçük değer: çukuru kapatıyor, geç bölümler zor kalıyor. 0.5 → 0.15 bırakıldı: sürücünün kendi bakışıyla
 oynayan aynı oyuncu 40. bölümde bile hiç kaybetmiyordu.
 
 Yukarıdaki "ölçüsü yok" bölümüyle çelişmiyor: orada denenen iki acemi

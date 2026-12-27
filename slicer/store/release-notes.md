@@ -9,7 +9,26 @@ beri değişti, ve kapalı testteki kişinin neye bakacağını söyleyen tek
 
 ---
 
-## Bu sürüm (sürüm kodu 11)
+## Bu sürüm (sürüm kodu 12)
+
+30-33. bölümlerdeki duvar indirildi: 30'dan sonraki tepki payı 0.1 saniyeden
+0.2'ye çıktı (`scratchpad/slyavas.mjs`).
+
+### İngilizce — `en-US` (139 karakter)
+
+```
+• Levels 30-33 were harder than the ones after them: gates there now leave you more time to react
+• Later levels are still a real challenge
+```
+
+### Türkçe — `tr-TR` (143 karakter)
+
+```
+• 30-33. bölümler kendilerinden sonrakilerden bile zordu: artık kapılar arasında tepki verecek daha çok zaman var
+• Sonraki bölümler hâlâ zorlu
+```
+
+## Önceki sürüm (sürüm kodu 11)
 
 İki engel arasına tepki payı eklendi (`scratchpad/slyavas.mjs`).
 

@@ -27138,7 +27138,14 @@ const SWEEP_SLACK = 1.6;
 // 158/153 saniye. Öteki şeritler (26, 36, 46) aynı saatin yarısını bile
 // harcamıyor, yani `SWEEP_SLACK` doğru; dar olan bu üç tahta.
 // ×1.35 ile bot saatin %76-79'unu kullanıyor (`scratchpad/holeok.mjs`).
-const SERIT_EK = { 6: 1.35, 16: 1.35, 56: 1.35 };
+//
+// 27 Aralık: sebep bölüm değil **şekil**miş. Aynı yavaş bot 60'tan sonra
+// 66, 76, 86, 106, 116, 156, 176 ve 206'da da kaybediyordu (saatin
+// %105-126'sı), 96'da %95'teydi. Rozet, piramit ve yıldız her turda bol
+// bol yetişiyor (%23-57). Tur sıkıştırması bu şekillerde yok: içinden
+// yenecek pay olmadığı ölçüldü.
+const SERIT_EK = { spiral: 1.35, loops: 1.35, rings: 1.35,
+                   serpentine: 1.35, chevron: 1.35, spokes: 1.35 };
 
 function levelTime() {
   if (!dailyRun && isPictureLevel(level)) {
@@ -27218,7 +27225,8 @@ function levelTime() {
   // Sıkıştırma kart bölümünde de yok, ve sebebi siparişinkiyle aynı: kartın
   // saati zaten o tahtaya özel bir tur ölçümü, kaba bir üst sınır değil.
   // İçinde yenecek pay yok.
-  const squeeze = (missionKind === 'order' || cards.length)
+  const serit = !dailyRun && isRibbonLevel(level) && SERIT_EK[ribbonForLevel(level)] || 1;
+  const squeeze = (missionKind === 'order' || cards.length || serit > 1)
     ? 1
     // `tier()` değil, **tahtanın** turu: `tier()` oyuncunun bölümünü
     // okuyor ve günlük koşuda bu, aynı tahtaya farklı saat vermek
@@ -27230,7 +27238,6 @@ function levelTime() {
     // üçüncü çağrı gözden kaçmıştı. Günlük koşuda `tahtaLvl()` günün
     // kendi sayısı, yani herkeste aynı.
     : 1 - Math.min(0.28, tierOf(tahtaLvl()) * 0.07);
-  const serit = dailyRun ? 1 : SERIT_EK[level] || 1;
   return Math.round(base * squeeze * serit * ease()) + upg('time') * 5;
 }
 

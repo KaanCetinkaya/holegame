@@ -940,3 +940,19 @@ Tam takımdaki `holesaat` bir kapıda düşüyor (saat yayılımı ×4.2, sını
 7. bölüm fazla kolay, bot 60 saniyenin 10'unda bitiriyor. Bu sürümden önceki
 oyunda da aynı sayı.
 Paketin kopyası: `paketler/fruithole-65-1.19.aab`.
+
+## 66 (1.19) — kapalı test
+
+Şerit bölümlerinin ek süresi şekle bağlandı (`scratchpad/holeok.mjs`).
+Üretime gitmedi; oraya giderse on dilde not gerekir.
+
+```
+<en-US>
+• Ribbon levels after 60 gave too little time: now you have more
+• Same board, same fruit, a fairer clock
+</en-US>
+<tr-TR>
+• 60'tan sonraki şerit bölümlerinde süre azdı: artık daha çok vaktin var
+• Tahta aynı, meyveler aynı, saat daha adil
+</tr-TR>
+```

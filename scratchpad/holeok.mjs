@@ -18,7 +18,7 @@
 //   2. Ekranda hedef görünmeyen en uzun kesintisiz süre kısa.
 //   3. Ok yalnızca ekranda yenebilir hedef yokken var, gösterdiği parça
 //      gerçekten hedef, ve kendisi ekranın içinde.
-//   4. Çubuğu %70 iten yavaş bot dar üç şerit tahtasını saatinde bitiriyor.
+//   4. Çubuğu %70 iten yavaş bot dar şerit tahtalarını saatinde bitiriyor.
 //   5. Bulmacada ok yok (sırayı söylerdi).
 //
 // Bot elini kusursuz tutmuyor: çubuğu %85 itiyor (yavaş koşuda %70). Çizim kapalı.
@@ -127,8 +127,10 @@ const is = [];
 const TOHUM = (process.env.TOHUM || '4242,9000').split(',').map(Number);
 for (const t of TOHUM) for (const l of [1, 5, 6, 15, 16, 37, 52, 55, 59]) is.push([l, t]);
 is.push([18, 4242]);
-// Yavaş oyuncu: çubuğu %70 itiyor, dar üç şerit tahtasında (`SERIT_EK`).
-for (const l of [6, 16, 56]) is.push([l, 4242, .7]);
+// Yavaş oyuncu: çubuğu %70 itiyor, dar şerit tahtalarında (`SERIT_EK`).
+// Altı şeklin altısı da var; 206 aynı şeklin en sıkışık turu.
+const YAVAS = [6, 16, 56, 66, 76, 86, 96, 206];
+for (const l of YAVAS) is.push([l, 4242, .7]);
 const sonuc = [], dusen = [];
 // Üç sayfa ilk anda birden açılınca tarayıcının WebGL bağlamı düşüyor, oyun
 // da (doğru davranarak) duraklıyor. Isınma sayfası onu önlüyor; yine de
@@ -157,8 +159,8 @@ const ad = rs => rs.map(r => `${r.lv}/${r.t}`).join(' ');
 check(!dusen.length, 'her koşu ölçülebildi', dusen.join(' '));
 const gec = oyun.filter(r => !r.bitti || r.bot > r.saat);
 check(!gec.length, 'kadrajı bilen bot her bölümü saatinde bitiriyor', ad(gec));
-// Ek süreden önce %103-107, ek süreyle %76-79. Koşu tohumlu, gürültüsüz.
-check(yavas.length === 3 && yavas.every(r => r.bitti && r.bot <= r.saat * .9), 'yavaş oyuncu 6, 16 ve 56\'yı saatin %90\'ında bitiriyor',
+// Ek süreden önce %95-126, ek süreyle %65-79. Koşu tohumlu, gürültüsüz.
+check(yavas.length === YAVAS.length && yavas.every(r => r.bitti && r.bot <= r.saat * .9), 'yavaş oyuncu dar şeritleri saatin %90\'ında bitiriyor',
   yavas.map(r => `${r.lv}:%${Math.round(100 * r.bot / r.saat)}`).join(' '));
 // Devler görevi dışarıda: orada bot devi yutacak kadar büyümek için başka
 // meyve yiyor, yani hedefin ekranda olmaması aramak demek değil.

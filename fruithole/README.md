@@ -7257,3 +7257,21 @@ bitiyor. Kaan üç tahtaya ek süre verdi (`SERIT_EK`, ×1.35):
 Öteki şeritler (26, 36, 46) aynı saatle rahat bitiyor, onlara ve kartlı
 bölümlerin 1.6 kararına dokunulmadı. **Ölçen dosya
 `scratchpad/holeok.mjs`** (yavaş koşu).
+
+**27 Aralık: ek süre artık bölüme değil şekle bağlı.** Aynı yavaş bot
+60'tan sonra da kaybediyordu; şekiller 100 bölümde bir dönüyor:
+
+| bölüm | önce (saat) | bot | şimdi (saat 223) |
+|---|---|---|---|
+| 66 halkalar | 153 | 166 | %75 |
+| 76 yılan | 153 | 163 | %73 |
+| 86 kama | 153 | 160 | %72 |
+| 96 ağ | 153 | 146 | %65 |
+| 106 spiral | 153 | 164 | %73 |
+| 156 gül | 142 | 156 | %70 |
+| 176 yılan | 130 | 163 | %73 |
+| 206 spiral | 130 | 164 | %73 |
+
+Rozet, piramit ve yıldız (126, 136: %57, %27) olduğu gibi. Ek süreli
+şekillerde tur sıkıştırması da yok; bu yüzden 56'nın saati 207'den 223'e
+çıktı.

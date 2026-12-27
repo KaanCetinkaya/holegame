@@ -3,6 +3,7 @@
 //   node scratchpad/kosu.mjs            # hepsi
 //   node scratchpad/kosu.mjs ty         # yalnızca Motor Works
 //   node scratchpad/kosu.mjs sl slice   # Slice Rush
+//   node scratchpad/kosu.mjs ty --esanli=3   # üç betik yan yana
 //
 // Neden var: takımı koşturmanın tek yolu elle yazılan bir kabuk
 // döngüsüydü, ve o döngü Kaan'ın makinesinde çalışmıyor — orası
@@ -12,7 +13,7 @@
 //
 // Görsel üreten betikler listede yok: ölçüm değiller, dosya yazıyorlar.
 import { readdirSync, mkdirSync, writeFileSync, readFileSync, rmSync, existsSync } from 'fs';
-import { spawnSync } from 'child_process';
+import { spawn } from 'child_process';
 import { dirname, join, sep } from 'path';
 import { tmpdir } from 'os';
 import { fileURLToPath } from 'url';
@@ -142,12 +143,29 @@ function betik(ad) {
   return kopya;
 }
 
+// Yan yana koşturma (`--esanli=3`). Varsayılan 1, yani eskisi gibi sırayla.
+//
+// İki kural: aynı portu dinleyen iki betik üst üste gelmiyor, ve kare
+// süresi ya da gerçek zaman ölçenler (`TEK`) ötekiler bitince tek başına
+// koşuyor — yanında Chrome çalışırken ölçülen kare süresi o betiğin değil.
+const ESANLI = Math.max(1, +(process.argv.find(a => a.startsWith('--esanli=')) || '=1').split('=')[1] || 1);
+const TEK = ['holeperf', 'typerf', 'slframe', 'holeboot'];
+const portlar = ad => [...readFileSync(join(HERE, ad + '.mjs'), 'utf8')
+  .matchAll(/listen\((\d+)|(?:PORT|port)\s*=\s*(\d+)/g)].map(m => m[1] || m[2]);
+const calistir = ad => new Promise(bitti => {
+  const c = spawn(process.execPath, [betik(ad)], { cwd: ROOT });
+  const r = { stdout: '', stderr: '', status: null };
+  c.stdout.setEncoding('utf8').on('data', d => { r.stdout += d; });
+  c.stderr.setEncoding('utf8').on('data', d => { r.stderr += d; });
+  c.on('error', e => { r.stderr += e; });
+  c.on('close', kod => { r.status = kod; bitti(r); });
+});
+
 const dusen = [];
 const bas = Date.now();
-for (const ad of hepsi) {
+async function kos(ad) {
   const t = Date.now();
-  const r = spawnSync(process.execPath, [betik(ad)],
-    { cwd: ROOT, encoding: 'utf8' });
+  const r = await calistir(ad);
   const sn = ((Date.now() - t) / 1000).toFixed(0);
   // Betikler "geçti"yi farklı söylüyor; tek doğru ölçü çıkış kodu.
   // Son satırı yalnızca okunur bir özet olsun diye yazıyoruz.
@@ -168,6 +186,18 @@ for (const ad of hepsi) {
       console.log(`        ${r.stderr.trim().split('\n')[0].slice(0, 90)}`);
   }
 }
+const sira = ESANLI > 1 ? hepsi.filter(a => !TEK.includes(a)) : [...hepsi];
+const sonda = ESANLI > 1 ? hepsi.filter(a => TEK.includes(a)) : [];
+const dolu = new Set(), suren = new Set();
+while (sira.length || suren.size) {
+  const i = suren.size < ESANLI ? sira.findIndex(a => !portlar(a).some(p => dolu.has(p))) : -1;
+  if (i < 0) { await Promise.race(suren); continue; }
+  const [ad] = sira.splice(i, 1), pl = portlar(ad);
+  pl.forEach(p => dolu.add(p));
+  const is = kos(ad).then(() => { pl.forEach(p => dolu.delete(p)); suren.delete(is); });
+  suren.add(is);
+}
+for (const ad of sonda) await kos(ad);
 const toplam = ((Date.now() - bas) / 1000 / 60).toFixed(1);
 console.log(`\n${hepsi.length - dusen.length}/${hepsi.length} geçti · ${toplam} dakika`);
 if (dusen.length) console.log('düşen: ' + dusen.join(', '));
