@@ -6,7 +6,7 @@
     "uploaded": []
   },
   "fruithole": {
-    "versionCode": 66,
+    "versionCode": 67,
     "versionName": "1.19",
     "uploaded": [
       21,
@@ -51,7 +51,7 @@
       62,
       65
     ],
-    "built": 65,
+    "built": 66,
     "builtCodes": [
       46,
       47,
@@ -72,11 +72,12 @@
       62,
       63,
       64,
-      65
+      65,
+      66
     ]
   },
   "slicer": {
-    "versionCode": 12,
+    "versionCode": 13,
     "versionName": "1.0",
     "uploaded": [
       1,
@@ -89,9 +90,10 @@
       8,
       9,
       10,
-      11
+      11,
+      12
     ],
-    "built": 11,
+    "built": 12,
     "builtCodes": [
       1,
       2,
@@ -103,11 +105,12 @@
       8,
       9,
       10,
-      11
+      11,
+      12
     ]
   },
   "tycoon": {
-    "versionCode": 15,
+    "versionCode": 16,
     "versionName": "1.0",
     "uploaded": [
       2,
@@ -121,9 +124,10 @@
       11,
       12,
       13,
-      14
+      14,
+      15
     ],
-    "built": 14,
+    "built": 15,
     "builtCodes": [
       1,
       2,
@@ -138,7 +142,8 @@
       11,
       12,
       13,
-      14
+      14,
+      15
     ]
   }
 }
