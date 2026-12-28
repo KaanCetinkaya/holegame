@@ -12,6 +12,10 @@ değiştirildi. Oyun içi adlar (istasyonlar, araçlar, yerler) oyunun `CEVIRI` 
 sürümle birlikte incelemeye gönderildi. Yapay zeka beyanında Fruit Hole'daki gibi yalnızca ikon
 ve kapak işaretlendi (Kaan'ın kararı).
 
+28 Aralık'ta sekiz araçlı metin Play'e girildi (Kaan onayladı). Kilometre taşları da orada eskiydi
+(500, 750, 1000), 360, 375, 390 oldu. On girişin onu da bu dosyayla birebir karşılaştırıldı ve
+incelemeye gönderildi; yalnızca tam açıklama değişti.
+
 Sınırlar: ad 30, kısa açıklama 80, uzun açıklama 4000 karakter.
 
 ## en-US
