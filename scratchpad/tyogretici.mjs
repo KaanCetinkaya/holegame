@@ -137,6 +137,21 @@ ok(ipucu.once === 0, 'parası yetmezken çıkmıyor');
 ok(ipucu.sonra === 1, 'yetince çıkıyor');
 ok(/manager/i.test(ipucu.metin), 'müdürü anlatıyor');
 
+console.log('\n7) Öğreticiden önceki kayıt: müdürü var, dersi yok');
+// Kaan'ın telefonu, 29 Aralık: 205. seviyedeki fabrikada "işçiyi sürükle"
+// duruyordu. Taşınacak mal olmadığı için ders kapanamıyor, müşteri gelmiyordu.
+await pg.evaluate(() => {
+  window.jeWipeProgress();
+  for (let i = 0; i < 4; i++) { window.jeSetLevel(i, 50); window.jeGiveManager(i); }
+});
+await pg.waitForTimeout(500);
+const eski = await pg.evaluate(() => ({ id: window.jeTut().id, gelir: window.jeMus().var || window.jeMusBelir(),
+  z: +getComputedStyle(document.getElementById('tut')).zIndex,
+  perde: Math.min(...[...document.querySelectorAll('.screen')].map(e => +getComputedStyle(e).zIndex)) }));
+ok(eski.id === 'bitti', 'ders bitmiş sayılıyor', eski.id);
+ok(eski.gelir, 'müşteri gelebiliyor');
+ok(eski.z < eski.perde, 'şerit açılan ekranların altında', `${eski.z} < ${eski.perde}`);
+
 console.log(fail ? `\n${fail} kontrol düştü` : '\nhepsi geçti');
 process.exitCode = fail ? 1 : 0;
 await br.close(); srv.close();

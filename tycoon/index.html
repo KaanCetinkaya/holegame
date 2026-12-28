@@ -361,7 +361,9 @@
   /* Öğretici şeridi. Panelin hemen üstünde duruyor: oyuncunun bakacağı
      yer ile söylenen şey arasında mesafe olmamalı. */
   #tut {
-    position: absolute; left: 12px; right: 12px; z-index: 6;
+    /* Perdelerin (5) altında: üstlerine binip yedek kodunun düğmesini
+       kapatıyordu (Kaan'ın telefonu, 29 Aralık). */
+    position: absolute; left: 12px; right: 12px; z-index: 4;
     bottom: calc(56% + 10px);
     display: none; pointer-events: none;
     background: rgba(16,18,24,.92); border: 2px solid rgba(255,196,77,.55);
@@ -2550,6 +2552,10 @@ function tutDurum() {
 let tipUntil = 0;
 
 function tutGuncelle() {
+  // Müdürü olanın öğreticisi bitmiş sayılıyor. Müdür malı kendisi taşıdığı
+  // için "yığından al" adımı bir daha kapanamıyordu: öğreticiden önceki bir
+  // kayıtta ders sonsuza kadar duruyor, müşteri ve sipariş hiç gelmiyordu.
+  if (G.tut < TUT.length && G.mgr.some(Boolean)) { G.tut = TUT.length; saveNow(); }
   if (Date.now() < tipUntil) return;       // şerit şu an ipucunun
   const el = $('tut');
   if (G.tut >= TUT.length) {
@@ -5675,7 +5681,7 @@ window.jeWipeProgress = () => {
   // reddediliyor ve ölçüm "sayaç artmadı" diye yanlış sonuç veriyor.
   G.claimed = []; G.goalVal = {}; G.res = {}; G.boosts = 0;
   G.boostUntil = 0; G.boostReady = 0;
-  G.tut = 0; G.tipMgr = 0; tutYurudu = false;
+  G.tut = 0; G.tipMgr = 0; G.tipNez = 0; tipUntil = 0; tutYurudu = false;
   // Hediye ölçümlerin kasasına karışmasın; onu ölçen betik kendisi kuruyor.
   G.ilkSevk = 0;
   G.gun = null; gunuKur();
