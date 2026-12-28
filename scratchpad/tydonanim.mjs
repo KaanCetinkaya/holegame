@@ -216,7 +216,9 @@ console.log(`  dört koşunun toplamı: ${DEVIR * DAKIKA * 4} benzetim dakikası
 //      varken hatta yatıran oyuncu altını hiç görmüyordu ve kapı bunu
 //      arıyordu. 28 Aralık 2026'da gelen üç araç geliri büyüttü ve o
 //      oyuncu da varıyor, ama 19. devirde; araştırmayla 8. devirde. Kapı
-//      artık aradaki farkı ölçüyor: en az iki kat.
+//      artık aradaki farkı ölçüyor: en az iki kat. Hata geri konarak
+//      denendi: `tas` araştırması etkisiz kalınca (`tasGucu` hep 2) altın
+//      8. değil 16. devirde geliyor ve kapı düşüyor.
 //   3. **Devir ilerletiyor.** Son devir ilkinden yüksek: `branchMult`
 //      ölürse bu düşer, ve README'nin "şube 2 şube 1'in geçtiği yerin
 //      ötesine geçiyor" cümlesi ölçülmeden duruyordu.

@@ -939,6 +939,9 @@ reklamlar. 27 yükleme öncesi ölçümün hepsi geçti. Telefonda denenmedi.
 Tam takımdaki `holesaat` bir kapıda düşüyor (saat yayılımı ×4.2, sınır ×3):
 7. bölüm fazla kolay, bot 60 saniyenin 10'unda bitiriyor. Bu sürümden önceki
 oyunda da aynı sayı.
+**28 Aralık:** yalnızca kadrajı gören yavaş botla (`holeok`'un botu, 1-13)
+ölçüldü: 7. bölüm saatin %28'ini kullanıyor, komşuları %20-60. Yani oyuncu
+için 7. bölüm ayrıksı değil; saati kısaltılmadı.
 Paketin kopyası: `paketler/fruithole-65-1.19.aab`.
 
 ## 66 (1.19) — kapalı test

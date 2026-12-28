@@ -190,6 +190,9 @@ gönderilmiyor. Seçimler, hedef kitle, "ayıran ne" ve "testçileri nereden
 buldunuz" cevapları ilk başvurudakiyle aynı. Bu sefer **"Ek test" adımı
 çıkar** (Slice Rush'ta retten sonra çıktı).
 
+**28 Aralık:** cevaplar kapalı testteki son sürüme (16, bugün yayına
+girdi) göre yenilendi. Son 28 günün etkin cihazı bugün **12**.
+
 `[N]` başvuru günü Play Console'dan okunacak; 21 Aralık'ta 12'ydi.
 
 *Etkileşim beklentiyle tutarlı mı?* (251 karakter)
@@ -202,19 +205,19 @@ buldunuz" cevapları ilk başvurudakiyle aynı. Bu sefer **"Ek test" adımı
 Via direct messages with screenshots, Play Console engagement data and my own play on a phone. The problems found: the tutorial stopped too early, the cash counter was cut off on small screens in Turkish, goods could get stuck, and the first minutes were too slow. All fixed.
 ```
 
-*Ne değiştirdiniz?* (274 karakter)
+*Ne değiştirdiniz?* (267 karakter)
 ```
-The first shipment now pays a big bonus and the first manager costs only 5K, so the factory gets going sooner. Goal rewards grow with earnings, and the last three milestones, once out of reach, can be earned. Earlier builds fixed the tutorial, small screens and stuck goods.
+The first shipment pays a big bonus and the first manager costs only 5K, so the factory gets going sooner. The game now says when a new branch is worth opening, and three new cars extend the late game. Earlier builds fixed the tutorial, small screens and stuck goods.
 ```
 
 *Üretime hazır olduğuna nasıl karar verdiniz?* (285 karakter)
 ```
-Complete and stable: four stations, upgrades, managers, research, daily tasks, offline earnings and branches, with a backup code. Each release goes through 46 automated check scripts on the packaged game, including economy balance. Optional rewarded video and three one-time purchases.
+Complete and stable: four stations, upgrades, managers, research, daily tasks, offline earnings and branches, with a backup code. Each release goes through 47 automated check scripts on the packaged game, including economy balance. Optional rewarded video and three one-time purchases.
 ```
 
-*Bu sefer neleri farklı yaptınız?* (273 karakter)
+*Bu sefer neleri farklı yaptınız?* (286 karakter)
 ```
-After the 21 December review I reworked the start and the pacing: a quicker start, reachable final milestones, and the game now points to the station that unlocks the next car, so new cars come in minutes instead of nearly an hour. Builds 12 and 13 went to the closed test.
+After the 21 December review, builds 12 to 16 went to the closed test: a quicker start, reachable final milestones, a clear cue for when to open a new branch, less waiting on short daily visits, three new cars with their own shapes, and a button that spends all research points at once.
 ```
 
 Başvurudan önce:

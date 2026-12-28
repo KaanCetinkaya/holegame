@@ -154,6 +154,9 @@ gönderilmiyor. Seçimler eskisi gibi: "Ne zor ne de kolay", "Bilmiyorum".
 Hedef kitle ve "sizi ayıran ne" cevapları değişmiyor. Eski taslaktaki
 **"no purchases" artık yanlış**: 9'dan beri iki ürün var.
 
+**28 Aralık:** cevaplar kapalı testteki son sürüme (12) göre yenilendi.
+Son 28 günün etkin cihazı bugün **2**; kullanıcının gördüğü çökme yok.
+
 `[N]` başvuru günü Play Console'dan okunacak (son 28 günün aylık etkin
 cihazı). 16 Aralık'ta 3'tü. Hâlâ 3 civarındaysa başvuru büyük ihtimalle
 yine döner ve sayaç 14 gün daha başa sarar; önce bunu Kaan'a söyle.
@@ -173,19 +176,19 @@ Developer test-exchange groups on Telegram, where independent Android developers
 Via direct messages with screenshots, Play Console engagement data and my own play on a phone. The clearest finding was that people did not return after the first session; Turkish players also wanted their own language. The game is now in nine languages and has daily content.
 ```
 
-*Ne değiştirdiniz?* (273 karakter)
+*Ne değiştirdiniz?* (290 karakter)
 ```
-Levels 1-2 teach sliding, the clear screen shows the next goal, and there is an optional daily reminder. New in build 9: a daily challenge with a fresh course each day, a leaderboard, 11 more blade looks to collect, and a fix for the blade pointing the wrong way in flight.
+Levels 1-2 teach sliding, the clear screen shows the next goal, and there is an optional daily reminder. Builds 9-12 added a daily challenge, a leaderboard and 11 blade looks, put gates in every level from 3 to 17, and gave players more time to react between gates that come close together.
 ```
 
 *Üretime hazır olduğuna nasıl karar verdiniz?* (287 karakter)
 ```
-Complete and stable: endless levels, six blades, nine goals, a daily challenge, offline play. Each release goes through 32 automated check scripts on the packaged game. Rewarded video is always optional, and two one-time purchases (remove ads, starter pack) are never needed to progress.
+Complete and stable: endless levels, six blades, nine goals, a daily challenge, offline play. Each release goes through 33 automated check scripts on the packaged game. Rewarded video is always optional, and two one-time purchases (remove ads, starter pack) are never needed to progress.
 ```
 
-*Bu sefer neleri farklı yaptınız?* (281 karakter)
+*Bu sefer neleri farklı yaptınız?* (258 karakter)
 ```
-Since the 17 December review, builds 9 and 10 shipped to testers. They target the reason people left: a daily challenge, a leaderboard, more to collect, and early levels that no longer clear by holding still. Anonymous analytics show where players stop, so I can keep fixing it.
+Since the 17 December review, builds 9 to 12 shipped to testers: a daily challenge, a leaderboard, more to collect, and early levels that no longer clear by holding still. I also simulated a slow player and removed difficulty jumps at levels 18-26 and 30-33.
 ```
 
 Başvurudan önce:
