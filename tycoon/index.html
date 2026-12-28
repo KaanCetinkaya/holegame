@@ -165,21 +165,6 @@
     padding: 14px; border: 0; border-radius: 15px; box-shadow: 0 5px 0 #c67613;
   }
   .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #c67613; }
-  /* Yedek kodu: uzun ve bölünmesi gerekiyor. `monospace` ve `break-all`,
-     kodun satır sonunda sessizce kırpılmasını değil sarmasını sağlıyor. */
-  .code {
-    width: 100%; max-width: 350px; box-sizing: border-box;
-    background: rgba(0,0,0,.35); color: #e8eef6;
-    border: 2px solid rgba(255,255,255,.16); border-radius: 14px;
-    padding: 10px 12px; margin-bottom: 12px;
-    font-family: ui-monospace, Menlo, Consolas, monospace;
-    font-size: 11px; line-height: 1.5; letter-spacing: .3px;
-    resize: none; word-break: break-all;
-  }
-  .bumsg { width: 100%; max-width: 350px; min-height: 20px; margin: -4px 0 10px;
-           font-size: 13.5px; font-weight: 700; text-align: center; }
-  .bumsg.iyi { color: #6fe3a6; }
-  .bumsg.kotu { color: #ff8e7a; }
   .btn.alt { background: linear-gradient(180deg, #9d81f0, #7551e0); color: #fff; box-shadow: 0 5px 0 #5334ad; }
   .btn.alt:active { box-shadow: 0 2px 0 #5334ad; }
   .btn[disabled] { filter: grayscale(.7) brightness(.75); box-shadow: 0 5px 0 #6b5a45; }
@@ -490,25 +475,6 @@
     </div>
   </div>
 
-  <div class="screen" id="backup">
-    <h2 data-t="backup">Backup 💾</h2>
-    <div class="stack" style="margin-bottom:14px">
-      <button class="btn" id="bulutBtn" style="display:none">☁️ Cloud save</button>
-    </div>
-    <p data-t="backupP1">Your factory lives on this device only.</p>
-    <textarea id="buCode" class="code" readonly rows="4"></textarea>
-    <div class="stack">
-      <button class="btn" id="buCopy" data-t="copyCode">COPY CODE</button>
-    </div>
-    <p style="margin:16px 0 8px" data-t="backupP2">Paste a code here to load it.</p>
-    <textarea id="buIn" class="code" rows="4" placeholder="MW1-…"></textarea>
-    <div id="buMsg" class="bumsg"></div>
-    <div class="stack">
-      <button class="btn alt" id="buLoad" data-t="loadCode">LOAD CODE</button>
-      <button class="btn alt" id="buClose" data-t="close">CLOSE</button>
-    </div>
-  </div>
-
   <div class="screen" id="menu">
     <h2 data-t="factory">Factory</h2>
     <div class="card">
@@ -526,7 +492,7 @@
       <button class="btn alt" id="shopBtn" data-t="shopBtn">🛒 SHOP</button>
       <button class="btn alt" id="resBtn">RESEARCH</button>
       <button class="btn" id="prestigeBtn" data-t="newBranch">OPEN NEW BRANCH</button>
-      <button class="btn alt" id="backupBtn" data-t="backupBtn">💾 BACKUP</button>
+      <button class="btn alt" id="bulutBtn" style="display:none">☁️ Cloud save</button>
       <button class="btn alt" id="muteBtn">SOUND: ON</button>
       <button class="btn alt" id="langBtn">LANGUAGE: EN</button>
       <button class="btn alt" id="closeMenu" data-t="close">CLOSE</button>
@@ -676,7 +642,6 @@ const METIN = {
   board:     ['🏆 LEADERBOARD', '🏆 SIRALAMA'],
   shopBtn:   ['🛒 SHOP', '🛒 MAĞAZA'],
   newBranch: ['OPEN NEW BRANCH', 'YENİ ŞUBE AÇ'],
-  backupBtn: ['💾 BACKUP', '💾 YEDEK'],
   sound:     ['SOUND: {0}', 'SES: {0}'],
   on:        ['ON', 'AÇIK'],
   off:       ['OFF', 'KAPALI'],
@@ -726,28 +691,6 @@ const METIN = {
   fromReset: ['From this reset', 'Bu devirden'],
   handOn:    ['HAND ON AND START', 'DEVRET VE BAŞLA'],
   cancel:    ['CANCEL', 'VAZGEÇ'],
-  // Yedek
-  backup:    ['Backup 💾', 'Yedek 💾'],
-  backupP1:  ['Your factory lives on this device only. Keep this code somewhere safe — it rebuilds the factory on a new phone, or after a reinstall.',
-              'Fabrikan yalnızca bu cihazda duruyor. Bu kodu güvenli bir yere kaydet — yeni telefonda ya da uygulamayı yeniden kurunca fabrikayı geri getiriyor.'],
-  backupP2:  ['Paste a code here to load it. This replaces everything you have now.',
-              'Yüklemek için buraya bir kod yapıştır. Elindeki her şeyin yerine geçer.'],
-  copyCode:  ['COPY CODE', 'KODU KOPYALA'],
-  loadCode:  ['LOAD CODE', 'KODU YÜKLE'],
-  copied:    ['Code copied.', 'Kod kopyalandı.'],
-  selected:  ['Selected — hold to copy.', 'Seçildi — kopyalamak için basılı tut.'],
-  buAgain:   ['TAP AGAIN TO REPLACE', 'DEĞİŞTİRMEK İÇİN TEKRAR BAS'],
-  buWarn:    ['This erases the factory you have now.', 'Şu anki fabrikanı siler.'],
-  buDone:    ['Loaded. Restarting…', 'Yüklendi. Yeniden başlıyor…'],
-  buEmpty:   ['Paste a code first.', 'Önce bir kod yapıştır.'],
-  buForeign: ['That is not a Motor Works code.', 'Bu bir Motor Works kodu değil.'],
-  buShort:   ['The code is incomplete.', 'Kod eksik.'],
-  buBroken:  ['The code is damaged — a character is missing or changed.',
-              'Kod bozuk — bir karakter eksik ya da değişmiş.'],
-  buUnread:  ['The code could not be read.', 'Kod okunamadı.'],
-  buNewer:   ['That code is from a newer version of the game.',
-              'Bu kod oyunun daha yeni bir sürümünden.'],
-  buNoSave:  ['This device would not let the game save.', 'Bu cihaz kaydetmeye izin vermedi.'],
   // Öğretici ve ipucu
   tut0: ['Drag anywhere on the factory to walk your worker.',
          'İşçiyi yürütmek için fabrikanın herhangi bir yerini sürükle.'],
@@ -890,8 +833,8 @@ const METIN = {
   tierFit:  ['{0} {1}: {2} FITTINGS', '{0} {1}: {2} DONANIM'],
   kurtarildi: ['Your save was damaged, so the game went back to a backup from a few minutes ago. Tap to dismiss.',
                'Kaydın bozulmuştu; oyun birkaç dakika önceki yedekten devam etti. Kapatmak için dokun.'],
-  bozuk:      ['Your save could not be read and there was no usable backup. If you kept a backup code, load it from Menu.',
-               "Kaydın okunamadı ve kullanılabilir bir yedek yoktu. Yedek kodun varsa Menü'den geri yükle."],
+  bozuk:      ['Your save could not be read and there was no usable backup. If you use cloud save, open it from Menu ☁️',
+               "Kaydın okunamadı ve kullanılabilir bir yedek yoktu. Bulut kayıt kullanıyorsan Menü'den aç ☁️"],
   yazilamadi: ['The game cannot save right now -- the phone storage may be full. Progress from here may be lost.',
                'Oyun şu an kaydedemiyor — telefonun depolaması dolu olabilir. Bundan sonrası kaybolabilir.'],
 };
@@ -962,7 +905,6 @@ const CEVIRI = {
   board: ["🏆 CLASIFICACIÓN","🏆 RANKING","🏆 PAPAN PERINGKAT","🏆 РЕЙТИНГ","🏆 लीडरबोर्ड","🏆 BESTENLISTE","🏆 CLASSEMENT"],
   shopBtn: ["🛒 TIENDA","🛒 LOJA","🛒 TOKO","🛒 МАГАЗИН","🛒 दुकान","🛒 SHOP","🛒 BOUTIQUE"],
   newBranch: ["ABRIR NUEVA SUCURSAL","ABRIR NOVA FILIAL","BUKA CABANG BARU","ОТКРЫТЬ ФИЛИАЛ","नई ब्रांच खोलो","NEUE FILIALE ÖFFNEN","OUVRIR UNE FILIALE"],
-  backupBtn: ["💾 COPIA","💾 BACKUP","💾 CADANGAN","💾 РЕЗЕРВ","💾 बैकअप","💾 SICHERUNG","💾 SAUVEGARDE"],
   sound: ["SONIDO: {0}","SOM: {0}","SUARA: {0}","ЗВУК: {0}","आवाज़: {0}","TON: {0}","SON : {0}"],
   on: ["SÍ","LIGADO","NYALA","ВКЛ","चालू","AN","OUI"],
   off: ["NO","DESLIGADO","MATI","ВЫКЛ","बंद","AUS","NON"],
@@ -996,23 +938,6 @@ const CEVIRI = {
   fromReset: ["Por este reinicio","Deste recomeço","Dari reset ini","За этот сброс","इस रीसेट से","Aus diesem Neustart","Grâce à ce reset"],
   handOn: ["ENTREGAR Y EMPEZAR","PASSAR ADIANTE E COMEÇAR","SERAHKAN DAN MULAI","ПЕРЕДАТЬ И НАЧАТЬ","सौंपो और शुरू करो","ABGEBEN UND STARTEN","CÉDER ET COMMENCER"],
   cancel: ["CANCELAR","CANCELAR","BATAL","ОТМЕНА","रद्द करो","ABBRECHEN","ANNULER"],
-  backup: ["Copia de seguridad 💾","Backup 💾","Cadangan 💾","Резервная копия 💾","बैकअप 💾","Sicherung 💾","Sauvegarde 💾"],
-  backupP1: ["Tu fábrica solo vive en este dispositivo. Guarda este código en un lugar seguro — reconstruye la fábrica en un teléfono nuevo o tras reinstalar.","Sua fábrica existe só neste aparelho. Guarde este código num lugar seguro — ele reconstrói a fábrica num celular novo ou depois de reinstalar.","Pabrikmu hanya ada di perangkat ini. Simpan kode ini di tempat aman — kode ini membangun ulang pabrik di ponsel baru atau setelah instal ulang.","Твой завод хранится только на этом устройстве. Сохрани этот код в надёжном месте — он восстановит завод на новом телефоне или после переустановки.","तुम्हारी फ़ैक्टरी सिर्फ़ इसी डिवाइस पर है। यह कोड कहीं सुरक्षित रखो — इससे नए फ़ोन पर या दोबारा इंस्टॉल करने के बाद फ़ैक्टरी फिर बन जाती है।","Deine Fabrik existiert nur auf diesem Gerät. Bewahr diesen Code sicher auf — damit baust du die Fabrik auf einem neuen Handy oder nach einer Neuinstallation wieder auf.","Ton usine n’existe que sur cet appareil. Garde ce code en lieu sûr — il reconstruit l’usine sur un nouveau téléphone ou après une réinstallation."],
-  backupP2: ["Pega aquí un código para cargarlo. Esto reemplaza todo lo que tienes ahora.","Cole um código aqui para carregá-lo. Isso substitui tudo o que você tem agora.","Tempel kode di sini untuk memuatnya. Ini menggantikan semua yang kamu punya sekarang.","Вставь сюда код, чтобы загрузить его. Это заменит всё, что у тебя есть сейчас.","लोड करने के लिए यहाँ कोड चिपकाओ। इससे अभी का सब कुछ बदल जाएगा।","Füge hier einen Code ein, um ihn zu laden. Das ersetzt alles, was du jetzt hast.","Colle un code ici pour le charger. Cela remplace tout ce que tu as maintenant."],
-  copyCode: ["COPIAR CÓDIGO","COPIAR CÓDIGO","SALIN KODE","КОПИРОВАТЬ КОД","कोड कॉपी करो","CODE KOPIEREN","COPIER LE CODE"],
-  loadCode: ["CARGAR CÓDIGO","CARREGAR CÓDIGO","MUAT KODE","ЗАГРУЗИТЬ КОД","कोड लोड करो","CODE LADEN","CHARGER LE CODE"],
-  copied: ["Código copiado.","Código copiado.","Kode disalin.","Код скопирован.","कोड कॉपी हो गया।","Code kopiert.","Code copié."],
-  selected: ["Seleccionado — mantén pulsado para copiar.","Selecionado — segure para copiar.","Terpilih — tahan untuk menyalin.","Выделено — удерживай, чтобы скопировать.","चुना गया — कॉपी करने के लिए दबाए रखो।","Markiert — gedrückt halten zum Kopieren.","Sélectionné — maintiens pour copier."],
-  buAgain: ["TOCA OTRA VEZ PARA REEMPLAZAR","TOQUE DE NOVO PARA SUBSTITUIR","KETUK LAGI UNTUK MENGGANTI","НАЖМИ ЕЩЁ РАЗ ДЛЯ ЗАМЕНЫ","बदलने के लिए फिर टैप करो","ZUM ERSETZEN NOCH MAL TIPPEN","TOUCHE ENCORE POUR REMPLACER"],
-  buWarn: ["Esto borra la fábrica que tienes ahora.","Isso apaga a fábrica que você tem agora.","Ini menghapus pabrikmu yang sekarang.","Это сотрёт твой текущий завод.","इससे तुम्हारी अभी की फ़ैक्टरी मिट जाएगी।","Das löscht deine jetzige Fabrik.","Cela efface ton usine actuelle."],
-  buDone: ["Cargado. Reiniciando…","Carregado. Reiniciando…","Dimuat. Memulai ulang…","Загружено. Перезапуск…","लोड हो गया। फिर शुरू हो रहा है…","Geladen. Neustart…","Chargé. Redémarrage…"],
-  buEmpty: ["Primero pega un código.","Cole um código primeiro.","Tempel kode dulu.","Сначала вставь код.","पहले कोड चिपकाओ।","Füge zuerst einen Code ein.","Colle d’abord un code."],
-  buForeign: ["Ese no es un código de Motor Works.","Esse não é um código do Motor Works.","Itu bukan kode Motor Works.","Это не код Motor Works.","यह Motor Works का कोड नहीं है।","Das ist kein Motor-Works-Code.","Ce n’est pas un code Motor Works."],
-  buShort: ["El código está incompleto.","O código está incompleto.","Kodenya tidak lengkap.","Код неполный.","कोड अधूरा है।","Der Code ist unvollständig.","Le code est incomplet."],
-  buBroken: ["El código está dañado — falta o cambió un carácter.","O código está danificado — falta ou mudou um caractere.","Kodenya rusak — ada karakter yang hilang atau berubah.","Код повреждён — символ пропущен или изменён.","कोड खराब है — कोई अक्षर गायब है या बदला हुआ है।","Der Code ist beschädigt — ein Zeichen fehlt oder wurde geändert.","Le code est abîmé — un caractère manque ou a changé."],
-  buUnread: ["No se pudo leer el código.","Não foi possível ler o código.","Kode tidak bisa dibaca.","Не удалось прочитать код.","कोड पढ़ा नहीं जा सका।","Der Code konnte nicht gelesen werden.","Impossible de lire le code."],
-  buNewer: ["Ese código es de una versión más nueva del juego.","Esse código é de uma versão mais nova do jogo.","Kode itu dari versi game yang lebih baru.","Этот код из более новой версии игры.","यह कोड गेम के नए वर्ज़न का है।","Dieser Code stammt aus einer neueren Version des Spiels.","Ce code vient d’une version plus récente du jeu."],
-  buNoSave: ["Este dispositivo no dejó guardar al juego.","Este aparelho não deixou o jogo salvar.","Perangkat ini tidak mengizinkan game menyimpan.","Это устройство не дало игре сохраниться.","इस डिवाइस ने गेम को सेव नहीं करने दिया।","Dieses Gerät hat das Speichern nicht erlaubt.","Cet appareil n’a pas laissé le jeu sauvegarder."],
   tut0: ["Arrastra en cualquier parte de la fábrica para mover a tu trabajador.","Arraste em qualquer parte da fábrica para mover seu trabalhador.","Geser di mana saja di pabrik untuk menggerakkan pekerjamu.","Веди пальцем по заводу, чтобы двигать рабочего.","मज़दूर को चलाने के लिए फ़ैक्टरी में कहीं भी उंगली खींचो।","Zieh irgendwo auf der Fabrik, um deinen Arbeiter zu bewegen.","Glisse n’importe où sur l’usine pour déplacer ton ouvrier."],
   tut1: ["Camina sobre la plataforma de <b>Fundición</b> para recoger lingotes.","Vá até a plataforma da <b>Fundição</b> para pegar lingotes.","Jalan ke landasan <b>Pengecoran</b> untuk mengambil batangan.","Встань на площадку <b>Литейной</b>, чтобы взять слитки.","सिल्लियाँ उठाने के लिए <b>ढलाई</b> के पैड पर चलो।","Lauf auf das Feld der <b>Gießerei</b>, um Barren aufzunehmen.","Marche sur la zone de la <b>Fonderie</b> pour prendre des lingots."],
   tut2: ["Llévalos a <b>Estampado</b> y déjalos allí.","Leve-os para a <b>Estamparia</b> e deixe lá.","Bawa ke <b>Pencetakan</b> dan taruh di sana.","Отнеси их на <b>Штамповку</b> и оставь там.","इन्हें <b>प्रेस</b> तक ले जाओ और वहाँ रख दो।","Bring sie zum <b>Presswerk</b> und leg sie ab.","Porte-les à l’<b>Emboutissage</b> et dépose-les."],
@@ -1128,7 +1053,7 @@ const CEVIRI = {
   tier4: ["oro","ouro","emas","золото","सोना","Gold","or"],
   tierFit: ["{0} {1}: ACABADOS DE {2}","{0} {1}: ACABAMENTO DE {2}","{0} {1}: KELENGKAPAN {2}","{0} {1}: ОТДЕЛКА — {2}","{0} {1}: {2} फ़िटिंग","{0} {1}: BESCHLÄGE AUS {2}","{0} {1} : FINITIONS {2}"],
   kurtarildi: ["Tu partida estaba dañada, así que el juego volvió a una copia de hace unos minutos. Toca para cerrar.","Seu save estava danificado, então o jogo voltou a um backup de alguns minutos atrás. Toque para fechar.","Simpananmu rusak, jadi game kembali ke cadangan beberapa menit lalu. Ketuk untuk menutup.","Сохранение было повреждено, поэтому игра вернулась к копии нескольких минут назад. Нажми, чтобы закрыть.","तुम्हारा सेव खराब था, इसलिए गेम कुछ मिनट पहले के बैकअप पर लौट गया। बंद करने के लिए टैप करो।","Dein Spielstand war beschädigt, also hat das Spiel eine Sicherung von vor ein paar Minuten geladen. Tippen zum Schließen.","Ta sauvegarde était abîmée, le jeu est donc revenu à une copie d’il y a quelques minutes. Touche pour fermer."],
-  bozuk: ["No se pudo leer tu partida y no había copia utilizable. Si guardaste un código de copia, cárgalo desde el Menú.","Não foi possível ler seu save e não havia backup utilizável. Se você guardou um código de backup, carregue-o pelo Menu.","Simpananmu tidak bisa dibaca dan tidak ada cadangan yang bisa dipakai. Jika kamu menyimpan kode cadangan, muat dari Menu.","Не удалось прочитать сохранение, и пригодной копии не было. Если у тебя есть код копии, загрузи его из Меню.","तुम्हारा सेव पढ़ा नहीं जा सका और कोई काम का बैकअप नहीं था। अगर तुमने बैकअप कोड रखा है, तो उसे मेनू से लोड करो।","Dein Spielstand konnte nicht gelesen werden, und es gab keine brauchbare Sicherung. Wenn du einen Sicherungscode hast, lade ihn im Menü.","Ta sauvegarde n’a pas pu être lue et aucune copie n’était utilisable. Si tu as gardé un code de sauvegarde, charge-le depuis le Menu."],
+  bozuk: ["No se pudo leer tu partida y no había copia utilizable. Si usas el guardado en la nube, ábrelo desde el Menú ☁️","Não foi possível ler seu save e não havia backup utilizável. Se você usa o salvamento na nuvem, abra-o pelo Menu ☁️","Simpananmu tidak bisa dibaca dan tidak ada cadangan yang bisa dipakai. Jika kamu memakai simpanan cloud, buka dari Menu ☁️","Не удалось прочитать сохранение, и пригодной копии не было. Если ты пользуешься облачным сохранением, открой его из Меню ☁️","तुम्हारा सेव पढ़ा नहीं जा सका और कोई काम का बैकअप नहीं था। अगर तुम क्लाउड सेव इस्तेमाल करते हो, तो उसे मेनू से खोलो ☁️","Dein Spielstand konnte nicht gelesen werden, und es gab keine brauchbare Sicherung. Wenn du den Cloud-Speicher nutzt, öffne ihn im Menü ☁️","Ta sauvegarde n’a pas pu être lue et aucune copie n’était utilisable. Si tu utilises la sauvegarde cloud, ouvre-la depuis le Menu ☁️"],
   yazilamadi: ["El juego no puede guardar ahora mismo — puede que el almacenamiento del teléfono esté lleno. Lo que hagas desde aquí podría perderse.","O jogo não consegue salvar agora — o armazenamento do celular pode estar cheio. O progresso a partir daqui pode ser perdido.","Game tidak bisa menyimpan sekarang — penyimpanan ponsel mungkin penuh. Progres dari sini bisa hilang.","Игра сейчас не может сохраниться — возможно, память телефона заполнена. Дальнейший прогресс может пропасть.","गेम अभी सेव नहीं कर पा रहा — फ़ोन की स्टोरेज भरी हो सकती है। यहाँ से आगे की प्रगति खो सकती है।","Das Spiel kann gerade nicht speichern — der Speicher des Handys ist vielleicht voll. Fortschritt ab hier kann verloren gehen.","Le jeu ne peut pas sauvegarder pour l’instant — le stockage du téléphone est peut-être plein. La progression à partir d’ici peut être perdue."],
 };
 const DILLER = ['en', 'tr', 'es', 'pt', 'id', 'ru', 'hi', 'de', 'fr'];
@@ -2407,6 +2332,9 @@ async function gamesInit() {
 // ---------------------------------------------------------------------
 // Bulut kayıt (ortak katman: bulut/bulut.js, kurulum: BULUT.md)
 //
+// Oyunun **tek** yedeği bu. Elle taşınan kod (MW1-…) 29 Aralık'ta kalktı:
+// Kaan kopyala-yapıştır ekranını istemedi, yedek yalnızca Google Play ile.
+//
 // `BULUT_ACIK`ı derleme çeviriyor, `play-games.json`'dan. Giden tek anahtar
 // ana kayıt: satın almalar (`tycoon_iap`) Play'in, bildirim izni telefonun.
 //
@@ -3662,7 +3590,7 @@ const canvasEl = renderer.domElement;
 canvasEl.style.touchAction = 'none';
 canvasEl.addEventListener('pointerdown', e => {
   dragOn = true; dragX = e.clientX; dragY = e.clientY;
-  basX = e.clientX; basY = e.clientY; basAn = performance.now(); enUzak = 0;
+  basX = e.clientX; basY = e.clientY; basAn = e.timeStamp; enUzak = 0;
   canvasEl.setPointerCapture(e.pointerId);
 });
 canvasEl.addEventListener('pointermove', e => {
@@ -3681,7 +3609,9 @@ canvasEl.addEventListener('pointermove', e => {
 });
 const dragBitir = () => { dragOn = false; moveX = moveZ = 0; };
 canvasEl.addEventListener('pointerup', e => {
-  const kisa = performance.now() - basAn < TAP_MS &&
+  // Süre olayın kendi saatinden: `performance.now()` olayın **işlendiği**
+  // anı veriyordu, takılan bir kare kısa dokunuşu uzun basış yapıp yutuyordu.
+  const kisa = e.timeStamp - basAn < TAP_MS &&
     Math.max(enUzak, Math.hypot(e.clientX - basX, e.clientY - basY)) < TAP_PX;
   dragBitir();
   if (kisa) musDokun(e.clientX, e.clientY);
@@ -4436,62 +4366,6 @@ $('resClose').onclick = () => {
   resDevirden = false;
 };
 
-// ---------------------------------------------------------------------
-// Backup screen
-// ---------------------------------------------------------------------
-// Yükleme iki basışlı. Tek basış yeterli olsaydı, "LOAD" düğmesine
-// yanlışlıkla dokunan bir oyuncu yüz saatlik fabrikasını boş bir kutuya
-// değiştirirdi — ve geri dönüşü yok.
-let buOnay = 0;
-function buMesaj(metin, iyi) {
-  const el = $('buMsg');
-  el.textContent = metin;
-  el.className = 'bumsg' + (metin ? (iyi ? ' iyi' : ' kotu') : '');
-}
-$('backupBtn').onclick = () => {
-  saveNow();                       // koda en son hâli girsin
-  $('buCode').value = yedekKod();
-  $('buIn').value = '';
-  buOnay = 0;
-  $('buLoad').textContent = T('loadCode');
-  buMesaj('');
-  $('menu').classList.remove('show');
-  $('backup').classList.add('show');
-};
-$('buCopy').onclick = async () => {
-  const ta = $('buCode');
-  // Pano izni WebView'da her zaman verilmiyor; verilmezse metin seçili
-  // bırakılıyor ve oyuncu basılı tutup kopyalayabiliyor.
-  try {
-    await navigator.clipboard.writeText(ta.value);
-    buMesaj(T('copied'), true);
-  } catch {
-    ta.focus(); ta.select();
-    buMesaj(T('selected'), true);
-  }
-};
-$('buLoad').onclick = () => {
-  const r = yedekCoz($('buIn').value);
-  if (r.hata) { buOnay = 0; $('buLoad').textContent = T('loadCode'); buMesaj(r.hata, false); return; }
-  if (!buOnay) {
-    buOnay = 1;
-    $('buLoad').textContent = T('buAgain');
-    buMesaj(T('buWarn'), false);
-    return;
-  }
-  const y = yedekYukle($('buIn').value);
-  if (y.hata) { buMesaj(y.hata, false); return; }
-  buMesaj(T('buDone'), true);
-  // `wiped` ile aynı tuzak: yenilenme `pagehide`'ı tetikliyor, `pagehide`
-  // kaydediyor ve az önce yazdığımız kaydın üstüne eski `G` biniyor.
-  wiped = true;
-  setTimeout(() => location.reload(), 350);
-};
-$('buClose').onclick = () => {
-  $('backup').classList.remove('show');
-  $('menuBtn').onclick();
-};
-
 // Dil düğmesi. Varsayılan cihazdan geliyor; oyuncu değiştirirse seçimi
 // kayda yazılıyor ve bir daha cihaza bakılmıyor — bir kere Türkçeye alan
 // oyuncu, telefonunu İngilizceye çevirince oyunu İngilizce bulmamalı.
@@ -4741,7 +4615,6 @@ const GERI_PERDE = {
   welcome: 'wOk',
   daily: 'dOk',
   prestige: 'pNo',
-  backup: 'buClose',
   research: 'resClose',
   goals: 'goalsClose',
   shop: 'closeShop',
@@ -4962,82 +4835,6 @@ addEventListener('visibilitychange', () => {
   if (document.hidden) muzDur();
   else if (!G.muted) muzBasla();
 });
-
-// ---------------------------------------------------------------------
-// Yedek
-// ---------------------------------------------------------------------
-// Fabrika yalnızca `localStorage`'da duruyor. Oyuncu uygulamayı silse,
-// telefon değiştirse ya da tarayıcı verisini temizlese her şey gidiyor —
-// ve bu türde oynanan süre yüzlerce saate çıkıyor. Bulut kaydı Play
-// Games'e bağlı ve Play Console'da henüz kurulmadı; kuruluncaya kadar
-// elden taşınan bir kod, hiç yoktan iyi.
-//
-// Kod `MW1-<base64>-<damga>`. Damga bir sağlama: tek harfi eksilmiş bir
-// kodu **yüklemeden önce** reddediyor, yoksa yarım bir JSON kaydın
-// üstüne yazılır ve oyuncu hem eski hem yeni fabrikasını kaybeder.
-const YEDEK_ON = 'MW1-';
-const YEDEK_SURUM = 1;
-
-// Sağlama: base64 metninin karakterlerinden 32 bitlik bir sayı. Kriptografi
-// değil, amaç kötü niyet değil **yazım hatası** yakalamak.
-function yedekDamga(s) {
-  let h = 2166136261;
-  for (let i = 0; i < s.length; i++) {
-    h ^= s.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return (h >>> 0).toString(36);
-}
-
-// `btoa` yalnızca Latin-1 alıyor; kayıtta Türkçe karakter yok ama şube
-// adları ileride gelirse sessizce patlamasın.
-const b64Yaz = s => btoa(String.fromCharCode(...new TextEncoder().encode(s)));
-const b64Oku = s => new TextDecoder().decode(
-  Uint8Array.from(atob(s), c => c.charCodeAt(0)));
-
-function yedekKod() {
-  // Tampon ve yığınlar taşınmıyor: bir saniyelik üretim kadar değerleri
-  // var ve kodu uzatıyorlar.
-  const temiz = { ...G };
-  delete temiz.buf;
-  delete temiz.pile;
-  const govde = b64Yaz(JSON.stringify({ v: YEDEK_SURUM, g: temiz }));
-  return YEDEK_ON + govde + '-' + yedekDamga(govde);
-}
-
-// Kodu çöz. Dönen şey ya `{ json }` ya `{ hata }` — yarım bir sonuç yok,
-// çünkü çağıran taraf kaydın üstüne yazacak.
-function yedekCoz(kod) {
-  const s = String(kod || '').trim().replace(/\s+/g, '');
-  if (!s) return { hata: T('buEmpty') };
-  if (!s.startsWith(YEDEK_ON)) return { hata: T('buForeign') };
-  const i = s.lastIndexOf('-');
-  if (i <= YEDEK_ON.length - 1) return { hata: T('buShort') };
-  const govde = s.slice(YEDEK_ON.length, i), damga = s.slice(i + 1);
-  if (yedekDamga(govde) !== damga) return { hata: T('buBroken') };
-  let p = null;
-  try { p = JSON.parse(b64Oku(govde)); } catch { return { hata: T('buUnread') }; }
-  if (!p || typeof p !== 'object' || !p.g || typeof p.g !== 'object')
-    return { hata: T('buUnread') };
-  if (!(p.v <= YEDEK_SURUM)) return { hata: T('buNewer') };
-  // Tek bir alan doğrulanıyor ve o da sayı mı diye: gerisi `Object.assign`
-  // ile varsayılanların üstüne biniyor, eksik alanı oyunun kendi göç yolu
-  // dolduruyor. Doğrulamayı burada tekrarlamak, iki yerde yaşayan bir
-  // kural demek olurdu.
-  if (typeof p.g.cash !== 'number' || !isFinite(p.g.cash))
-    return { hata: T('buUnread') };
-  return { json: JSON.stringify(p.g) };
-}
-
-// Yükleme kaydı yazıp sayfayı yeniliyor. Canlı `G`'ye tek tek atamak
-// yerine bu yol seçildi: açılışta zaten bir göç kodu var (varsayılanlar,
-// kısa dizilerin doldurulması) ve eski bir kayıt o yoldan geçmeli.
-function yedekYukle(kod) {
-  const r = yedekCoz(kod);
-  if (r.hata) return r;
-  try { localStorage.setItem(KEY, r.json); } catch { return { hata: T('buNoSave') }; }
-  return { ok: true };
-}
 
 // ---------------------------------------------------------------------
 // Müşteri
@@ -6110,12 +5907,6 @@ window.jeDil = () => ({
   dil, kayit: G.dil, diller: DILLER, ceviri: CEVIRI,
   tablo: Object.fromEntries(Object.entries(METIN).map(([k, v]) => [k, { en: v[0], tr: v[1] }])),
 });
-// Yedek: kodu üret, çöz, yükle. `jeYedekYukle` kayda yazıp yenilemiyor —
-// testin sayfayı kendisi yenilemesi gerekiyor, yoksa ölçüm kendi
-// yenilemesini bekleyemez.
-window.jeYedekKod = () => yedekKod();
-window.jeYedekCoz = k => yedekCoz(k);
-window.jeYedekYukle = k => { const r = yedekYukle(k); if (r.ok) wiped = true; return r; };
 window.jeKayit = () => localStorage.getItem(KEY);
 // Bir dünya noktası ekranda nereye düşüyor. Park yeri bununla seçildi:
 // "önlüğün içinde" olmak yetmiyor, nokta hem kadrajda olmalı hem de

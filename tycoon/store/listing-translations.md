@@ -73,8 +73,8 @@ When the plant tops out, hand it in: everything resets, you keep permanent branc
 📋 GOALS AND DAILY MISSIONS
 Twelve standing goals, plus three that change every day. Rewards are paid from your own income, so they matter on day one and on day ten.
 
-💾 BACKUP CODE
-Turn your plant into a code and paste it on a new phone. The save is yours.
+☁️ CLOUD SAVE
+Sign in with Google Play Games and your plant comes back on a new phone.
 
 ⚡ ONE FINGER, FULLY OFFLINE
 Tap, upgrade, watch. No connection needed. In nine languages.
@@ -137,8 +137,8 @@ Fabrikan tavana vurduğunda devredebilirsin: her şey sıfırlanır ama kalıcı
 📋 HEDEFLER VE GÜNLÜK GÖREVLER
 On iki kalıcı hedef, ve her gün yenilenen üç görev. Ödüller senin kendi gelirinden hesaplanıyor, yani ilk gün de onuncu gün de işine yarıyor.
 
-💾 YEDEK KODU
-Fabrikanı bir koda çeviriyorsun, yeni telefonda yapıştırıyorsun. Kaydın sana ait.
+☁️ BULUT KAYIT
+Google Play Games ile giriş yap, fabrikan yeni telefonda geri gelsin.
 
 ⚡ TEK PARMAK, İNTERNETSİZ
 Dokun, yükselt, izle. Bağlantı gerektirmiyor. Dokuz dilde.
@@ -201,8 +201,8 @@ Quando a fábrica bate no teto, passe adiante: tudo recomeça, você guarda pont
 📋 METAS E MISSÕES DIÁRIAS
 Doze metas fixas e três missões que mudam todo dia. As recompensas vêm da sua própria renda, então valem no primeiro dia e no décimo.
 
-💾 CÓDIGO DE BACKUP
-Transforme sua fábrica em um código e cole num celular novo. O progresso é seu.
+☁️ SALVAR NA NUVEM
+Entre com o Google Play Games e sua fábrica volta no celular novo.
 
 ⚡ UM DEDO, TOTALMENTE OFFLINE
 Toque, melhore, assista. Não precisa de conexão. O jogo está em português.
@@ -265,8 +265,8 @@ Saat pabrik mentok, serahkan: semuanya diulang, kamu menyimpan poin cabang perma
 📋 TARGET DAN MISI HARIAN
 Dua belas target tetap, ditambah tiga misi yang berganti setiap hari. Hadiahnya dihitung dari pendapatanmu sendiri, jadi berguna di hari pertama maupun hari kesepuluh.
 
-💾 KODE CADANGAN
-Ubah pabrikmu jadi kode dan tempel di ponsel baru. Simpanannya milikmu.
+☁️ SIMPAN DI CLOUD
+Masuk dengan Google Play Game dan pabrikmu kembali di ponsel baru.
 
 ⚡ SATU JARI, SEPENUHNYA OFFLINE
 Ketuk, tingkatkan, tonton. Tidak perlu koneksi. Game ini dalam bahasa Indonesia.
@@ -329,8 +329,8 @@ Motor Works: Автозавод
 📋 ЦЕЛИ И ЕЖЕДНЕВНЫЕ ЗАДАНИЯ
 Двенадцать постоянных целей и три задания, которые меняются каждый день. Награды считаются от твоего дохода, поэтому полезны и в первый день, и в десятый.
 
-💾 КОД КОПИИ
-Преврати завод в код и вставь его на новом телефоне. Сохранение принадлежит тебе.
+☁️ ОБЛАЧНОЕ СОХРАНЕНИЕ
+Войди через Google Play Игры, и завод вернётся на новом телефоне.
 
 ⚡ ОДИН ПАЛЕЦ, ПОЛНОСТЬЮ ОФЛАЙН
 Нажимай, улучшай, смотри. Интернет не нужен. Игра на русском языке.
@@ -393,8 +393,8 @@ Derya भट्ठियाँ चलाती है, Marco प्रेस, In
 📋 लक्ष्य और रोज़ के मिशन
 बारह स्थायी लक्ष्य, और तीन मिशन जो हर दिन बदलते हैं। इनाम तुम्हारी अपनी कमाई से तय होते हैं, इसलिए पहले दिन भी काम के हैं और दसवें दिन भी।
 
-💾 बैकअप कोड
-अपनी फ़ैक्टरी को एक कोड में बदलो और नए फ़ोन पर चिपका दो। सेव तुम्हारा है।
+☁️ क्लाउड सेव
+Google Play Games से साइन इन करो, नए फ़ोन पर फ़ैक्टरी वापस मिलेगी।
 
 ⚡ एक उंगली, पूरी तरह ऑफ़लाइन
 टैप करो, अपग्रेड करो, देखो। इंटरनेट की ज़रूरत नहीं। गेम हिंदी में भी है।
@@ -457,8 +457,8 @@ Wenn das Werk an die Decke stößt, gib es ab: Alles wird zurückgesetzt, du beh
 📋 ZIELE UND TAGESAUFGABEN
 Zwölf feste Ziele und drei Aufgaben, die jeden Tag wechseln. Belohnungen richten sich nach deinem eigenen Einkommen, sie zählen also am ersten wie am zehnten Tag.
 
-💾 SICHERUNGSCODE
-Verwandle dein Werk in einen Code und füge ihn auf einem neuen Handy ein. Der Spielstand gehört dir.
+☁️ CLOUD-SPEICHER
+Melde dich mit Google Play Spiele an, dann ist dein Werk auf dem neuen Handy wieder da.
 
 ⚡ EIN FINGER, KOMPLETT OFFLINE
 Tippen, verbessern, zusehen. Keine Verbindung nötig. Das Spiel ist auf Deutsch.
@@ -521,8 +521,8 @@ Quand l’usine plafonne, cède-la : tout repart à zéro, tu gardes des points 
 📋 OBJECTIFS ET MISSIONS DU JOUR
 Douze objectifs permanents, plus trois missions qui changent chaque jour. Les récompenses sont calculées sur tes propres revenus : elles comptent le premier jour comme le dixième.
 
-💾 CODE DE SAUVEGARDE
-Transforme ton usine en code et colle-le sur un nouveau téléphone. La sauvegarde t’appartient.
+☁️ SAUVEGARDE CLOUD
+Connecte-toi avec Google Play Jeux et ton usine revient sur ton nouveau téléphone.
 
 ⚡ UN DOIGT, ENTIÈREMENT HORS LIGNE
 Touche, améliore, regarde. Pas besoin de connexion. Le jeu est en français.
@@ -585,8 +585,8 @@ Cuando la fábrica toca techo, entrégala: todo se reinicia, conservas puntos de
 📋 OBJETIVOS Y MISIONES DIARIAS
 Doce objetivos fijos y tres misiones que cambian cada día. Las recompensas salen de tus propios ingresos, así que importan el primer día y el décimo.
 
-💾 CÓDIGO DE COPIA
-Convierte tu fábrica en un código y pégalo en un teléfono nuevo. La partida es tuya.
+☁️ GUARDADO EN LA NUBE
+Inicia sesión con Google Play Juegos y tu fábrica vuelve en el teléfono nuevo.
 
 ⚡ UN DEDO, SIN CONEXIÓN
 Toca, mejora, mira. No necesita conexión. El juego está en español.

@@ -141,8 +141,6 @@ ok(!yeni.res.tas && !yeni.res.satis && !yeni.res.elaraba,
 console.log('\n5) Yeni özellikler eski kayıtla çalışıyor');
 const calisir = await b.pg.evaluate(() => {
   const out = {};
-  out.yedek = window.jeYedekKod().length;
-  out.yedekOkunur = !window.jeYedekCoz(window.jeYedekKod()).hata;
   window.jeTutSkip();
   out.musteri = window.jeMusBelir();
   window.jeMusAdim(2);
@@ -154,9 +152,8 @@ const calisir = await b.pg.evaluate(() => {
   out.nezaret = window.jeNezaret();
   return out;
 });
-console.log(`     yedek ${calisir.yedek} karakter (okunur ${calisir.yedekOkunur}) · müşteri ödemesi ${calisir.odeme.toFixed(0)}`);
+console.log(`     müşteri ödemesi ${calisir.odeme.toFixed(0)}`);
 console.log(`     yeni araştırma alındı ${calisir.tasAlindi} · nezaret ${calisir.nezaret}`);
-ok(calisir.yedekOkunur, 'eski kayıttan yedek kodu üretilebiliyor');
 ok(calisir.odeme > 0, 'müşteri eski kayıtta da ödüyor');
 ok(calisir.tasAlindi === 3, 'yeni araştırma alınabiliyor', `${calisir.tasAlindi}`);
 ok(calisir.nezaret === 0, 'nezaret çalışıyor', `${calisir.nezaret}`);

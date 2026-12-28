@@ -42,7 +42,7 @@ await pg.waitForFunction(() => typeof window.jeProbe === 'function', null, { tim
 await pg.evaluate(() => { document.getElementById('dOk')?.click(); window.jeTutSkip(); });
 await pg.waitForTimeout(300);
 
-const PERDE = ['welcome', 'daily', 'prestige', 'backup', 'research', 'goals', 'shop', 'menu'];
+const PERDE = ['welcome', 'daily', 'prestige', 'research', 'goals', 'shop', 'menu'];
 const durum = () => pg.evaluate(ids => ({
   perde: ids.filter(i => document.getElementById(i)?.classList.contains('show')).join(',') || '(yok)',
   uzunluk: window.history.length,

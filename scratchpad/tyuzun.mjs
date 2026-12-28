@@ -10,7 +10,7 @@
 //   1. On beş şube devri boyunca hiçbir sayı `NaN` ya da `Infinity`
 //      olmuyor
 //   2. Ekranda yazan en uzun sayı, kutusuna sığıyor
-//   3. Kayıt ve yedek kodu o ölçekte de çalışıyor — büyük sayılar
+//   3. Kayıt o ölçekte de çalışıyor — büyük sayılar
 //      JSON'dan sağ çıkıyor
 //   4. Prestij puanı ve çarpan tutarlı kalıyor
 //   5. Oyun o noktada hâlâ çiziliyor (sayfa hatası yok)
@@ -116,21 +116,16 @@ if (sonraki)
 ok(taslar.filter(t => t <= enYuksek).length >= 6,
    'taşların çoğu ulaşılabilir', `${taslar.filter(t => t <= enYuksek).length}/${taslar.length}`);
 
-console.log('\n3) Kayıt ve yedek kodu o ölçekte');
-const yedek = await pg.evaluate(() => {
-  const kod = window.jeYedekKod();
-  const coz = window.jeYedekCoz(kod);
-  const geri = coz.json ? JSON.parse(coz.json) : null;
-  const p = window.jeProbe();
-  return { uzunluk: kod.length, okundu: !!geri,
-           lifetimeAyni: geri && geri.lifetime === p.total + (geri.lifetime - geri.lifetime) ? true : null,
-           lifetime: geri ? geri.lifetime : null, cash: geri ? geri.cash : null,
-           sonlu: geri ? [geri.cash, geri.lifetime, geri.totalEarned].every(n => isFinite(n)) : false };
+console.log('\n3) Kayıt o ölçekte');
+const kayit = await pg.evaluate(() => {
+  window.jeSave();
+  let k = null;
+  try { k = JSON.parse(window.jeKayit()); } catch {}
+  return { okundu: !!k, sonlu: !!k && [k.cash, k.lifetime, k.totalEarned].every(n => typeof n === 'number' && isFinite(n)),
+           omur: k && k.lifetime };
 });
-console.log(`     kod ${yedek.uzunluk} karakter · çözüldü ${yedek.okundu} · içindeki sayılar sonlu ${yedek.sonlu}`);
-ok(yedek.okundu, 'kod bu ölçekte de okunabiliyor');
-ok(yedek.sonlu, 'kodun içindeki sayılar JSON turundan sonlu çıktı');
-ok(yedek.uzunluk < 1400, 'kod hâlâ elle taşınabilir uzunlukta', `${yedek.uzunluk}`);
+ok(kayit.okundu, 'kayıt bu ölçekte de okunabiliyor');
+ok(kayit.sonlu, 'kayıttaki sayılar JSON turundan sonlu çıktı', `${kayit.omur}`);
 
 console.log('\n4) Çarpan ve puan tutarlı');
 const art = kosu.filter((s, i) => i > 0 && s.puan < kosu[i - 1].puan);

@@ -47,7 +47,6 @@ const EKRANLAR = [
   ['panel',    null],
   ['goals',    'goalsBtn'],
   ['research', 'resBtn'],
-  ['backup',   'backupBtn'],
   ['shop',     'shopBtn'],
   ['menu',     'menuBtn'],
   ['prestige', 'prestigeBtn'],

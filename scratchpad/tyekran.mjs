@@ -237,7 +237,6 @@ for (const dil of ['tr-TR', 'en-US']) {
           ['goals',    () => { document.getElementById('menuBtn').click(); document.getElementById('goalsBtn').click(); }],
           ['research', () => { document.getElementById('menuBtn').click(); document.getElementById('resBtn').click(); }],
           ['shop',     () => { document.getElementById('menuBtn').click(); document.getElementById('shopBtn').click(); }],
-          ['backup',   () => { document.getElementById('menuBtn').click(); document.getElementById('backupBtn').click(); }],
           // Devir düğmesi `canPrestige()` olmadan kapalı ve menü
           // açılmadan `disabled` da güncellenmiyor — bu depoda daha
           // önce iki kez yakalanan tuzak. Önce eşiği geç.

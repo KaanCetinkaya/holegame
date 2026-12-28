@@ -100,7 +100,6 @@ const EKRANLAR = [
   ['goals', () => { document.getElementById('menuBtn').click(); document.getElementById('goalsBtn').click(); }],
   ['research', () => { document.getElementById('menuBtn').click(); document.getElementById('resBtn').click(); }],
   ['shop', () => { document.getElementById('menuBtn').click(); document.getElementById('shopBtn').click(); }],
-  ['backup', () => { document.getElementById('menuBtn').click(); document.getElementById('backupBtn').click(); }],
   ['prestige', () => { document.getElementById('menuBtn').click(); document.getElementById('prestigeBtn').click(); }],
 ];
 const INGILIZCE = /\b(the|and|your|you|every|with|from|level|levels|points|unspent|close|buy|earn|total|income|per|second|branch|reward|day|claim|collect|goals|research|shop|backup|cancel|upgrade|upgrades|manager|managers|station|stations|hours|speed|price|cost|start|code|paste|load|copy|owned|restore|purchases|sound|language|new|hand|right|now|this|reset|product|vehicle|bottleneck|full|ship|use|take|open|hire|boost|forever|once|runs|line|yard|all|four)\b/i;
@@ -141,7 +140,7 @@ const tasan = await tr.evaluate(() => {
   };
   for (const s of document.querySelectorAll('.screen')) s.classList.remove('show');
   bak();
-  for (const id of ['menu', 'goals', 'research', 'shop', 'backup', 'prestige']) {
+  for (const id of ['menu', 'goals', 'research', 'shop', 'prestige']) {
     for (const s of document.querySelectorAll('.screen')) s.classList.remove('show');
     document.getElementById(id).classList.add('show');
     bak();
@@ -183,7 +182,7 @@ console.log('\n8) Öteki yedi dil');
 // o yüzden aranan şey ekranda **İngilizce karşılığıyla birebir aynı**
 // kalan yazı. Bilerek aynı yazılanlar açıkça listede.
 const AYNI7 = new Set(('perSec:es perSec:pt perSec:de perSec:fr u1:es u1:id points:fr shopBtn:de ' +
-  'backupBtn:pt shop:de uH:es uH:pt uH:de uH:fr uM:id uS:es uS:pt uS:de uS:fr backup:pt res6:es ' +
+  'shop:de uH:es uH:pt uH:de uH:fr uM:id uS:es uS:pt uS:de uS:fr res6:es ' +
   'res6:pt res6:id res6:de res6:fr res6s:es res6s:pt yer2:es yer2:pt yer2:id yer2:de yer6:fr ' +
   'pr1:id tier3:fr res3s:de res4s:de').split(' '));
 const t7 = await tr.evaluate(() => { const d = window.jeDil(); return { diller: d.diller, ceviri: d.ceviri }; });

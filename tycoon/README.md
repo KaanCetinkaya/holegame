@@ -576,7 +576,7 @@ kar, ışıklar ve süslü çam yalnızca mevsiminde), `tyarastirma`,
 reklam ve satın alma doğru olayla gidiyor mu).
 
 **Kayıt ve taşınma** — `tykayit` (bozuk kayıt, yedek yuva, yazma
-hatası), `tyyedek` (yedek kodu), `tygoc` (eski kayıt yeni sürümde).
+hatası), `tyyedek` (yedek: bulut düğmesi yapımda açık mı), `tygoc` (eski kayıt yeni sürümde).
 
 **Arayüz ve paket** — `tyekran` (küçük telefonlar), `tydil` (çeviri
 tablosu), `tyingilizce` (Türkçe açıkken ekranda İngilizce kalmış metin),

@@ -220,10 +220,30 @@ console.log(`     sürükleme sonrası nakit farkı ${(suruk.cash - nakit0).toFi
 ok(suruk.d.hal === 'bekle', 'araba hâlâ bekliyor', `${suruk.d.hal}`);
 
 // Şimdi gerçek bir dokunuş: aynı yerde, kısa.
-await pg.mouse.click(yer.x, yer.y, { delay: 30 });
+// Basış ile kalkış arasında sayfanın cevabı beklenmiyor: Playwright'ın
+// `click`i bekliyor, yüklü makinede bu 400 ms'yi geçiyor ve ölçülen şey
+// oyuncunun dokunuşu değil makinenin yavaşlığı oluyordu.
+await pg.mouse.move(yer.x, yer.y);
+await Promise.all([pg.mouse.down(), pg.mouse.up()]);
 const tik = await pg.evaluate(() => ({ cash: window.jeProbe().cash, d: window.jeMus() }));
 console.log(`     kısa dokunuş sonrası hal ${tik.d.hal} · nakit arttı ${tik.cash > suruk.cash}`);
 ok(tik.d.hal === 'cik', 'gerçek dokunuş ödedi', `${tik.d.hal}`);
+
+// Yavaş telefon: basış ile kalkış arasında kare takılıyor. Parmak kısa
+// dokundu, ödemesi gerekiyor. İki olay baştan kuruluyor (saatleri yan
+// yana), aralarında sayfa yarım saniye meşgul ediliyor.
+const takildi = await pg.evaluate(() => {
+  window.jeMusAdim(40); window.jeMusBelir(); window.jeMusAdim(2);
+  const y = window.jeMus().ekran, tuval = document.querySelector('canvas');
+  tuval.setPointerCapture = () => {};
+  const o = ad => new PointerEvent(ad, { clientX: y.x, clientY: y.y, pointerId: 1, bubbles: true });
+  const bas = o('pointerdown'), kalk = o('pointerup');
+  tuval.dispatchEvent(bas);
+  const t = performance.now(); while (performance.now() - t < 500);
+  tuval.dispatchEvent(kalk);
+  return window.jeMus().hal;
+});
+ok(takildi === 'cik', 'kare takılsa da kısa dokunuş ödüyor', takildi);
 ok(tik.cash > suruk.cash, 'para geldi');
 
 console.log('\n11) Sahnede birikme yok');

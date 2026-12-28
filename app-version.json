@@ -111,7 +111,7 @@
     ]
   },
   "tycoon": {
-    "versionCode": 20,
+    "versionCode": 21,
     "versionName": "1.0",
     "uploaded": [
       2,
@@ -132,7 +132,7 @@
       18,
       19
     ],
-    "built": 19,
+    "built": 20,
     "builtCodes": [
       1,
       2,
@@ -152,7 +152,8 @@
       16,
       17,
       18,
-      19
+      19,
+      20
     ]
   }
 }

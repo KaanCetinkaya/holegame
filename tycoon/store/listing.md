@@ -88,9 +88,8 @@ yayla, tuz gölü, gece vardiyası. Asıl oyun burada başlıyor.
 On iki kalıcı hedef, ve her gün yenilenen üç görev. Ödüller senin kendi
 gelirinden hesaplanıyor, yani ilk gün de onuncu gün de işine yarıyor.
 
-💾 YEDEK KODU
-Fabrikanı bir koda çeviriyorsun, yeni telefonda yapıştırıyorsun. Kaydın
-sana ait.
+☁️ BULUT KAYIT
+Google Play Games ile giriş yap, fabrikan yeni telefonda geri gelsin.
 
 ⚡ TEK PARMAK, İNTERNETSİZ
 Dokun, yükselt, izle. Bağlantı gerektirmiyor. Dokuz dilde.
@@ -178,8 +177,8 @@ saltpan, nightworks. This is where the real game is.
 Twelve standing goals, plus three that change every day. Rewards are paid
 from your own income, so they matter on day one and on day ten.
 
-💾 BACKUP CODE
-Turn your plant into a code and paste it on a new phone. The save is yours.
+☁️ CLOUD SAVE
+Sign in with Google Play Games and your plant comes back on a new phone.
 
 ⚡ ONE FINGER, FULLY OFFLINE
 Tap, upgrade, watch. No connection needed. In nine languages.

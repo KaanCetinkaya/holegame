@@ -8,7 +8,26 @@ altında; karakter sayıları başlıkların yanında.
 
 ---
 
-## Bu sürüm (sürüm kodu 19)
+## Bu sürüm (sürüm kodu 20)
+
+Yedek yalnızca Google Play ile: bulut kayıt herkese açık, elle taşınan kod
+kalktı (Kaan'ın kararı, 29 Aralık; ayrıntısı `BULUT.md`).
+
+### İngilizce — `en-US` (194 karakter)
+
+```
+• New: cloud save! Open Menu ☁️ and sign in with Google Play Games; your factory comes back on a new phone or after a reinstall
+• The old backup code is gone, you no longer need to copy anything
+```
+
+### Türkçe — `tr-TR` (203 karakter)
+
+```
+• Yeni: bulut kayıt! Menü'den ☁️ düğmesine bas, Google Play Games ile giriş yap; yeni telefonda ya da oyunu silip kurunca fabrikan geri gelir
+• Eski yedek kodu kalktı, artık bir şey kopyalaman gerekmiyor
+```
+
+## Önceki sürüm (sürüm kodu 19)
 
 18'in telefonda denenmiş hâli: sipariş bir dakika, ileri fabrikaya kolay
 sipariş geliyor, müdürü olan eski kayıtta öğretici takılmıyor.

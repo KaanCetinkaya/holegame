@@ -145,8 +145,12 @@ buluttan geri geldi. Beklenmeyen tek şey: "İlerlemen geri geldi" yerine
 yeniden kurulumda daha eski bir kaydı telefona geri koymuştu (12/15/15/15).
 Bulut "daha ileride" diye işaretliydi, seçilince geldi.
 
-Kaan'ın kararı (29 Aralık): bulut açılınca elle yedek kodu kalkacak, yedek
-yalnızca Google Play ile. Kapalıyken kod duruyor, tek yedek o.
+Kaan'ın kararı (29 Aralık): elle yedek kodu yok, yedek yalnızca Google Play
+ile. **Motor Works 20 ile yapıldı:** kod ekranı kalktı, `bulutKayit` açık,
+Play Games yapılandırması ve skor tablosu yayınlandı ("Kayıtlı oyunlar"
+yayından sonra kapatılamıyor), veri güvenliği formuna kullanıcı kimlikleri
+ve diğer işlemler eklendi. Oyunun başka yedeği yok, o yüzden bulutun
+yapımda açık olduğunu `tyyedek` ölçüyor.
 
 Dahili kanala katılım:
 <https://play.google.com/apps/internaltest/4701523233805409218>
