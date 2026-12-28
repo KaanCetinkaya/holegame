@@ -378,22 +378,24 @@ ekranı ikinci kez açılmayan bir oda oluyor.
 
 ## Özel sipariş
 
-Müşterinin yerine arada bir mor bir kamyon geliyor. Dokunan iki dakikalık
-bir sipariş alıyor: hedef kadar aracı sevk ederse 180 saniyelik üretim
+Müşterinin yerine arada bir mor bir kamyon geliyor. Dokunan bir dakikalık
+bir sipariş alıyor: hedef kadar aracı sevk ederse 120 saniyelik üretim
 kadar ödül. Yetişmezse kaybı yok. İki sipariş arasında iki sıradan müşteri
 var ve müdürsüz, elle taşınan hatta sipariş gelmiyor.
 
-Hedef sabit değil: siparişin iki dakikası önden oynanıyor ve hedef,
+Hedef sabit değil: siparişin süresi önden oynanıyor ve hedef,
 yalnızca bekleyenle altın çerçeveyi yükselten arasına konuyor
-(`SIP_PAY`, %40), en çok 1.5 kat. İlk hâli "işçiyi darboğazın başına koyan
+(`SIP_PAY`, %25), en çok 1.5 kat. İlk hâli "işçiyi darboğazın başına koyan
 yetişir" diyordu ve ölçülünce bedava çıktı: gerçek oyunda hat dengeli,
 nezaret ×1.00 veriyor, yani hedef bekleyenin yaptığına eşitti. Yükseltmenin
 %5'ten az kattığı ileri fabrikaya kolay sipariş geliyor: hedef bekleyenin
-yaptığının %90'ı, ödül 90 saniyelik. Önce orada hiç gelmiyordu.
+yaptığının %90'ı, ödül 60 saniyelik. Önce orada hiç gelmiyordu.
 
 Ödül geldiği anda donuyor ve `totalEarned`a yazılmıyor. Süre yalnızca oyun
 açıkken işliyor, çevrimdışı üretim sayılmıyor, şube devrinde sipariş
 siliniyor. Ölçümü `tysiparis`.
+
+Süre 120 saniyeydi; Kaan telefonda deneyip uzun buldu (29 Aralık).
 
 ## Günlük ödül
 

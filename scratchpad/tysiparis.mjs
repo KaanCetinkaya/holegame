@@ -74,8 +74,8 @@ for (const a of ASAMA) {
   const s = { a, sn: await pg.evaluate(a => { window.kur(a); return window.jeSiparis().plan.sn; }, a) };
   for (const tip of ['bekle', 'yavas', 'yukselt'])
     s[tip] = await pg.evaluate(([a, tip]) => { window.kur(a); const v = window.siparisAl(); return { v, ...window.oyna(tip) }; }, [a, tip]);
-  (s.sn === 90 ? kolay : tablo).push(s);
-  console.log(`     ${a.join('/').padEnd(16)} hedef ${String(s.bekle.hedef).padEnd(9)} bekle %${(s.bekle.pay * 100).toFixed(0)} · yavaş %${(s.yavas.pay * 100).toFixed(0)} (${s.yavas.sn} sn) · yükselt %${(s.yukselt.pay * 100).toFixed(0)} (${s.yukselt.sn} sn)${s.sn === 90 ? ' · KOLAY' : ''}`);
+  (s.sn === 60 ? kolay : tablo).push(s);
+  console.log(`     ${a.join('/').padEnd(16)} hedef ${String(s.bekle.hedef).padEnd(9)} bekle %${(s.bekle.pay * 100).toFixed(0)} · yavaş %${(s.yavas.pay * 100).toFixed(0)} (${s.yavas.sn} sn) · yükselt %${(s.yukselt.pay * 100).toFixed(0)} (${s.yukselt.sn} sn)${s.sn === 60 ? ' · KOLAY' : ''}`);
 }
 if (process.argv[2] === 'tablo') { await br.close(); srv.close(); process.exit(0); }
 ok(tablo.length >= 5, 'aşamaların çoğunda sipariş yükseltme istiyor', `${tablo.length}/${ASAMA.length}`);

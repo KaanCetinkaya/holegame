@@ -217,7 +217,7 @@ Complete and stable: four stations, upgrades, managers, research, daily tasks, o
 
 *Bu sefer neleri farklı yaptınız?* (286 karakter)
 ```
-After the 21 December review, builds 12 to 18 went to the closed test: a quicker start, reachable final milestones, a clear cue for when to open a new branch, less waiting on short daily visits, three new cars, a button that spends all research points, and timed special orders.
+After the 21 December review, builds 12 to 19 went to the closed test: a quicker start, reachable final milestones, a clear cue for when to open a new branch, less waiting on short daily visits, three new cars, a button that spends all research points, and timed special orders.
 ```
 
 Başvurudan önce:

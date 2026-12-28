@@ -8,7 +8,28 @@ altında; karakter sayıları başlıkların yanında.
 
 ---
 
-## Bu sürüm (sürüm kodu 18)
+## Bu sürüm (sürüm kodu 19)
+
+18'in telefonda denenmiş hâli: sipariş bir dakika, ileri fabrikaya kolay
+sipariş geliyor, müdürü olan eski kayıtta öğretici takılmıyor.
+
+### İngilizce — `en-US` (188 karakter)
+
+```
+• New: special orders! Tap the purple truck and ship enough cars in one minute for a big reward
+• Miss it and you lose nothing: another one comes along
+• Hints no longer cover open screens
+```
+
+### Türkçe — `tr-TR` (185 karakter)
+
+```
+• Yeni: özel siparişler! Mor kamyona dokun, bir dakikada yeterli aracı sevk et, büyük ödülü al
+• Yetişmezse kaybın yok: bir yenisi gelir
+• İpuçları artık açık ekranların üstüne binmiyor
+```
+
+## Önceki sürüm (sürüm kodu 18)
 
 Özel siparişler (`scratchpad/tysiparis.mjs`). 17 yalnızca dahili testteki
 bulut kayıt denemesiydi; 18'de bulut kayıt kapalı.

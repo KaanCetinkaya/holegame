@@ -5052,7 +5052,7 @@ function yedekYukle(kod) {
 // dokunulursa ödüyor, dokunulmazsa sessizce gidiyor. Kaçırmanın bedeli
 // yok, çünkü ceza veren bir mekanik oyuncuyu telefonun başına zincirler.
 const MUS_ARA = [100, 190];        // iki müşteri arası, saniye
-const MUS_ILK = 40;                // açılıştan sonraki ilki
+const MUS_ILK = 20;                // açılıştan sonraki ilki
 const MUS_BEKLE = 16;              // dokunulmayı beklediği süre
 const MUS_SN = 30;                 // ödül: kaç saniyelik üretim
 const MUS_GIR = 1.5;               // önlüğe girişi ve çıkışı
@@ -5089,23 +5089,23 @@ let musGecen = 0, musAlinan = 0;    // kaç müşteri geldi, kaçına dokunuldu
 //
 // Hedef sabit bir sayı değil, fabrikanın kendisinden: yalnızca bekleyenin
 // yetişemeyeceği, altın çerçeveyi yükseltenin yetişeceği yer. İki uç da
-// siparişin iki dakikası önden oynanarak bulunuyor. İlk hâli yükseltmeyi
+// siparişin süresi önden oynanarak bulunuyor. İlk hâli yükseltmeyi
 // değil işçiyi soruyordu ve gerçek oyunda bedava çıktı: altın çerçeveyi
 // izleyen oyuncunun hattı dengeli, tek istasyonun başında durmak hiçbir şey
 // katmıyor (×1.00), yükseltmek ise en az ×1.056 veriyor.
 //
 // Süre yalnızca oyun açıkken işliyor; çevrimdışı üretim de sayılmıyor.
 // Sayılar `scratchpad/tysiparis.mjs` ile ölçüldü.
-const SIP_SURE = 120;              // saniye; dört dakikalık bir girişe sığıyor
-const SIP_SN = 180;                // ödül: kaç saniyelik üretim
-const SIP_PAY = 0.4;               // bekleyen ile yükselten arasında hedefin yeri
+const SIP_SURE = 60;               // saniye; 120 idi, Kaan telefonda uzun buldu (29 Aralık)
+const SIP_SN = 120;                // ödül: kaç saniyelik üretim
+const SIP_PAY = 0.25;              // bekleyen ile yükselten arasında hedefin yeri
 const SIP_TAVAN = 1.5;             // yeni fabrikada yükselten ×80 yapıyor; hedef yapmıyor
 // Yükseltmek bundan az katıyorsa yetişilecek dürüst bir hedef yok. Önce o
 // fabrikaya sipariş hiç gelmiyordu ve özellik ileri oyuncu için yoktu (Kaan,
 // 237. seviye: "kamyon nerde"). Şimdi kolay sipariş geliyor: hedef
 // bekleyenin yapacağının altında, ödül yarım.
 const SIP_EN_AZ = 1.05;
-const SIP_KOLAY = 0.9, SIP_KOLAY_SN = 90;
+const SIP_KOLAY = 0.9, SIP_KOLAY_SN = 60;
 const SIP_ARALIK = 2;              // iki sipariş arasında kaç sıradan müşteri
 const SIP_MOR = '#8a5cf0', SIP_SARI = '#ffd34d';
 let sipSira = 0;                   // siparişe kaç müşteri kaldı; açılışta ilk gelen
