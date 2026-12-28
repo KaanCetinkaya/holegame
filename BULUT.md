@@ -137,7 +137,18 @@ satırında Google'ın kendi hatası yazıyor.
 **Durum (28 Aralık):** Motor Works 17 dahili test kanalında, bulut kayıt açık,
 reklamlar **test** (`aab:`; Kaan kendi telefonunda deneyecek). Yalnızca deneme:
 `play-games.json` depoda `false`, 17 kapalı teste ya da üretime çıkarılmaz.
-Telefonda henüz denenmedi. Dahili kanala katılım:
+
+**Telefonda denendi, çalışıyor (29 Aralık, Galaxy A17):** giriş yapıldı,
+"Buluta kaydedildi" çıktı, oyun silinip Play'den yeniden kuruldu, fabrika
+buluttan geri geldi. Beklenmeyen tek şey: "İlerlemen geri geldi" yerine
+**iki kayıt sorusu** çıktı, çünkü Android'in kendi yedeği (`allowBackup`)
+yeniden kurulumda daha eski bir kaydı telefona geri koymuştu (12/15/15/15).
+Bulut "daha ileride" diye işaretliydi, seçilince geldi.
+
+Kaan'ın kararı (29 Aralık): bulut açılınca elle yedek kodu kalkacak, yedek
+yalnızca Google Play ile. Kapalıyken kod duruyor, tek yedek o.
+
+Dahili kanala katılım:
 <https://play.google.com/apps/internaltest/4701523233805409218>
 
 ## Nasıl karar veriyor
