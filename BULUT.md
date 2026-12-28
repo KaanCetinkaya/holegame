@@ -134,6 +134,12 @@ olmaz, paket adı farklı olduğu için giriş yapamaz):
 Olmazsa sürüm yazısına beş kez dokun (teşhis). **bulut**
 satırında Google'ın kendi hatası yazıyor.
 
+**Durum (28 Aralık):** Motor Works 17 dahili test kanalında, bulut kayıt açık,
+reklamlar **test** (`aab:`; Kaan kendi telefonunda deneyecek). Yalnızca deneme:
+`play-games.json` depoda `false`, 17 kapalı teste ya da üretime çıkarılmaz.
+Telefonda henüz denenmedi. Dahili kanala katılım:
+<https://play.google.com/apps/internaltest/4701523233805409218>
+
 ## Nasıl karar veriyor
 
 | Bu telefon | Bulut | Ne oluyor |
