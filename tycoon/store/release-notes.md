@@ -8,7 +8,27 @@ altında; karakter sayıları başlıkların yanında.
 
 ---
 
-## Bu sürüm (sürüm kodu 15)
+## Bu sürüm (sürüm kodu 16)
+
+Üç yeni araç (280, 310, 340. seviye), araç biçimleri ve araştırmada MAX.
+
+### İngilizce — `en-US` (175 karakter)
+
+```
+• Three new cars after Luxury: Electric, Truck and Racer
+• Every car now has its own shape on the assembly line
+• Research has a MAX button: spend all your points with one tap
+```
+
+### Türkçe — `tr-TR` (171 karakter)
+
+```
+• Lüks'ten sonra üç yeni araç: Elektrikli, Kamyon ve Yarış
+• Montaj hattında her aracın artık kendi biçimi var
+• Araştırmada MAX düğmesi: bütün puanını tek dokunuşla harca
+```
+
+## Önceki sürüm (sürüm kodu 15)
 
 Yeni şubenin eşiği şube sayısıyla iniyor: ×3, 3, 3, 2, 1.5, 1.25
 (`scratchpad/tydevir.mjs`).

@@ -140,7 +140,7 @@ for (const ad of mgr) gecer(ad, `${ad} metinde`);
 console.log('\n7) Araç kademeleri');
 const urun = await pg.evaluate(() => window.jeUrunler());
 console.log(`     oyun: ${urun.en.join(', ')} · ${urun.tr.join(', ')}`);
-ok(/BEŞ ARAÇ KADEMESİ|FIVE VEHICLE TIERS/.test(MD) && urun.en.length === 5,
+ok(/SEKİZ ARAÇ KADEMESİ/.test(MD) && /EIGHT VEHICLE TIERS/.test(MD) && urun.en.length === 8,
    'kademe sayısı metinle aynı', `${urun.en.length}`);
 gecer(urun.en.join(', '), 'İngilizce kademe adları metinde');
 gecer(urun.tr.join(', '), 'Türkçe kademe adları metinde');

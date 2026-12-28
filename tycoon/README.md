@@ -198,8 +198,9 @@ devir (30 dakikalık şubeler / 3 saatlik şubeler):
 | 375 / 400 / 425 | 33 / 6 | 55 / — | — / — |
 
 İlk altı taş yerinde duruyor, yani 350. seviyeye kadar denge aynı.
-Yalnızca hatta puan yatıran oyuncu bu üçünü görmüyor, altını görmediği
-gibi: ikisini de açan şey araştırma ağacı. `tydonanim` dokuzunun da
+Tablo beş araçlı oyunda ölçüldü. Sekiz araçla gelir büyüdüğü için yalnızca
+hatta puan yatıran oyuncu da altına varıyor, ama 19. devirde; araştırma
+ağacını dolduran 8. devirde. `tydonanim` dokuzunun da
 vurulduğunu, `tylisting` de mağaza metninin her dilde aynı listeyi
 yazdığını kapıda tutuyor.
 
@@ -273,6 +274,29 @@ altın çerçeveyi izleyen oyuncunun 36 oturumu (boş = en çok 5 alım):
 |---|---|---|---|
 | hep ×3 | 26 | 6 | 21× |
 | **×3, 3, 3, 2, 1.5, 1.25** | 9 | 11 | 41× |
+
+### Sekiz araç
+
+Luxury beşinci girişte (ikinci gün) geliyordu ve ondan sonra yeni araç
+yoktu. Üç araç eklendi: Electric, Truck, Racer. Aynı oyuncunun kaçıncı
+girişte gördüğü (28 Aralık 2026, 36 giriş):
+
+| eşikler (çarpanlar) | Electric | Truck | Racer | boş giriş |
+|---|---|---|---|---|
+| 290/330/360 (×390/1300/4400) | 14 | 29 | yok | 1 |
+| **280/310/340** (aynı) | 11 | 16 | 23 | 0 |
+| 300/340/380 (×300/800/2100) | 27 | 29 | yok | 6 |
+
+Araçlar eskiden aynı iki kutuydu, yalnızca rengi ve boyu değişiyordu.
+Artık her birinin biçimi var (`PRODUCTS` → `bicim`): gövde yüksekliği,
+kabinin boyu ve yeri, kamyonda kasa, yarış arabasında kanat. Kapısı
+`tydevir` 1b.
+
+Araştırmada her dokunuş bir seviye alıyordu; ikinci şube ~3.900 puanla
+bittiği için puanı harcamak binlerce dokunuştu. Her satırda artık yettiği
+kadar alan bir MAX var (`resAl`). Aynı gün `resLvl`in `| 0`ı da kalktı:
+hat seviyesi 2.1 milyarı geçince çarpan eksiye dönüyordu. İkisinin kapısı
+`tyuzun`.
 
 Devirden sonra araştırma ekranı kendiliğinden açılıyor: puanlar harcanmadan
 hiçbir işe yaramıyor ve harcama ekranı menünün içindeydi. Kapısı
@@ -510,7 +534,7 @@ hız kasayla uyuşuyor mu), `tyduvar` (devir ne zaman açılıyor),
 `tykademe` (araç kademeleri ulaşılabilir mi), `tybosluk` (altın çerçeveyi
 izleyen oyuncu yeni araçları ne zaman görüyor), `tydevir` (oyun şube
 devrini doğru anda söylüyor mu), `tydonanim` (fabrikanın beş
-kaplaması görülüyor mu, ve altını araştırma mı açıyor), `tyuzun` (on beş devir:
+kaplaması görülüyor mu, ve altına araştırma en az iki kat erken mi götürüyor), `tyuzun` (on beş devir:
 NaN, taşma, tavan), `tytasi` (elle taşımanın sınırı), `tytasma` (yüzen yazılar ekranda), `tyblock` (tıkalı
 hat).
 

@@ -123,3 +123,36 @@ https://play.google.com/store/apps/details?id=com.kaancetinkaya.motorworks
 
 Bağlantı mağaza sayfası, testçi zaten kayıtlı. Puan ya da yorum
 istenmiyor (Play kuralına aykırı).
+
+## 28 Aralık: ikinci başvurudan önce "oyunu aç" mesajı
+
+Düğme ~4 Ocak'ta açılıyor. Aynı kural: kayıtlı testçilere, Kaan atıyor,
+puan ya da yorum istenmiyor.
+
+Yabancı testçilere:
+
+```
+Hey! Thanks for testing Motor Works 🙏 A new build is on its way with three
+new cars. It's an idle game, so short visits are perfect: could you open it
+on 2-3 different days this week and collect your earnings? Three things I'd
+love your honest take on:
+1) opening a new branch: is it clear why you'd do it?
+2) which car are you building now?
+3) any moment where you had nothing to do
+Just reply here, one line is fine.
+https://play.google.com/store/apps/details?id=com.kaancetinkaya.motorworks
+Send me your app too and I'll open it on several days as well.
+```
+
+Türkçe tanıdıklara:
+
+```
+Selam! Motor Works'ü test ettiğin için sağ ol 🙏 Üç yeni araçlı sürüm yolda.
+Boşta çalışan bir oyun, kısa girmek yeter: bu hafta 2-3 ayrı gün açıp
+kazancını toplar mısın? Üç şeye bak:
+1) yeni şube açmak: neden açtığın anlaşılıyor mu?
+2) şu an hangi aracı üretiyorsun?
+3) yapacak bir şey bulamadığın an oldu mu?
+Buraya tek satır yazman yeter.
+https://play.google.com/store/apps/details?id=com.kaancetinkaya.motorworks
+```

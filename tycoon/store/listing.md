@@ -59,8 +59,8 @@ Derya ocakların, Marco preslerin, Ines hattın, Kwame önlüğün başında.
 Müdür tuttuğun tezgâh iki kat hızlanıyor ve **kendi kendine çalışmaya**
 başlıyor — asıl idle oyun orada açılıyor. Dördünün de kendi yeteneği var.
 
-🚗 BEŞ ARAÇ KADEMESİ
-Şehir, SUV, Kamyonet, Spor, Lüks. Bütün tezgâhlar belli bir seviyeye
+🚗 SEKİZ ARAÇ KADEMESİ
+Şehir, SUV, Kamyonet, Spor, Lüks, Elektrikli, Kamyon, Yarış. Bütün tezgâhlar belli bir seviyeye
 geldiğinde hattan çıkan araba değişiyor ve araç başına aldığın para
 katlanıyor.
 
@@ -151,8 +151,8 @@ Derya runs the furnaces, Marco the presses, Ines the line, Kwame the yard.
 A station with a manager works at double speed and **runs itself** — that
 is where the idle game opens up. All four bring a perk of their own.
 
-🚗 FIVE VEHICLE TIERS
-City, SUV, Pickup, Sports, Luxury. Take every station past a level and the
+🚗 EIGHT VEHICLE TIERS
+City, SUV, Pickup, Sports, Luxury, Electric, Truck, Racer. Take every station past a level and the
 car coming off the line changes, and so does what each one pays.
 
 🙋 A BUYER PULLS IN

@@ -69,8 +69,8 @@ const kosu = await pg.evaluate(() => {
     // Kalan bütün puanı hatta yatır. Burada bir sayı yazmak ölçümü
     // kendi tavanına sıkıştırıyordu: 100000 seviye = +2000 çarpan, ve
     // devir başına tam olarak +2000 görünüyordu — oyunun platosu değil,
-    // testin tavanı. Döngü puan bitene kadar alıyor.
-    while (window.jeFree() >= 1) window.jeResBuy('line', 100000);
+    // testin tavanı.
+    window.jeResBuy('line', Infinity);
   }
   return satir;
 });
@@ -137,6 +137,24 @@ const art = kosu.filter((s, i) => i > 0 && s.puan < kosu[i - 1].puan);
 console.log(`     puan ${kosu[0].puan} → ${kosu[kosu.length - 1].puan}`);
 ok(art.length === 0, 'prestij puanı hiçbir turda azalmadı',
    art.length ? `tur ${art.map(s => s.tur).join(',')}` : '');
+
+const dusus = kosu.filter((s, i) => i > 0 && s.carpan < kosu[i - 1].carpan);
+ok(dusus.length === 0, 'şube çarpanı hiçbir turda düşmedi (32 bit taşması)',
+   dusus.length ? `tur ${dusus.map(s => s.tur).join(',')}` : `son ${kosu[kosu.length - 1].carpan}`);
+
+console.log('\n4b) Puan tek dokunuşla harcanıyor');
+// İkinci şube ~3.900 puanla bitiyor ve ekran her dokunuşta bir seviye
+// alıyordu. Düğme gerçekten tıklanıyor: kanca değil, oyuncunun yolu.
+const harca = await pg.evaluate(() => {
+  window.jeWipeProgress(); window.jeTutSkip();
+  window.jeSetEarned(4e10); window.jePrestige();
+  document.getElementById('resBtn').onclick();
+  const once = window.jeFree();
+  document.querySelector('#resList .res .rmax')?.click();
+  return { once, sonra: window.jeFree(), hat: window.jeRes().lvl.line };
+});
+ok(harca.once > 1000 && harca.sonra === 0 && harca.hat === harca.once,
+   'hattın MAX düğmesi bütün puanı harcıyor', `${harca.once} → ${harca.sonra}, hat ${harca.hat}`);
 
 console.log('\n5) Sayfa hatası');
 console.log(`     ${hatalar.length} hata${hatalar.length ? ': ' + hatalar[0] : ''}`);

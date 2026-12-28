@@ -149,7 +149,7 @@ function betik(ad) {
 // süresi ya da gerçek zaman ölçenler (`TEK`) ötekiler bitince tek başına
 // koşuyor — yanında Chrome çalışırken ölçülen kare süresi o betiğin değil.
 const ESANLI = Math.max(1, +(process.argv.find(a => a.startsWith('--esanli=')) || '=1').split('=')[1] || 1);
-const TEK = ['holeperf', 'typerf', 'slframe', 'holeboot'];
+const TEK = ['holeperf', 'typerf', 'tymuzik', 'slframe', 'holeboot'];
 const portlar = ad => [...readFileSync(join(HERE, ad + '.mjs'), 'utf8')
   .matchAll(/listen\((\d+)|(?:PORT|port)\s*=\s*(\d+)/g)].map(m => m[1] || m[2]);
 const calistir = ad => new Promise(bitti => {

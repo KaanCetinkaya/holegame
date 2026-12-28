@@ -76,11 +76,12 @@ for (const [ad, d, a, sinir] of [['sık bakan', 3, 5, 1200], ['seyrek bakan', 1,
 
 console.log('\n1b) Günde dört kez dörder dakika giren oyuncu');
 // Boş oturum: dört dakikada en çok beş alım. Eşik hep ×3 iken 20
-// oturumun 10'undan çoğu boştu; şubeyle inen eşikle 2'si.
+// oturumun 11'i boştu; şubeyle inen eşikle 1'i. Beş araçta Luxury beşinci
+// girişte geliyor ve sonrası boştu; şimdi 11, 16 ve 23'te birer araç var.
 const bos = await pg.evaluate(() => {
   window.jeWipeProgress(); window.jeTutSkip(); window.jeAutoCarry(true);
-  const satir = [...document.querySelectorAll('.st')]; let bos = 0, devir = 0;
-  for (let ot = 1; ot <= 20; ot++) {
+  const satir = [...document.querySelectorAll('.st')]; let bos = 0, devir = 0; const ilk = {};
+  for (let ot = 1; ot <= 26; ot++) {
     let al = 0;
     if (ot > 1) {
       window.jeOffline(6 * 3600);
@@ -91,6 +92,7 @@ const bos = await pg.evaluate(() => {
       window.jeRun(3);
       for (let i = 0; i < 4; i++) window.jeBuyManager(i);
       window.jeRefresh();
+      ilk[window.jeProbe().product] ||= ot;
       const once = '' + window.jeProbe().lvl;
       window.jeBuy(satir.findIndex(e => e.classList.contains('neck')), 'max');
       if ('' + window.jeProbe().lvl !== once) al++;
@@ -102,9 +104,12 @@ const bos = await pg.evaluate(() => {
     }
     if (al <= 5) bos++;
   }
-  return { bos, devir };
+  return { bos, devir, ilk };
 });
-ok(bos.bos <= 5, '20 oturumun en çok 5\'i boş geçiyor', `${bos.bos} boş · ${bos.devir} devir`);
+ok(bos.ilk.Electric <= 14 && bos.ilk.Truck <= 20 && bos.ilk.Racer <= 26, 'yeni araçlar ilk haftaya yayılıyor',
+  Object.entries(bos.ilk).map(([a, n]) => `${a} ${n}`).join(' · '));
+ok(bos.ilk.Electric > bos.ilk.Luxury && bos.ilk.Racer > bos.ilk.Truck, 've aynı girişte üst üste gelmiyor');
+ok(bos.bos <= 5, '26 oturumun en çok 5\'i boş geçiyor', `${bos.bos} boş · ${bos.devir} devir`);
 
 console.log('\n2) Ne zaman ve kaç kez söylüyor');
 const hal = (kat, oncekiler = {}) => pg.evaluate(({ kat, oncekiler }) => {

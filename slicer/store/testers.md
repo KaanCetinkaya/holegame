@@ -512,3 +512,38 @@ geliştiriciler için ne istediğini en kısa anlatan şey bu, ve doğru.
   sayfasında aylık etkin cihaza bakar. 3'ten belirgin yukarı çıkmadıysa
   başvuruyu birkaç gün ertelemek, dördüncü reddi yemekten iyi: her ret
   sayacı 14 gün geri atıyor.
+
+## 28 Aralık: dördüncü başvurudan önce "oyunu aç" mesajı
+
+Düğme ~1 Ocak'ta açılıyor. Mesaj **kayıtlı testçilere**; yeni testçi
+aramıyor, puan ya da yorum istemiyor. Kaan atıyor. Üç küçük iş veriyor,
+çünkü "bir aç" denince bir kez açılıp kapatılıyordu.
+
+Yabancı testçilere:
+
+```
+Hey! Thanks for testing Slice Rush 🙏 There's a new build with fairer levels.
+Could you open it on 2-3 different days this week? A couple of minutes is
+plenty. Three things I'd love your honest take on:
+1) today's Daily Challenge
+2) the furthest level you reach: does it feel fair?
+3) anything that looks broken or confusing
+Just reply here, one line is fine.
+https://play.google.com/store/apps/details?id=com.kaancetinkaya.slicerush
+Send me your app too and I'll open it on several days as well.
+```
+
+Türkçe tanıdıklara:
+
+```
+Selam! Slice Rush'ı test ettiğin için sağ ol 🙏 Yeni sürüm geldi, bölümler
+daha adil. Bu hafta 2-3 ayrı gün açıp birkaç dakika oynar mısın? Üç şeye bak:
+1) günün parkuru
+2) vardığın en ileri bölüm: haksız geliyor mu?
+3) bozuk ya da kafa karıştıran bir şey
+Buraya tek satır yazman yeter.
+https://play.google.com/store/apps/details?id=com.kaancetinkaya.slicerush
+```
+
+Gelen cevap başvuru formuna **olduğu gibi** işlenir; gelmeyen cevap
+gelmiş gibi yazılmaz.

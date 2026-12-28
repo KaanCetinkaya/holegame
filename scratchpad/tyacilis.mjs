@@ -128,7 +128,10 @@ await pg2.addInitScript(() => localStorage.clear());
 await pg2.goto('http://localhost:8599/', { waitUntil: 'load', timeout: 90000 });
 await pg2.waitForFunction(() => typeof window.jeProbe === 'function', null, { timeout: 60000 });
 await pg2.evaluate(() => document.getElementById('dOk')?.click());
-await pg2.waitForTimeout(1500);                    // gerçek kareler dönsün
+// Şeridi gerçek kare açıyor. Sabit 1.5 saniye, yüklü makinede yetmedi
+// (28 Aralık) ve kapı oyun sağlamken düştü; şimdi şerit bekleniyor.
+await pg2.waitForFunction(() => document.getElementById('tut').classList.contains('show'),
+  null, { timeout: 30000 }).catch(() => {});
 const tasimayan = await pg2.evaluate(() => {
   window.jeAutoCarry(false);
   for (let sn = 0; sn < 300; sn++) window.jeRun(1);

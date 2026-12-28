@@ -212,10 +212,11 @@ console.log(`  dört koşunun toplamı: ${DEVIR * DAKIKA * 4} benzetim dakikası
 //
 //   1. **Beş kaplamanın beşi de görülüyor.** Hiçbiri ölü içerik değil.
 //      Altın 9. devirde çıkıyor, kapı 40 devirde bakıyor.
-//   2. **Altını araştırma açıyor.** Yalnızca hatta yatıran oyuncu (ilk iki
-//      koşu) altını görmüyor. Görseydi eşik ucuzlamış olurdu: `tas`
-//      kolunun karşılığı tam olarak bu. Bu kapı ters yönden koruyor —
-//      birincisi "ulaşılamaz mı", bu "bedava mı" diye soruyor.
+//   2. **Altına araştırma götürüyor.** Bedava mı diye soruyor. Beş araç
+//      varken hatta yatıran oyuncu altını hiç görmüyordu ve kapı bunu
+//      arıyordu. 28 Aralık 2026'da gelen üç araç geliri büyüttü ve o
+//      oyuncu da varıyor, ama 19. devirde; araştırmayla 8. devirde. Kapı
+//      artık aradaki farkı ölçüyor: en az iki kat.
 //   3. **Devir ilerletiyor.** Son devir ilkinden yüksek: `branchMult`
 //      ölürse bu düşer, ve README'nin "şube 2 şube 1'in geçtiği yerin
 //      ötesine geçiyor" cümlesi ölçülmeden duruyordu.
@@ -227,11 +228,15 @@ console.log(`  dört koşunun toplamı: ${DEVIR * DAKIKA * 4} benzetim dakikası
 const ilkSon = [satir[0], satir2[0]].map(k => Math.max(...k.lvl));
 const sonSon = [satir[satir.length - 1], satir2[satir2.length - 1]]
   .map(k => Math.max(...k.lvl));
-const hatKademe = Math.max(...[...r1.gorulen, ...r2.gorulen].map(([, k]) => k));
+// Bir koşuda altının devir sonunda ilk görüldüğü devir; hiç yoksa sonsuz.
+const ilkAltin = satirlar => satirlar.find(k =>
+  k.donanim.some(d => d.kademe === kaplamaSayisi - 1))?.tur ?? Infinity;
+const altinHat = Math.min(ilkAltin(satir), ilkAltin(satir2));
+const altinArastirma = ilkAltin(satir4);
 check(gorulen.size === kaplamaSayisi, 'beş kaplamanın beşi de görülüyor',
   `görülen ${gorulen.size} / ${kaplamaSayisi}: ${[...gorulen.keys()].join(', ')}`);
-check(hatKademe < kaplamaSayisi - 1, 'altını araştırma açıyor',
-  `yalnızca hatta yatıran oyuncu kademe ${hatKademe}'de kalıyor`);
+check(altinArastirma * 2 <= altinHat, 'altına araştırma en az iki kat erken götürüyor',
+  `araştırmayla ${altinArastirma}. devir, yalnızca hatla ${altinHat}.`);
 check(sonSon[0] > ilkSon[0] && sonSon[1] > ilkSon[1], 'devir ilerletiyor',
   `ilk devir ${ilkSon.join('/')} → son devir ${sonSon.join('/')}`);
 check(hata.length === 0, 'sayfa hatası yok', hata[0] || '');

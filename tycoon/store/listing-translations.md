@@ -51,8 +51,8 @@ Stations are re-fitted as they pass milestones: iron, steel, polished steel, chr
 👔 MANAGERS
 Derya runs the furnaces, Marco the presses, Ines the line, Kwame the yard. A station with a manager works at double speed and runs itself — that is where the idle game opens up. All four bring a perk of their own.
 
-🚗 FIVE VEHICLE TIERS
-City, SUV, Pickup, Sports, Luxury. Take every station past a level and the car coming off the line changes, and so does what each one pays.
+🚗 EIGHT VEHICLE TIERS
+City, SUV, Pickup, Sports, Luxury, Electric, Truck, Racer. Take every station past a level and the car coming off the line changes, and so does what each one pays.
 
 🙋 A BUYER PULLS IN
 Every so often a customer car drives onto the yard and waits a moment. Tap it before it leaves and it pays you half a minute of production. Miss it and you lose nothing.
@@ -115,8 +115,8 @@ Tezgâhlar kilometre taşı geçtikçe yenileniyor: demir, çelik, cilalı çeli
 👔 MÜDÜRLER
 Derya ocakların, Marco preslerin, Ines hattın, Kwame önlüğün başında. Müdür tuttuğun tezgâh iki kat hızlanıyor ve kendi kendine çalışmaya başlıyor — asıl idle oyun orada açılıyor. Dördünün de kendi yeteneği var.
 
-🚗 BEŞ ARAÇ KADEMESİ
-Şehir, SUV, Kamyonet, Spor, Lüks. Bütün tezgâhlar belli bir seviyeye geldiğinde hattan çıkan araba değişiyor ve araç başına aldığın para katlanıyor.
+🚗 SEKİZ ARAÇ KADEMESİ
+Şehir, SUV, Kamyonet, Spor, Lüks, Elektrikli, Kamyon, Yarış. Bütün tezgâhlar belli bir seviyeye geldiğinde hattan çıkan araba değişiyor ve araç başına aldığın para katlanıyor.
 
 🙋 MÜŞTERİ GELİYOR
 Arada bir önlüğe bir müşteri arabası giriyor ve kısa süre bekliyor. Gitmeden dokunursan yarım dakikalık üretimin kadar ödüyor. Kaçırırsan hiçbir şey kaybetmiyorsun.
@@ -179,8 +179,8 @@ As estações são reformadas a cada marco: ferro, aço, aço polido, cromo e ou
 👔 GERENTES
 Derya cuida dos fornos, Marco das prensas, Ines da linha e Kwame do pátio. Uma estação com gerente trabalha no dobro da velocidade e anda sozinha — é aí que o idle começa de verdade. Os quatro têm uma vantagem própria.
 
-🚗 CINCO TIPOS DE VEÍCULO
-Compacto, Utilitário, Picape, Esportivo, Luxo. Leve todas as estações além de um nível e o carro que sai da linha muda, assim como o que cada um paga.
+🚗 OITO TIPOS DE VEÍCULO
+Compacto, Utilitário, Picape, Esportivo, Luxo, Elétrico, Caminhão, Corrida. Leve todas as estações além de um nível e o carro que sai da linha muda, assim como o que cada um paga.
 
 🙋 CHEGA UM COMPRADOR
 De vez em quando um cliente entra no pátio e espera um pouco. Toque nele antes que vá embora e ele paga meio minuto de produção. Se perder, você não perde nada.
@@ -243,8 +243,8 @@ Stasiun diperbarui setiap melewati pencapaian: besi, baja, baja kilap, krom, dan
 👔 MANAJER
 Derya mengurus tungku, Marco mesin pres, Ines jalur, Kwame halaman. Stasiun dengan manajer bekerja dua kali lebih cepat dan berjalan sendiri — di situlah game idle sebenarnya dimulai. Keempatnya punya kelebihan masing-masing.
 
-🚗 LIMA TINGKAT KENDARAAN
-Kota, SUV, Pikap, Sport, Mewah. Naikkan semua stasiun melewati level tertentu dan mobil yang keluar dari jalur berubah, begitu juga bayaran tiap mobil.
+🚗 DELAPAN TINGKAT KENDARAAN
+Kota, SUV, Pikap, Sport, Mewah, Listrik, Truk, Balap. Naikkan semua stasiun melewati level tertentu dan mobil yang keluar dari jalur berubah, begitu juga bayaran tiap mobil.
 
 🙋 PEMBELI DATANG
 Sesekali mobil pelanggan masuk ke halaman dan menunggu sebentar. Ketuk sebelum pergi dan dia membayar setengah menit produksi. Terlewat pun kamu tidak rugi apa-apa.
@@ -307,8 +307,8 @@ Motor Works: Автозавод
 👔 МЕНЕДЖЕРЫ
 Дерья управляет печами, Марко — прессами, Инес — линией, Кваме — площадкой. Станция с менеджером работает вдвое быстрее и сама по себе — вот где начинается настоящий idle. У каждого из четверых свой бонус.
 
-🚗 ПЯТЬ КЛАССОВ МАШИН
-Городской, Внедорожник, Пикап, Спорткар, Люкс. Подними все станции выше нужного уровня — и с линии сходит другая машина, а с ней меняется и цена.
+🚗 ВОСЕМЬ КЛАССОВ МАШИН
+Городской, Внедорожник, Пикап, Спорткар, Люкс, Электрокар, Грузовик, Болид. Подними все станции выше нужного уровня — и с линии сходит другая машина, а с ней меняется и цена.
 
 🙋 ПРИЕЗЖАЕТ ПОКУПАТЕЛЬ
 Время от времени на площадку заезжает машина покупателя и ненадолго ждёт. Нажми на неё до отъезда — и получишь полминуты производства. Пропустишь — ничего не потеряешь.
@@ -371,8 +371,8 @@ Motor Works: Idle Factory
 👔 मैनेजर
 Derya भट्ठियाँ चलाती है, Marco प्रेस, Ines लाइन, Kwame आँगन। मैनेजर वाला स्टेशन दोगुनी रफ़्तार से और ख़ुद चलता है — असली idle गेम यहीं से शुरू होता है। चारों की अपनी ख़ासियत है।
 
-🚗 पाँच तरह की गाड़ियाँ
-सिटी, एसयूवी, पिकअप, स्पोर्ट्स, लग्ज़री। सभी स्टेशनों को एक लेवल से ऊपर ले जाओ तो लाइन से निकलने वाली कार बदल जाती है, और हर कार की कीमत भी।
+🚗 आठ तरह की गाड़ियाँ
+सिटी, एसयूवी, पिकअप, स्पोर्ट्स, लग्ज़री, इलेक्ट्रिक, ट्रक, रेसर। सभी स्टेशनों को एक लेवल से ऊपर ले जाओ तो लाइन से निकलने वाली कार बदल जाती है, और हर कार की कीमत भी।
 
 🙋 ख़रीदार आता है
 कभी-कभी एक ग्राहक की कार आँगन में आती है और थोड़ी देर रुकती है। जाने से पहले टैप करो तो वह आधे मिनट के उत्पादन जितना देता है। छूट गया तो कोई नुकसान नहीं।
@@ -435,8 +435,8 @@ Stationen werden mit jedem Meilenstein neu ausgestattet: Eisen, Stahl, polierter
 👔 MANAGER
 Derya leitet die Öfen, Marco die Pressen, Ines das Band, Kwame den Hof. Eine Station mit Manager arbeitet doppelt so schnell und läuft von allein — dort öffnet sich das eigentliche Idle-Spiel. Alle vier bringen einen eigenen Vorteil mit.
 
-🚗 FÜNF FAHRZEUGKLASSEN
-Stadtauto, Geländewagen, Pick-up, Sportwagen, Luxus. Bring alle Stationen über eine Stufe, und das Auto vom Band wechselt — und mit ihm, was jedes einbringt.
+🚗 ACHT FAHRZEUGKLASSEN
+Stadtauto, Geländewagen, Pick-up, Sportwagen, Luxus, Elektro, Lkw, Rennwagen. Bring alle Stationen über eine Stufe, und das Auto vom Band wechselt — und mit ihm, was jedes einbringt.
 
 🙋 EIN KÄUFER FÄHRT VOR
 Ab und zu fährt ein Kundenwagen auf den Hof und wartet kurz. Tippe ihn an, bevor er fährt, und er zahlt dir eine halbe Minute Produktion. Verpasst du ihn, verlierst du nichts.
@@ -499,8 +499,8 @@ Les stations sont rééquipées à chaque étape : fer, acier, acier poli, chrom
 👔 GÉRANTS
 Derya gère les fours, Marco les presses, Ines la ligne, Kwame la cour. Une station avec gérant tourne deux fois plus vite et toute seule — c’est là que le vrai jeu idle commence. Chacun des quatre apporte son propre atout.
 
-🚗 CINQ GAMMES DE VÉHICULES
-Citadine, Tout-terrain, Pick-up, Sportive, Luxe. Fais passer toutes les stations au-delà d’un niveau et la voiture qui sort de la ligne change, tout comme ce qu’elle rapporte.
+🚗 HUIT GAMMES DE VÉHICULES
+Citadine, Tout-terrain, Pick-up, Sportive, Luxe, Électrique, Camion, Course. Fais passer toutes les stations au-delà d’un niveau et la voiture qui sort de la ligne change, tout comme ce qu’elle rapporte.
 
 🙋 UN ACHETEUR ARRIVE
 De temps en temps, une voiture client entre dans la cour et attend un instant. Touche-la avant qu’elle reparte et elle te paie une demi-minute de production. Si tu la rates, tu ne perds rien.
@@ -563,8 +563,8 @@ Las estaciones se reequipan al pasar los hitos: hierro, acero, acero pulido, cro
 👔 GERENTES
 Derya lleva los hornos, Marco las prensas, Ines la línea y Kwame el patio. Una estación con gerente trabaja al doble de velocidad y funciona sola: ahí empieza el juego idle de verdad. Los cuatro tienen su propia ventaja.
 
-🚗 CINCO TIPOS DE VEHÍCULO
-Urbano, Todoterreno, Camioneta, Deportivo, De lujo. Sube todas las estaciones por encima de un nivel y cambia el coche que sale de la línea, y también lo que paga cada uno.
+🚗 OCHO TIPOS DE VEHÍCULO
+Urbano, Todoterreno, Camioneta, Deportivo, De lujo, Eléctrico, Camión, De carreras. Sube todas las estaciones por encima de un nivel y cambia el coche que sale de la línea, y también lo que paga cada uno.
 
 🙋 LLEGA UN COMPRADOR
 De vez en cuando un cliente entra en el patio y espera un momento. Tócalo antes de que se vaya y te paga medio minuto de producción. Si lo pierdes, no pierdes nada.
