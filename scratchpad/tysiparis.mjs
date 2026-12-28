@@ -69,17 +69,20 @@ const ASAMA = [[10, 10, 10, 10], [24, 24, 24, 24], [30, 22, 28, 26], [50, 50, 50
   [80, 60, 75, 70], [120, 118, 125, 121], [200, 190, 205, 180], [320, 310, 330, 300]];
 
 console.log('\n1) Hedefin yeri: bekleyen yetişemiyor, yükselten yetişiyor');
-const tablo = [];
+const tablo = [], kolay = [];
 for (const a of ASAMA) {
-  const s = { a, uygun: await pg.evaluate(a => { window.kur(a); return window.jeSiparis().uygun; }, a) };
-  if (!s.uygun) { console.log(`     ${a.join('/').padEnd(16)} sipariş gelmiyor: yükseltmek hattı yeterince hızlandırmıyor`); continue; }
+  const s = { a, sn: await pg.evaluate(a => { window.kur(a); return window.jeSiparis().plan.sn; }, a) };
   for (const tip of ['bekle', 'yavas', 'yukselt'])
     s[tip] = await pg.evaluate(([a, tip]) => { window.kur(a); const v = window.siparisAl(); return { v, ...window.oyna(tip) }; }, [a, tip]);
-  tablo.push(s);
-  console.log(`     ${a.join('/').padEnd(16)} hedef ${String(s.bekle.hedef).padEnd(9)} bekle %${(s.bekle.pay * 100).toFixed(0)} · yavaş %${(s.yavas.pay * 100).toFixed(0)} (${s.yavas.sn} sn) · yükselt %${(s.yukselt.pay * 100).toFixed(0)} (${s.yukselt.sn} sn)`);
+  (s.sn === 90 ? kolay : tablo).push(s);
+  console.log(`     ${a.join('/').padEnd(16)} hedef ${String(s.bekle.hedef).padEnd(9)} bekle %${(s.bekle.pay * 100).toFixed(0)} · yavaş %${(s.yavas.pay * 100).toFixed(0)} (${s.yavas.sn} sn) · yükselt %${(s.yukselt.pay * 100).toFixed(0)} (${s.yukselt.sn} sn)${s.sn === 90 ? ' · KOLAY' : ''}`);
 }
 if (process.argv[2] === 'tablo') { await br.close(); srv.close(); process.exit(0); }
-ok(tablo.length >= 5, 'sipariş aşamaların çoğunda geliyor', `${tablo.length}/${ASAMA.length}`);
+ok(tablo.length >= 5, 'aşamaların çoğunda sipariş yükseltme istiyor', `${tablo.length}/${ASAMA.length}`);
+// Yükseltmenin işe yaramadığı ileri fabrika: kamyon yine geliyor, oyunda
+// kalmak yetiyor, ödül yarım. Önce hiç gelmiyordu.
+ok(kolay.length > 0 && kolay.every(s => s.bekle.v && s.bekle.pay >= 1), 'ileri fabrikaya kolay sipariş geliyor, oyunda kalan bitiriyor',
+   `en geç ${Math.max(...kolay.map(s => s.bekle.sn))} sn`);
 ok(tablo.every(s => s.bekle.v), 'kamyona dokunmak siparişi başlattı');
 ok(tablo.every(s => s.bekle.pay < 1), 'yalnızca bekleyen hiçbir aşamada bitiremiyor',
    `en çok %${(Math.max(...tablo.map(s => s.bekle.pay)) * 100).toFixed(1)}`);

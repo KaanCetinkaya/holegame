@@ -388,7 +388,8 @@ yalnızca bekleyenle altın çerçeveyi yükselten arasına konuyor
 (`SIP_PAY`, %40), en çok 1.5 kat. İlk hâli "işçiyi darboğazın başına koyan
 yetişir" diyordu ve ölçülünce bedava çıktı: gerçek oyunda hat dengeli,
 nezaret ×1.00 veriyor, yani hedef bekleyenin yaptığına eşitti. Yükseltmenin
-%5'ten az kattığı anda sipariş hiç gelmiyor.
+%5'ten az kattığı ileri fabrikaya kolay sipariş geliyor: hedef bekleyenin
+yaptığının %90'ı, ödül 90 saniyelik. Önce orada hiç gelmiyordu.
 
 Ödül geldiği anda donuyor ve `totalEarned`a yazılmıyor. Süre yalnızca oyun
 açıkken işliyor, çevrimdışı üretim sayılmıyor, şube devrinde sipariş

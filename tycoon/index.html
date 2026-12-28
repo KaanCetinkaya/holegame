@@ -5100,16 +5100,22 @@ const SIP_SURE = 120;              // saniye; dört dakikalık bir girişe sığ
 const SIP_SN = 180;                // ödül: kaç saniyelik üretim
 const SIP_PAY = 0.4;               // bekleyen ile yükselten arasında hedefin yeri
 const SIP_TAVAN = 1.5;             // yeni fabrikada yükselten ×80 yapıyor; hedef yapmıyor
-const SIP_EN_AZ = 1.05;            // yükseltmek bundan az katıyorsa sipariş gelmiyor
+// Yükseltmek bundan az katıyorsa yetişilecek dürüst bir hedef yok. Önce o
+// fabrikaya sipariş hiç gelmiyordu ve özellik ileri oyuncu için yoktu (Kaan,
+// 237. seviye: "kamyon nerde"). Şimdi kolay sipariş geliyor: hedef
+// bekleyenin yapacağının altında, ödül yarım.
+const SIP_EN_AZ = 1.05;
+const SIP_KOLAY = 0.9, SIP_KOLAY_SN = 90;
 const SIP_ARALIK = 2;              // iki sipariş arasında kaç sıradan müşteri
 const SIP_MOR = '#8a5cf0', SIP_SARI = '#ffd34d';
 let sipSira = 0;                   // siparişe kaç müşteri kaldı; açılışta ilk gelen
 
 // Sipariş ancak hat kendi kendine dönüyorsa: elle taşıyan oyuncunun işi
 // zaten var ve hızı parmağına bağlı, ona dürüst bir hedef yazılamıyor.
-const sipUygun = () => !G.siparis && autoChain().flow > 0 && sipHedef() > 0;
+const sipUygun = () => !G.siparis && autoChain().flow > 0;
 
-function sipHedef() {
+// { hedef, sn }: kaç araç ve kaç saniyelik ödül.
+function sipPlan() {
   const kasa = G.cash, lvl = G.lvl, b0 = G.boostUntil, n0 = nezaret;
   const kutu = boostLeft(), ADIM = 3;
   G.boostUntil = 0; nezaret = -1; G.lvl = [...lvl];
@@ -5127,8 +5133,9 @@ function sipHedef() {
     if (n > 0) { G.cash -= costOf(i, n); G.lvl[i] += n; }
   }
   G.cash = kasa; G.lvl = lvl; G.boostUntil = b0; nezaret = n0;
-  if (iyi < bekle * SIP_EN_AZ) return 0;       // yapacak bir şey yok, söz verilmiyor
-  return Math.max(1, Math.ceil(Math.min(bekle * SIP_TAVAN, bekle + (iyi - bekle) * SIP_PAY)));
+  const kolay = iyi < bekle * SIP_EN_AZ;
+  const h = kolay ? bekle * SIP_KOLAY : Math.min(bekle * SIP_TAVAN, bekle + (iyi - bekle) * SIP_PAY);
+  return { hedef: Math.max(1, Math.ceil(h)), sn: kolay ? SIP_KOLAY_SN : SIP_SN };
 }
 
 function sipAl(odul, hedef) {
@@ -5267,8 +5274,7 @@ function musBelir(sip = sipSira <= 0 && sipUygun()) {
   scene.add(musGrup);
   // Ödül **beliriş anında** donuyor. Hedeflerde ölçülen sebep: oyuncu
   // bekledikçe büyüyen bir ödül, beklemeyi ödüllendirir.
-  mus = { hal: 'gir', t: 0, odul: musOdul() * (sip ? SIP_SN / MUS_SN : 1), z: parkZ, sip,
-          hedef: sip ? sipHedef() || Math.ceil(chain().flow * SIP_SURE * SIP_EN_AZ) : 0 };
+  mus = { hal: 'gir', t: 0, odul: musOdul() * (sip ? sipPlan().sn / MUS_SN : 1), z: parkZ, sip };
   musGecen++;
   return true;
 }
@@ -5323,7 +5329,7 @@ function musDokun(px, py) {
   if (!e || Math.hypot(e.x - px, e.y - py) > MUS_DOKUN_R) return 0;
   const pay = mus.odul;
   if (mus.sip) {
-    sipAl(pay, sipHedef() || mus.hedef);
+    sipAl(pay, sipPlan().hedef);
     musBitir();                        // kart açıldı, kamyon yolu boşaltıyor
     return 0;
   }
@@ -5987,7 +5993,7 @@ window.jeMus = () => ({
 // kendi seçimini getiriyor.
 window.jeMusBelir = (sip = false) => { musSayac = 0; return musBelir(sip ?? undefined); };
 window.jeSiparis = () => ({ ...(G.siparis || {}), var: !!G.siparis, uygun: sipUygun(), sira: sipSira,
-  sure: SIP_SURE, sn: SIP_SN, hedefOl: autoChain().flow > 0 ? sipHedef() : 0 });
+  sure: SIP_SURE, sn: SIP_SN, plan: autoChain().flow > 0 ? sipPlan() : null });
 window.jeSipAdim = sn => { sipAdim(sn); sipCiz(); return window.jeSiparis(); };
 // Sahnedeki cisim sayısı. Müşteri tek bir gruptan yapılıyor ve her
 // gidişinde sahneden çıkıyor; sayı yirmi müşteri sonunda da aynı
