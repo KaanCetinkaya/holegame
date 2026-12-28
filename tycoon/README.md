@@ -376,6 +376,24 @@ de aynı tavandan geçiyor (`odulSn`, ölçümü `tyodul` 4. bölüm).
 Alınacak ödül varken sağ üstte kırmızı bir nokta çıkıyor. Onsuz görevler
 ekranı ikinci kez açılmayan bir oda oluyor.
 
+## Özel sipariş
+
+Müşterinin yerine arada bir mor bir kamyon geliyor. Dokunan iki dakikalık
+bir sipariş alıyor: hedef kadar aracı sevk ederse 180 saniyelik üretim
+kadar ödül. Yetişmezse kaybı yok. İki sipariş arasında iki sıradan müşteri
+var ve müdürsüz, elle taşınan hatta sipariş gelmiyor.
+
+Hedef sabit değil: siparişin iki dakikası önden oynanıyor ve hedef,
+yalnızca bekleyenle altın çerçeveyi yükselten arasına konuyor
+(`SIP_PAY`, %40), en çok 1.5 kat. İlk hâli "işçiyi darboğazın başına koyan
+yetişir" diyordu ve ölçülünce bedava çıktı: gerçek oyunda hat dengeli,
+nezaret ×1.00 veriyor, yani hedef bekleyenin yaptığına eşitti. Yükseltmenin
+%5'ten az kattığı anda sipariş hiç gelmiyor.
+
+Ödül geldiği anda donuyor ve `totalEarned`a yazılmıyor. Süre yalnızca oyun
+açıkken işliyor, çevrimdışı üretim sayılmıyor, şube devrinde sipariş
+siliniyor. Ölçümü `tysiparis`.
+
 ## Günlük ödül
 
 Yarım saatlik gelir × ardışık gün (en fazla 7). Gün numarası **oyuncunun
@@ -548,7 +566,8 @@ dakika), `tyogretici`,
 `tygorev` (günlük görevler), `tyodul` (hedef ödülleri), `tyodulhiz`
 (ödülün okuduğu teorik hız ile kasaya giren, tablo), `tymudur`,
 `tyisci` / `tyworker` (işçi yürüyor mu, taşıyor mu), `tynezaret`,
-`tymusteri`, `tymuzik` (müzik ve susması), `tyyer`, `tyyilbasi` (yılbaşı:
+`tymusteri`, `tysiparis` (özel sipariş: bekleyen
+yetişemiyor, yükselten yetişiyor), `tymuzik` (müzik ve susması), `tyyer`, `tyyilbasi` (yılbaşı:
 kar, ışıklar ve süslü çam yalnızca mevsiminde), `tyarastirma`,
 `tycoonres`, `tycoon4`, `tyanalitik` (analitik: öğretici, müdür, şube,
 reklam ve satın alma doğru olayla gidiyor mu).

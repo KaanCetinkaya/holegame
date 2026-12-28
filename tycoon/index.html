@@ -198,6 +198,24 @@
   #boostBtn.on { background: linear-gradient(180deg, #ffc44d, #eb9412); color: #3a2708; }
   #boostBtn.cool { background: linear-gradient(180deg, #6a7280, #474e59); }
 
+  /* Özel sipariş kartı: üst şeridin altında, hız kutusunun solunda.
+     Dokunma geçiriyor, altındaki sahnede sürükleme sürüyor. */
+  #siparis {
+    position: absolute; left: 12px; right: 98px; z-index: 3; pointer-events: none;
+    top: calc(env(safe-area-inset-top, 0px) + 78px);
+    background: rgba(54,34,98,.93); border: 2px solid #b79bff; border-radius: 14px;
+    padding: 7px 10px 8px; font-weight: 800; font-size: 13px; line-height: 1.3;
+  }
+  #siparis[hidden] { display: none; }
+  #siparis > div { display: flex; justify-content: space-between; gap: 8px; white-space: nowrap; }
+  #siparis > div span:first-child { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  #siparis > div span:last-child { flex: 0 0 auto; }
+  #sipOdul { color: #ffc44d; }
+  #sipSure.az { color: #ff9d86; }
+  #siparis .cub { height: 6px; border-radius: 999px; background: rgba(0,0,0,.4); margin: 4px 0; overflow: hidden; }
+  #siparis .cub i { display: block; height: 100%; width: 0; background: #b79bff; border-radius: 999px; }
+  #siparis .cub i.yolda { background: #7fd66a; }
+
   .goal { display: flex; align-items: center; gap: 10px; padding: 8px 0;
           border-bottom: 1px solid rgba(255,255,255,.09); }
   .goal:last-child { border-bottom: 0; }
@@ -397,6 +415,11 @@
 
   <div id="boostBtn"><span class="big">⚡</span><span id="boostTxt">×3</span></div>
   <div id="goalDot" title="a reward is waiting"></div>
+  <div id="siparis" hidden>
+    <div><span id="sipAd"></span><span id="sipSure"></span></div>
+    <div class="cub"><i id="sipCub"></i></div>
+    <div><span id="sipSay"></span><span id="sipOdul"></span></div>
+  </div>
 
   <div id="float"></div>
   <div id="tut"></div>
@@ -744,6 +767,12 @@ const METIN = {
            'İşçinin taşıyacak malı kalmadı. Onu <b>DARBOĞAZ</b> yazan istasyonun başına park et — orada durduğu sürece o istasyon ×{0} çalışıyor.'],
   tipDevir: ['You can open a <b>new branch</b>: tap ☰. The factory starts over, your managers stay, and <b>+{0} points</b> make the new one up to ×{1} faster.',
              '<b>Yeni şube</b> açabilirsin: ☰ düğmesine dokun. Fabrika baştan başlar, müdürlerin kalır, <b>+{0} puan</b> yenisini ×{1} kata kadar hızlandırır.'],
+  // Özel sipariş
+  sipAd:    ['ORDER: {0}', 'SİPARİŞ: {0}'],
+  sipTamam: ['📦 ORDER DONE +{0}', '📦 SİPARİŞ TAMAM +{0}'],
+  sipKacti: ['📦 Time is up. Nothing lost!', '📦 Süre doldu. Kaybın yok!'],
+  tipSip:   ['A big order! Ship <b>{0}</b> cars before time runs out. Keep upgrading the station in the <b>gold frame</b>.',
+             'Büyük sipariş! Süre dolmadan <b>{0}</b> araç sevk et. <b>Altın çerçeveli</b> istasyonu yükselt.'],
   // Bildirim
   notifFullT: ['The yard is full', 'Önlük doldu'],
   notifFullB: ['{0} hours of production is waiting, and the line has stopped stacking.',
@@ -1062,6 +1091,10 @@ const CEVIRI = {
   sku1d: ["Derya, Marco, Ines y Kwame, contratados a la vez.","Derya, Marco, Ines e Kwame, contratados de uma vez.","Derya, Marco, Ines, dan Kwame, direkrut sekaligus.","Дерья, Марко, Инес и Кваме — нанимаются сразу.","Derya, Marco, Ines और Kwame, एक साथ।","Derya, Marco, Ines und Kwame, auf einen Schlag eingestellt.","Derya, Marco, Ines et Kwame, embauchés d’un coup."],
   sku2: ["12 horas de producción","12 horas de produção","12 jam produksi","12 часов производства","12 घंटे का उत्पादन","12 Stunden Produktion","12 heures de production"],
   sku2d: ["Se paga al ritmo al que va tu línea ahora mismo.","Pago no ritmo em que sua linha roda agora.","Dibayar sesuai kecepatan jalurmu saat ini.","Выплачивается по текущей скорости твоей линии.","तुम्हारी लाइन की अभी की रफ़्तार से भुगतान।","Ausgezahlt nach dem Tempo, mit dem deine Linie gerade läuft.","Payé au rythme actuel de ta ligne."],
+  sipAd: ["PEDIDO: {0}","PEDIDO: {0}","PESANAN: {0}","ЗАКАЗ: {0}","ऑर्डर: {0}","AUFTRAG: {0}","COMMANDE : {0}"],
+  sipTamam: ["📦 PEDIDO LISTO +{0}","📦 PEDIDO PRONTO +{0}","📦 PESANAN SELESAI +{0}","📦 ЗАКАЗ ГОТОВ +{0}","📦 ऑर्डर पूरा +{0}","📦 AUFTRAG FERTIG +{0}","📦 COMMANDE PRÊTE +{0}"],
+  sipKacti: ["📦 Se acabó el tiempo. ¡No pierdes nada!","📦 O tempo acabou. Você não perdeu nada!","📦 Waktu habis. Kamu tidak rugi!","📦 Время вышло. Ты ничего не теряешь!","📦 समय ख़त्म। कोई नुकसान नहीं!","📦 Zeit abgelaufen. Nichts verloren!","📦 Temps écoulé. Rien de perdu !"],
+  tipSip: ["¡Un gran pedido! Envía <b>{0}</b> coches antes de que acabe el tiempo. Sigue mejorando la estación del <b>marco dorado</b>.","Um grande pedido! Envie <b>{0}</b> carros antes do tempo acabar. Continue melhorando a estação da <b>moldura dourada</b>.","Pesanan besar! Kirim <b>{0}</b> mobil sebelum waktu habis. Terus tingkatkan stasiun <b>berbingkai emas</b>.","Большой заказ! Отгрузи <b>{0}</b> машин, пока не вышло время. Улучшай станцию в <b>золотой рамке</b>.","बड़ा ऑर्डर! समय ख़त्म होने से पहले <b>{0}</b> कारें भेजो। <b>सुनहरे फ़्रेम</b> वाला स्टेशन अपग्रेड करते रहो।","Ein Großauftrag! Liefere <b>{0}</b> Autos, bevor die Zeit abläuft. Verbessere die Station im <b>goldenen Rahmen</b>.","Une grosse commande ! Livre <b>{0}</b> voitures avant la fin du temps. Améliore la station au <b>cadre doré</b>."],
   unlocked: ["🚗 {0} DESBLOQUEADO","🚗 {0} DESBLOQUEADO","🚗 {0} TERBUKA","🚗 {0} ОТКРЫТ","🚗 {0} खुल गया","🚗 {0} FREIGESCHALTET","🚗 {0} DÉBLOQUÉ"],
   yer0: ["Pradera","Campina","Padang rumput","Луг","घास का मैदान","Wiese","Prairie"],
   yer1: ["Desierto","Deserto","Gurun","Пустыня","रेगिस्तान","Wüste","Désert"],
@@ -1696,6 +1729,8 @@ const G = Object.assign({
   tipMgr: 0,
   tipNez: 0,              // nezaret ipucu gösterildi mi
   tipDevir: 0,            // şube devri ipucu gösterildi mi
+  tipSip: 0,              // özel sipariş ipucu gösterildi mi
+  siparis: null,          // süren özel sipariş { hedef, sevk, kalan, odul }
   // Günlük görevler: gün numarası, sayaçlar, seçilen üç görev.
   gun: null,
   res: {},                // araştırma seviyeleri, puanla alınıyor
@@ -1703,6 +1738,7 @@ const G = Object.assign({
 }, load());
 if (!Array.isArray(G.claimed)) G.claimed = [];
 if (!G.res || typeof G.res !== 'object') G.res = {};
+if (!G.siparis || !['hedef', 'sevk', 'kalan', 'odul'].every(k => Number.isFinite(G.siparis[k]))) G.siparis = null;
 // A save from an older build can be short an array entry; a missing level
 // silently becomes NaN and the whole economy goes to nothing.
 while (G.lvl.length < STATIONS.length) G.lvl.push(0);
@@ -1959,7 +1995,7 @@ let olculenHiz = 0;
 function runFactory(dt) {
   const steps = dt > 1.05 ? Math.min(400, Math.ceil(dt)) : 1;
   const h = dt / steps;
-  let earned = 0;
+  let earned = 0, sevk = 0;
   for (let n = 0; n < steps; n++) {
     // Yığından banda akış.
     //
@@ -1986,7 +2022,7 @@ function runFactory(dt) {
       // No branch multiplier here: rateOf() already carries it, and applying
       // it again squared the bonus — the readout and the bank disagreed from
       // the first prestige onwards.
-      else earned += made * unitPrice();
+      else { earned += made * unitPrice(); sevk += made; }
     }
   }
   // Bir kez sonsuza ya da NaN'a düşen kayıt bir daha düzelmiyor: bütün
@@ -1995,6 +2031,7 @@ function runFactory(dt) {
   if (!Number.isFinite(earned)) return 0;
   G.cash += earned;
   G.totalEarned += earned;
+  if (G.siparis) G.siparis.sevk += sevk;
   if (G.gun) {
     G.gun.kazanc += earned;
     G.gun.sevk += earned / Math.max(1e-9, unitPrice());   // kaç araç sevk edildi
@@ -4097,6 +4134,7 @@ $('pGo').onclick = () => {
   // eski fabrikanın 90 saniyesi, yeni fabrikanınki değil. Devirden
   // sonra günün üç görevi yeni ölçeğe göre seçiliyor.
   G.gun = null;
+  G.siparis = null;              // eski fabrikanın siparişi yenisinde bitmez
   // Managers are kept. They used to reset with everything else, and by the
   // sixth branch a manager cost a thousandth of a second of income — four
   // buttons the player had to press for free before the run could start.
@@ -5036,6 +5074,106 @@ let mus = null, musGrup = null;
 let musSayac = MUS_ILK;
 let musGecen = 0, musAlinan = 0;    // kaç müşteri geldi, kaçına dokunuldu
 
+// ---------------------------------------------------------------------
+// Özel sipariş
+// ---------------------------------------------------------------------
+// Dört müdürden sonra oyuncunun yaptığı şey yükselt ve bekle. Arada bir
+// müşterinin yerine mor bir kamyon geliyor: dokunan, süreli bir sipariş
+// alıyor. Kaçırmanın bedeli yok, müşteride olduğu gibi.
+//
+// Hedef sabit bir sayı değil, fabrikanın kendisinden: yalnızca bekleyenin
+// yetişemeyeceği, altın çerçeveyi yükseltenin yetişeceği yer. İki uç da
+// siparişin iki dakikası önden oynanarak bulunuyor. İlk hâli yükseltmeyi
+// değil işçiyi soruyordu ve gerçek oyunda bedava çıktı: altın çerçeveyi
+// izleyen oyuncunun hattı dengeli, tek istasyonun başında durmak hiçbir şey
+// katmıyor (×1.00), yükseltmek ise en az ×1.056 veriyor.
+//
+// Süre yalnızca oyun açıkken işliyor; çevrimdışı üretim de sayılmıyor.
+// Sayılar `scratchpad/tysiparis.mjs` ile ölçüldü.
+const SIP_SURE = 120;              // saniye; dört dakikalık bir girişe sığıyor
+const SIP_SN = 180;                // ödül: kaç saniyelik üretim
+const SIP_PAY = 0.4;               // bekleyen ile yükselten arasında hedefin yeri
+const SIP_TAVAN = 1.5;             // yeni fabrikada yükselten ×80 yapıyor; hedef yapmıyor
+const SIP_EN_AZ = 1.05;            // yükseltmek bundan az katıyorsa sipariş gelmiyor
+const SIP_ARALIK = 2;              // iki sipariş arasında kaç sıradan müşteri
+const SIP_MOR = '#8a5cf0', SIP_SARI = '#ffd34d';
+let sipSira = 0;                   // siparişe kaç müşteri kaldı; açılışta ilk gelen
+
+// Sipariş ancak hat kendi kendine dönüyorsa: elle taşıyan oyuncunun işi
+// zaten var ve hızı parmağına bağlı, ona dürüst bir hedef yazılamıyor.
+const sipUygun = () => !G.siparis && autoChain().flow > 0 && sipHedef() > 0;
+
+function sipHedef() {
+  const kasa = G.cash, lvl = G.lvl, b0 = G.boostUntil, n0 = nezaret;
+  const kutu = boostLeft(), ADIM = 3;
+  G.boostUntil = 0; nezaret = -1; G.lvl = [...lvl];
+  const bos = autoChain().flow;
+  let bekle = 0, iyi = 0;
+  for (let t = 0; t < SIP_SURE; t += ADIM) {
+    // Süren hız kutusu iki uca da giriyor, yoksa kutuluyken gelen sipariş bedava.
+    const sn = ADIM * (t < kutu ? BOOST_MULT : 1), z = autoChain();
+    bekle += bos * sn;
+    iyi += z.flow * sn;
+    G.cash += z.income * sn;
+    // Alınan istasyon altın çerçevenin gösterdiği: oyuncu ona bakıyor, ve
+    // çerçeve yeni araç yakınken darboğazı değil kapıyı gösteriyor.
+    const i = tavsiye(z), n = affordable(i);
+    if (n > 0) { G.cash -= costOf(i, n); G.lvl[i] += n; }
+  }
+  G.cash = kasa; G.lvl = lvl; G.boostUntil = b0; nezaret = n0;
+  if (iyi < bekle * SIP_EN_AZ) return 0;       // yapacak bir şey yok, söz verilmiyor
+  return Math.max(1, Math.ceil(Math.min(bekle * SIP_TAVAN, bekle + (iyi - bekle) * SIP_PAY)));
+}
+
+function sipAl(odul, hedef) {
+  G.siparis = { hedef, sevk: 0, kalan: SIP_SURE, odul };
+  sipSira = SIP_ARALIK;
+  analitik('order_start', { branch: G.branches + 1 });
+  if (!G.tipSip && Date.now() >= tipUntil) {
+    G.tipSip = 1;
+    const el = $('tut');
+    el.innerHTML = T('tipSip', fmt(G.siparis.hedef));
+    el.classList.add('show');
+    tipUntil = Date.now() + TIP_SURE;
+    setTimeout(() => { el.classList.remove('show'); }, TIP_SURE);
+  }
+  ping(660, 0.2);
+  saveNow();
+  sipCiz();
+}
+
+function sipAdim(dt) {
+  const s = G.siparis;
+  if (!s) return;
+  s.kalan -= dt;
+  const oldu = s.sevk >= s.hedef;
+  if (!oldu && s.kalan > 0) return;
+  G.siparis = null;
+  analitik('order_end', { ok: oldu ? 1 : 0, branch: G.branches + 1 });
+  if (oldu) {
+    G.cash += s.odul;              // `totalEarned`a yazılmıyor, öteki ödüller gibi
+    ping(1040, 0.24);
+    floatCash(T('sipTamam', fmt(s.odul)));
+  } else floatCash(T('sipKacti'));
+  saveNow();
+  sipCiz();
+}
+
+function sipCiz() {
+  const s = G.siparis, el = $('siparis');
+  el.hidden = !s;
+  if (!s) return;
+  const kalan = Math.max(0, Math.ceil(s.kalan)), pay = Math.min(1, s.sevk / s.hedef);
+  $('sipAd').textContent = '📦 ' + T('sipAd', T(product().nameT));
+  $('sipSure').textContent = Math.floor(kalan / 60) + ':' + String(kalan % 60).padStart(2, '0');
+  $('sipSure').classList.toggle('az', kalan <= 20);
+  $('sipSay').textContent = fmt(Math.min(s.hedef, Math.floor(s.sevk))) + ' / ' + fmt(s.hedef);
+  $('sipOdul').textContent = '+' + fmt(s.odul);
+  $('sipCub').style.width = (pay * 100).toFixed(1) + '%';
+  // Yeşil: bu hızla yetişiyor. Oyuncu yaptığı şeyin işe yaradığını görsün.
+  $('sipCub').classList.toggle('yolda', s.sevk + autoChain().flow * s.kalan >= s.hedef);
+}
+
 function musYap() {
   const g = new THREE.Group();
   // Önlüğün kendi arabalarından ayrılsın diye beyaz: montajdan çıkanlar
@@ -5064,9 +5202,11 @@ function musYap() {
   halka.rotation.x = -Math.PI / 2;
   halka.position.y = 0.03;
   g.add(halka);
+  // Sipariş kamyonunun kasası; sıradan müşteride gizli.
+  const kasa = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.25, 1.9), MAT(SIP_MOR, 0.4));
+  kasa.position.set(0, 1.45, -0.55); kasa.castShadow = true; kasa.visible = false; g.add(kasa);
   g.rotation.y = -Math.PI / 2;      // -x yönüne bakıyor, girdiği yöne
-  g.userData.im = im;
-  g.userData.halka = halka;
+  Object.assign(g.userData, { im, halka, cati, kasa });
   return g;
 }
 
@@ -5103,18 +5243,26 @@ function musParkZ() {
   return enIyi;
 }
 
-function musBelir() {
-  if (mus) return false;
+function musBelir(sip = sipSira <= 0 && sipUygun()) {
+  if (mus || G.siparis) return false;
   // Öğretici sürerken belirmiyor: dört adımı olan bir ders ile ekranda
   // parlayan bir cisim aynı anda dikkat isteyemez.
   if (G.tut < TUT.length) return false;
   musGrup ||= musYap();
+  {
+    const { im, halka, cati, kasa } = musGrup.userData;
+    for (const m of [im, halka]) { m.material.color.set(sip ? SIP_MOR : SIP_SARI); m.material.emissive.set(sip ? SIP_MOR : SIP_SARI); }
+    kasa.visible = sip;
+    cati.scale.z = sip ? 0.5 : 1;
+    cati.position.z = sip ? 0.85 : -0.15;
+  }
   const parkZ = musParkZ();
   musGrup.position.set(MUS_X_DIS, 0, parkZ);
   scene.add(musGrup);
   // Ödül **beliriş anında** donuyor. Hedeflerde ölçülen sebep: oyuncu
   // bekledikçe büyüyen bir ödül, beklemeyi ödüllendirir.
-  mus = { hal: 'gir', t: 0, odul: musOdul(), z: parkZ };
+  mus = { hal: 'gir', t: 0, odul: musOdul() * (sip ? SIP_SN / MUS_SN : 1), z: parkZ, sip,
+          hedef: sip ? sipHedef() || Math.ceil(chain().flow * SIP_SURE * SIP_EN_AZ) : 0 };
   musGecen++;
   return true;
 }
@@ -5127,6 +5275,7 @@ function musBitir() {
 }
 
 function musAdim(dt) {
+  if (G.siparis) return;               // sipariş sürerken yeni müşteri yok
   if (!mus) {
     musSayac -= dt;
     if (musSayac <= 0) { if (!musBelir()) musSayac = 20; }
@@ -5167,6 +5316,12 @@ function musDokun(px, py) {
   const e = musEkran();
   if (!e || Math.hypot(e.x - px, e.y - py) > MUS_DOKUN_R) return 0;
   const pay = mus.odul;
+  if (mus.sip) {
+    sipAl(pay, sipHedef() || mus.hedef);
+    musBitir();                        // kart açıldı, kamyon yolu boşaltıyor
+    return 0;
+  }
+  sipSira--;
   G.cash += pay;
   // `G.totalEarned`'a yazılmıyor: hedeflerde ve günlük görevlerde
   // ölçülen aynı sebep — bir ödül kendi ölçüsünü beslememeli, yoksa
@@ -5209,6 +5364,7 @@ function tick(now) {
   floatAcc += earned;
   karGuncelle(dt);
   musAdim(dt);
+  sipAdim(dt);
   stepWorker(dt);
 
   const ch = chain();
@@ -5337,7 +5493,7 @@ function tick(now) {
 
   sinceUI += dt;
   if (sinceUI > 0.12) {
-    sinceUI = 0; refreshPanel(); refreshBoost(); lockGoals(); refreshGoalDot();
+    sinceUI = 0; refreshPanel(); sipCiz(); refreshBoost(); lockGoals(); refreshGoalDot();
     askNotif(); ilkSevkiyat(); tutGuncelle(); tutMudurIpucu(); tutNezaretIpucu(); tutDevirIpucu(); gunuKur();
   }
   sinceFloat += dt;
@@ -5523,6 +5679,7 @@ window.jeWipeProgress = () => {
   // Hediye ölçümlerin kasasına karışmasın; onu ölçen betik kendisi kuruyor.
   G.ilkSevk = 0;
   G.gun = null; gunuKur();
+  G.siparis = null; G.tipSip = 0; sipSira = 0; sipCiz();
   for (const k of Object.keys(iap)) delete iap[k];
   saveIap();
   // Portreler geri alınmalı, yoksa sıfırlanan oyunda müdürsüz istasyonun
@@ -5814,13 +5971,18 @@ window.jeMuzBasla = () => { muzBasla(); return window.jeMuzik(); };
 // Müşteri: durumu, ekrandaki yeri ve ödülü. `jeMusDokun` arabanın kendi
 // izdüşümüne dokunuyor, yani oyuncunun yaptığı şeyi yapıyor.
 window.jeMus = () => ({
-  var: !!mus, hal: mus ? mus.hal : null, t: mus ? +mus.t.toFixed(2) : 0,
+  var: !!mus, sip: !!mus?.sip, hal: mus ? mus.hal : null, t: mus ? +mus.t.toFixed(2) : 0,
   odul: mus ? mus.odul : 0, sayac: +musSayac.toFixed(1),
   gecen: musGecen, alinan: musAlinan,
   x: musGrup ? +musGrup.position.x.toFixed(2) : null,
   ekran: musEkran(), bekle: MUS_BEKLE, sn: MUS_SN, r: MUS_DOKUN_R,
 });
-window.jeMusBelir = () => { musSayac = 0; return musBelir(); };
+// Eski ölçümler sıradan müşteriyi istiyor; `true` kamyonu, `null` oyunun
+// kendi seçimini getiriyor.
+window.jeMusBelir = (sip = false) => { musSayac = 0; return musBelir(sip ?? undefined); };
+window.jeSiparis = () => ({ ...(G.siparis || {}), var: !!G.siparis, uygun: sipUygun(), sira: sipSira,
+  sure: SIP_SURE, sn: SIP_SN, hedefOl: autoChain().flow > 0 ? sipHedef() : 0 });
+window.jeSipAdim = sn => { sipAdim(sn); sipCiz(); return window.jeSiparis(); };
 // Sahnedeki cisim sayısı. Müşteri tek bir gruptan yapılıyor ve her
 // gidişinde sahneden çıkıyor; sayı yirmi müşteri sonunda da aynı
 // kalmalı. Göz bunu fark etmiyor, sayı fark ediyor.

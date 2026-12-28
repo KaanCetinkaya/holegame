@@ -8,7 +8,26 @@ altında; karakter sayıları başlıkların yanında.
 
 ---
 
-## Bu sürüm (sürüm kodu 16)
+## Bu sürüm (sürüm kodu 18)
+
+Özel siparişler (`scratchpad/tysiparis.mjs`). 17 yalnızca dahili testteki
+bulut kayıt denemesiydi; 18'de bulut kayıt kapalı.
+
+### İngilizce — `en-US` (152 karakter)
+
+```
+• New: special orders! Tap the purple truck and ship enough cars in two minutes for a big reward
+• Miss it and you lose nothing: another one comes along
+```
+
+### Türkçe — `tr-TR` (136 karakter)
+
+```
+• Yeni: özel siparişler! Mor kamyona dokun, iki dakikada yeterli aracı sevk et, büyük ödülü al
+• Yetişmezse kaybın yok: bir yenisi gelir
+```
+
+## Önceki sürüm (sürüm kodu 16)
 
 Üç yeni araç (280, 310, 340. seviye), araç biçimleri ve araştırmada MAX.
 

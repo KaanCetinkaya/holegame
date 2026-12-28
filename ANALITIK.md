@@ -194,6 +194,8 @@ Bölüm yok; ilerleme istasyon seviyeleri ve şubeler.
 | `first_shipment` | İlk araba sevk edildi, hediye ödendi (yalnız yeni oyuncu) | yok |
 | `level_up` | Seviyeler toplamı her 25'i geçince | `level` (25, 50, …), `branch` |
 | `manager_hire` | Müdür alındı | `station`, `branch` |
+| `order_start` | Sipariş kamyonuna dokunuldu | `branch` |
+| `order_end` | Sipariş bitti ya da süresi doldu | `ok` (1 yetişti, 0 yetişmedi), `branch` |
 | `prestige` | Yeni şube açıldı | `branch`, `points` |
 | `goal_claim` / `daily_task_claim` | Ödül alındı | `goal` / `task` |
 | `offline_return` | Yokluktan dönüş ekranı | `minutes`, `capped` (tavana değdi mi), `branch` |
