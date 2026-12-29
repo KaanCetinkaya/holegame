@@ -44,8 +44,8 @@ a bowl, cut through the middle and you get two even halves. You cannot cut
 the same melon the same way twice.
 
 🔥 COMBO
-Cut without missing and the multiplier climbs, and every cut is worth more.
-Playing safe ends the run; playing well pays for it.
+Every cut in a run grows the combo, and a bigger combo makes each cut pay
+more. Playing safe ends the run; playing well pays for it.
 
 ⛔ RED BARS
 Bars hang from above and stand up from the floor. The gap they leave is

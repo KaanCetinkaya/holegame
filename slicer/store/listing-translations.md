@@ -36,7 +36,7 @@ Slide your finger up and down and cut everything the blade meets as it runs down
 Nothing is swapped for a pre-broken model. The object is split at exactly the height the blade passed through — cut near the top and you get a cap and a bowl, cut through the middle and you get two even halves. You cannot cut the same melon the same way twice.
 
 🔥 COMBO
-Cut without missing and the multiplier climbs, and every cut is worth more. Playing safe ends the run; playing well pays for it.
+Every cut in a run grows the combo, and a bigger combo makes each cut pay more. Playing safe ends the run; playing well pays for it.
 
 ⛔ RED BARS
 Bars hang from above and stand up from the floor. The gap they leave is where the blade has to be. Hit one and the run is over — start again, or watch a short video and carry on from where you were.
@@ -87,7 +87,7 @@ Parmağını yukarı aşağı kaydır ve koridorda ilerleyen bıçağın önüne
 Hiçbir şey önceden kırılmış bir modelle değiştirilmiyor. Nesne tam bıçağın geçtiği yükseklikten bölünüyor — tepeden kesersen bir kapak ve bir kase, ortadan kesersen iki eşit yarım. Aynı karpuzu iki kez aynı şekilde kesemezsin.
 
 🔥 KOMBO
-Kaçırmadan kestikçe çarpan yükseliyor ve her kesik daha değerli oluyor. Temkinli oynamak turu bitiriyor; iyi oynamak karşılığını veriyor.
+Turda kestikçe kombo büyüyor, kombo büyüdükçe her kesik daha çok kazandırıyor. Temkinli oynamak turu bitiriyor; iyi oynamak karşılığını veriyor.
 
 ⛔ KIRMIZI ÇUBUKLAR
 Çubuklar yukarıdan sarkıyor, yerden yükseliyor. Bıraktıkları boşluk bıçağın olması gereken yer. Birine çarparsan tur biter — baştan başla ya da kısa bir video izleyip kaldığın yerden devam et.
@@ -138,7 +138,7 @@ Deslize o dedo para cima e para baixo e corte tudo o que a lâmina encontra pelo
 Nada é trocado por um modelo já quebrado. O objeto se divide exatamente na altura em que a lâmina passou — corte perto do topo e você terá uma tampa e uma tigela; corte no meio e terá duas metades iguais. Você nunca corta a mesma melancia do mesmo jeito duas vezes.
 
 🔥 COMBO
-Corte sem errar e o multiplicador sobe, e cada corte vale mais. Jogar seguro acaba a rodada; jogar bem compensa.
+Cada corte na rodada aumenta o combo, e com ele cada corte vale mais. Jogar seguro acaba a rodada; jogar bem compensa.
 
 ⛔ BARRAS VERMELHAS
 Barras pendem do teto e sobem do chão. O vão que elas deixam é onde a lâmina tem que estar. Bateu em uma, acabou — recomece ou assista a um vídeo curto e continue de onde parou.
@@ -189,7 +189,7 @@ Geser jarimu ke atas dan ke bawah, lalu potong semua yang ditemui pisau di sepan
 Tidak ada yang diganti dengan model yang sudah pecah. Benda terbelah tepat di ketinggian yang dilewati pisau — potong dekat bagian atas dan kamu dapat tutup dan mangkuk, potong di tengah dan kamu dapat dua belahan sama besar. Kamu tidak akan pernah memotong semangka yang sama dengan cara yang sama dua kali.
 
 🔥 KOMBO
-Potong tanpa meleset dan pengalinya naik, setiap potongan makin berharga. Main aman mengakhiri putaran; main bagus ada hadiahnya.
+Setiap potongan menambah kombo, dan makin besar kombo makin berharga tiap potongan. Main aman mengakhiri putaran; main bagus ada hadiahnya.
 
 ⛔ PALANG MERAH
 Palang menggantung dari atas dan berdiri dari lantai. Celah yang mereka tinggalkan adalah tempat pisau harus berada. Kena satu, putaran selesai — mulai lagi, atau tonton video singkat dan lanjutkan dari tempatmu.
@@ -240,7 +240,7 @@ Slice Rush: Режь всё
 Ничего не подменяется заранее разбитой моделью. Предмет делится ровно на той высоте, где прошло лезвие: режь у верха — получишь крышку и чашу, режь посередине — две равные половины. Один и тот же арбуз дважды одинаково не разрежешь.
 
 🔥 КОМБО
-Режь без промахов — множитель растёт, и каждый разрез стоит больше. Осторожная игра заканчивает забег, хорошая — окупается.
+Каждый разрез за забег увеличивает комбо, и чем оно больше, тем дороже разрез. Осторожная игра заканчивает забег, хорошая — окупается.
 
 ⛔ КРАСНЫЕ БАЛКИ
 Балки свисают сверху и поднимаются из пола. Просвет между ними — то место, где должно быть лезвие. Задел одну — забег окончен: начни заново или посмотри короткое видео и продолжи с того же места.
@@ -291,7 +291,7 @@ Slice Rush: Cut It All
 किसी चीज़ को पहले से टूटे मॉडल से नहीं बदला जाता। चीज़ ठीक उसी ऊँचाई पर कटती है जहाँ से ब्लेड गुज़रा — ऊपर से काटो तो ढक्कन और कटोरा, बीच से काटो तो दो बराबर आधे। एक ही तरबूज़ को दो बार एक जैसा नहीं काट सकते।
 
 🔥 कॉम्बो
-बिना चूके काटते रहो तो मल्टीप्लायर बढ़ता है और हर कट की कीमत बढ़ती है। डरकर खेलना राउंड खत्म करता है; अच्छा खेलना फल देता है।
+राउंड में हर कट कॉम्बो बढ़ाता है, और कॉम्बो जितना बड़ा, हर कट की कीमत उतनी ज़्यादा। डरकर खेलना राउंड खत्म करता है; अच्छा खेलना फल देता है।
 
 ⛔ लाल सलाखें
 सलाखें ऊपर से लटकती हैं और नीचे से उठती हैं। उनके बीच की जगह ही वह जगह है जहाँ ब्लेड को होना है। एक से टकराए तो राउंड खत्म — फिर से शुरू करो, या छोटा वीडियो देखकर वहीं से जारी रखो।
@@ -342,7 +342,7 @@ Schieb den Finger nach oben und unten und schneide alles, was der Klinge auf ihr
 Nichts wird gegen ein vorgefertigt zerbrochenes Modell getauscht. Das Objekt wird genau auf der Höhe geteilt, auf der die Klinge durchging — oben geschnitten gibt es Deckel und Schale, in der Mitte zwei gleiche Hälften. Dieselbe Melone schneidest du nie zweimal gleich.
 
 🔥 KOMBO
-Schneide ohne Fehlschlag, und der Multiplikator steigt — jeder Schnitt ist mehr wert. Vorsichtig spielen beendet die Runde; gut spielen zahlt sich aus.
+Jeder Schnitt im Lauf erhöht die Kombo, und je größer sie ist, desto mehr zählt jeder Schnitt. Vorsichtig spielen beendet die Runde; gut spielen zahlt sich aus.
 
 ⛔ ROTE BALKEN
 Balken hängen von oben herab und ragen aus dem Boden. Die Lücke dazwischen ist der Platz für die Klinge. Triffst du einen, ist die Runde vorbei — fang neu an oder schau ein kurzes Video und mach dort weiter, wo du warst.
@@ -393,7 +393,7 @@ Glisse ton doigt de haut en bas et tranche tout ce que la lame croise en filant 
 Rien n’est remplacé par un modèle déjà cassé. L’objet est coupé exactement à la hauteur où la lame est passée — tranche près du haut et tu obtiens un couvercle et un bol, tranche au milieu et tu obtiens deux moitiés égales. Tu ne coupes jamais la même pastèque deux fois de la même façon.
 
 🔥 COMBO
-Coupe sans rater et le multiplicateur grimpe, chaque coupe vaut plus. Jouer prudemment met fin à la partie ; bien jouer rapporte.
+Chaque coupe fait grimper le combo, et plus il est grand, plus chaque coupe rapporte. Jouer prudemment met fin à la partie ; bien jouer rapporte.
 
 ⛔ BARRES ROUGES
 Des barres pendent d’en haut et se dressent depuis le sol. L’espace qu’elles laissent, c’est là que doit passer la lame. Touche-en une et la partie est finie — recommence, ou regarde une courte vidéo et reprends là où tu étais.
@@ -444,7 +444,7 @@ Desliza el dedo arriba y abajo y corta todo lo que la cuchilla encuentra mientra
 Nada se cambia por un modelo ya roto. El objeto se parte justo a la altura por la que pasó la cuchilla — corta cerca de la parte de arriba y tendrás una tapa y un cuenco; corta por el medio y tendrás dos mitades iguales. Nunca cortarás la misma sandía igual dos veces.
 
 🔥 COMBO
-Corta sin fallar y el multiplicador sube, y cada corte vale más. Jugar a lo seguro acaba la partida; jugar bien tiene premio.
+Cada corte de la partida aumenta el combo, y cuanto mayor es, más vale cada corte. Jugar a lo seguro acaba la partida; jugar bien tiene premio.
 
 ⛔ BARRAS ROJAS
 Las barras cuelgan del techo y se levantan del suelo. El hueco que dejan es donde tiene que estar la cuchilla. Si chocas con una, se acabó — empieza de nuevo o mira un vídeo corto y sigue desde donde estabas.
