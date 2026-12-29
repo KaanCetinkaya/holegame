@@ -1834,15 +1834,21 @@ function skinTexture(s) {
 function fleshTexture(s) {
   const S = 128, [c, ctx] = newCanvas(S);
   const cx = S / 2, cy = S / 2, R = S / 2;
+  // Kutunun kesiti kare. Buraya daire çizilince karenin köşeleri boş
+  // kalıyor ve kesilen kasanın yüzünde siyah üçgenler çıkıyordu.
+  const kesit = oran => {
+    if (s.box) { ctx.fillRect(cx - R * oran, cy - R * oran, R * 2 * oran, R * 2 * oran); return; }
+    ctx.beginPath(); ctx.arc(cx, cy, R * oran, 0, Math.PI * 2); ctx.fill();
+  };
   ctx.fillStyle = s.pips;
-  ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+  kesit(1);
   ctx.fillStyle = s.flesh;
-  ctx.beginPath(); ctx.arc(cx, cy, R * 0.88, 0, Math.PI * 2); ctx.fill();
+  kesit(0.88);
   const g = ctx.createRadialGradient(cx, cy, R * 0.1, cx, cy, R * 0.88);
   g.addColorStop(0, 'rgba(255,255,255,.25)');
   g.addColorStop(1, 'rgba(0,0,0,.09)');
   ctx.fillStyle = g;
-  ctx.beginPath(); ctx.arc(cx, cy, R * 0.88, 0, Math.PI * 2); ctx.fill();
+  kesit(0.88);
   if (s.segments) {
     ctx.strokeStyle = s.pips; ctx.lineWidth = 2.5; ctx.globalAlpha = 0.7;
     for (let i = 0; i < 9; i++) {
@@ -1999,7 +2005,8 @@ function makeHalf(item, worldY, up) {
     rad = s.r * Math.sqrt(Math.max(0.03, 1 - t * t));
   }
   const face = new THREE.Mesh(
-    s.box ? new THREE.PlaneGeometry(s.r * 2, s.r * 2) : new THREE.CircleGeometry(rad * 0.995, 22),
+    // Yüz gövdeyle aynı boyda: `r` çarpışma yarıçapı, kutudan geniş.
+    s.box ? new THREE.PlaneGeometry(GEO[s.id].parameters.width * 0.995, GEO[s.id].parameters.depth * 0.995) : new THREE.CircleGeometry(rad * 0.995, 22),
     flesh);
   face.rotation.x = -Math.PI / 2;
   face.position.y = localY + (up ? 0.005 : -0.005);
