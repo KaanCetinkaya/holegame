@@ -982,6 +982,13 @@ Peelo'ya Sevgililer Günü geliyor! 💖
 - Yutacak yeni şeyler: kalpler, güller, aşk mektupları, çikolata kutuları ve dev bir kalp pasta
 - 5 kalpli bölüm kazan, Kalpli delik senin olsun. Yalnızca etkinlikte kazanılıyor ve hep sende kalıyor
 </tr-TR>
+<es-419>
+¡San Valentín llega a Peelo! 💖
+
+- Del 1 al 15 de febrero, uno de cada cuatro niveles es un campo rosa de corazones
+- Cosas nuevas que tragar: corazones, rosas, cartas de amor, cajas de bombones y una tarta gigante
+- Gana 5 niveles de corazones y consigue el agujero de corazones. Solo durante el evento, y es tuyo para siempre
+</es-419>
 <es-ES>
 ¡San Valentín llega a Peelo! 💖
 
