@@ -468,15 +468,24 @@ bırakıyordu — 40. bölümdeki oyuncunun haritası da baştan açılıyordu.
 
 ## Günlük ödül
 
-7 günlük seri: 30 / 45 / 65 / 95 / 140 / 200 / 300 para. Yedide tavan
-yapıyor, bir gün atlanınca başa dönüyor. Bakır bıçak 300 para, yani seriyi
-tamamlamak ilk bıçağın üçte ikisini veriyor — turlardan kazanılanın yerine
-geçmeyecek, ama geri gelmeye değecek kadar.
+Yedi ayrı gün: 30 / 45 / 65 / 95 / 140 / 200 / 300 para, yedincide
+**Ejder** görünümü. Sonrasında her gün 300. Bakır bıçak 300 para, yani
+turlardan kazanılanın yerine geçmiyor ama geri gelmeye değiyor.
+
+**Seri değil, ayrı günlerin sayısı.** 29 Aralık'a kadar bir gün atlanınca
+başa dönüyordu. Kapalı testte oyuncular oyunu bir kez açıp bırakıyordu ve
+ikinci günü kaçırana "baştan başla" demek dönmemesi için sebepti. Eski
+serisi olan kaldığı günden devam ediyor (`slicerush_dayStreak` aynı anahtar).
+
+Ekran bıçağı ilk günden gösteriyor; yedinci gün alınınca koleksiyon açılıyor.
+Android uygulamayı günlerce açık tuttuğu için gün, uygulamaya geri dönünce ve
+menüye varınca da yoklanıyor; eskiden yalnızca ilk yüklemede bakılıyordu.
+Ölçümü `slyedi`.
 
 Günler **oyuncunun kendi saat diliminde** sayılıyor; gece 3'te sıfırlanan bir
 ödülü kimse planlayamaz.
 
-Seri, para gerçekten **alındığında** yazılıyor. Ekranı açıp uygulamadan
+Gün, para gerçekten **alındığında** yazılıyor. Ekranı açıp uygulamadan
 çıkmak günü yakıp hiçbir şey ödememeliydi.
 
 ## Günün parkuru
@@ -515,10 +524,10 @@ sürücüyle ölçüldü: en iyisi (Obsidyen) başlangıç bıçağından ~%4 fa
 
 ## Bıçak görünümleri
 
-On iki görünüm, yalnızca görünüş: menzil dükkândaki bıçaktan geliyor.
+On üç görünüm, yalnızca görünüş: menzil dükkândaki bıçaktan geliyor.
 Parayla satılmıyorlar. Sekizi biten günün parkuruyla (1, 2, 4, 7, 10, 14,
-21, 30), üçü yıldızla (10, 40, 90) açılıyor. Açık olanlar kayda
-yazılmıyor, bu iki sayıdan hesaplanıyor.
+21, 30), üçü yıldızla (10, 40, 90), Ejder ise yedi ayrı gün günlük ödülü
+alınca açılıyor. Açık olanlar kayda yazılmıyor, bu üç sayıdan hesaplanıyor.
 
 Bölüm sonu kartı günün parkurundan sonra bir sonraki görünüme kaç gün
 kaldığını yazıyor; yeni açılan varsa hedeften önce onu gösteriyor.
@@ -624,6 +633,7 @@ ikisini birden). Tek tek de koşturulabilir:
     node scratchpad/slgizle.mjs    # ekran elden gidince tur duruyor mu
     node scratchpad/slekonomi.mjs  # bıçaklar ve hedefler kaç bölümde geliyor
     node scratchpad/slgunluk.mjs   # günün parkuru: herkese aynı mı, her gün geçiliyor mu; görünümler
+    node scratchpad/slyedi.mjs     # 7 gün ödülü: atlanan gün, Ejder, uygulama açıkken gün dönmesi
     node scratchpad/sliap.mjs      # satın alma: verilen, onaylanan, yarıda kalan, geri yüklenen
     node scratchpad/sltablo.mjs    # liderlik tablosu: puan adil mi, doğru tabloya mı gidiyor
     node scratchpad/slgeri.mjs     # donanım geri tuşu ekranı mı kapatıyor
@@ -1126,7 +1136,7 @@ bölümde** düştüğünü yazıyor:
 | `stars30` | 12-13 |
 | `lvl25` | 24-25 |
 | `cut1000` | 44-48 |
-| `day7` | oynayarak değil: yedi günlük zincirle |
+| `day7` | oynayarak değil: günlük ödülü yedi ayrı gün alınca |
 
 Dokuzu da alınıyor ve kapı bunu koruyor. İki ayrıntı ölçümün kendisinden:
 `day7` takvimle geliyor, o yüzden tarama `sliceSetDay` ile yedi günü

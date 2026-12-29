@@ -9,7 +9,26 @@ beri değişti, ve kapalı testteki kişinin neye bakacağını söyleyen tek
 
 ---
 
-## Bu sürüm (sürüm kodu 12)
+## Bu sürüm (sürüm kodu 13, henüz yüklenmedi)
+
+Günlük ödül seri olmaktan çıktı, yedi ayrı günün sonunda Ejder görünümü var
+(`scratchpad/slyedi.mjs`).
+
+### İngilizce — `en-US` (134 karakter)
+
+```
+• New: the Dragon blade! Collect the daily reward on 7 different days to unlock it
+• Skipping a day no longer resets your daily reward
+```
+
+### Türkçe — `tr-TR` (109 karakter)
+
+```
+• Yeni: Ejder bıçağı! Günlük ödülü 7 ayrı gün al, senin olsun
+• Gün atlayınca günlük ödül artık başa dönmüyor
+```
+
+## Önceki sürüm (sürüm kodu 12)
 
 30-33. bölümlerdeki duvar indirildi: 30'dan sonraki tepki payı 0.1 saniyeden
 0.2'ye çıktı (`scratchpad/slyavas.mjs`).
@@ -225,4 +244,4 @@ Kapalı testte bakılacak şeyler (4'te çıkanlar; 5'in yenileri 8-10):
 10. **Hatırlatma** — üçüncü bölüm geçilince izin bir kez soruluyor, 19:00'a
     tek bildirim kuruluyor. Telefonda henüz denenmedi (1 Aralık).
 
-Ölçümler: `npm run test:slicer` (33 ölçüm betiği).
+Ölçümler: `npm run test:slicer` (34 ölçüm betiği).
