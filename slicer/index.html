@@ -3534,7 +3534,7 @@ function checkDaily() {
   $('dStreak').textContent = bitti ? '' : T('seriP', T('l_dragon'));
   $('dCoins').textContent = DAILY[dayPending - 1];
   $('seriKart').innerHTML = `${gorunumSvg(EJDER)}<div class="tx">${
-    bitti ? T('seriVar', T('l_dragon')) : `${T('l_dragon')} · ${T('day', dayPending)}/${EJDER.odul}`
+    bitti ? T('seriVar', T('l_dragon')) : `${T('l_dragon')} · ${dayPending}/${EJDER.odul}`
     }<span class="yol"><i style="width:${(bitti ? 1 : dayPending / EJDER.odul) * 100}%"></i></span></div>`;
   $('dayRow').innerHTML = DAILY.map((c, i) => {
     const alindi = i < dayStreak;
