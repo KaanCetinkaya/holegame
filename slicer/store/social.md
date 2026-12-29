@@ -25,7 +25,7 @@ One finger. Everything in half. How long can you go without a miss? 🍉🔪
 
 ### 2. bicak.mp4
 ```
-12 blades. You unlock them by playing. Which one would you pick? 🔪👇
+12 blades in 9 seconds. You unlock them by playing. Which one would you pick? 🔪👇
 
 #satisfying #mobilegame #slicing #indiedev #gaming
 ```
@@ -43,5 +43,7 @@ Level 36. The gates stop waiting for you. Would you make it through? 🔴🔪
   kaçırılan bir tur bulursa dosyayı yazmıyor.
 - "You unlock them by playing": görünümler satılmıyor, günün parkuru ve
   yıldızla açılıyor. Görünüm tur içinde değişmiyor; klip on iki turdan kesildi.
+- "12 blades in 9 seconds" klipte görünenleri sayıyor, oyundakilerin hepsini
+  değil: ejderha bıçağı (7 gün ödülü) klipten sonra eklendi.
 - Klipler mevsimsiz çekiliyor (yılbaşı koridoru kapalı), yani ne zaman
   atılırsa atılsın oyunla uyuşuyor.
