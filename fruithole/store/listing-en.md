@@ -556,7 +556,7 @@ IDs must match the `PRODUCTS` list in the game **exactly**.
 ## Assets (ready in this folder)
 - `icon-512.png` — store icon, exactly 512×512 (required)
 - `feature-1024x500.png` — feature graphic (required)
-- `1-play.png` — Pyramid, on the Egypt sand: a full field, hole still small
+- `1-play.png` — Cubes (Cube World): hole already grown, crowded green field
 - `2-picture.png` — level 3: the Mushroom, drawn in 1,848 pieces of fruit
 
 The feature graphic comes from `node fruithole/make-feature.mjs`, which takes
@@ -575,10 +575,9 @@ and it was worse: brown ground, a field that is red end to end, and a title
 that stops being readable on top of it. Density alone is not the measure —
 what this one plate has to do is separate the colours.
 
-- `3-place.png` — Condor (Nazca): a layout drawn to be read from above
-- `4-grown.png` — Patches (Savanna), hole grown, a swathe cleared
-- `5-mission.png` — a mission level, because the set otherwise says every
-  level is "sweep the field"
+- `3-place.png` — Comb (Tulip Fields): striped tulip rows
+- `4-grown.png` — Star (Fiesta), hole at size 10
+- `5-rival.png` — level 52, the red rival hole in frame
 - `6-menu.png` — main menu, on the beach
 - `7-skins.png` — the ten hole skins
 - `8-collection.png` — the Collection screen, part found, part silhouette

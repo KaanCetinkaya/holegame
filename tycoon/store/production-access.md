@@ -4,6 +4,10 @@ Play Console → Motor Works → **Kontrol paneli → Üretime başvur**. Cevapl
 İngilizce, form İngilizce soruyor. Depodan ve Play Console'dan okunanlarla
 yazıldı; göndermeden önce Kaan 1. cevaba bir baksın, kanallar ona ait.
 
+> **Forma girilecek güncel metin en altta: "İkinci başvuru".** Bu notla
+> o başlık arasındaki her şey 21 Aralık'ta reddedilen ilk başvurunun kaydı
+> (sürüm 11, yedek kodu, 43 denetim) ve yeniden girilmez.
+
 ## Durum (16 Aralık okundu)
 
 - İlk başvuru; daha önce ret yok.
@@ -190,8 +194,11 @@ gönderilmiyor. Seçimler, hedef kitle, "ayıran ne" ve "testçileri nereden
 buldunuz" cevapları ilk başvurudakiyle aynı. Bu sefer **"Ek test" adımı
 çıkar** (Slice Rush'ta retten sonra çıktı).
 
-**28 Aralık:** cevaplar kapalı testteki son sürüme (16, bugün yayına
-girdi) göre yenilendi. Son 28 günün etkin cihazı bugün **12**.
+**29 Aralık:** cevaplar sürüm 20'ye göre okundu (bulut kayıt, özel
+siparişler, 48 denetim). 17 yalnızca dahili testteydi, o yüzden "12 to 20"
+yerine "up to 20". Hafta sonu yarışı 20'de **yok**, cevaplarda geçmiyor;
+21 kapalı teste çıkmadan eklenmez. Son 28 günün etkin cihazı 28 Aralık'ta
+**12**.
 
 `[N]` başvuru günü Play Console'dan okunacak; 21 Aralık'ta 12'ydi.
 
@@ -210,14 +217,14 @@ Via direct messages with screenshots, Play Console engagement data and my own pl
 The first shipment pays a big bonus and the first manager costs only 5K, so the factory gets going sooner. The game now says when a new branch is worth opening, and three new cars extend the late game. Earlier builds fixed the tutorial, small screens and stuck goods.
 ```
 
-*Üretime hazır olduğuna nasıl karar verdiniz?* (285 karakter)
+*Üretime hazır olduğuna nasıl karar verdiniz?* (282 karakter)
 ```
 Complete and stable: four stations, upgrades, managers, research, daily tasks, offline earnings and branches, with cloud save. Each release goes through 48 automated check scripts on the packaged game, including economy balance. Optional rewarded video and three one-time purchases.
 ```
 
-*Bu sefer neleri farklı yaptınız?* (286 karakter)
+*Bu sefer neleri farklı yaptınız?* (294 karakter)
 ```
-After the 21 December review, builds 12 to 20 went to the closed test: a quicker start, reachable final milestones, a clear cue for when to open a new branch, less waiting on short daily visits, three new cars, a button that spends all research points, timed special orders, and cloud save.
+After the 21 December review, new builds up to 20 went to the closed test: a quicker start, reachable final milestones, a clear cue for when to open a new branch, less waiting on short daily visits, three new cars, a button that spends all research points, timed special orders, and cloud save.
 ```
 
 Başvurudan önce:

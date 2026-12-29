@@ -254,6 +254,7 @@
   .upg .mid { flex: 1; min-width: 0; }
   .upg .nm { color: #fff; font-weight: 800; font-size: 15px; }
   .upg .ds { color: rgba(255,255,255,.85); font-weight: 600; font-size: 12px; }
+  .upg .own { color: rgba(255,255,255,.7); font-weight: 700; font-size: 11px; margin-top: 2px; }
   .upg .pips { display: flex; gap: 3px; margin-top: 4px; }
   .upg .pip { width: 16px; height: 5px; border-radius: 999px; background: rgba(255,255,255,.22); }
   .upg .pip.on { background: linear-gradient(90deg,#ffe27a,#ffb02e);
@@ -28598,7 +28599,7 @@ document.getElementById('collClose').addEventListener('click', () => {
 });
 window.fruitHoleCollection = () => ({
   total: ALL_PROPS.length, found: ALL_PROPS.filter(id => found.has(id)).length,
-  groups: propGroups().map(g => ({ name: g.name, n: g.ids.length })),
+  groups: propGroups().map(g => ({ name: g.name, n: g.ids.length, ids: g.ids })),
   thumbs: Object.keys(_thumbs).length,
   // Küçük resmi üretilen her şey: koleksiyon sayısı + mevsimlikler.
   tumu: Object.keys(PROPS).length,

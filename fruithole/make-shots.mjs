@@ -26,7 +26,7 @@ const WWW = join(ROOT, 'www-fruithole');
 // Etkinlik kareleri ayrı klasöre: şubat bitince mağazaya sıradan set döner.
 const SEVGI = process.argv.includes('--sevgi');
 const OUT = SEVGI ? join(HERE, 'store', 'sevgi') : join(HERE, 'store');
-const PORT = 8185;
+const PORT = Number((process.argv.find(a => a.startsWith('--port=')) || '--port=8185').slice(7));
 
 mkdirSync(OUT, { recursive: true });
 mkdirSync(join(OUT, 'tablet'), { recursive: true });
@@ -72,29 +72,15 @@ async function sweep(pg, w, h, legs) {
 // nereye taşınırsa taşınsın doğru tahta bulunuyor, bulunamazsa gürültüyle
 // duruyor.
 const SIRADAN = [
-  // Yukarı sürükleme **saniyelerle** ölçülüyor, ve sebebi burada yazılı
-  // olmazsa bir daha kısaltılır. Delik doğduğu yerde duruyorsa kare de orada
-  // duruyor: kamera deliği takip ediyor, delik tahtanın alt kenarındayken
-  // ekranın alt üçte biri boş zemin oluyor — mağazanın ilk karesinde, en
-  // değerli slotun üçte birini hiçbir şeye vermek.
-  //
-  // İlk iki düzeltme 1200'ü önce 1500'e, sonra 4000'e çıkarmaktı ve kare pek
-  // değişmedi. Sebep şuymuş: konteynerde GPU yok, SwiftShader'la delik
-  // saniyede **0.85 birim** gidiyor, tahtanın yarı boyu ise 11.55. Yani 4
-  // saniye 3.4 birim, ve Pyramid'in yakın ucu zaten boş — kamera deliği
-  // takip ettiği için ekranın altı o boşlukla doluyordu.
-  //
-  // Süre gözle değil ölçüyle seçildi: z 6.35'ten başlıyor, 8 saniyede 0.74'e,
-  // 12 saniyede -4.7'ye geliyor. 12 saniye fazla — delik desenin öbür ucuna
-  // çıkıyor ve bu sefer ekranın **üstü** boşalıyor.
-  //
-  // 8 saniyede de altta bir zemin şeridi kalıyor, ve ölçerken kullanılan
-  // 412x915 penceresinde kalmıyordu: mağaza karesi 1080x1920, yani daha
-  // geniş bir açı ve daha çok yakın zemin. Şerit kovalanmadı, çünkü alt
-  // yazı tam oraya oturuyor — meyvenin üstünde değil zeminin üstünde
-  // okunuyor. Kalan boşluk kareye zarar veren şey değil, yazının yeri.
-  { name: '1-play', pattern: 'Pyramid', cap: 'Steer the hole, swallow the field',
-    play: (pg, w, h) => sweep(pg, w, h, [[0, -260, 8000], [80, -120, 900]]) },
+  // İlk kare **büyümüş** bir delik ve kalabalık bir tahta. 29 Aralık'a kadar
+  // burada Pyramid vardı: ekranın alt yarısı meyvenin rengindeki boş kum,
+  // delik de "Size 1", yani arama sonucundaki küçük resimde görünmüyordu.
+  // Cubes'un yeşil zemininde dört meyvenin dördü de ayrılıyor.
+  { name: '1-play', pattern: 'Cubes', cap: 'Swallow fruit. Grow bigger.',
+    play: async (pg, w, h) => {
+      await pg.evaluate(() => window.fruitHoleSetSize(0.6));
+      await sweep(pg, w, h, [[0, -260, 4000], [80, -120, 900]]);
+    } },
   // Resim tahtası, ve ikinci sırada.
   //
   // Sekiz görselin sekizi de ızgara düzeniydi. Oyunun en ayırt edici şeyi —
@@ -114,58 +100,51 @@ const SIRADAN = [
   { name: '2-picture', level: 3, kind: 'resim', fit: true,
     cap: async pg => {
       const n = await pg.evaluate(() => window.fruitHoleWhere().total);
-      return `Some levels are a picture, drawn in ${n.toLocaleString('en-US')} pieces`;
+      return `One picture, ${n.toLocaleString('en-US')} pieces`;
     } },
   // Adı da değişti: `3-snow` kar demekti ve kare artık karda değil. Yanlış
   // adlandırılmış bir dosya, bir sonraki bakanı yanıltacak tek şey.
   //
-  // Condor (Nazca): düzen yukarıdan bakılmak için çizilmiş bir geoglif ve bu
-  // oyunun kamerası da orada — "her bölüm bir şekil" cümlesini kanıtlayan
-  // kare bu. Zemin de pampa, yani öteki yedi karenin hiçbirine benzemiyor.
-  { name: '3-place', pattern: 'Condor', cap: 'Every level is a shape — and a place',
-    play: (pg, w, h) => sweep(pg, w, h, [[0, -140, 1300], [-90, -90, 500]]) },
-  // Blocks'tan Patches'a: Blocks 15. bölüme düştü ve orası **devler görevi**,
-  // yani görsel sıradan bir tahta göstermiyordu. Patches (Savanna) hem ızgara
-  // hem de oyunun en tanınır düzenlerinden — zürafa deseni tek karede
-  // "buranın bir şekli var" diyor.
-  { name: '4-grown', pattern: 'Patches', cap: 'Eat enough and the giants are yours',
+  // Condor (Nazca) idi: kahverengi zemin, koyu kare, ve kuşun şekli bu
+  // yakınlıktan okunmuyordu. Lale tarlasının şeritleri tek bakışta bir yer.
+  { name: '3-place', pattern: 'Comb', cap: 'Every level, a new place',
+    play: async (pg, w, h) => {
+      await pg.evaluate(() => window.fruitHoleSetSize(0.35));
+      await sweep(pg, w, h, [[0, -140, 2500]]);
+    } },
+  // Patches idi; düzen sırası değişince 43. bölüme, yani bir resim tahtasına
+  // düştü ve araç durdu. Star (Fiesta) açık renk çini zeminde: dört meyve de
+  // ayrılıyor ve ilk karenin yeşiline benzemiyor.
+  { name: '4-grown', pattern: 'Star', cap: 'Start tiny. End huge.',
     play: async (pg, w, h) => {
       await pg.evaluate(() => window.fruitHoleSetSize(0.75));
       await sweep(pg, w, h, [[0, -120, 900], [110, -60, 900], [0, 120, 700]]);
     } },
-  // Görev bölümü. Sekiz görselin sekizi de "tarlayı süpür" diyordu, oysa
-  // oyunun beşinci bölümünden itibaren bazı bölümler başka bir şey istiyor —
-  // ve mağazada görünmeyen bir şey, indirme kararında yok demektir.
-  //
-  // Halkalar (Orbits) buradan çıktı: metin onları zaten anlatıyor, ve Play
-  // sekiz telefon görseliyle sınırlı. Bölüm 5 sipariş bölümü; üst satırda
-  // "📋 STRAWBERRIES 6/47" gibi bir sayaç duruyor, yani görsel kuralı kendi
-  // söylüyor.
-  // Sürüş hedefe göre: sabit yönlerle sürmek sayacı 0/45'te bırakıyordu ve
-  // "bir meyveyi kovala" diyen bir görselde sıfır, kuralı anlatmıyor. Tarla
-  // her çalıştırmada farklı olduğu için yön de her çalıştırmada hesaplanıyor —
-  // oyunun kendi "en yakın hedef" cevabına bakılıp o tarafa çekiliyor.
-  { name: '5-mission', level: 5, cap: 'Some levels want one fruit, not the field',
+  // Rakip delik. Yerinde sipariş görevi vardı: koyu asfaltta altı kule, ve
+  // kural yalnızca köşedeki sayaçta yazıyordu. Rakip ise tek karede
+  // anlaşılıyor ve benzer oyunların sayfalarında öne çıkarılmıyor. Rakip
+  // dolaşıyor: kadraja girene kadar çizimsiz ona doğru sürülüyor (çizimliyken
+  // kovalamaca bir dakika sürüyor ve tahta boşalıyordu), girmezse çekim düşüyor.
+  // 52 (Cross, 459 parça): rakibin ilk bölümü 31'de kadrajın ortası boş kalıyordu.
+  { name: '5-rival', level: 52, kind: 'ızgara', cap: 'Beat the rival hole',
     play: async (pg, w, h) => {
+      await pg.evaluate(() => { window.fruitHoleSetSize(0.2); window.fruitHoleDrawOff(true); });
       await pg.mouse.move(w / 2, h / 2);
       await pg.mouse.down();
-      for (let i = 0; i < 6; i++) {
-        const yon = await pg.evaluate(() => {
-          const o = window.fruitHoleOrder();
-          if (o.done >= 8) return null;                 // sayaç konuşuyor, yeter
-          const t = window.fruitHoleOrderNearest();
-          const me = window.fruitHoleWhere();
-          if (!t) return null;
-          // Kamera tepeden bakıyor: dünyada +x sağ, +z ekranda aşağı.
-          const dx = t.x - me.x, dz = t.z - me.z;
-          const d = Math.hypot(dx, dz) || 1;
-          return { x: dx / d, y: dz / d };
+      let d = Infinity;
+      for (let i = 0; i < 150 && d > 4.5; i++) {
+        const y = await pg.evaluate(() => {
+          const v = window.fruitHoleRival(), me = window.fruitHoleWhere();
+          return v.var ? { x: v.x - me.x, z: v.z - me.z } : null;
         });
-        if (!yon) break;
-        await pg.mouse.move(w / 2 + yon.x * 140, h / 2 + yon.y * 140);
-        await pg.waitForTimeout(600);
+        if (!y) throw new Error('5-rival: tahtada rakip yok');
+        d = Math.hypot(y.x, y.z);
+        await pg.mouse.move(w / 2 + y.x / d * 200, h / 2 + y.z / d * 200);
+        await pg.waitForTimeout(120);
       }
       await pg.mouse.up();
+      await pg.evaluate(() => window.fruitHoleDrawOff(false));
+      if (d > 4.5) throw new Error(`5-rival: rakip kadraja girmedi (${d.toFixed(1)})`);
     } },
   // Menü, boş bir cüzdanla değil. localStorage temizlendiği için sayaçlar
   // sıfır çıkıyordu ve mağaza görselinde sıfır, oyunun bitmemiş olduğunu
@@ -182,20 +161,12 @@ const SIRADAN = [
     purse: { berry: 4820, lychee: 3960, banana: 5140, melon: 2730 },
     stars: Object.fromEntries(Array.from({ length: 11 }, (_, i) => [i + 1, i < 6 ? 3 : 2])) },
   { name: '7-skins', level: 12, screen: 'upgBtn' },
-  // Koleksiyon. 12. bölümdeki bir oyuncunun gerçekten sahip olabileceği
-  // dağılımla tohumlanıyor: ilk temalar neredeyse dolu, sonrakiler boş —
-  // çünkü temalar bölüm sırasına göre geliyor ve o oyuncu Orbit'i henüz
-  // görmedi. Görselin anlatmak istediği şey tam olarak bu: üst sıralar
-  // renkli, alt sıralar siluet, yani daha bulunacak çok şey var.
-  { name: '8-collection', level: 12, screen: 'goalsBtn',
-    found: [
-      'starfish', 'shell', 'shades', 'flipflop', 'bucket', 'cone',
-      'parasol', 'swimring', 'ball', 'lolly',
-      'football', 'boot', 'marker', 'shirt', 'goal',
-      'donut', 'mug', 'car', 'duck',
-      'snowman', 'mitten', 'candycane', 'penguin', 'igloo',
-      'bitcoin', 'euro',
-    ],
+  // Koleksiyon, ilk turu bitirmiş bir oyuncununki (60. bölüm): her yerden
+  // geçmiş, her üç nesneden ikisini bulmuş. 12. bölümün koleksiyonuydu ve
+  // ekran neredeyse tamamen siluetti: "bulunacak çok şey var" yerine "boş".
+  // Kimlikler oyundan okunuyor, elle yazılmış bir liste değil.
+  { name: '8-collection', level: 60, screen: 'goalsBtn', found: 'ucte-iki',
+    cap: async pg => `${await pg.evaluate(() => window.fruitHoleCollection().total)} things to find`,
     after: async pg => {
       await pg.click('#collBtn');
       // Küçük resimler tek geçişte üretiliyor; GPU'suz konteynerde bu
@@ -224,9 +195,10 @@ const SEVGI_KARELER = [
       await sweep(pg, w, h, [[0, -200, 4000]]);
     } },
 ];
-// `--only=2-field`: tek kareyi yeniden çekmek için.
+// `--only=2-field` ya da `--only=1-play,4-grown`: birkaç kareyi yeniden çekmek
+// için. `--port` ile iki çekim yan yana koşabiliyor.
 const TEK = (process.argv.find(a => a.startsWith('--only=')) || '').slice(7);
-const SHOTS = (SEVGI ? SEVGI_KARELER : SIRADAN).filter(s => !TEK || s.name === TEK);
+const SHOTS = (SEVGI ? SEVGI_KARELER : SIRADAN).filter(s => !TEK || TEK.split(',').includes(s.name));
 if (!SHOTS.length) throw new Error(`--only: bilinmeyen kare "${TEK}"`);
 
 // Düzen adı -> bölüm numarası. Oyunun kendi sırasından okunuyor.
@@ -264,6 +236,15 @@ async function levelIndex() {
   return map;
 }
 const LEVEL_OF = await levelIndex();
+// `found: 'ucte-iki'`: her yerin nesnelerinden üçte ikisi, oyunun listesinden.
+{
+  const pg = await browser.newPage();
+  await pg.goto(`http://localhost:${PORT}/`, { waitUntil: 'load' });
+  await pg.waitForFunction(() => window.fruitHoleCollection, null, { timeout: 30000 });
+  const gr = await pg.evaluate(() => window.fruitHoleCollection().groups);
+  await pg.close();
+  for (const s of SHOTS) if (s.found === 'ucte-iki') s.found = gr.flatMap(g => g.ids.filter((_, i) => i % 3 !== 1));
+}
 
 async function shoot(dir, width, height, scale) {
   const w = width / scale, h = height / scale;
@@ -305,7 +286,9 @@ async function shoot(dir, width, height, scale) {
         // Görünümler yükseltmeler ekranının dibinde.
         await pg.evaluate(() => {
           const el = document.getElementById('skinShop');
-          if (el) el.scrollIntoView({ block: 'center' });
+          // Başlıktan başlasın: ortalayınca üstte yarım bir güçlendirici kalıyordu.
+          const bas = el && el.previousElementSibling;
+          if (el) (bas || el).scrollIntoView({ block: 'start' });
         });
         await pg.waitForTimeout(300);
       }
@@ -316,6 +299,9 @@ async function shoot(dir, width, height, scale) {
       await pg.evaluate(() => {
         const hint = document.getElementById('hint');
         if (hint) hint.style.opacity = '0';
+        // Peelo'nun durak balonu bazı bölümlerin ilk saniyelerinde tahtayı örtüyor.
+        const p = document.getElementById('peeloSay');
+        if (p) p.style.display = 'none';
       });
       // Bölüm numarasıyla istenen kareler için tahta türü güvencesi.
       //
@@ -358,8 +344,8 @@ async function shoot(dir, width, height, scale) {
       await pg.evaluate(text => {
         const d = document.createElement('div');
         d.style.cssText = `position:fixed;left:0;right:0;bottom:0;z-index:99;
-          padding:64px 22px calc(env(safe-area-inset-bottom,0px) + 118px);
-          font-size:27px;font-weight:900;line-height:1.25;letter-spacing:-.4px;
+          padding:64px 14px calc(env(safe-area-inset-bottom,0px) + 122px);
+          font-size:${Math.round(innerWidth * .078)}px;font-weight:900;line-height:1.15;letter-spacing:-.8px;text-wrap:balance;
           font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
           color:#fff;text-align:center;
           text-shadow:0 3px 14px rgba(0,0,0,.9), 0 1px 0 rgba(0,0,0,.7);
