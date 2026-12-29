@@ -29071,6 +29071,11 @@ function renderIcons(names, size = 192, plinth = false, palette = null) {
   }
   for (const [k, m] of Object.entries(saved)) ICON_MAT[k] = m;
   r.dispose();
+  // `dispose` bağlamı bırakmıyor. Bu fonksiyon her bölüm sonunda üç kez
+  // çalışıyor (`offerReward` → `applyIcons`), yani beş bölümde on beş bağlam
+  // birikiyordu ve tarayıcı on altıncıda **en eskisini**, oyunun kendisini
+  // düşürüyordu. Çöp toplayıcı araya girmezse oyuncu bunu yaşıyor.
+  if (r.forceContextLoss) r.forceContextLoss();
   return out;
 }
 
