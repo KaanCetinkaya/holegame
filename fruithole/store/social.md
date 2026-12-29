@@ -2192,3 +2192,20 @@ son iki saniyesi boş zemin. Son kareler tek tek bakıldı.
 | `hizcapraz.mp4` | 52 | futbol sahası, Size 2'den 7'ye, rakip delik kadrajda | `one pitch, two holes. who eats more? ⚽🕳️` |
 
 Etiketler: `#satisfying #holegame #mobilegame #oddlysatisfying #indiedev`
+
+## Sevgililer Günü klipleri — 29 Aralık 2026  *(hazır, atılmadı)*
+
+**67 üretimde yayında olmadan atılmaz**, ve kalpli bölümler 1-15 Şubat'ta
+açık: klibi görüp oyunu indiren kişi onları bulabilmeli. Öneri: `kalpresim`
+1-2 Şubat, `kalpdev` 8-10 Şubat. İkisi de 9 sn, 1080×1920, sessiz.
+
+| klip | bölüm | ne gösteriyor | açıklama |
+|---|---|---|---|
+| `kalpresim.mp4` | 3 | 1592 parçalık kalp baştan sona yeniyor, sonunda "Level Complete" (⏩ ~2x) | `1,592 pieces of fruit. one heart. how long does it last? 💖🕳️` |
+| `kalpdev.mp4` | 27 | kalpli tahta süpürülüyor, delik Size 6'ya büyüyor (⏩ 3x) | `what happens to a field of hearts when you let a hole in? 💘🕳️` |
+
+Etiketler: `#valentinesday #satisfying #holegame #mobilegame #indiedev`
+
+Yeniden çekmek için: `node fruithole/make-clips.mjs --only=kalpresim,kalpdev`.
+Mağaza kareleri: `node fruithole/make-shots.mjs --sevgi` → `store/sevgi/`.
+Sıradan setin ilk üç karesinin yerine konur, 15 Şubat'tan sonra geri alınır.

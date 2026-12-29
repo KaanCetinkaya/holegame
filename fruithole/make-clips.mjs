@@ -30,7 +30,7 @@
 // ---------------------------------------------------------------------
 
 import { createServer } from 'http';
-import { readFileSync, mkdirSync, rmSync, existsSync, renameSync, readdirSync } from 'fs';
+import { readFileSync, mkdirSync, rmSync, existsSync, renameSync, copyFileSync, readdirSync } from 'fs';
 import { spawnSync } from 'child_process';
 import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
@@ -366,6 +366,12 @@ const CLIPS = [
   { id: 'hizcapraz', pattern: 'Cross',  engel: null, hiz: 3, near: 2.5, note: 'Küçükten devasaya · Cross' },
   { id: 'hizkapi',   pattern: 'Gate',   engel: null, hiz: 3, near: 2.5, note: 'Küçükten devasaya · Gate' },
   { id: 'hizsogan',  pattern: 'Onion',  engel: null, hiz: 3, near: 2.5, note: 'Küçükten devasaya · Onion' },
+  // Sevgililer Günü (1-15 Şubat). `sevgi: true` mevsimi açıyor: her dört
+  // bölümden biri kalpli tahta, resim bölümleri kalp çiziyor.
+  { id: 'kalpresim', level: 3,  engel: null, sevgi: true, resim: true, note: 'Kalp resmi baştan sona yeniyor · 3. bölüm · 1592 parça' },
+  { id: 'kalpdev',   level: 27, engel: null, sevgi: true, hiz: 3, near: 2.5, note: 'Küçükten devasaya · kalpli Cubes · 474 parça' },
+  // 55 (Walls) denendi ve bırakıldı: 1020 karede 439 parçanın 236'sı yendi,
+  // saat 17 saniyeye indi ve dev hâlâ yutulmamıştı.
   // Rakip yarışı: rakip 31'den başlıyor, 61'de tahta dolu (345 meyve).
   { id: 'yaris',     level: 61,         engel: 'rakip',   premax: 24, note: 'Rakip yarışı · 61. bölüm · kırmızı rakip delik' },
   // Son saniyede kazanma. Saat zaten çekimden önce kısılıyor
@@ -659,6 +665,24 @@ if (!ffmpeg) {
   await pg.close();
 }
 
+// Numaralı kareler → mp4. İki klip türü de (dev, resim) buradan geçiyor.
+function kodla(dizin, adet, mp4) {
+  const r = spawnSync(ffmpeg, [
+    '-y', '-hide_banner', '-loglevel', 'error',
+    '-framerate', String(FPS),
+    '-i', join(dizin, '%05d.png'),
+    '-frames:v', String(adet),
+    '-vf', `scale=${OUT_W}:${OUT_H}:flags=lanczos`,
+    '-c:v', 'libx264', '-preset', 'slow', '-crf', '20',
+    '-pix_fmt', 'yuv420p',          // yoksa bazı oynatıcılar hiç açmıyor
+    '-movflags', '+faststart',      // yüklerken ilk kare hemen görünsün
+    '-an',
+    mp4,
+  ], { encoding: 'utf8' });
+  if (r.status !== 0) console.log('  ffmpeg düştü:\n' + (r.stderr || ''));
+  return r.status === 0;
+}
+
 const dusen = [];
 let cikan = 0;
 // Düşen klip **kendi kendine** yeniden deneniyor.
@@ -698,6 +722,9 @@ for (const clip of CLIPS) {
     // ilk günündeki hız ve boyut olsun, yoksa video yalan söyler.
     localStorage.setItem('fruithole_seen', '1');
   }, clip.level);
+  // Mevsim telefonun tarihinden geliyor; klip onu beklemiyor. Tersi de
+  // yazılıyor: aralıkta çekilen sıradan bir klip yılbaşı tahtası olmasın.
+  await pg.addInitScript(v => { window.fhSevgi = v; window.fhYilbasi = false; }, !!clip.sevgi);
 
   await pg.goto(`http://localhost:${PORT}/`, { waitUntil: 'domcontentloaded' });
 
@@ -751,6 +778,64 @@ for (const clip of CLIPS) {
   // Tarla düşerken oyun zaten oynanamıyor; o bir buçuk saniyeyi klibe
   // koymuyoruz, izleyici ilk karede oynanış görmeli.
   await pump(Math.round(1.8 * FPS));
+
+  // Resim klibi: tahtanın **tamamı** kadrajda ve baştan sona yeniyor.
+  //
+  // Öteki kliplerin sözü bir dev; resim tahtasında dev yok. Buradaki söz
+  // resmin kendisi: ilk karede bütün bir kalp, son karede boş zemin. Hız
+  // önceden seçilmiyor, bölüm kaç saniyede bitiyorsa o süre klibe
+  // sığdırılıyor — rozette bu yüzden sayı yok, yalnızca ⏩.
+  if (clip.resim) {
+    await pg.evaluate(oran => {
+      const w = window.fruitHoleWhere();
+      window.fruitHoleCamLook(0, 0, true);
+      window.fruitHoleZoom(Math.max(w.halfX, w.halfZ * oran) * 1.06);
+      const e = document.createElement('div');
+      e.textContent = '⏩';
+      e.style.cssText = 'position:fixed;right:14px;top:calc(env(safe-area-inset-top,0px) + 96px);' +
+        'z-index:99999;padding:6px 12px;border-radius:14px;background:rgba(0,0,0,.55);' +
+        'color:#fff;font:800 22px system-ui,sans-serif;pointer-events:none;';
+      document.body.appendChild(e);
+    }, CAP_W / CAP_H);
+    // Önce çizimsiz sayılmıyor, doğrudan çekiliyor: her ARA_KARE'de bir
+    // kare, sonra klibin boyuna eşit aralıkla seyreltiliyor.
+    const ARA_KARE = 2;
+    const hepsi = [];
+    let n = 0, bitti = 0, w = null;
+    while (n < 200 * FPS && bitti < Math.round(1.2 * FPS)) {
+      w = await pg.evaluate(([dt, k]) => {
+        for (let i = 0; i < k; i++) {
+          const a = window.fruitHoleWhere(), h = window.fruitHoleNearest();
+          const d = h ? Math.hypot(h.x - a.x, h.z - a.z) : 0;
+          window.fruitHoleSteer(d ? (h.x - a.x) / d : 0, d ? (h.z - a.z) / d : 0);
+          window.fruitHoleDrawOff(i < k - 1);   // yalnız çekilecek kare çiziliyor
+          window.__step(dt);
+        }
+        return window.fruitHoleWhere();
+      }, [1000 / FPS, ARA_KARE]);
+      n += ARA_KARE;
+      if (w.state !== 'playing') bitti += ARA_KARE;
+      const yol = join(frameDir, `r${String(hepsi.length).padStart(5, '0')}.png`);
+      await pg.screenshot({ path: yol, animations: 'disabled' });
+      hepsi.push(yol);
+    }
+    await pg.close();
+    console.log(`  ${n} oyun karesi (${(n / FPS).toFixed(0)} sn) · yenen ${w.eaten}/${w.total} · ${w.state}`);
+    if (w.state !== 'won') throw new Error(`${clip.id}: resim bitmedi (${w.state}) — klibin sonu yok.`);
+    const cutDir = join(frameDir, 'x');
+    mkdirSync(cutDir, { recursive: true });
+    const adet = Math.min(hepsi.length, Math.round(SECONDS * FPS));
+    for (let i = 0; i < adet; i++) {
+      copyFileSync(hepsi[Math.round(i * (hepsi.length - 1) / (adet - 1))],
+        join(cutDir, String(i).padStart(5, '0') + '.png'));
+    }
+    console.log(`  klip ${(adet / FPS).toFixed(1)} sn · ${(n / adet).toFixed(1)}x hızlı`);
+    if (!kodla(cutDir, adet, join(OUT, `${clip.id}.mp4`))) continue;
+    rmSync(frameDir, { recursive: true, force: true });
+    cikan++;
+    console.log(`  -> ${join(OUT, `${clip.id}.mp4`)}`);
+    break;
+  }
 
   // Söz verilen engel **gerçekten tahtada mı?**
   //
@@ -1485,19 +1570,7 @@ for (const clip of CLIPS) {
       (H > 1 ? `, ${H}x hızlı` : '') + ')' : ''));
 
   const mp4 = join(OUT, `${clip.id}.mp4`);
-  const r = spawnSync(ffmpeg, [
-    '-y', '-hide_banner', '-loglevel', 'error',
-    '-framerate', String(FPS),
-    '-i', join(cutDir, '%05d.png'),
-    '-frames:v', String(k),
-    '-vf', `scale=${OUT_W}:${OUT_H}:flags=lanczos`,
-    '-c:v', 'libx264', '-preset', 'slow', '-crf', '20',
-    '-pix_fmt', 'yuv420p',          // yoksa bazı oynatıcılar hiç açmıyor
-    '-movflags', '+faststart',      // yüklerken ilk kare hemen görünsün
-    '-an',
-    mp4,
-  ], { encoding: 'utf8' });
-  if (r.status !== 0) { console.log('  ffmpeg düştü:\n' + (r.stderr || '')); continue; }
+  if (!kodla(cutDir, k, mp4)) continue;
 
   rmSync(frameDir, { recursive: true, force: true });
   cikan++;
