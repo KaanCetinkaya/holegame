@@ -83,7 +83,7 @@ Slice Rush (33, 18 dakika), toplam **81 ölçüm, ~23 dakika**. Tek tek:
 `npm run test:tycoon`,
 `npm run test:slicer`. İkisinden önce `bulut` da koşuyor (üç oyunun bulut
 kaydı, ~1.5 dakika; tek başına `npm run test:bulut`). Fruit Hole ayrı, çünkü 93 ölçümü var:
-`npm run test:fruithole` yükleme öncesi bakılacak **27 ölçüm, ~42 dakika
+`npm run test:fruithole` yükleme öncesi bakılacak **28 ölçüm, ~43 dakika
 (Kaan'ın makinesinde ~48)**,
 `npm run test:fruithole:tam` hepsi (saatler). Hepsi birden:
 `npm run test:all`.
@@ -129,6 +129,11 @@ tahtanın tamamını biliyor; bu bot **yalnızca kadrajı** görüyor, oyuncu gi
 bölüm kaybediliyordu. Yol gösteren ok o gün bütün bölümlere açıldı.
 Aynı botun yavaşı 6, 16 ve 56'da okla da kaybediyordu; o üç tahta ek süre aldı.
 Oyuncunun ne yaşadığını soran bir ölçüm yazarken bu botu kullan.
+
+Listeye `holesevgi` de eklendi (29 Aralık, ~1 dakika): Sevgililer Günü
+etkinliği 1 Şubat'ta kendiliğinden açılıyor ve o güne kadar oyunda görünmüyor,
+yani bozulursa bunu ilk gören oyuncu olurdu. Takvimi tarayıcının saatini
+değiştirerek ölçüyor. `--kare` ile `/tmp/sevgi` altına ekran görüntüsü alıyor.
 
 Takımın süresinin neredeyse tamamı tek betikte: `holeboot` ~1000 saniye,
 kalan on yedisi toplam ~720. Sebebi ölçtüğü şey değil, **çizim**: altmış
