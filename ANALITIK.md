@@ -197,6 +197,8 @@ Bölüm yok; ilerleme istasyon seviyeleri ve şubeler.
 | `manager_hire` | Müdür alındı | `station`, `branch` |
 | `order_start` | Sipariş kamyonuna dokunuldu | `branch` |
 | `order_end` | Sipariş bitti ya da süresi doldu | `ok` (1 yetişti, 0 yetişmedi), `branch` |
+| `race_start` | Hafta sonu yarışı başlatıldı | `branch` |
+| `race_end` | Yarış bitti | `ok` (1 birinci oldu), `place` (1-4, metin; raporda görmek için özel boyut açılmalı), `branch` |
 | `prestige` | Yeni şube açıldı | `branch`, `points` |
 | `goal_claim` / `daily_task_claim` | Ödül alındı | `goal` / `task` |
 | `offline_return` | Yokluktan dönüş ekranı | `minutes`, `capped` (tavana değdi mi), `branch` |

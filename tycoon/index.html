@@ -201,6 +201,36 @@
   #siparis .cub i { display: block; height: 100%; width: 0; background: #b79bff; border-radius: 999px; }
   #siparis .cub i.yolda { background: #7fd66a; }
 
+  /* Hafta sonu yarışı: hız kutusunun altında, yalnızca yarış varken. */
+  #yarisBtn {
+    position: absolute; right: 12px; z-index: 3; cursor: pointer;
+    top: calc(env(safe-area-inset-top, 0px) + 141px);
+    width: 74px; min-height: 42px; padding: 5px 6px 6px;
+    background: linear-gradient(180deg, #ff7d6b, #d63a52);
+    border: 3px solid #fff; border-radius: 16px; box-shadow: 0 4px 0 rgba(0,0,0,.32);
+    text-align: center; font-weight: 900; font-size: 15px; line-height: 1.2; white-space: nowrap;
+  }
+  #yarisBtn[hidden] { display: none; }
+  #yarisBtn .cub { display: block; height: 5px; margin-top: 3px; border-radius: 999px; background: rgba(0,0,0,.35); overflow: hidden; }
+  #yarisBtn .cub i { display: block; height: 100%; width: 0; background: #ffe08a; }
+  .kulvar { display: flex; align-items: center; gap: 8px; padding: 4px 0; font-size: 13px; font-weight: 800; }
+  .kulvar > span { flex: 0 0 78px; opacity: .8; }
+  .kulvar > span:last-child { flex-basis: 42px; text-align: right; }
+  .kulvar.sen > span { color: #ffc44d; opacity: 1; }
+  .kulvar .yol { flex: 1 1 auto; position: relative; height: 22px; border-radius: 7px; background: #3a3f4a;
+                 border-right: 4px solid #fff; }
+  .kulvar .yol i { position: absolute; top: 4px; left: 0; width: 24px; height: 14px; border-radius: 6px 9px 5px 5px;
+                   border: 2px solid rgba(255,255,255,.75); }
+  #yarOdul { display: flex; align-items: center; gap: 12px; }
+  #yarOdul img { width: 104px; height: 78px; border-radius: 12px; flex: 0 0 auto; }
+  #yarOdul b { display: block; color: #ffc44d; font-size: 16px; }
+  #yarOdul span { font-size: 13px; line-height: 1.4; }
+  #yarGaraj { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+  #yarGaraj img { width: 64px; height: 48px; border-radius: 9px; }
+  #yarGaraj img.yok { filter: grayscale(1) brightness(.45); }
+  #yaris p { font-size: 14px; margin-bottom: 14px; max-width: 350px; }
+  #yaris .card { margin-bottom: 12px; padding: 12px 14px; }
+
   .goal { display: flex; align-items: center; gap: 10px; padding: 8px 0;
           border-bottom: 1px solid rgba(255,255,255,.09); }
   .goal:last-child { border-bottom: 0; }
@@ -401,6 +431,7 @@
   </div>
 
   <div id="boostBtn"><span class="big">⚡</span><span id="boostTxt">×3</span></div>
+  <div id="yarisBtn" hidden><span id="yarBtnTxt">🏁</span><span class="cub"><i id="yarBtnCub"></i></span></div>
   <div id="goalDot" title="a reward is waiting"></div>
   <div id="siparis" hidden>
     <div><span id="sipAd"></span><span id="sipSure"></span></div>
@@ -488,6 +519,7 @@
     </div>
     <div class="stack">
       <button class="btn alt" id="goalsBtn" data-t="goalsBtn">GOALS</button>
+      <button class="btn alt" id="yarisMenuBtn" style="display:none" data-t="yarMenu">🏁 WEEKEND RACE</button>
       <button class="btn alt" id="boardBtn" style="display:none" data-t="board">🏆 LEADERBOARD</button>
       <button class="btn alt" id="shopBtn" data-t="shopBtn">🛒 SHOP</button>
       <button class="btn alt" id="resBtn">RESEARCH</button>
@@ -498,6 +530,17 @@
       <button class="btn alt" id="closeMenu" data-t="close">CLOSE</button>
     </div>
     <div id="verLine">dev</div>
+  </div>
+
+  <div class="screen" id="yaris">
+    <h2 id="yarBas">Weekend race 🏁</h2>
+    <p id="yarAlt"></p>
+    <div class="card" id="yarPist"></div>
+    <div class="card"><div id="yarOdul"></div><div id="yarGaraj"></div></div>
+    <div class="stack">
+      <button class="btn" id="yarBasla">START</button>
+      <button class="btn alt" id="yarKapat" data-t="close">CLOSE</button>
+    </div>
   </div>
 
   <div class="screen" id="shop">
@@ -718,6 +761,32 @@ const METIN = {
   sipKacti: ['📦 Time is up. Nothing lost!', '📦 Süre doldu. Kaybın yok!'],
   tipSip:   ['A big order! Ship <b>{0}</b> cars before time runs out. Keep upgrading the station in the <b>gold frame</b>.',
              'Büyük sipariş! Süre dolmadan <b>{0}</b> araç sevk et. <b>Altın çerçeveli</b> istasyonu yükselt.'],
+  // Hafta sonu yarışı
+  yarMenu:  ['🏁 WEEKEND RACE', '🏁 HAFTA SONU YARIŞI'],
+  yarBas:   ['Weekend race 🏁', 'Hafta sonu yarışı 🏁'],
+  yarHazir: ['Beat three computer-run factories over <b>{0} m</b>. Every second of production while the game is open is 1 m, a customer is {1} m, a special order {2} m.',
+             'Bilgisayarın yönettiği üç fabrikayı <b>{0} metrelik</b> yolda geç. Oyun açıkken her üretim saniyesi 1 m, müşteri {1} m, özel sipariş {2} m.'],
+  yarKosu:  ['You are in place <b>{0}</b>. Customers, special orders and the ×3 boost move you ahead. The race waits while the game is closed.',
+             '<b>{0}.</b> sıradasın. Müşteriler, özel siparişler ve ×3 hız seni öne geçirir. Oyun kapalıyken yarış bekler.'],
+  yarIlk:   ['You won! <b>{0}</b> is parked in your yard. +{1}', 'Kazandın! <b>{0}</b> artık önlüğünde duruyor. +{1}'],
+  yarIlkP:  ['You won the race! +{0}', 'Yarışı kazandın! +{0}'],
+  yarSira:  ['You finished in place <b>{0}</b>. +{1}', 'Yarışı <b>{0}.</b> bitirdin. +{1}'],
+  yarTekrar: ['You can race again until Sunday night.', 'Pazar gecesine kadar yeniden yarışabilirsin.'],
+  yarBitti: ['You won this weekend. The next race starts on Saturday.', 'Bu hafta sonunu kazandın. Sıradaki yarış cumartesi başlıyor.'],
+  yarKapali: ['The race opens every Saturday and Sunday.', 'Yarış her cumartesi ve pazar açılıyor.'],
+  yarKilit: ['Hire the first three managers to enter: the line has to run by itself.', 'Katılmak için ilk üç müdürü al: hat kendi kendine dönmeli.'],
+  yarOdul:  ['First prize', 'Birincilik ödülü'],
+  yarHepsi: ['You own every race car. The prize is cash.', 'Bütün yarış arabaları sende. Ödül para.'],
+  yarSen:   ['YOU', 'SEN'],
+  yarBasla: ['START THE RACE', 'YARIŞA BAŞLA'],
+  yarYine:  ['RACE AGAIN', 'YENİDEN YARIŞ'],
+  tipYaris: ['The <b>weekend race</b> is on! Tap 🏁 and win a special car.', '<b>Hafta sonu yarışı</b> başladı! 🏁 düğmesine dokun, özel arabayı kazan.'],
+  oz0: ['Golden Classic', 'Altın Klasik'],
+  oz1: ['Fire Rod', 'Alev Topu'],
+  oz2: ['Monster Truck', 'Canavar Kamyon'],
+  oz3: ['Rocket Car', 'Roket Araba'],
+  notifYarT: ['The weekend race is on 🏁', 'Hafta sonu yarışı başladı 🏁'],
+  notifYarB: ['Beat three factories and win a special car.', 'Üç fabrikayı geç, özel arabayı kazan.'],
   // Bildirim
   notifFullT: ['The yard is full', 'Önlük doldu'],
   notifFullB: ['{0} hours of production is waiting, and the line has stopped stacking.',
@@ -845,6 +914,29 @@ const METIN = {
 // şeyin değiştiğini görmüyor. Eksik bir çeviri İngilizceye düşüyor;
 // `tydil` tablonun tam olduğunu ölçüyor. Müdürlerin adları çevrilmiyor.
 const CEVIRI = {
+  yarMenu: ["🏁 CARRERA DEL FINDE", "🏁 CORRIDA DO FIM DE SEMANA", "🏁 BALAPAN AKHIR PEKAN", "🏁 ГОНКА ВЫХОДНОГО ДНЯ", "🏁 वीकेंड रेस", "🏁 WOCHENENDRENNEN", "🏁 COURSE DU WEEK-END"],
+  yarBas: ["Carrera del finde 🏁", "Corrida do fim de semana 🏁", "Balapan akhir pekan 🏁", "Гонка выходного дня 🏁", "वीकेंड रेस 🏁", "Wochenendrennen 🏁", "Course du week-end 🏁"],
+  yarHazir: ["Gana a tres fábricas controladas por el juego en <b>{0} m</b>. Cada segundo de producción con el juego abierto es 1 m, un cliente {1} m, un pedido especial {2} m.", "Vença três fábricas controladas pelo jogo em <b>{0} m</b>. Cada segundo de produção com o jogo aberto vale 1 m, um cliente {1} m, um pedido especial {2} m.", "Kalahkan tiga pabrik yang dijalankan game sejauh <b>{0} m</b>. Tiap detik produksi saat game terbuka bernilai 1 m, pelanggan {1} m, pesanan khusus {2} m.", "Обгони три завода под управлением игры на дистанции <b>{0} м</b>. Секунда производства при открытой игре — 1 м, клиент — {1} м, особый заказ — {2} м.", "गेम द्वारा चलाई जाने वाली तीन फ़ैक्ट्रियों को <b>{0} मी</b> में हराओ। गेम खुला रहने पर उत्पादन का हर सेकंड 1 मी, ग्राहक {1} मी, ख़ास ऑर्डर {2} मी।", "Schlage drei vom Spiel gesteuerte Fabriken über <b>{0} m</b>. Jede Produktionssekunde bei offenem Spiel zählt 1 m, ein Kunde {1} m, ein Sonderauftrag {2} m.", "Bats trois usines gérées par le jeu sur <b>{0} m</b>. Chaque seconde de production, jeu ouvert, vaut 1 m, un client {1} m, une commande spéciale {2} m."],
+  yarKosu: ["Vas en el puesto <b>{0}</b>. Los clientes, los pedidos especiales y el impulso ×3 te adelantan. La carrera espera con el juego cerrado.", "Você está em <b>{0}º</b> lugar. Clientes, pedidos especiais e o turbo ×3 fazem você avançar. A corrida espera com o jogo fechado.", "Kamu di posisi <b>{0}</b>. Pelanggan, pesanan khusus, dan turbo ×3 membuatmu maju. Balapan menunggu saat game ditutup.", "Ты на <b>{0}</b>-м месте. Клиенты, особые заказы и ускорение ×3 двигают тебя вперёд. Когда игра закрыта, гонка ждёт.", "तुम <b>{0}</b> नंबर पर हो। ग्राहक, ख़ास ऑर्डर और ×3 बूस्ट तुम्हें आगे बढ़ाते हैं। गेम बंद हो तो रेस रुकी रहती है।", "Du liegst auf Platz <b>{0}</b>. Kunden, Sonderaufträge und der ×3-Schub bringen dich nach vorn. Bei geschlossenem Spiel wartet das Rennen.", "Tu es en position <b>{0}</b>. Les clients, les commandes spéciales et le boost ×3 te font avancer. La course attend quand le jeu est fermé."],
+  yarIlk: ["¡Has ganado! <b>{0}</b> ya está en tu patio. +{1}", "Você venceu! <b>{0}</b> já está no seu pátio. +{1}", "Kamu menang! <b>{0}</b> kini ada di halamanmu. +{1}", "Победа! <b>{0}</b> уже стоит у тебя во дворе. +{1}", "तुम जीत गए! <b>{0}</b> अब तुम्हारे यार्ड में है। +{1}", "Gewonnen! <b>{0}</b> steht jetzt auf deinem Hof. +{1}", "Gagné ! <b>{0}</b> est garée dans ta cour. +{1}"],
+  yarIlkP: ["¡Has ganado la carrera! +{0}", "Você venceu a corrida! +{0}", "Kamu memenangkan balapan! +{0}", "Ты выиграл гонку! +{0}", "तुमने रेस जीत ली! +{0}", "Du hast das Rennen gewonnen! +{0}", "Tu as gagné la course ! +{0}"],
+  yarSira: ["Has terminado en el puesto <b>{0}</b>. +{1}", "Você terminou em <b>{0}º</b> lugar. +{1}", "Kamu finis di posisi <b>{0}</b>. +{1}", "Твоё место на финише: <b>{0}</b>. +{1}", "तुम <b>{0}</b> नंबर पर रहे। +{1}", "Du bist auf Platz <b>{0}</b> gelandet. +{1}", "Tu as fini en position <b>{0}</b>. +{1}"],
+  yarTekrar: ["Puedes volver a correr hasta el domingo por la noche.", "Você pode correr de novo até domingo à noite.", "Kamu bisa balapan lagi sampai Minggu malam.", "Можно гоняться снова до вечера воскресенья.", "रविवार रात तक फिर से रेस कर सकते हो।", "Bis Sonntagnacht kannst du noch einmal antreten.", "Tu peux recourir jusqu'à dimanche soir."],
+  yarBitti: ["Ya has ganado este finde. La próxima carrera empieza el sábado.", "Você venceu este fim de semana. A próxima corrida começa no sábado.", "Kamu menang akhir pekan ini. Balapan berikutnya mulai hari Sabtu.", "Ты выиграл в эти выходные. Следующая гонка начнётся в субботу.", "यह वीकेंड तुमने जीत लिया। अगली रेस शनिवार को शुरू होगी।", "Dieses Wochenende hast du gewonnen. Das nächste Rennen startet am Samstag.", "Tu as gagné ce week-end. La prochaine course commence samedi."],
+  yarKapali: ["La carrera se abre todos los sábados y domingos.", "A corrida abre todo sábado e domingo.", "Balapan dibuka setiap Sabtu dan Minggu.", "Гонка открыта каждую субботу и воскресенье.", "रेस हर शनिवार और रविवार को खुलती है।", "Das Rennen ist jeden Samstag und Sonntag offen.", "La course ouvre chaque samedi et dimanche."],
+  yarKilit: ["Contrata a los tres primeros encargados para entrar: la línea tiene que funcionar sola.", "Contrate os três primeiros gerentes para entrar: a linha precisa funcionar sozinha.", "Rekrut tiga manajer pertama untuk ikut: lini harus berjalan sendiri.", "Чтобы участвовать, найми первых трёх менеджеров: линия должна работать сама.", "हिस्सा लेने के लिए पहले तीन मैनेजर रखो: लाइन अपने आप चलनी चाहिए।", "Stell die ersten drei Manager ein, um mitzumachen: Die Linie muss von selbst laufen.", "Embauche les trois premiers managers pour participer : la ligne doit tourner toute seule."],
+  yarOdul: ["Primer premio", "Primeiro prêmio", "Hadiah juara pertama", "Приз за первое место", "पहला इनाम", "Hauptgewinn", "Premier prix"],
+  yarHepsi: ["Tienes todos los coches de carreras. El premio es dinero.", "Você tem todos os carros da corrida. O prêmio é dinheiro.", "Semua mobil balapan sudah kamu miliki. Hadiahnya uang.", "Все призовые машины уже твои. Приз — деньги.", "रेस की सारी कारें तुम्हारे पास हैं। इनाम पैसे हैं।", "Du hast alle Rennpreise. Der Gewinn ist Geld.", "Tu as toutes les voitures de la course. Le prix est de l'argent."],
+  yarSen: ["TÚ", "VOCÊ", "KAMU", "ТЫ", "तुम", "DU", "TOI"],
+  yarBasla: ["EMPEZAR LA CARRERA", "COMEÇAR A CORRIDA", "MULAI BALAPAN", "НАЧАТЬ ГОНКУ", "रेस शुरू करो", "RENNEN STARTEN", "LANCER LA COURSE"],
+  yarYine: ["CORRER OTRA VEZ", "CORRER DE NOVO", "BALAPAN LAGI", "ЕЩЁ РАЗ", "फिर से रेस", "NOCH EINMAL", "RECOMMENCER"],
+  tipYaris: ["¡La <b>carrera del finde</b> ha empezado! Toca 🏁 y gana un coche especial.", "A <b>corrida do fim de semana</b> começou! Toque em 🏁 e ganhe um carro especial.", "<b>Balapan akhir pekan</b> dimulai! Ketuk 🏁 dan menangkan mobil spesial.", "<b>Гонка выходного дня</b> началась! Нажми 🏁 и выиграй особую машину.", "<b>वीकेंड रेस</b> शुरू हो गई! 🏁 दबाओ और ख़ास कार जीतो।", "Das <b>Wochenendrennen</b> läuft! Tippe auf 🏁 und gewinne ein besonderes Auto.", "La <b>course du week-end</b> a commencé ! Touche 🏁 et gagne une voiture spéciale."],
+  oz0: ["Clásico Dorado", "Clássico Dourado", "Klasik Emas", "Золотая классика", "सुनहरी क्लासिक", "Goldener Klassiker", "Classique dorée"],
+  oz1: ["Bólido de Fuego", "Bólido de Fogo", "Mobil Api", "Огненный род", "आग की कार", "Feuerflitzer", "Bolide de feu"],
+  oz2: ["Camión Monstruo", "Caminhão Monstro", "Truk Monster", "Монстр-трак", "मॉन्स्टर ट्रक", "Monstertruck", "Camion monstre"],
+  oz3: ["Coche Cohete", "Carro Foguete", "Mobil Roket", "Ракетомобиль", "रॉकेट कार", "Raketenauto", "Voiture fusée"],
+  notifYarT: ["La carrera del finde ha empezado 🏁", "A corrida do fim de semana começou 🏁", "Balapan akhir pekan dimulai 🏁", "Гонка выходного дня началась 🏁", "वीकेंड रेस शुरू हो गई 🏁", "Das Wochenendrennen läuft 🏁", "La course du week-end a commencé 🏁"],
+  notifYarB: ["Gana a tres fábricas y llévate un coche especial.", "Vença três fábricas e ganhe um carro especial.", "Kalahkan tiga pabrik dan menangkan mobil spesial.", "Обгони три завода и выиграй особую машину.", "तीन फ़ैक्ट्रियों को हराओ और ख़ास कार जीतो।", "Schlage drei Fabriken und gewinne ein besonderes Auto.", "Bats trois usines et gagne une voiture spéciale."],
   buy: ["Comprar:","Comprar:","Beli:","Купить:","खरीदो:","Kaufen:","Acheter :"],
   perSec: ["/s","/s","/dtk","/с","/से","/s","/s"],
   bottleneck: ["CUELLO DE BOTELLA","GARGALO","HAMBATAN","УЗКОЕ МЕСТО","रुकावट","ENGPASS","GOULOT"],
@@ -1293,7 +1385,7 @@ function analitik(name, params) {
 // mesaj günlük meydan okumaydı; burada tavan.
 const _Notif = _Cap && _Cap.Plugins ? _Cap.Plugins.LocalNotifications : null;
 const NOTIF_ON = !!(_Cap && _Cap.isNativePlatform && _Cap.isNativePlatform() && _Notif);
-const NOTIF_ID = 1;
+const NOTIF_ID = 1, NOTIF_YARIS = 2;
 
 // Yan kayıtlar: bozulan biri oyunu açılmaz hâle getirmemeli.
 //
@@ -1658,6 +1750,9 @@ const G = Object.assign({
   tipDevir: 0,            // şube devri ipucu gösterildi mi
   tipSip: 0,              // özel sipariş ipucu gösterildi mi
   siparis: null,          // süren özel sipariş { hedef, sevk, kalan, odul }
+  tipYaris: 0,            // hafta sonu yarışı ipucu gösterildi mi
+  yaris: null,            // hafta sonu yarışı, alanları `yarisYeni`de
+  garaj: [],              // yarışta kazanılan özel arabaların kimlikleri
   // Günlük görevler: gün numarası, sayaçlar, seçilen üç görev.
   gun: null,
   res: {},                // araştırma seviyeleri, puanla alınıyor
@@ -1666,6 +1761,8 @@ const G = Object.assign({
 if (!Array.isArray(G.claimed)) G.claimed = [];
 if (!G.res || typeof G.res !== 'object') G.res = {};
 if (!G.siparis || !['hedef', 'sevk', 'kalan', 'odul'].every(k => Number.isFinite(G.siparis[k]))) G.siparis = null;
+if (!Array.isArray(G.garaj)) G.garaj = [];
+if (!G.yaris || !['hafta', 'm', 't', 'yer', 'odenen', 'para'].every(k => Number.isFinite(G.yaris[k]))) G.yaris = null;
 // A save from an older build can be short an array entry; a missing level
 // silently becomes NaN and the whole economy goes to nothing.
 while (G.lvl.length < STATIONS.length) G.lvl.push(0);
@@ -1959,6 +2056,7 @@ function runFactory(dt) {
   G.cash += earned;
   G.totalEarned += earned;
   if (G.siparis) G.siparis.sevk += sevk;
+  yarisUret(dt, sevk);
   if (G.gun) {
     G.gun.kazanc += earned;
     G.gun.sevk += earned / Math.max(1e-9, unitPrice());   // kaç araç sevk edildi
@@ -2601,19 +2699,33 @@ function notifPlan() {
   };
 }
 
+// Hafta sonu yarışı: gelecek cumartesi öğleden önce, tek haber. Katılamayan
+// ya da kazanacak arabası kalmayan oyuncuya gitmiyor.
+const YARIS_SAAT = 11;
+function yarisNotifPlan() {
+  if (!yarisUygun() || !yarisAraba()) return null;
+  const at = new Date(Date.now());
+  at.setDate(at.getDate() + ((6 - at.getDay() + 7) % 7 || 7));
+  at.setHours(YARIS_SAAT, 0, 0, 0);
+  return { at, title: T('notifYarT'), body: T('notifYarB') };
+}
+
 async function scheduleNotif() {
   if (!NOTIF_ON || !notif.granted) return;
   try {
     // Önce eskiyi sil. Her açılışta yeniden kuruluyor, yoksa oyuncu
     // oynadıktan sonra bile eski zamanlama duruyor ve oyun açıkken
     // "deponuz doldu" diye haber geliyor.
-    await _Notif.cancel({ notifications: [{ id: NOTIF_ID }] });
-    const p = notifPlan();
+    await _Notif.cancel({ notifications: [{ id: NOTIF_ID }, { id: NOTIF_YARIS }] });
+    const p = notifPlan(), y = yarisNotifPlan();
     await _Notif.schedule({
       notifications: [{
         id: NOTIF_ID, title: p.title, body: p.body,
         schedule: { at: p.at, allowWhileIdle: true },
-      }],
+      }, ...(y ? [{
+        id: NOTIF_YARIS, title: y.title, body: y.body,
+        schedule: { at: y.at, allowWhileIdle: true },
+      }] : [])],
     });
     _notifErr = '';
   } catch (e) { _notifErr = String((e && (e.message || e.errorMessage)) || e); }
@@ -3975,6 +4087,7 @@ $('menuBtn').onclick = () => {
   $('muteBtn').textContent = T('sound', G.muted ? T('off') : T('on'));
   $('verLine').textContent = APP_VERSION === 'dev' ? 'dev' : 'v' + APP_VERSION;
   refreshBoardBtn();
+  $('yarisMenuBtn').style.display = yarisUygun() || G.garaj.length ? '' : 'none';
   $('menu').classList.add('show');
 };
 $('closeMenu').onclick = () => $('menu').classList.remove('show');
@@ -4618,6 +4731,7 @@ const GERI_PERDE = {
   research: 'resClose',
   goals: 'goalsClose',
   shop: 'closeShop',
+  yaris: 'yarKapat',
   menu: 'closeMenu',
 };
 let geriDerin = false, geriAtiyor = false;
@@ -4962,6 +5076,7 @@ function sipAdim(dt) {
   analitik('order_end', { ok: oldu ? 1 : 0, branch: G.branches + 1 });
   if (oldu) {
     G.cash += s.odul;              // `totalEarned`a yazılmıyor, öteki ödüller gibi
+    yarisIlerle(SIP_SN);
     ping(1040, 0.24);
     floatCash(T('sipTamam', fmt(s.odul)));
   } else floatCash(T('sipKacti'));
@@ -4983,6 +5098,245 @@ function sipCiz() {
   // Yeşil: bu hızla yetişiyor. Oyuncu yaptığı şeyin işe yaradığını görsün.
   $('sipCub').classList.toggle('yolda', s.sevk + autoChain().flow * s.kalan >= s.hedef);
 }
+
+// ---------------------------------------------------------------------
+// Hafta sonu yarışı
+// ---------------------------------------------------------------------
+// Cumartesi ve pazar açılan bir üretim yarışı; ödülü önlükte duran özel
+// bir araba. Rakipler gerçek oyuncu değil ve ekran bunu söylüyor.
+//
+// Yol araç sayısıyla ölçülmüyor: hız her taşta ikiye katlanıyor, devirde
+// sıfırlanıyor, yani sabit bir araç hedefi ya beş dakikada biter ya hiç.
+// Ölçü üretim **saniyesi**, oyunun bütün ödülleri gibi: hat tam hızında
+// saniyede 1 m, ×3 kutusu 3 m, müşteri ve sipariş kendi ödülleri kadar.
+//
+// Rakipler de yalnızca oyun açıkken koşuyor. Takvimle koşsalardı pazar
+// akşamı gelen oyuncu bitmiş bir yarış bulurdu. En hızlısı bekleyenden
+// hızlı: yalnızca bekleyen kazanamıyor, müşteriye ve siparişe dokunan
+// kazanıyor (`scratchpad/tyyaris.mjs`). Kaybeden aynı hafta sonu yeniden
+// yarışabiliyor; başlamış yarış pazar gecesi silinmiyor.
+const YAR_YOL = 1200;              // metre: ~20 dakikalık açık oyun
+const YAR_RAKIP = [
+  { ad: 'Boltworks', hiz: 1.12, renk: '#4aa6e8' },
+  { ad: 'Gearhouse', hiz: 0.95, renk: '#7fd66a' },
+  { ad: 'Pistonia', hiz: 0.8, renk: '#b79bff' },
+];
+const YAR_ODUL = [1800, 600, 300, 300];   // sıraya göre kaç saniyelik üretim
+
+// Kutulardan ve tekerleklerden tek bir mesh. Parça başına mesh, dört araba
+// için ekrana yüz çizim çağrısı eklerdi.
+//   k kutu [en, boy, uzunluk, x, y, z, renk], t teker [yarıçap, en, x, z]
+const OZEL = [
+  { id: 'klasik', adT: 'oz0', k: [
+    [1.0, 0.3, 2.3, 0, 0.45, 0, '#f2b92e'], [0.7, 0.24, 0.9, 0, 0.7, 0.65, '#ffd25a'], [0.84, 0.42, 0.95, 0, 0.8, -0.35, '#f2b92e'],
+    [0.86, 0.22, 0.75, 0, 0.84, -0.35, '#bfe6f7'], [0.5, 0.3, 0.06, 0, 0.6, 1.15, '#f4f6f8'], [1.1, 0.08, 0.12, 0, 0.34, 1.2, '#f4f6f8'],
+    [1.1, 0.08, 0.12, 0, 0.34, -1.2, '#f4f6f8'], [0.2, 0.12, 0.9, 0.52, 0.5, 0.7, '#c98a14'], [0.2, 0.12, 0.9, -0.52, 0.5, 0.7, '#c98a14']],
+    t: [[0.27, 0.16, 0.5, 0.72], [0.27, 0.16, 0.5, -0.72]] },
+  { id: 'alev', adT: 'oz1', k: [
+    [0.8, 0.26, 2.3, 0, 0.45, 0.05, '#e2401f'], [0.82, 0.28, 0.5, 0, 0.46, 0.85, '#ff9b1f'], [0.83, 0.16, 0.3, 0, 0.46, 0.5, '#ffd23f'],
+    [0.76, 0.4, 0.8, 0, 0.76, -0.55, '#26262c'], [0.78, 0.16, 0.6, 0, 0.8, -0.55, '#bfe6f7'], [0.4, 0.3, 0.5, 0, 0.72, 0.35, '#d5dbe2'],
+    [0.26, 0.16, 0.26, 0, 0.94, 0.35, '#ffd23f'], [0.12, 0.12, 1.2, 0.48, 0.4, -0.1, '#d5dbe2'], [0.12, 0.12, 1.2, -0.48, 0.4, -0.1, '#d5dbe2']],
+    t: [[0.24, 0.16, 0.5, 0.85], [0.38, 0.26, 0.55, -0.75]] },
+  { id: 'canavar', adT: 'oz2', k: [
+    [1.0, 0.34, 2.2, 0, 1.0, 0, '#5ec83a'], [0.92, 0.42, 0.85, 0, 1.36, 0.1, '#4aa82c'], [0.94, 0.22, 0.65, 0, 1.4, 0.1, '#bfe6f7'],
+    [0.9, 0.12, 0.12, 0, 1.66, 0.2, '#ffd23f'], [1.02, 0.12, 2.0, 0, 0.98, 0, '#7a3fd0'], [0.3, 0.3, 1.5, 0, 0.72, 0, '#3a4552'], [0.8, 0.3, 0.06, 0, 1.0, 1.12, '#26262c']],
+    t: [[0.5, 0.42, 0.62, 0.78], [0.5, 0.42, 0.62, -0.78]] },
+  { id: 'roket', adT: 'oz3', k: [
+    [0.62, 0.34, 2.0, 0, 0.5, 0.1, '#eef2f6'], [0.44, 0.24, 0.5, 0, 0.48, 1.3, '#e2401f'], [0.22, 0.14, 0.3, 0, 0.46, 1.65, '#e2401f'],
+    [0.4, 0.24, 0.6, 0, 0.76, 0.3, '#3a6fd8'], [0.08, 0.62, 0.55, 0, 0.92, -0.75, '#e2401f'], [1.3, 0.08, 0.5, 0, 0.55, -0.75, '#e2401f'],
+    [0.46, 0.3, 0.2, 0, 0.5, -1.0, '#3a4552'], [0.34, 0.22, 0.3, 0, 0.5, -1.2, '#ff9b1f'], [0.18, 0.12, 0.3, 0, 0.5, -1.42, '#ffe08a']],
+    t: [[0.2, 0.14, 0.42, 0.95], [0.27, 0.18, 0.45, -0.6]] },
+];
+function ozelGeo(o, kaide) {
+  const yer = [], nor = [], renk = [], c = new THREE.Color(), m = new THREE.Matrix4();
+  const ekle = (geo, r) => {
+    const g = geo.toNonIndexed(); c.set(r);
+    yer.push(...g.attributes.position.array); nor.push(...g.attributes.normal.array);
+    for (let i = 0; i < g.attributes.position.count; i++) renk.push(c.r, c.g, c.b);
+    g.dispose(); geo.dispose();
+  };
+  const y0 = kaide ? 0.2 : 0;
+  if (kaide) {
+    ekle(new THREE.CylinderGeometry(1.45, 1.55, 0.14, 20).translate(0, 0.07, 0), '#ffc44d');
+    ekle(new THREE.CylinderGeometry(1.25, 1.25, 0.06, 20).translate(0, 0.17, 0), '#4b5361');
+  }
+  for (const [w, h, d, x, y, z, r] of o.k) ekle(new THREE.BoxGeometry(w, h, d).translate(x, y + y0, z), r);
+  for (const [r, w, x, z] of o.t) for (const s of [-1, 1]) {
+    m.makeRotationZ(Math.PI / 2);
+    ekle(new THREE.CylinderGeometry(r, r, w, 14).applyMatrix4(m).translate(x * s, r + y0, z), '#1f2126');
+    ekle(new THREE.CylinderGeometry(r * 0.5, r * 0.5, w + 0.03, 10).applyMatrix4(m).translate(x * s, r + y0, z), '#d5dbe2');
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(yer, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(renk, 3));
+  return g;
+}
+const OZEL_MAT = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.35, metalness: 0.1 });
+// Kazanılanlar otopark sırasıyla bölmeler arasındaki boş şeritte duruyor:
+// 360 ve 412 piksellik ekranların ikisinde de kadrajda kalan tek boş yer.
+const ozelGrup = new THREE.Group();
+scene.add(ozelGrup);
+function ozelDiz() {
+  for (const m of [...ozelGrup.children]) { ozelGrup.remove(m); m.geometry.dispose(); }
+  OZEL.forEach((o, i) => {
+    if (!G.garaj.includes(o.id)) return;
+    const m = new THREE.Mesh(ozelGeo(o, true), OZEL_MAT);
+    m.position.set(-5.9, 0, -12 - i * 3.3);
+    m.rotation.y = 0.5;
+    m.castShadow = m.receiveShadow = true;
+    ozelGrup.add(m);
+  });
+}
+// Ödülün resmi: oyunun kendi çizicisiyle köşeye çizilip kopyalanıyor. Bir
+// sonraki kare ekrana gitmeden sahnenin üstüne yazıyor.
+const _ozelResim = {};
+function ozelResim(o) {
+  if (_ozelResim[o.id]) return _ozelResim[o.id];
+  const w = 208, h = 156, pr = renderer.getPixelRatio();
+  const s = new THREE.Scene(); s.background = new THREE.Color('#9fc4e4');
+  s.add(new THREE.HemisphereLight('#e8f2ff', '#a08a6a', 1.3));
+  const g = new THREE.DirectionalLight('#fff2d2', 2); g.position.set(4, 6, 5); s.add(g);
+  const geo = ozelGeo(o, false); s.add(new THREE.Mesh(geo, OZEL_MAT));
+  const k = new THREE.OrthographicCamera(-1.9, 1.9, 1.425, -1.425, -10, 30);
+  k.position.set(5, 3.6, 5); k.lookAt(0, 0.65, 0);
+  renderer.setViewport(0, 0, w / pr, h / pr);
+  renderer.render(s, k);
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const d = renderer.domElement;
+  c.getContext('2d').drawImage(d, 0, d.height - h, w, h, 0, 0, w, h);
+  renderer.setViewport(0, 0, innerWidth, innerHeight);
+  geo.dispose();
+  return _ozelResim[o.id] = c.toDataURL();
+}
+
+// Hafta cumartesiyle başlıyor: 1 Ocak 1970 perşembeydi, 2. gün cumartesi.
+const haftaNo = () => Math.floor((dayNumber() - 2) / 7);
+const haftaSonu = () => dayNumber() - 2 - haftaNo() * 7 < 2;
+// Siparişle aynı şart: elle taşınan hattın hızı parmağa bağlı.
+const yarisUygun = () => autoChain().flow > 0;
+const yarisAraba = () => OZEL.find(o => !G.garaj.includes(o.id)) || null;
+const yarisBuHafta = () => !!G.yaris && G.yaris.hafta === haftaNo();
+const yarisAlindi = () => yarisBuHafta() && !G.yaris.kosu && G.yaris.yer === 1;
+const yarisGirilir = () => haftaSonu() && yarisUygun() && !G.yaris?.kosu && !yarisAlindi();
+// Küçük salınım rakipleri canlı gösteriyor; hızın altında, geri gitmiyorlar.
+const rakipYol = (k, t) => Math.min(YAR_YOL,
+  YAR_RAKIP[k].hiz * t + 10 * (Math.sin(t / 45 + k * 2) - Math.sin(k * 2)));
+const yarisSira = () => 1 + YAR_RAKIP.filter((_, k) => {
+  const r = rakipYol(k, G.yaris.t);
+  return r >= YAR_YOL || r > G.yaris.m;
+}).length;
+
+function yarisBasla() {
+  if (!yarisGirilir()) return false;
+  // Aynı hafta sonu ödenmiş para sayılıyor: yeniden yarışan farkı alıyor.
+  const odenen = yarisBuHafta() ? G.yaris.odenen : 0;
+  G.yaris = { hafta: haftaNo(), kosu: true, m: 0, t: 0, yer: 0, odenen, para: 0, araba: '', goster: false };
+  analitik('race_start', { branch: G.branches + 1 });
+  ping(660, 0.2);
+  saveNow();
+  return true;
+}
+function yarisUret(dt, sevk) {
+  const y = G.yaris;
+  if (!y || !y.kosu || !(dt > 0)) return;
+  // Hattın kutusuz ve nezaretsiz hızı 1 m/sn. Tavan, yığında bekleyen malın
+  // tek seferde metreye dönmesini kesiyor.
+  const n0 = nezaret; nezaret = -1;
+  const taban = autoChain().flow / boostMult(); nezaret = n0;
+  y.t += dt;
+  if (taban > 0) y.m += Math.min(sevk / taban, dt * boostMult() * SUPERVISE);
+  if (y.m >= YAR_YOL) yarisBitir();
+}
+function yarisIlerle(m) {
+  if (!G.yaris?.kosu) return;
+  G.yaris.m += m;
+  floatCash('🏁 +' + m);
+  if (G.yaris.m >= YAR_YOL) yarisBitir();
+}
+function yarisBitir() {
+  const y = G.yaris;
+  y.m = YAR_YOL;
+  y.yer = yarisSira();
+  y.kosu = false;
+  const sn = YAR_ODUL[y.yer - 1];
+  y.para = odulSn(Math.max(0, sn - y.odenen));
+  y.odenen = Math.max(y.odenen, sn);
+  G.cash += y.para;                // `totalEarned`a yazılmıyor, öteki ödüller gibi
+  const o = y.yer === 1 ? yarisAraba() : null;
+  if (o) { G.garaj.push(o.id); y.araba = o.id; ozelDiz(); }
+  y.goster = true;
+  analitik('race_end', { ok: y.yer === 1 ? 1 : 0, place: String(y.yer), branch: G.branches + 1 });
+  ping(y.yer === 1 ? 1040 : 780, 0.24);
+  saveNow();
+}
+
+function yarisCiz() {
+  const y = G.yaris, b = $('yarisBtn'), kosu = !!y?.kosu;
+  // Öğretici sürerken yok, müşteri gibi.
+  b.hidden = !(kosu || yarisGirilir()) || G.tut < TUT.length;
+  if (!b.hidden) {
+    $('yarBtnTxt').textContent = kosu ? '🏁 ' + yarisSira() + '/4' : '🏁';
+    $('yarBtnCub').style.width = (kosu ? y.m / YAR_YOL * 100 : 0).toFixed(1) + '%';
+  }
+  if (y?.goster && !geriAcikPerde()) yarisAc();
+  else if ($('yaris').classList.contains('show')) renderYaris();
+  if (!b.hidden && !kosu && !G.tipYaris && Date.now() >= tipUntil && !geriAcikPerde()) {
+    G.tipYaris = 1;
+    const el = $('tut');
+    el.innerHTML = T('tipYaris');
+    el.classList.add('show');
+    tipUntil = Date.now() + TIP_SURE;
+    setTimeout(() => { el.classList.remove('show'); }, TIP_SURE);
+  }
+}
+function yarisAc() {
+  _yarImza = '';
+  if (G.yaris?.goster) { G.yaris.goster = false; _yarSonuc = true; saveNow(); }
+  renderYaris();
+  $('yaris').classList.add('show');
+}
+let _yarImza = '', _yarSonuc = false;
+function renderYaris() {
+  const y = G.yaris, kosu = !!y?.kosu, gir = yarisGirilir(), bitti = !!y && !kosu && (_yarSonuc || yarisBuHafta());
+  const o = _yarSonuc && y.araba ? OZEL.find(x => x.id === y.araba) : yarisAraba();
+  const alt = kosu ? T('yarKosu', yarisSira())
+    : _yarSonuc ? (y.araba ? T('yarIlk', T(o.adT), fmt(y.para)) : y.yer === 1 ? T('yarIlkP', fmt(y.para)) : T('yarSira', y.yer, fmt(y.para)))
+        + (gir ? ' ' + T('yarTekrar') : '')
+    : yarisAlindi() && haftaSonu() ? T('yarBitti')
+    : !yarisUygun() ? T('yarKilit')
+    : !haftaSonu() ? T('yarKapali')
+    : T('yarHazir', YAR_YOL, MUS_SN, SIP_SN);
+  // Saniyede sekiz kez çağrılıyor; yazı ve resimler yalnızca değişince.
+  const imza = [alt, gir, bitti, kosu, o?.id, G.garaj.length].join('|');
+  if (imza !== _yarImza) {
+    _yarImza = imza;
+    $('yarBas').textContent = T('yarBas');
+    $('yarAlt').innerHTML = alt;
+    $('yarPist').hidden = !(kosu || bitti || gir);
+    $('yarPist').innerHTML = [{ ad: T('yarSen'), renk: '#ffc44d' }, ...YAR_RAKIP].map((r, i) =>
+      `<div class="kulvar${i ? '' : ' sen'}"><span>${r.ad}</span>` +
+      `<div class="yol"><i style="background:${r.renk}"></i></div><span></span></div>`).join('');
+    $('yarOdul').innerHTML = o
+      ? `<img alt="" src="${ozelResim(o)}"><span>${T('yarOdul')}<b>${T(o.adT)}</b></span>`
+      : `<span>${T('yarHepsi')}</span>`;
+    $('yarGaraj').innerHTML = OZEL.map(x =>
+      `<img alt="" class="${G.garaj.includes(x.id) ? '' : 'yok'}" src="${ozelResim(x)}">`).join('');
+    $('yarBasla').style.display = gir ? '' : 'none';
+    $('yarBasla').textContent = T(bitti ? 'yarYine' : 'yarBasla');
+  }
+  const yol = y && (kosu || bitti) ? [y.m, ...YAR_RAKIP.map((_, k) => rakipYol(k, y.t))] : [0, 0, 0, 0];
+  [...$('yarPist').children].forEach((e, i) => {
+    const p = Math.min(1, yol[i] / YAR_YOL);
+    e.querySelector('i').style.left = `calc(${(p * 100).toFixed(1)}% - ${(p * 24).toFixed(1)}px)`;
+    e.lastChild.textContent = Math.floor(yol[i]);
+  });
+}
+$('yarisBtn').onclick = yarisAc;
+$('yarisMenuBtn').onclick = () => { $('menu').classList.remove('show'); yarisAc(); };
+$('yarKapat').onclick = () => { _yarSonuc = false; $('yaris').classList.remove('show'); };
+// Başlatan fabrikaya dönüyor: metreleri orada kazanacak.
+$('yarBasla').onclick = () => { if (yarisBasla()) { $('yarKapat').click(); yarisCiz(); } };
 
 function musYap() {
   const g = new THREE.Group();
@@ -5132,6 +5486,7 @@ function musDokun(px, py) {
   }
   sipSira--;
   G.cash += pay;
+  yarisIlerle(MUS_SN);
   // `G.totalEarned`'a yazılmıyor: hedeflerde ve günlük görevlerde
   // ölçülen aynı sebep — bir ödül kendi ölçüsünü beslememeli, yoksa
   // hiçbir şey üretmemiş bir fabrika prestij puanı biriktirir.
@@ -5303,7 +5658,7 @@ function tick(now) {
   sinceUI += dt;
   if (sinceUI > 0.12) {
     sinceUI = 0; refreshPanel(); sipCiz(); refreshBoost(); lockGoals(); refreshGoalDot();
-    askNotif(); ilkSevkiyat(); tutGuncelle(); tutMudurIpucu(); tutNezaretIpucu(); tutDevirIpucu(); gunuKur();
+    askNotif(); ilkSevkiyat(); tutGuncelle(); tutMudurIpucu(); tutNezaretIpucu(); tutDevirIpucu(); gunuKur(); yarisCiz();
   }
   sinceFloat += dt;
   if (sinceFloat > 0.55 && floatAcc > 0) {
@@ -5489,6 +5844,7 @@ window.jeWipeProgress = () => {
   G.ilkSevk = 0;
   G.gun = null; gunuKur();
   G.siparis = null; G.tipSip = 0; sipSira = 0; sipCiz();
+  G.yaris = null; G.garaj = []; G.tipYaris = 0; ozelDiz();
   for (const k of Object.keys(iap)) delete iap[k];
   saveIap();
   // Portreler geri alınmalı, yoksa sıfırlanan oyunda müdürsüz istasyonun
@@ -5789,6 +6145,17 @@ window.jeMus = () => ({
 // Eski ölçümler sıradan müşteriyi istiyor; `true` kamyonu, `null` oyunun
 // kendi seçimini getiriyor.
 window.jeMusBelir = (sip = false) => { musSayac = 0; return musBelir(sip ?? undefined); };
+// Hafta sonu yarışı. `jeYarisKur` ilerlemeyi elle koyuyor, `jeYarisGarajKur`
+// kazanılmış arabaları.
+window.jeYaris = () => ({ ...(G.yaris || {}), acik: haftaSonu(), uygun: yarisUygun(), hafta0: haftaNo(), garaj: [...G.garaj],
+  rakip: G.yaris ? YAR_RAKIP.map((_, k) => rakipYol(k, G.yaris.t)) : [], sira: G.yaris ? yarisSira() : 0, araba: yarisAraba()?.id || null,
+  yol: YAR_YOL, sahnede: ozelGrup.children.length, parca: (() => { let n = -1; ozelGrup.traverse(() => n++); return n; })(), dugme: !$('yarisBtn').hidden, perde: $('yaris').classList.contains('show') });
+window.jeYarisBasla = () => { yarisBasla(); return window.jeYaris(); };
+window.jeYarisKur = o => { Object.assign(G.yaris, o); return window.jeYaris(); };
+window.jeYarisGarajKur = l => { G.garaj = [...l]; ozelDiz(); return window.jeYaris(); };
+window.jeYarisCiz = () => { yarisCiz(); return window.jeYaris(); };
+window.jeYarisAc = () => { yarisAc(); return $('yaris').textContent; };
+window.jeYarisNotif = () => { const p = yarisNotifPlan(); return p && { at: p.at.getTime(), title: p.title, body: p.body }; };
 window.jeSiparis = () => ({ ...(G.siparis || {}), var: !!G.siparis, uygun: sipUygun(), sira: sipSira,
   sure: SIP_SURE, sn: SIP_SN, plan: autoChain().flow > 0 ? sipPlan() : null });
 window.jeSipAdim = sn => { sipAdim(sn); sipCiz(); return window.jeSiparis(); };
@@ -6035,6 +6402,7 @@ if (back) showWelcome(back);
 G.seen = Date.now();
 gunuKur();
 yeriUygula();
+ozelDiz();
 notifInit();
 gamesInit();
 iapInit();
