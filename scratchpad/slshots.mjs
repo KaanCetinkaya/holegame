@@ -77,7 +77,7 @@ const drive = (pg, kosul, max = 4000) => pg.evaluate(async ([k, max]) => {
 const SHOTS = [
   { name: '1-cut', lvl: 4, cap: 'Cut it clean in half',
     run: pg => drive(pg, 'p.cut >= 3 && son === "melon" && taze === 7 && onde > 18 && arka > 14') },
-  { name: '2-combo', lvl: 6, look: 'katana', cap: 'Cut without missing, grow the combo',
+  { name: '2-combo', lvl: 6, look: 'katana', cap: 'Every cut grows the combo',
     run: async pg => {
       const p = await drive(pg, 'p.streak >= 9 && taze === 7 && onde > 18 && arka > 14');
       // kombo yazısı görünürken yakala
