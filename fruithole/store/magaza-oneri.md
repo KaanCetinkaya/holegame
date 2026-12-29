@@ -1,4 +1,4 @@
-# Mağaza sayfası önerisi — 29 Aralık 2026  *(Play'e girilmedi)*
+# Mağaza sayfası önerisi — 29 Aralık 2026  *(29 Aralık'ta Play'e girildi, incelemede)*
 
 Üç oyunun sayfası okundu (App Store; Play sayfaları buradan açılmıyor):
 
@@ -65,5 +65,9 @@ Ocak sonunda ilk üçünün yerine `sevgi/` girer, 15 Şubat'tan sonra geri alı
 ## Girmeden önce
 - Play'de ikon denemesi sürüyorsa önce o bitsin ya da durdurulsun; ikisi
   birden değişirse hangisinin işe yaradığı bilinmez.
-- O günkü 28 günlük gösterim ve yükleme sayısını buraya yaz, dört hafta sonra
-  karşılaştır.
+- **Başlangıç sayıları (29 Kasım - 26 Aralık 2026, 28 gün):** 40 ziyaretçi
+  (önceki döneme göre −%45), 11 yükleme tıklaması (−%21), tıklama oranı %28.
+  Mağaza girişi tablosu 41 ziyaretçi, %14,6 dönüşüm diyor. **26 Ocak
+  civarında** aynı pencereyle karşılaştır. Aynı gün ad, iki açıklama, 24
+  görsel ve kategori birlikte değişti, yani hangisinin işe yaradığı bu
+  sayılardan ayrılamaz.

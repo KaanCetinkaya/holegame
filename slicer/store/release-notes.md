@@ -9,7 +9,7 @@ beri değişti, ve kapalı testteki kişinin neye bakacağını söyleyen tek
 
 ---
 
-## Bu sürüm (sürüm kodu 13, henüz yüklenmedi)
+## Bu sürüm (sürüm kodu 13)
 
 Günlük ödül seri olmaktan çıktı, yedi ayrı günün sonunda Ejder görünümü var
 (`scratchpad/slyedi.mjs`).
