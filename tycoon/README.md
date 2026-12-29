@@ -397,6 +397,36 @@ siliniyor. Ölçümü `tysiparis`.
 
 Süre 120 saniyeydi; Kaan telefonda deneyip uzun buldu (29 Aralık).
 
+## Hafta sonu yarışı
+
+Cumartesi ve pazar (telefonun saatiyle) hız kutusunun altında 🏁 çıkıyor.
+Oyuncu üç rakip fabrikaya karşı 1200 metre yarışıyor; birinci gelen özel
+bir araba kazanıyor ve araba önlükte, altın kaidenin üstünde kalıyor.
+Dört araba var, sırayla veriliyor: Altın Klasik, Alev Topu, Canavar
+Kamyon, Roket Araba. Hepsi alınınca ödül yalnızca para. Rakipler gerçek
+oyuncu değil ve ekran bunu söylüyor.
+
+Yol araç sayısı değil üretim saniyesi: hat tam hızında saniyede 1 m,
+×3 kutusu 3 m, müşteri 30 m, özel sipariş 120 m. Sabit bir araç hedefi
+olmazdı, çünkü hız her taşta ikiye katlanıyor ve devirde sıfırlanıyor.
+Seviye yükseltmek yolu siparişler üzerinden kısaltıyor.
+
+Rakipler de yalnızca oyun açıkken koşuyor, yani pazar akşamı gelen de
+baştan yarışıyor. Ölçüldü (`tyyaris`, dört ayrı büyüklükte fabrika):
+
+| Oyuncu | Süre | Sonuç |
+|---|---|---|
+| Yalnızca bekleyen | 20 dk | 4 yarışta 4 ikincilik |
+| Müşteriye dokunan, yükseltmeyen | 14-18 dk | 24 yarışta 6 birincilik |
+| Dokunan ve yükselten | 14-15 dk | 24 yarışta 24 birincilik |
+
+Para 1800 / 600 / 300 saniyelik üretim, `totalEarned`a yazılmıyor.
+Kaybeden aynı hafta sonu yeniden yarışabiliyor ve yalnızca farkı alıyor;
+kazanan gelecek cumartesiyi bekliyor. Başlamış yarış pazar gecesi
+silinmiyor. Katılmak için ilk üç müdür gerekiyor, siparişteki gibi.
+Bildirim izni olan oyuncuya gelecek cumartesi 11:00'e tek bir haber
+kuruluyor.
+
 ## Günlük ödül
 
 Yarım saatlik gelir × ardışık gün (en fazla 7). Gün numarası **oyuncunun
@@ -570,7 +600,8 @@ dakika), `tyogretici`,
 (ödülün okuduğu teorik hız ile kasaya giren, tablo), `tymudur`,
 `tyisci` / `tyworker` (işçi yürüyor mu, taşıyor mu), `tynezaret`,
 `tymusteri`, `tysiparis` (özel sipariş: bekleyen
-yetişemiyor, yükselten yetişiyor), `tymuzik` (müzik ve susması), `tyyer`, `tyyilbasi` (yılbaşı:
+yetişemiyor, yükselten yetişiyor), `tyyaris` (hafta sonu yarışı:
+bekleyen kazanamıyor, oynayan kazanıyor), `tymuzik` (müzik ve susması), `tyyer`, `tyyilbasi` (yılbaşı:
 kar, ışıklar ve süslü çam yalnızca mevsiminde), `tyarastirma`,
 `tycoonres`, `tycoon4`, `tyanalitik` (analitik: öğretici, müdür, şube,
 reklam ve satın alma doğru olayla gidiyor mu).
