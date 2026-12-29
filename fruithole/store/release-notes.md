@@ -960,7 +960,11 @@ Paketin kopyası: `paketler/fruithole-65-1.19.aab`.
 </tr-TR>
 ```
 
-## 67 — Sevgililer Günü (henüz yüklenmedi)
+## 67 (1.20) — Sevgililer Günü
+
+**Gönderildi, 30 Aralık:** üretim kanalı, tam kullanıma sunma, "10/10 dil".
+`release:fruithole`, gerçek reklamlar. 29 yükleme öncesi ölçümün hepsi geçti.
+Telefonda denenmedi. Paketin kopyası: `paketler/fruithole-67-1.20.aab`.
 
 Etkinlik telefonun tarihiyle **1 Şubat**'ta açılıp **15 Şubat** gece yarısı
 kapanıyor (`sevgiMi`). Üretimde olması gereken son gün ocak sonu: inceleme
