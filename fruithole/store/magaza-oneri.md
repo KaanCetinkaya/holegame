@@ -1,4 +1,4 @@
-# Mağaza sayfası önerisi — 29 Aralık 2026  *(29 Aralık'ta Play'e girildi, incelemede)*
+# Mağaza sayfası önerisi — 29 Aralık 2026  *(29 Aralık'ta Play'e girildi, aynı gün yayına girdi)*
 
 Üç oyunun sayfası okundu (App Store; Play sayfaları buradan açılmıyor):
 
