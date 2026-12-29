@@ -181,6 +181,7 @@ geriye dönük girmez — sürümle aynı gün kaydet). Ölçümü
 | `blade_buy` | Parayla bıçak alındı | `blade`, `price`, `level` |
 | `rate_ask` | Play'den puan kartı istendi (gösterildiği ya da puan verildiği bilinmiyor) | `level`, `mode`, `count` |
 | `look_wear` | Koleksiyondan görünüm takıldı | `look`, `level` |
+| `daily_claim` | Günlük ödül alındı | `day` (kaçıncı ayrı gün, 1-7; metin, raporda görmek için özel boyut açılmalı), `level` |
 
 Bölüm hunisine bakarken `mode = story` süz: günün parkurunda `level`
 oyuncunun bölümü değil, o günün zorluğu (4-10).

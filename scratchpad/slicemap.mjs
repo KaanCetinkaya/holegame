@@ -158,11 +158,11 @@ await page.evaluate(() => document.getElementById('dOk').click());
 await page.waitForTimeout(60);
 check((await page.evaluate(() => sliceMeta().coins)) === before + 75, 'iki günün toplamı yattı');
 
-// Gün atlanınca seri sıfırlanıyor.
+// Gün atlamak hiçbir şey götürmüyor (ayrıntısı `slyedi`).
 await page.evaluate(() => sliceSetDay(3, 5));
 await page.waitForTimeout(60);
 d = await page.evaluate(() => sliceDaily());
-check(d.pending === 1 && d.pay === 30, '3 gün sonra seri başa döndü', [d.pending, d.pay]);
+check(d.pending === 6 && d.pay === 200, '3 gün sonra kaldığı yerden: 6. gün', [d.pending, d.pay]);
 
 // Yedinci günde tavan.
 await page.evaluate(() => sliceSetDay(1, 7));

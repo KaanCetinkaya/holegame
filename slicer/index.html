@@ -190,14 +190,14 @@
   #looks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px;
            width: 100%; max-width: 340px; margin-bottom: 16px; padding: 2px;
            max-height: 54vh; overflow-y: auto; touch-action: pan-y; }
-  .blade svg, #chalLook svg { display: block; width: 86%; height: 34px; margin: 0 auto 4px; }
+  .blade svg, #chalLook svg, #seriKart svg { display: block; width: 86%; height: 34px; margin: 0 auto 4px; }
   .blade.yeni { border-color: #ff4d5e; }
-  #chalLook { display: flex; align-items: center; gap: 12px; }
-  #chalLook svg { width: 84px; flex: none; margin: 0; }
-  #chalLook .tx { flex: 1 1 auto; min-width: 0; font-size: 14px; font-weight: 800; }
-  #chalLook .yol { display: block; height: 9px; margin-top: 8px; border-radius: 9px;
+  #chalLook, #seriKart { display: flex; align-items: center; gap: 12px; }
+  #chalLook svg, #seriKart svg { width: 84px; flex: none; margin: 0; }
+  #chalLook .tx, #seriKart .tx { flex: 1 1 auto; min-width: 0; font-size: 14px; font-weight: 800; }
+  #chalLook .yol, #seriKart .yol { display: block; height: 9px; margin-top: 8px; border-radius: 9px;
     background: rgba(0,0,0,.35); overflow: hidden; }
-  #chalLook .yol i { display: block; height: 100%; background: #ffc44d; border-radius: 9px; }
+  #chalLook .yol i, #seriKart .yol i { display: block; height: 100%; background: #ffc44d; border-radius: 9px; }
 
   /* ---- level map ------------------------------------------------------
      Scrolls inside itself rather than growing the screen: at level 60 the
@@ -224,7 +224,9 @@
             width: 100%; max-width: 340px; margin-bottom: 18px; }
   .day { border-radius: 10px; padding: 7px 2px; text-align: center;
          background: rgba(255,255,255,.08); border: 2px solid rgba(255,255,255,.14); }
-  .day.done { background: rgba(255,210,63,.16); border-color: #ffd23f; }
+  .day.done { background: rgba(255,210,63,.16); border-color: rgba(255,210,63,.45); }
+  .day.bugun { background: rgba(255,210,63,.3); border-color: #ffd23f; }
+  .day.done .d, .day.bugun .d { opacity: 1; }
   .day .d { font-size: 10px; font-weight: 800; opacity: .7; }
   .day .c { font-size: 11px; font-weight: 800; color: #ffd23f; margin-top: 2px; }
 
@@ -381,6 +383,7 @@
   <div class="screen" id="daily">
     <h2 data-t="dailyH">Daily reward 🎁</h2>
     <p id="dStreak">Day 1</p>
+    <div class="card" id="seriKart"></div>
     <div id="dayRow"></div>
     <div class="stack">
       <button class="btn" id="dOk">🪙 <span id="dCoins">0</span> <span data-t="collect">COLLECT</span></button>
@@ -427,7 +430,7 @@
 
   <div class="screen" id="lookbook">
     <h2 data-t="looksH">Blade looks</h2>
-    <p data-t="looksP">Only the look changes. Daily challenges and stars unlock them.</p>
+    <p data-t="looksP">Only the look changes. Daily challenges, daily rewards and stars unlock them.</p>
     <div id="looks"></div>
     <div class="stack">
       <button class="btn alt" id="looksClose" data-t="close">CLOSE</button>
@@ -551,7 +554,9 @@ const METIN = {
   dailyH:   ['Daily reward 🎁', 'Günlük ödül 🎁'],
   collect:  ['COLLECT', 'TOPLA'],
   day:      ['Day {0}', '{0}. gün'],
-  highest:  [' — highest', ' — en yüksek'],
+  seriP:    ['Day 7 wins you the {0} blade. Skipping days is fine.',
+             '7. günde {0} bıçağı senin. Gün atlasan da sayaç silinmez.'],
+  seriVar:  ['{0} blade: yours!', '{0} bıçağı senin!'],
   goalsH:   ['Goals', 'Hedefler'],
   goalsP:   ['Every one of them pays. Take the coins when it lights up.',
              'Hepsi ödüllü. Işığı yanınca altınını al.'],
@@ -587,6 +592,8 @@ const METIN = {
   notifT:   ['Your daily reward is ready', 'Günlük ödülün hazır'],
   notifB:   ['Day {0}: {1} coins and a new challenge are waiting.',
              '{0}. gün: {1} altın ve yeni parkur seni bekliyor.'],
+  notifB7:  ['Day 7: {0} coins and the {1} blade are waiting.',
+             '7. gün: {0} altın ve {1} bıçağı seni bekliyor.'],
   // Yeni parçaların tanıtımı
   t_mine:     ['Do not cut the mines', 'Mayınları kesme'],
   t_squeeze:  ['Two bars, one gap — find the height', 'İki demir, bir boşluk — yüksekliği bul'],
@@ -600,7 +607,7 @@ const METIN = {
   // Günün parkuru ve bıçak görünümleri
   looksBtn: ["LOOKS", "GÖRÜNÜM"],
   looksH: ["Blade looks", "Bıçak görünümleri"],
-  looksP: ["Only the look changes. Daily challenges and stars unlock them.", "Yalnızca görünüş değişir. Günün parkuru ve yıldızlarla açılır."],
+  looksP: ["Only the look changes. Daily challenges, daily rewards and stars unlock them.", "Yalnızca görünüş değişir. Günün parkuru, günlük ödül ve yıldızlarla açılır."],
   chalBtn: ["DAILY CHALLENGE", "GÜNÜN PARKURU"],
   chalH: ["Daily challenge 📅", "Günün parkuru 📅"],
   chalP: ["One course a day, the same for everyone.", "Her gün yeni bir parkur, herkese aynısı."],
@@ -618,6 +625,7 @@ const METIN = {
   lookNew: ["New look: {0}", "Yeni görünüm: {0}"],
   lookAll: ["You have every look!", "Bütün görünümler sende!"],
   l_classic: ["Classic", "Klasik"],
+  l_dragon: ["Dragon", "Ejder"],
   l_leaf: ["Leaf", "Yaprak"],
   l_saw: ["Saw", "Testere"],
   l_royal: ["Royal", "Kraliyet"],
@@ -650,7 +658,7 @@ const METIN = {
   g_lvl25:   ['Deep runner', 'Uzun yolcu'],     gd_lvl25:   ['Reach level 25', '25. bölüme ulaş'],
   g_stars30: ['Star hunter', 'Yıldız avcısı'],  gd_stars30: ['Earn 30 stars', '30 yıldız kazan'],
   g_blades3: ['Collector', 'Koleksiyoncu'],     gd_blades3: ['Own 3 blades', '3 bıçağın olsun'],
-  g_day7:    ['Seven days', 'Yedi gün'],        gd_day7:    ['Reach a 7 day streak', '7 gün üst üste gir'],
+  g_day7:    ['Seven days', 'Yedi gün'],        gd_day7:    ['Collect the daily reward on 7 days', 'Günlük ödülü 7 ayrı gün al'],
 };
 // Öteki yedi dil: Fruit Hole'unkiyle aynı düzen. Her anahtar için sırayla
 // İspanyolca, Portekizce, Endonezce, Rusça, Hintçe, Almanca, Fransızca.
@@ -675,7 +683,8 @@ const CEVIRI = {
   dailyH: ["Premio diario 🎁","Prêmio diário 🎁","Hadiah harian 🎁","Ежедневная награда 🎁","रोज़ का इनाम 🎁","Tägliche Belohnung 🎁","Récompense du jour 🎁"],
   collect: ["RECOGER","PEGAR","AMBIL","ЗАБРАТЬ","लो","EINSAMMELN","RÉCUPÉRER"],
   day: ["Día {0}","Dia {0}","Hari {0}","День {0}","दिन {0}","Tag {0}","Jour {0}"],
-  highest: [" — el más alto"," — o maior"," — tertinggi"," — максимум"," — सबसे ज़्यादा"," — höchster"," — le plus haut"],
+  seriP: ["El día 7 ganas la hoja {0}. Puedes saltarte días.","No dia 7 você ganha a lâmina {0}. Pode pular dias.","Hari ke-7: pisau {0} jadi milikmu. Boleh melewatkan hari.","На 7-й день получишь клинок «{0}». Дни можно пропускать.","7वें दिन {0} ब्लेड तुम्हारा। बीच में दिन छूटे तो भी चलेगा।","An Tag 7 gehört dir die Klinge „{0}“. Tage auslassen ist okay.","Le jour 7, la lame {0} est à toi. Tu peux sauter des jours."],
+  seriVar: ["{0}: ¡la hoja es tuya!","{0}: a lâmina é sua!","{0}: pisau ini milikmu!","{0}: клинок твой!","{0} ब्लेड तुम्हारा है!","{0}: Die Klinge gehört dir!","{0} : la lame est à toi !"],
   goalsH: ["Metas","Metas","Target","Цели","लक्ष्य","Ziele","Objectifs"],
   goalsP: ["Todas dan premio. Toma las monedas cuando se encienda.","Todas dão prêmio. Pegue as moedas quando acender.","Semuanya berhadiah. Ambil koinnya saat menyala.","За каждую — награда. Забирай монеты, когда загорится.","हर एक पर इनाम है। जब चमके तो सिक्के ले लो।","Jedes Ziel zahlt sich aus. Hol die Münzen, wenn es aufleuchtet.","Chacun rapporte. Prends les pièces quand il s’allume."],
   bladesH: ["Hojas","Lâminas","Pisau","Клинки","ब्लेड","Klingen","Lames"],
@@ -708,6 +717,7 @@ const CEVIRI = {
   getIt: ["CONSEGUIR ›","PEGAR ›","AMBIL ›","ВЗЯТЬ ›","लो ›","HOLEN ›","OBTENIR ›"],
   notifT: ["Tu premio diario está listo","Seu prêmio diário está pronto","Hadiah harianmu sudah siap","Ежедневная награда готова","तुम्हारा रोज़ का इनाम तैयार है","Deine tägliche Belohnung ist bereit","Ta récompense du jour est prête"],
   notifB: ["Día {0}: te esperan {1} monedas y un reto nuevo.","Dia {0}: {1} moedas e um novo desafio esperam por você.","Hari {0}: {1} koin dan tantangan baru menunggumu.","День {0}: тебя ждут {1} монет и новое испытание.","दिन {0}: {1} सिक्के और नई चुनौती इंतज़ार में हैं।","Tag {0}: {1} Münzen und eine neue Challenge warten.","Jour {0} : {1} pièces et un nouveau défi t’attendent."],
+  notifB7: ["Día 7: te esperan {0} monedas y la hoja {1}.","Dia 7: {0} moedas e a lâmina {1} esperam por você.","Hari 7: {0} koin dan pisau {1} menunggumu.","День 7: тебя ждут {0} монет и клинок «{1}».","दिन 7: {0} सिक्के और {1} ब्लेड इंतज़ार में हैं।","Tag 7: {0} Münzen und die Klinge „{1}“ warten auf dich.","Jour 7 : {0} pièces et la lame {1} t’attendent."],
   t_mine: ["No cortes las minas","Não corte as minas","Jangan potong ranjau","Не режь мины","बारूदी सुरंगें मत काटो","Schneide keine Minen","Ne coupe pas les mines"],
   t_squeeze: ["Dos barras, un hueco — encuentra la altura","Duas barras, um vão — ache a altura","Dua palang, satu celah — temukan tingginya","Два бруса, один проход — найди высоту","दो सलाखें, एक जगह — सही ऊँचाई ढूँढो","Zwei Balken, eine Lücke — finde die Höhe","Deux barres, un passage — trouve la hauteur"],
   t_sweep: ["Puertas desde el techo y desde el suelo, por turnos","Portões do teto e do chão, um de cada vez","Gerbang dari atap dan lantai, bergantian","Ворота сверху и снизу, по очереди","छत और फ़र्श से बारी-बारी दरवाज़े","Tore von der Decke und vom Boden, abwechselnd","Des portes du plafond et du sol, tour à tour"],
@@ -737,10 +747,10 @@ const CEVIRI = {
   g_blades3: ["Coleccionista","Colecionador","Kolektor","Коллекционер","संग्रहकर्ता","Sammler","Collectionneur"],
   gd_blades3: ["Ten 3 hojas","Tenha 3 lâminas","Punya 3 pisau","Собери 3 клинка","3 ब्लेड रखो","Besitze 3 Klingen","Possède 3 lames"],
   g_day7: ["Siete días","Sete dias","Tujuh hari","Семь дней","सात दिन","Sieben Tage","Sept jours"],
-  gd_day7: ["Logra una racha de 7 días","Faça uma sequência de 7 dias","Capai 7 hari berturut-turut","Заходи 7 дней подряд","लगातार 7 दिन आओ","Schaffe eine 7-Tage-Serie","Fais une série de 7 jours"],
+  gd_day7: ["Recoge el premio diario 7 días","Pegue o prêmio diário em 7 dias","Ambil hadiah harian di 7 hari","Забери ежедневную награду 7 раз","7 अलग दिन रोज़ का इनाम लो","Hol die tägliche Belohnung an 7 Tagen","Récupère la récompense du jour 7 fois"],
   looksBtn: ["ASPECTOS","VISUAIS","TAMPILAN","ОБЛИКИ","रूप","LOOKS","STYLES"],
   looksH: ["Aspectos de la hoja","Visuais da lâmina","Tampilan pisau","Облики клинка","ब्लेड के रूप","Klingen-Looks","Styles de lame"],
-  looksP: ["Solo cambia el aspecto. Se desbloquean con retos diarios y estrellas.","Só muda o visual. Desafios diários e estrelas desbloqueiam.","Hanya tampilannya yang berubah. Buka dengan tantangan harian dan bintang.","Меняется только вид. Открываются за испытания дня и звёзды.","सिर्फ़ रूप बदलता है। रोज़ की चुनौती और सितारों से खुलते हैं।","Nur das Aussehen ändert sich. Tägliche Challenges und Sterne schalten sie frei.","Seule l’apparence change. Les défis du jour et les étoiles les débloquent."],
+  looksP: ["Solo cambia el aspecto. Se desbloquean con retos diarios, premios diarios y estrellas.","Só muda o visual. Desafios diários, prêmios diários e estrelas desbloqueiam.","Hanya tampilannya yang berubah. Buka dengan tantangan harian, hadiah harian, dan bintang.","Меняется только вид. Открываются за испытания дня, ежедневные награды и звёзды.","सिर्फ़ रूप बदलता है। रोज़ की चुनौती, रोज़ के इनाम और सितारों से खुलते हैं।","Nur das Aussehen ändert sich. Tägliche Challenges, tägliche Belohnungen und Sterne schalten sie frei.","Seule l’apparence change. Les défis du jour, les récompenses du jour et les étoiles les débloquent."],
   chalBtn: ["RETO DIARIO","DESAFIO DIÁRIO","TANTANGAN HARIAN","ИСПЫТАНИЕ ДНЯ","रोज़ की चुनौती","TAGES-CHALLENGE","DÉFI DU JOUR"],
   chalH: ["Reto diario 📅","Desafio diário 📅","Tantangan harian 📅","Испытание дня 📅","रोज़ की चुनौती 📅","Tages-Challenge 📅","Défi du jour 📅"],
   chalP: ["Un recorrido al día, igual para todos.","Um percurso por dia, igual para todos.","Satu lintasan per hari, sama untuk semua.","Одна трасса в день, одинаковая для всех.","हर दिन एक नया रास्ता, सबके लिए एक जैसा।","Eine Strecke pro Tag, für alle dieselbe.","Un parcours par jour, le même pour tous."],
@@ -758,6 +768,7 @@ const CEVIRI = {
   lookNew: ["¡Nuevo! {0}","Novo: {0}","Baru: {0}","Новинка: {0}","नया रूप: {0}","Neuer Look: {0}","Nouveau : {0}"],
   lookAll: ["¡Tienes todos los aspectos!","Você tem todos os visuais!","Semua tampilan sudah terbuka!","Все облики открыты!","सारे रूप तुम्हारे पास हैं!","Du hast alle Looks!","Tu as tous les styles !"],
   l_classic: ["Clásico","Clássico","Klasik","Классика","क्लासिक","Klassisch","Classique"],
+  l_dragon: ["Dragón","Dragão","Naga","Дракон","ड्रैगन","Drache","Dragon"],
   l_leaf: ["Hoja verde","Folha","Daun","Лист","पत्ता","Blatt","Feuille"],
   l_saw: ["Sierra","Serra","Gergaji","Пила","आरी","Säge","Scie"],
   l_royal: ["Real","Realeza","Kerajaan","Королевский","शाही","Königlich","Royale"],
@@ -913,7 +924,7 @@ const _FA = _Cap && _Cap.Plugins ? _Cap.Plugins.FirebaseAnalytics : null;
 const ANALYTICS_ON = !!(_Cap && _Cap.isNativePlatform && _Cap.isNativePlatform() && _FA);
 // Raporda özel boyut olan alanlar metin gidiyor: GA4, uygulamadan gelen
 // tam sayıyı boyuta almıyor, "(not set)" yazıyor (ANALITIK.md, 5. bölüm).
-const _FA_BOYUT = ['level', 'success', 'ok'];
+const _FA_BOYUT = ['level', 'success', 'ok', 'day'];
 function _faGiden(p) {
   const g = { ...p };
   for (const k of _FA_BOYUT) if (g[k] != null) g[k] = String(g[k]);
@@ -1039,6 +1050,14 @@ const chal = store.nesne('slicerush_chal', {});
 for (const k of ['gun', 'yuzde', 'yildiz', 'deneme', 'son', 'sayi', 'puan'])
   if (!Number.isInteger(chal[k]) || chal[k] < 0) chal[k] = 0;
 
+// Günlük ödül: en son alındığı gün ve **kaç ayrı gün** alındığı (7'de
+// duruyor). Eskiden seriydi ve bir gün atlanınca başa dönüyordu; anahtarın
+// adı o günden. Burada duruyor çünkü Ejder görünümü bu sayıyla açılıyor ve
+// açılış takılı görünümü hemen aşağıda denetliyor.
+let dayLast    = store.sayi('slicerush_dayLast', 0, 0);
+let dayStreak  = store.sayi('slicerush_dayStreak', 0, 0, 7);
+let dayPending = 0;
+
 // Bıçak görünümleri. Dükkândaki bıçak **menzil** satıyor, bunlar yalnızca
 // görünüş: çarpışma `BLADES[activeBlade].reach`e bakıyor ve buraya hiç
 // uğramıyor. Parayla satılmıyorlar, çünkü para zaten bıçaklara gidiyor;
@@ -1051,6 +1070,11 @@ for (const k of ['gun', 'yuzde', 'yildiz', 'deneme', 'son', 'sayi', 'puan'])
 // noktalardan çiziliyor, yani kutuda görünen şey oyundaki bıçağın kendisi.
 const LOOKS = [
   { id: 'classic' },
+  // 7 günün ödülü (`odul`: günlük ödülün alındığı ayrı gün sayısı). Listede
+  // ilk kilitli kutu, çünkü yeni oyuncunun önündeki ilk şey bu.
+  { id: 'dragon',  odul: 7, steel: '#c4162f', edge: '#ffd23f', grip: '#1d1a24', iz: '#ffb52e',
+    ust: [[-.5, .16], [-.36, .4], [-.24, .2], [-.06, .44], [.06, .22], [.26, .42], [.36, .2], [.6, .3], [1, .04]],
+    alt: [[-.5, -.2], [-.1, -.32], [.35, -.26], [.7, -.12], [1, .04]] },
   { id: 'ice',     gun: 1,  steel: '#a9e6ff', edge: '#ffffff', grip: '#2f6fa8', iz: '#bff2ff',
     ust: [[-.5, .2], [-.12, .36], [.42, .2], [.92, 0]], alt: [[-.5, -.2], [-.02, -.36], [.5, -.2], [.92, 0]] },
   { id: 'neon',    gun: 2,  steel: '#2a1450', edge: '#39ffb0', grip: '#ff3fa4', iz: '#ff3fa4',
@@ -1076,7 +1100,8 @@ const LOOKS = [
   { id: 'royal',   yildiz: 90, steel: '#ffd257', edge: '#ffffff', grip: '#7a1f3d', iz: '#ffe27a',
     ust: [[-.5, .18], [-.34, .34], [-.18, .2], [.58, .27], [.94, 0]], alt: [[-.5, -.18], [-.34, -.34], [-.18, -.2], [.58, -.27], [.94, 0]] },
 ];
-const gorunumVar = l => l.gun ? chal.sayi >= l.gun : l.yildiz ? totalStars() >= l.yildiz : true;
+const EJDER = LOOKS.find(l => l.odul);
+const gorunumVar = l => l.odul ? dayStreak >= l.odul : l.gun ? chal.sayi >= l.gun : l.yildiz ? totalStars() >= l.yildiz : true;
 // Açık olmayan ya da tanınmayan bir kimlik kendi bıçağına düşüyor.
 let activeLook = store.get('slicerush_look', 'classic');
 if (!LOOKS.some(l => l.id === activeLook && gorunumVar(l))) activeLook = 'classic';
@@ -2893,6 +2918,9 @@ function showScreen(name) {
   for (const k in screens) screens[k].classList.toggle('show', k === name);
   $('hud').classList.toggle('show', name === null);
   $('barWrap').classList.toggle('show', name === null);
+  // Gün tur ortasında döndüyse ödül menüye varınca çıkıyor; günde bir kez
+  // yoklanıyor, yoksa geri tuşuyla kapatılan ekran hemen yeniden açılırdı.
+  if (name === 'menu' && gunYoklandi && gunYoklandi !== dayNumber()) checkDaily();
   geriGuncelle();
 }
 
@@ -3155,7 +3183,7 @@ function renderLooks() {
     el.dataset.look = l.id;
     el.innerHTML = `${gorunumSvg(l)}<div class="nm">${T('l_' + l.id)}</div>
       <div class="pr">${acik ? T(takili ? 'equipped' : 'equip')
-        : l.gun ? `📅 ${chal.sayi}/${l.gun}` : `⭐ ${totalStars()}/${l.yildiz}`}</div>`;
+        : l.odul ? `🎁 ${dayStreak}/${l.odul}` : l.gun ? `📅 ${chal.sayi}/${l.gun}` : `⭐ ${totalStars()}/${l.yildiz}`}</div>`;
     if (acik) el.onclick = () => {
       if (activeLook === l.id) return;
       activeLook = l.id;
@@ -3434,9 +3462,12 @@ function renderMap() {
 // Daily reward
 // ---------------------------------------------------------------------
 // Days count in the player's own timezone; a reward that rolls over at 3am
-// local is one nobody can plan around. The streak is only written when the
+// local is one nobody can plan around. The count is only written when the
 // coins are actually taken — closing the app on the overlay used to burn the
 // day and pay nothing.
+//
+// Seri değil, **ayrı günlerin sayısı**: atlanan gün hiçbir şey götürmüyor.
+// Yedincide Ejder görünümü açılıyor, sonrası her gün son ödül.
 const DAILY = [30, 45, 65, 95, 140, 200, 300];
 const dayNumber = (t = new Date()) => Math.floor((t.getTime() - t.getTimezoneOffset() * 60000) / 86400000);
 // ---------------------------------------------------------------------
@@ -3481,7 +3512,7 @@ const GOALS = [
     goal: 30,   at: () => totalStars(),     pay: 700 },
   { id: 'blades3',  icon: '🛠️', name: 'Collector',      desc: 'Own 3 blades',
     goal: 3,    at: () => ownedBlades.length, pay: 600 },
-  { id: 'day7',     icon: '🎁', name: 'Seven days',     desc: 'Reach a 7 day streak',
+  { id: 'day7',     icon: '🎁', name: 'Seven days',     desc: 'Collect the daily reward on 7 days',
     goal: 7,    at: () => dayStreak,        pay: 1000 },
 ];
 
@@ -3492,35 +3523,44 @@ const goalDone = g => g.at() >= g.goal;
 const goalClaimable = g => goalVisible(g) && goalDone(g) && !goalTaken[g.id];
 const anyGoalClaimable = () => GOALS.some(goalClaimable);
 
-let dayLast    = store.sayi('slicerush_dayLast', 0, 0);
-let dayStreak  = store.sayi('slicerush_dayStreak', 0, 0, 7);
-let dayPending = 0;
+let gunYoklandi = 0;
+const gunNo = () => Math.min(DAILY.length, dayStreak + 1);
 
 function checkDaily() {
-  const d = dayNumber();
+  const d = gunYoklandi = dayNumber();
   if (dayLast === d) return;
-  dayPending = (d - dayLast === 1) ? Math.min(7, dayStreak + 1) : 1;
-  $('dStreak').textContent = T('day', dayPending) + (dayPending >= 7 ? T('highest') : '');
+  dayPending = gunNo();
+  const bitti = gorunumVar(EJDER);
+  $('dStreak').textContent = bitti ? '' : T('seriP', T('l_dragon'));
   $('dCoins').textContent = DAILY[dayPending - 1];
-  $('dayRow').innerHTML = DAILY.map((c, i) =>
-    `<div class="day${i < dayPending ? ' done' : ''}"><div class="d">${i + 1}</div><div class="c">${c}</div></div>`
-  ).join('');
+  $('seriKart').innerHTML = `${gorunumSvg(EJDER)}<div class="tx">${
+    bitti ? T('seriVar', T('l_dragon')) : `${T('l_dragon')} · ${dayPending}/${EJDER.odul}`
+    }<span class="yol"><i style="width:${(bitti ? 1 : dayPending / EJDER.odul) * 100}%"></i></span></div>`;
+  $('dayRow').innerHTML = DAILY.map((c, i) => {
+    const alindi = i < dayStreak;
+    return `<div class="day${alindi ? ' done' : i === dayPending - 1 ? ' bugun' : ''}">` +
+      `<div class="d">${alindi ? '✓' : i + 1}</div><div class="c">${c}</div></div>`;
+  }).join('');
   $('daily').classList.add('show');
 }
 
 $('dOk').onclick = () => {
   if (!dayPending) return;
   coins += DAILY[dayPending - 1];
+  const ejderdi = gorunumVar(EJDER);
   dayStreak = dayPending;
   dayLast = dayNumber();
   dayPending = 0;
   store.set('slicerush_coins', coins);
   store.set('slicerush_dayStreak', dayStreak);
   store.set('slicerush_dayLast', dayLast);
+  analitik('daily_claim', { day: dayStreak, level: maxLevel });
   $('daily').classList.remove('show');
   refreshMenu();
   sfx.clear();
   hatirlatKur();
+  // Ejder az önce açıldı: menüde bir nokta bırakmak yerine kendisini göster.
+  if (!ejderdi && gorunumVar(EJDER)) looksAc();
 };
 
 // ---------------------------------------------------------------------
@@ -3542,10 +3582,12 @@ function hatirlatNe(simdiki = new Date()) {
   const at = new Date(simdiki);
   at.setHours(HATIRLAT_SAAT, 0, 0, 0);
   if (dayLast === dayNumber(simdiki) || at <= simdiki) at.setDate(at.getDate() + 1);
-  // O gün gerçekten verilecek ödül: seri kırılmışsa ilk günden başlıyor.
-  const gun = dayNumber(at) - dayLast === 1 ? Math.min(7, dayStreak + 1) : 1;
+  // O gün gerçekten verilecek ödül.
+  const gun = gunNo();
   return { at, title: T('notifT'),
-           body: T('notifB', gun, DAILY[gun - 1]) };
+           body: gun === EJDER.odul && !gorunumVar(EJDER)
+             ? T('notifB7', DAILY[gun - 1], T('l_dragon'))
+             : T('notifB', gun, DAILY[gun - 1]) };
 }
 async function hatirlatKur() {
   if (!HATIRLAT_ON || !hatirlatIzinli) return;
@@ -3891,6 +3933,9 @@ document.addEventListener('visibilitychange', () => {
     if (state === 'playing') { state = 'paused'; showScreen('pause'); }
   } else {
     last = performance.now();
+    // Android uygulamayı günlerce açık tutuyor: ertesi gün geri dönen oyuncu
+    // sayfayı yeniden yüklemiyor ve ödülünü hiç görmüyordu.
+    if (state === 'menu' && screens.menu.classList.contains('show')) checkDaily();
   }
 });
 
