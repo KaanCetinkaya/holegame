@@ -1,5 +1,8 @@
 # Mağaza sayfası çevirileri
 
+> **30 Aralık 2026:** ad, kısa açıklama ve "Peelo: ..." paragrafı değişti:
+> `listing-oneri-diller.md`. Uzun açıklamanın gerisi aşağıdakiyle aynı.
+
 13 Aralık 2026'da eklendi. Sebep: Play listede ~2.240 gösterim/ay ve sayfa
 yalnızca İngilizce + Türkçe idi. İspanyolca, Portekizce, Endonezce, Rusça,
 Hintçe, Almanca ya da Fransızca arayan biri oyunu kendi dilinde hiç

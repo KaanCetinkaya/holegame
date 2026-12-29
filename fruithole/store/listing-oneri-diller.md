@@ -1,8 +1,8 @@
-# Öteki dillerin mağaza sayfası — öneri, 30 Aralık 2026  *(Play'e girilmedi)*
+# Öteki dillerin mağaza sayfası — 30 Aralık 2026  *(30 Aralık'ta gönderildi, incelemede)*
 
 İngilizce sayfa 29 Aralık'ta "Black Hole Fruit Game" oldu (`magaza-oneri.md`).
-Buradaki metinler aynı işi öteki dokuz dilde yapıyor. **Adlar Kaan'ın
-kararını bekliyor.**
+Buradaki metinler aynı işi öteki dokuz dilde yapıyor. **Kaan 30 Aralık'ta
+onayladı**, ad ve iki açıklama Play'e girildi; görsel yazıları girilmedi.
 
 ## Neye bakıldı
 
