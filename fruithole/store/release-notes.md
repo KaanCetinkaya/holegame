@@ -959,3 +959,90 @@ Paketin kopyası: `paketler/fruithole-65-1.19.aab`.
 • Tahta aynı, meyveler aynı, saat daha adil
 </tr-TR>
 ```
+
+## 67 — Sevgililer Günü (henüz yüklenmedi)
+
+Etkinlik telefonun tarihiyle **1 Şubat**'ta açılıp **15 Şubat** gece yarısı
+kapanıyor (`sevgiMi`). Üretimde olması gereken son gün ocak sonu: inceleme
+birkaç gün sürebiliyor, yani **en geç 25 Ocak'ta** gönderilmeli. Aşağıdaki
+notlar üretim için, on dilde.
+
+```
+<en-US>
+Valentine's Day is coming to Peelo! 💖
+
+- February 1 to 15: every fourth level turns into a pink heart field
+- New things to swallow: hearts, roses, love letters, chocolate boxes and a giant heart cake
+- Win 5 heart levels to earn the Sweetheart hole. It can only be earned during the event, and it's yours to keep
+</en-US>
+<tr-TR>
+Peelo'ya Sevgililer Günü geliyor! 💖
+
+- 1-15 Şubat: her dört bölümden biri pembe, kalpli bir tahta
+- Yutacak yeni şeyler: kalpler, güller, aşk mektupları, çikolata kutuları ve dev bir kalp pasta
+- 5 kalpli bölüm kazan, Kalpli delik senin olsun. Yalnızca etkinlikte kazanılıyor ve hep sende kalıyor
+</tr-TR>
+<es-419>
+¡San Valentín llega a Peelo! 💖
+
+- Del 1 al 15 de febrero, uno de cada cuatro niveles es un campo rosa de corazones
+- Cosas nuevas que tragar: corazones, rosas, cartas de amor, cajas de bombones y una tarta gigante
+- Gana 5 niveles de corazones y consigue el agujero de corazones. Solo durante el evento, y es tuyo para siempre
+</es-419>
+<es-ES>
+¡San Valentín llega a Peelo! 💖
+
+- Del 1 al 15 de febrero, uno de cada cuatro niveles es un campo rosa de corazones
+- Cosas nuevas que tragar: corazones, rosas, cartas de amor, cajas de bombones y una tarta gigante
+- Gana 5 niveles de corazones y consigue el agujero de corazones. Solo durante el evento, y es tuyo para siempre
+</es-ES>
+<pt-BR>
+O Dia de São Valentim chega ao Peelo! 💖
+
+- De 1 a 15 de fevereiro, um em cada quatro níveis vira um campo rosa de corações
+- Novidades para engolir: corações, rosas, cartas de amor, caixas de bombons e um bolo gigante
+- Vença 5 níveis de corações e ganhe o buraco de corações. Só durante o evento, e é seu para sempre
+</pt-BR>
+<id>
+Hari Valentine hadir di Peelo! 💖
+
+- 1-15 Februari: satu dari empat level menjadi ladang hati merah muda
+- Hal baru untuk ditelan: hati, mawar, surat cinta, kotak cokelat, dan kue hati raksasa
+- Menangkan 5 level hati untuk mendapat lubang hati. Hanya selama acara, dan jadi milikmu selamanya
+</id>
+<ru-RU>
+День святого Валентина в Peelo! 💖
+
+- С 1 по 15 февраля каждый четвёртый уровень превращается в розовое поле с сердечками
+- Новые предметы: сердечки, розы, любовные письма, коробки конфет и гигантский торт
+- Пройди 5 уровней с сердечками и получи дыру с сердечками. Только во время события, и она останется у тебя навсегда
+</ru-RU>
+<hi-IN>
+Peelo में वैलेंटाइन डे! 💖
+
+- 1 से 15 फ़रवरी: हर चौथा लेवल गुलाबी दिलों का मैदान
+- निगलने के लिए नई चीज़ें: दिल, गुलाब, प्रेम पत्र, चॉकलेट के डिब्बे और एक विशाल दिल केक
+- 5 दिल वाले लेवल जीतो और दिल वाला छेद पाओ। सिर्फ़ इवेंट के दौरान, और हमेशा तुम्हारा
+</hi-IN>
+<de-DE>
+Valentinstag bei Peelo! 💖
+
+- 1. bis 15. Februar: Jedes vierte Level wird zum rosa Herzchenfeld
+- Neues zum Verschlucken: Herzen, Rosen, Liebesbriefe, Pralinenschachteln und eine riesige Herztorte
+- Gewinne 5 Herz-Level und hol dir das Herzchen-Loch. Nur während des Events, und es bleibt für immer deins
+</de-DE>
+<fr-FR>
+La Saint-Valentin arrive dans Peelo ! 💖
+
+- Du 1er au 15 février, un niveau sur quatre devient un champ rose rempli de cœurs
+- À avaler : des cœurs, des roses, des lettres d'amour, des boîtes de chocolats et un gâteau géant
+- Gagne 5 niveaux à cœurs pour obtenir le trou à cœurs. Seulement pendant l'événement, et il est à toi pour toujours
+</fr-FR>
+```
+
+Kalpler koleksiyonun sayısına (298) ve "hepsini bul"a girmiyor, yılbaşı
+nesneleri gibi. Resim bölümleri (3, 23, 43) etkinlikte kalp çiziyor.
+
+Aynı sürümde bir düzeltme: her bölüm sonunda üç WebGL bağlamı açılıp
+bırakılmıyordu (`renderIcons`). Art arda kazanılan beş bölümde tarayıcı en
+eski bağlamı, yani oyunun kendisini düşürüyordu; oyun duraklıyordu.
