@@ -1,5 +1,8 @@
 # Mağaza metni — 1 Aralık 2026
 
+> **29 Aralık:** İngilizce ad, kısa açıklama ve ikinci paragraf değişiyor:
+> `magaza-oneri.md`. Play'e girilene kadar canlı olan aşağıdaki.
+
 **1 Aralık'ta Play'e girildi ve incelemeye gönderildi.** Yapay zeka beyanında
 yalnızca ikon ve kapak işaretlendi. Gönderilmeden önceki canlı metin `listing-en.md`deki değil, onun eski
 hâliydi: 48 düzen, 48 yer, 283 nesne diyordu. Oyunda 55 düzen, 54 yer, 298 nesne
