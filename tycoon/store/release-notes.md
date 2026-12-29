@@ -8,7 +8,28 @@ altında; karakter sayıları başlıkların yanında.
 
 ---
 
-## Bu sürüm (sürüm kodu 20)
+## Bu sürüm (sürüm kodu 21)
+
+Hafta sonu yarışı (ayrıntısı README, "Hafta sonu yarışı"; ölçümü
+`scratchpad/tyyaris.mjs`).
+
+### İngilizce — `en-US` (198 karakter)
+
+```
+• New: weekend race! On Saturday and Sunday tap 🏁 and race three rival factories
+• Finish first to win a special car for your yard. There are 4 to collect
+• Serve customers and upgrade to go faster
+```
+
+### Türkçe — `tr-TR` (217 karakter)
+
+```
+• Yeni: hafta sonu yarışı! Cumartesi ve pazar 🏁 düğmesine bas, üç rakip fabrikayla yarış
+• Birinci gelirsen fabrikanın önüne özel bir araba konur. Toplanacak 4 araba var
+• Müşterilere dokun ve yükselt, daha hızlı git
+```
+
+## Önceki sürüm (sürüm kodu 20)
 
 Yedek yalnızca Google Play ile: bulut kayıt herkese açık, elle taşınan kod
 kalktı (Kaan'ın kararı, 29 Aralık; ayrıntısı `BULUT.md`).

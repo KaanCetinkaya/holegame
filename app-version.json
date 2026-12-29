@@ -7,7 +7,7 @@
   },
   "fruithole": {
     "versionCode": 67,
-    "versionName": "1.19",
+    "versionName": "1.20",
     "uploaded": [
       21,
       22,
@@ -113,7 +113,7 @@
     ]
   },
   "tycoon": {
-    "versionCode": 21,
+    "versionCode": 22,
     "versionName": "1.0",
     "uploaded": [
       2,
@@ -133,9 +133,10 @@
       17,
       18,
       19,
-      20
+      20,
+      21
     ],
-    "built": 20,
+    "built": 21,
     "builtCodes": [
       1,
       2,
@@ -156,7 +157,8 @@
       17,
       18,
       19,
-      20
+      20,
+      21
     ]
   }
 }
