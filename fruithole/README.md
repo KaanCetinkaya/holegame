@@ -543,10 +543,13 @@ daha cihaza bakılmıyor: Türkçeyi seçen oyuncu telefonunu İngilizceye
 çevirince oyunu İngilizce bulmamalı. Düğme menünün üst şeridinde,
 sesin yanında.
 
-**Tarla ve düzen adları çevrilmedi** — "Valley of Kings" bir yer adı,
-"Dial" bir düzenin adı, ve Motor Works'te müdür adları da çevrilmiyor.
-Ölçüm bu adları bir kalıpla değil **oyundan okuyarak** geçiyor (109 ad),
-yani yeni bir tema eklenince kendiliğinden kapsanıyor.
+**Yer, düzen ve resim adları 29 Aralık'ta çevrildi** (120 ad, dokuz dil).
+Önce "ad addır" denip İngilizce bırakılmışlardı, oysa "Beach", "Heart",
+"Playground" özel ad değil ve oyuncu onları her bölümde okuyor. Tablo
+`ADLAR`, `METIN`'den ayrı: İngilizce ad kodda **kimlik** olarak da
+kullanılıyor, çeviri yalnızca ekrana yazarken `yerAd()` ile yapılıyor. Yeni
+bir tema ya da düzen eklenince satırı da eklenmeli; `holedil` eksiği adıyla
+söylüyor ve etiketin 360 piksellik ekranda tek satırda kaldığını ölçüyor.
 
 Ölçümü `scratchpad/holedil.mjs`. Tabloyu değil **ekranı** ölçüyor,
 çünkü asıl kaçak tablonun dışında oluyor: altı ekran iki dilde açılıyor

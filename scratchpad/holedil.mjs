@@ -142,46 +142,41 @@ const SERBEST = [
   /^(Peelo|Fruit Hole)$/,                        // marka
   /^(EN|TR)$/,                                   // dil düğmesinin kendisi
   /^(dev|v[\d.]+ \(\d+\))$/,                     // derleme numarası
-  // Tarla ve düzen **adları** iki dilde de aynı kalıyor, ve bu bir
-  // eksik değil bir tercih: "Valley of Kings" bir yer adı, "Dial" bir
-  // düzenin adı. Motor Works'te müdür adları da çevrilmiyor. Oyuncu
-  // bunları ad olarak okuyor; çevirmek yirmi dört tema ve yirmi dört
-  // düzeni yeniden adlandırmak olurdu ve kazancı belirsiz.
-  //
-  // Beyaz listeye alınan şey ad; **ada eşlik eden cümle** değil:
-  // "Not played yet", "No upgrades — same hole for everyone" ve
-  // "N cleared · M stars" çevrildi.
-  //
-  // Adlar bir kalıpla değil **oyundan okunarak** geçiliyor. İlk
-  // hâlinde "en çok üç kelime, büyük harfle başlayan" diye bir kalıp
-  // vardı ve o kalıp "Remove ads"i de yutuyordu: yani mağaza
-  // başlıklarının çevirisi kalksa kapı yine geçerdi. Liste aşağıda
-  // tablodan dolduruluyor, yani yeni bir tema eklenince kendiliğinden
-  // kapsanıyor ve çevrilmemiş bir **cümle** asla kapsanmıyor.
+  // Tarla, düzen ve resim adları burada **değil**. 29 Aralık'a kadar her
+  // dilde İngilizce duruyorlardı ve bu dosya onları serbest geçiyordu;
+  // artık `ADLAR` tablosundan çevriliyorlar. Serbest olan yalnızca o dilde
+  // İngilizcesiyle bilerek aynı yazılanlar (Hollywood, Nazca), ve onlar da
+  // elle değil tablodan okunuyor.
 ];
-// Tarla ve düzen adları oyundan okunuyor.
-const adlar = await pg.evaluate(() => {
-  const t = window.fruitHoleThemeTable();
-  const set = new Set();
-  for (const th of t.themes) {
-    if (th.name) set.add(th.name);
-    for (const d of th.patterns || []) set.add(d);
-  }
-  return [...set];
+const adTablo = await pg.evaluate(() => {
+  const d = window.fruitHoleDil();
+  return { adlar: d.adlar, gereken: d.adGereken, diller: d.diller };
 });
-console.log(`     ad beyaz listesi: ${adlar.length} tarla/düzen adı oyundan okundu`);
-ok(adlar.length > 20, 'ad listesi oyundan geldi', `${adlar.length}`);
+{
+  const eksik = [];
+  for (const ad of adTablo.gereken) {
+    const c = adTablo.adlar[ad];
+    if (!c || c.length !== adTablo.diller.length - 1) { eksik.push(ad); continue; }
+    c.forEach((x, i) => { if (!String(x || '').trim()) eksik.push(`${ad} ${adTablo.diller[i + 1]}`); });
+  }
+  const fazla = Object.keys(adTablo.adlar).filter(a => !adTablo.gereken.includes(a));
+  console.log(`     ${adTablo.gereken.length} yer/düzen/resim adı · Türkçesi aynı: `
+    + adTablo.gereken.filter(a => adTablo.adlar[a] && adTablo.adlar[a][0] === a).join(', '));
+  ok(adTablo.gereken.length > 100, 'ad listesi oyundan geldi', `${adTablo.gereken.length}`);
+  ok(eksik.length === 0, 'her adın sekiz çevirisi de dolu', eksik.slice(0, 6).join(', '));
+  ok(fazla.length === 0, 'tabloda oyunda olmayan ad yok', fazla.join(', '));
+}
 // Bir yaprak yazı emoji + ad biçiminde olabiliyor ("🔴 📀 Dial").
-const adIcerir = s => {
-  const sade = s.replace(/[^A-Za-zĞÜŞİÖÇğüşıöç' ]/g, ' ').replace(/\s+/g, ' ').trim();
-  return adlar.some(a => sade === a);
+const adSerbest = (s, d) => {
+  const sade = s.replace(/[^\p{L}'’\- ]/gu, ' ').replace(/\s+/g, ' ').trim();
+  return adTablo.gereken.some(a => sade === a && adTablo.adlar[a] && adTablo.adlar[a][d - 1] === a);
 };
-const serbest = s => SERBEST.some(r => r.test(s)) || adIcerir(s);
+const serbest = (s, d) => SERBEST.some(r => r.test(s)) || adSerbest(s, d);
 let supheli = 0;
 for (const [id] of EKRANLAR) {
   const b = new Set(tr[id]);
   for (const yazi of new Set(en[id])) {
-    if (!b.has(yazi) || serbest(yazi)) continue;
+    if (!b.has(yazi) || serbest(yazi, 1)) continue;
     supheli++;
     console.log(`     ${id.padEnd(11)} "${yazi.slice(0, 56)}"`);
   }
@@ -364,6 +359,12 @@ for (let i = 2; i < yedi.diller.length; i++) {
   const kod = yedi.diller[i];
   ok(d === i, `dil düğmesi ${kod}'ye geçti`, `${d}`);
   const ekran = await topla();
+  // Koleksiyon başlıkları yaprak değil (içlerinde sayaç var), yani yukarıdaki
+  // tarama onları hiç görmüyor. Başlığın kendi yazısı ayrıca okunuyor.
+  const bas = await pg.evaluate(() => [...document.querySelectorAll('#collList .sect')]
+    .map(e => e.firstChild.textContent.replace(/^\S+\s+/, '').trim()));
+  const yad = bas.filter(b => !adTablo.gereken.some(a => adTablo.adlar[a][i - 1] === b));
+  ok(bas.length > 20 && yad.length === 0, `koleksiyon başlıkları ${kod}`, `${bas.length} başlık${yad.length ? ' · ' + yad.slice(0, 3).join(', ') : ''}`);
   // Bu dilde İngilizcesiyle bilerek aynı yazılmış metinler, sayılar
   // yerine herhangi bir şey gelebilecek biçimde.
   const bilerek = Object.keys(yedi.tablo)
@@ -373,7 +374,7 @@ for (let i = 2; i < yedi.diller.length; i++) {
   for (const [id] of EKRANLAR) {
     const b = new Set(ekran[id]);
     for (const yazi of new Set(en[id])) {
-      if (!b.has(yazi) || serbest(yazi) || bilerek.some(r => r.test(yazi))) continue;
+      if (!b.has(yazi) || serbest(yazi, i) || bilerek.some(r => r.test(yazi))) continue;
       liste.push(`${id}: "${yazi.slice(0, 40)}"`);
     }
   }
@@ -382,6 +383,107 @@ for (let i = 2; i < yedi.diller.length; i++) {
 }
 const kacakSay = Object.values(kacak).reduce((a, l) => a + l.length, 0);
 ok(kacakSay === 0, 'yedi dilin hiçbirinde İngilizce kalan yazı yok', `${kacakSay} tane`);
+
+// Oyun içindeki etiket ("🏝️ Kumsal ⭐ Yıldız") menü ekranlarında yok, yani
+// yukarıdaki tarama onu görmüyor. Burada bölümler gerçekten açılıyor ve
+// etikette o dildeki ad aranıyor. Dar telefonda (360) taşma da burada:
+// "Spieltag in Deutschland" İngilizcesinden uzun.
+console.log('\n7b) Bölüm etiketi her dilde');
+{
+  const p3 = await br.newPage({ viewport: { width: 360, height: 740 }, locale: 'en-US' });
+  p3.on('pageerror', e => hata.push(String(e).split('\n')[0]));
+  await p3.addInitScript(() => { localStorage.clear(); window.fhSevgi = false; window.fhYilbasi = false; });
+  await p3.goto('http://localhost:8669/', { waitUntil: 'load' });
+  await p3.waitForFunction(() => typeof window.fruitHoleDil === 'function', null, { timeout: 60000 });
+  await p3.waitForTimeout(800);
+  await p3.evaluate(() => { window.fruitHoleDrawOff(true); document.getElementById('dailyBtn')?.click(); });
+  const yanlis = [], tasan = [];
+  let okunan = 0;
+  for (const bolum of [1, 2, 5, 13]) {
+    // Etiket önce boşaltılıyor: açılmayan bir bölüm eskisini okutmasın.
+    await p3.evaluate(n => {
+      document.getElementById('patternTag').textContent = '';
+      window.fruitHoleSetLevel(n); window.fruitHoleStartLevel();
+    }, bolum);
+    await p3.waitForFunction(() => document.getElementById('patternTag').textContent.trim(), null, { timeout: 60000 });
+    for (let i = 0; i < adTablo.diller.length; i++) {
+      const x = await p3.evaluate(() => {
+        // Kutu ekran boyu, yani kutuyu ölçmek hiçbir zaman düşmez: yazının kendisi.
+        const e = document.getElementById('patternTag'), rg = document.createRange();
+        rg.selectNodeContents(e);
+        const k = rg.getBoundingClientRect();
+        const o = { dil: window.fruitHoleDil().dil, yazi: e.textContent.trim(), sol: k.left, sag: k.right };
+        document.getElementById('menuLang').click();
+        return o;
+      });
+      okunan++;
+      // Etikette geçen İngilizce ad, o dilde başka yazılıyorsa kaçaktır.
+      if (x.dil > 0) for (const a of adTablo.gereken) {
+        const c = adTablo.adlar[a][x.dil - 1];
+        if (c !== a && !c.includes(a) && new RegExp(`(^|[^\\p{L}])${a}([^\\p{L}]|$)`, 'u').test(x.yazi)
+            && !adTablo.gereken.some(b => adTablo.adlar[b][x.dil - 1].includes(a) && x.yazi.includes(adTablo.adlar[b][x.dil - 1])))
+          yanlis.push(`${bolum} ${adTablo.diller[x.dil]} "${x.yazi}"`);
+      }
+      const varMi = adTablo.gereken.some(a => x.yazi.includes(x.dil ? adTablo.adlar[a][x.dil - 1] : a));
+      if (!varMi) yanlis.push(`${bolum} ${adTablo.diller[x.dil]} ad yok "${x.yazi}"`);
+      if (x.sol < 0 || x.sag > 360) tasan.push(`${bolum} ${adTablo.diller[x.dil]} ${x.sol | 0}..${x.sag | 0}`);
+      if (bolum === 1) console.log(`     ${adTablo.diller[x.dil]}  ${x.yazi}`);
+    }
+  }
+  const afis = await p3.evaluate(() => {
+    // Menüdeki afiş: bütün yer adları, dokuz dilde. Taşan yazı burada ya
+    // kırpılıyor ya da ikinci satıra iniyor; ikisi de yükseklik/en farkı.
+    window.fruitHoleShowMenu();
+    const d = window.fruitHoleDil(), bt = document.querySelector('#menu .bt');
+    const out = [];
+    for (const th of window.fruitHoleThemeTable().themes) {
+      if (!d.adlar[th.name]) continue;
+      [th.name, ...d.adlar[th.name]].forEach((ad, i) => {
+        bt.textContent = ad;
+        const rg = document.createRange(); rg.selectNodeContents(bt);
+        const k = rg.getBoundingClientRect(), b = bt.parentElement.getBoundingClientRect();
+        out.push({ dil: d.diller[i], ad, w: k.width, h: k.height, kirpik: bt.scrollWidth > bt.clientWidth + 1 || k.right > b.right });
+      });
+    }
+    return out;
+  });
+  const enUzun = afis.reduce((a, b) => b.w > a.w ? b : a);
+  console.log(`     menü afişi: ${afis.length} ad · en uzun "${enUzun.ad}" ${Math.round(enUzun.w)} px · satır yüksekliği ${[...new Set(afis.map(x => Math.round(x.h)))].join('/')}`);
+  ok(afis.length > 400 && enUzun.w > 40, 'menü afişi ölçüldü', `${afis.length}`);
+  const kirpik = afis.filter(x => x.kirpik);
+  ok(kirpik.length === 0, 'menü afişinde hiçbir ad taşmıyor', kirpik.slice(0, 5).map(x => `${x.dil} ${x.ad}`).join(', '));
+  await p3.evaluate(() => { window.fruitHoleSetLevel(1); window.fruitHoleStartLevel(); });
+  await p3.waitForTimeout(500);
+  // Uzun etiket yana taşmıyor, **ikinci satıra iniyor** — yani en ölçmek
+  // hiçbir zaman düşmez. Ölçülen satır sayısı, İngilizcesine karşı.
+  const en2 = await p3.evaluate(() => {
+    const d = window.fruitHoleDil(), e = document.getElementById('patternTag');
+    const t = window.fruitHoleThemeTable().themes, out = [];
+    const olc = yazi => { e.textContent = yazi; const g = document.createRange(); g.selectNodeContents(e);
+      const k = g.getBoundingClientRect(); return { w: k.width, h: k.height, sol: k.left, sag: k.right }; };
+    const tek = olc('A').h;
+    for (let i = 0; i < d.diller.length; i++) {
+      const c = a => i ? d.adlar[a][i - 1] : a;
+      let n = 0, iki = 0, en = { w: 0 };
+      for (const th of t) for (const p of th.patterns || []) {
+        if (!d.adlar[th.name] || !d.adlar[p]) continue;
+        const yazi = `🎲 ${c(th.name)} 🎲 ${c(p)}  ⭐⭐⭐`, k = olc(yazi);
+        n++; if (k.h > tek * 1.5) iki++;
+        if (k.w > en.w) en = { ...k, yazi };
+      }
+      out.push({ dil: d.diller[i], n, iki, ...en });
+    }
+    return out;
+  });
+  for (const x of en2) {
+    console.log(`     ${x.dil}  ${x.n} etiket · iki satıra inen ${x.iki} · en uzun ${Math.round(x.w)} px  ${x.yazi}`);
+    if (x.iki || x.sol < 0 || x.sag > 360) tasan.push(`${x.dil} ${x.iki} etiket iki satır`);
+  }
+  ok(okunan === 36 && en2.every(x => x.w > 40), 'etiket dört bölümde dokuz dilde okundu', `${okunan}`);
+  ok(yanlis.length === 0, 'etikette o dilin adı yazıyor', yanlis.slice(0, 4).join(' · '));
+  ok(tasan.length === 0, 'etiket 360 piksellik ekranda tek satır', tasan.join(' · '));
+  await p3.close();
+}
 
 // Telefonun dili: Almanca bir telefonda oyun ilk açılışta Almanca.
 {

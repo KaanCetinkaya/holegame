@@ -59,9 +59,10 @@ const fake = (opts = {}) => `
   };
 `;
 
-async function open({ native = true, opts = {}, stats = null, daily = null, notif = null } = {}) {
+async function open({ native = true, opts = {}, stats = null, daily = null, notif = null, saat = null } = {}) {
   const pg = await br.newPage({ viewport: { width: 412, height: 915 } });
   pg.on('pageerror', e => { console.log('  SAYFA HATASI: ' + e); fails.push(String(e)); });
+  if (saat) await pg.clock.setFixedTime(new Date(saat));
   if (native) await pg.addInitScript(fake(opts));
   await pg.addInitScript(a => {
     localStorage.clear();
@@ -127,6 +128,7 @@ console.log('\n2. zamanlama');
   let pg = await open({
     opts: { already: 'granted' },
     notif: { asked: true, granted: true },
+    saat: '2026-11-10T12:00:00',   // etkinlikten uzak: sonuç takvime bağlı olmasın
   });
   let c = await cagri(pg);
   check(c.some(x => x.name === 'schedule'), 'izin varsa açılışta zamanlanıyor',
@@ -193,6 +195,38 @@ console.log('\n4. metin duruma göre');
   check(/field|challenge/i.test(t.title + t.body), 'serisi olmayana yeni tarla',
     `${t.title} — ${t.body}`);
   await pg.close();
+}
+
+console.log('\n5. 1 Şubat etkinlik haberi');
+{
+  // [saat, bugün oynadı mı, beklenen günler, etkinlik metni kaçıncıda]
+  const hal = [
+    ['2026-10-20T12:00:00', false, ['10-20'], -1, 'çok erken: yalnız günlük'],
+    ['2026-12-29T12:00:00', false, ['12-29', '2-1'], 1, 'aralıkta: gelecek yılın 1 Şubat\'ı'],
+    ['2027-01-31T12:00:00', false, ['1-31', '2-1'], 1, 'bir gün önce, oynamamış'],
+    ['2027-01-31T12:00:00', true, ['2-1'], 0, 'bir gün önce, oynamış: tek bildirim, metni etkinlik'],
+    ['2027-02-01T12:00:00', false, ['2-1'], 0, '1 Şubat, oynamamış: tek bildirim, metni etkinlik'],
+    ['2027-02-01T12:00:00', true, ['2-2'], -1, '1 Şubat, oynamış: haber gitmiyor'],
+    ['2027-02-05T12:00:00', false, ['2-5'], -1, 'etkinlik sürerken: yalnız günlük'],
+  ];
+  for (const [saat, oynadi, gunler, sira, ad] of hal) {
+    const g = new Date(saat);
+    const pg = await open({
+      saat, opts: { already: 'granted' }, notif: { asked: true, granted: true },
+      daily: oynadi ? { date: `${g.getFullYear()}-${g.getMonth() + 1}-${g.getDate()}`, levels: 2, streak: 1 } : null,
+    });
+    const c = await cagri(pg);
+    const s = c.filter(x => x.name === 'schedule').pop();
+    const n = s ? s.n.map(x => ({ ...x, at: new Date(x.schedule.at) })) : [];
+    const gor = n.map(x => `${x.at.getMonth() + 1}-${x.at.getDate()}`);
+    const kalp = n.findIndex(x => /heart levels/i.test(x.title));
+    check(gor.join() === gunler.join() && kalp === sira
+      && n.every(x => x.at > g && x.at.getHours() === 19)
+      && new Set(n.map(x => x.id)).size === n.length, ad, `${gor.join(' + ')} · kalp ${kalp}`);
+    const iptal = c.find(x => x.name === 'cancel');
+    check(!!iptal && [1, 2].every(i => iptal.n.some(x => x.id === i)), '  ikisi de önce iptal ediliyor');
+    await pg.close();
+  }
 }
 
 console.log(fails.length ? `\n${fails.length} kontrol düştü` : '\nhepsi geçti');

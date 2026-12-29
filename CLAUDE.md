@@ -83,7 +83,7 @@ Slice Rush (33, 18 dakika), toplam **82 ölçüm, ~23 dakika**. Tek tek:
 `npm run test:tycoon`,
 `npm run test:slicer`. İkisinden önce `bulut` da koşuyor (üç oyunun bulut
 kaydı, ~1.5 dakika; tek başına `npm run test:bulut`). Fruit Hole ayrı, çünkü 93 ölçümü var:
-`npm run test:fruithole` yükleme öncesi bakılacak **28 ölçüm, ~43 dakika
+`npm run test:fruithole` yükleme öncesi bakılacak **29 ölçüm, ~44 dakika
 (Kaan'ın makinesinde ~48)**,
 `npm run test:fruithole:tam` hepsi (saatler). Hepsi birden:
 `npm run test:all`.
@@ -134,6 +134,11 @@ Listeye `holesevgi` de eklendi (29 Aralık, ~1 dakika): Sevgililer Günü
 etkinliği 1 Şubat'ta kendiliğinden açılıyor ve o güne kadar oyunda görünmüyor,
 yani bozulursa bunu ilk gören oyuncu olurdu. Takvimi tarayıcının saatini
 değiştirerek ölçüyor. `--kare` ile `/tmp/sevgi` altına ekran görüntüsü alıyor.
+
+Listeye `holenotif` de eklendi (29 Aralık, ~1 dakika), aynı sebeple: 1 Şubat
+haberi telefona haftalar önceden kuruluyor ve yanlış kurulursa bunu o gün
+oyuncu görür. Kural günde **bir** bildirim; betik yedi ayrı günde sahte saatle
+eklentiye ne gönderildiğine bakıyor.
 
 Takımın süresinin neredeyse tamamı tek betikte: `holeboot` ~1000 saniye,
 kalan on yedisi toplam ~720. Sebebi ölçtüğü şey değil, **çizim**: altmış
