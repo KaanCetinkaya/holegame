@@ -2590,6 +2590,9 @@ const METIN = {
   nTitle2:   ["Today's field is up", 'Bugünün tarlası hazır'],
   nBody2:    ['A new Daily Challenge — the same board for everyone.',
               'Yeni Günlük Meydan Okuma — herkese aynı tahta.'],
+  nSevT:     ['Heart levels are here 💕', 'Kalpli bölümler başladı 💕'],
+  nSevB:     ['Until February 15. Clear 5 of them and keep the Sweetheart hole.',
+              '15 Şubat\'a kadar. 5 tanesini bitir, Kalpli delik senin olsun.'],
   newSkin:   ['New skin: {0}!', 'Yeni kaplama: {0}!'],
   bestNew:   ['New best!', 'Yeni rekor!'],
   nextLvl:   ['Next: level {0}', 'Sıradaki: {0}. bölüm'],
@@ -2968,6 +2971,8 @@ const CEVIRI = {
   nBody1:    ['El campo de hoy te espera. Mantén la racha.', 'O campo de hoje está esperando. Mantenha a sequência.', 'Papan hari ini menunggumu. Jaga rekor beruntunmu.', 'Сегодняшнее поле ждёт. Не прерывай серию.', 'आज का मैदान इंतज़ार कर रहा है। सिलसिला बनाए रखें।', 'Das heutige Feld wartet. Halte deine Serie.', 'Le terrain du jour t’attend. Garde ta série.'],
   nTitle2:   ['Ya está el campo de hoy', 'O campo de hoje chegou', 'Papan hari ini sudah ada', 'Новое поле дня', 'आज का मैदान आ गया', 'Das Feld von heute ist da', 'Le terrain du jour est là'],
   nBody2:    ['Un nuevo desafío diario: el mismo tablero para todos.', 'Um novo desafio diário: o mesmo tabuleiro para todos.', 'Tantangan harian baru: papan yang sama untuk semua.', 'Новое задание дня: одно поле для всех.', 'नई रोज़ की चुनौती: सबके लिए एक ही बोर्ड।', 'Eine neue Tages-Challenge: das gleiche Feld für alle.', 'Un nouveau défi du jour : le même plateau pour tous.'],
+  nSevT:     ['Llegaron los niveles de corazones 💕', 'As fases de coração chegaram 💕', 'Level hati sudah hadir 💕', 'Уровни с сердечками уже здесь 💕', 'दिल वाले लेवल आ गए 💕', 'Die Herz-Level sind da 💕', 'Les niveaux cœur sont là 💕'],
+  nSevB:     ['Hasta el 15 de febrero. Supera 5 y quédate con el agujero de corazones.', 'Até 15 de fevereiro. Vença 5 e fique com o buraco de corações.', 'Sampai 15 Februari. Selesaikan 5 dan dapatkan lubang hati.', 'До 15 февраля. Пройди 5 и оставь себе дыру с сердечками.', '15 फ़रवरी तक। 5 पूरे करो और दिल वाला होल हमेशा के लिए पाओ।', 'Bis 15. Februar. Schaffe 5 und behalte das Herz-Loch.', 'Jusqu\'au 15 février. Réussis-en 5 et garde le trou à cœurs.'],
   newSkin:   ['¡Nuevo aspecto: {0}!', 'Novo visual: {0}!', 'Skin baru: {0}!', 'Новый скин: {0}!', 'नई स्किन: {0}!', 'Neuer Skin: {0}!', 'Nouvelle apparence : {0} !'],
   bestNew:   ['¡Nuevo récord!', 'Novo recorde!', 'Rekor baru!', 'Новый рекорд!', 'नया रिकॉर्ड!', 'Neuer Rekord!', 'Nouveau record !'],
   nextLvl:   ['Siguiente: nivel {0}', 'Próximo: nível {0}', 'Berikutnya: level {0}', 'Дальше: {0} уровень', 'अगला: लेवल {0}', 'Weiter: Level {0}', 'Suivant : niveau {0}'],
@@ -3111,6 +3116,136 @@ const CEVIRI = {
   lang:   ['ES', 'PT', 'ID', 'RU', 'HI', 'DE', 'FR'],
 };
 
+// Yer, düzen ve resim adları: İngilizcesi → [tr, es, pt, id, ru, hi, de, fr].
+//
+// METIN'de değil, çünkü İngilizce ad kodun başka yerlerinde **kimlik**
+// (`LEVEL_ORDER`, ölçümler) ve değişmemeli; çeviri yalnızca ekrana yazarken
+// `yerAd()` ile yapılıyor. İkinci sebep: Hollywood, Nazca, Tikal her dilde
+// aynı ve METIN'in "iki dilde aynı olan unutulmuştur" kapısına takılırdı.
+// Tabloda olmayan bir ad İngilizce kalır; `holedil` eksikleri yakalıyor.
+const ADLAR = {
+  'Rooftop': ['Çatı', 'Azotea', 'Terraço', 'Atap', 'Крыша', 'छत', 'Dachterrasse', 'Sur les toits'],
+  'Pit Lane': ['Pit Yolu', 'Boxes', 'Boxes', 'Pit Lane', 'Пит-лейн', 'पिट लेन', 'Boxengasse', 'Stands'],
+  'Arcade': ['Atari Salonu', 'Recreativos', 'Fliperama', 'Arkade', 'Аркада', 'आर्केड', 'Spielhalle', 'Salle d\'arcade'],
+  'Drop Zone': ['İniş Bölgesi', 'Zona de salto', 'Zona de salto', 'Zona Terjun', 'Зона высадки', 'ड्रॉप ज़ोन', 'Absprungzone', 'Zone de largage'],
+  'Cube World': ['Küp Dünyası', 'Mundo cubo', 'Mundo cubo', 'Dunia Kubus', 'Мир кубов', 'क्यूब वर्ल्ड', 'Würfelwelt', 'Monde cubique'],
+  'Beach': ['Kumsal', 'Playa', 'Praia', 'Pantai', 'Пляж', 'समुद्र तट', 'Strand', 'Plage'],
+  'Aloha': ['Aloha', 'Aloha', 'Aloha', 'Aloha', 'Алоха', 'अलोहा', 'Aloha', 'Aloha'],
+  'Hollywood': ['Hollywood', 'Hollywood', 'Hollywood', 'Hollywood', 'Голливуд', 'हॉलीवुड', 'Hollywood', 'Hollywood'],
+  'Manhattan': ['Manhattan', 'Manhattan', 'Manhattan', 'Manhattan', 'Манхэттен', 'मैनहट्टन', 'Manhattan', 'Manhattan'],
+  'Gold Coast': ['Altın Sahil', 'Costa dorada', 'Costa dourada', 'Pantai Emas', 'Золотой берег', 'सुनहरा तट', 'Goldküste', 'Côte dorée'],
+  'Copacabana': ['Copacabana', 'Copacabana', 'Copacabana', 'Copacabana', 'Копакабана', 'कोपाकबाना', 'Copacabana', 'Copacabana'],
+  'Neon Night': ['Neon Gece', 'Noche de neón', 'Noite neon', 'Malam Neon', 'Неоновая ночь', 'नियॉन रात', 'Neonnacht', 'Nuit néon'],
+  'Le Jardin': ['Paris Bahçesi', 'Jardín de París', 'Jardim de Paris', 'Taman Paris', 'Парижский сад', 'पेरिस का बाग', 'Pariser Garten', 'Le Jardin'],
+  'Grand Bazaar': ['Kapalıçarşı', 'Gran Bazar', 'Grande Bazar', 'Grand Bazaar', 'Гранд-базар', 'ग्रैंड बाज़ार', 'Großer Basar', 'Grand Bazar'],
+  'The Reef': ['Resif', 'El arrecife', 'O recife', 'Terumbu Karang', 'Риф', 'मूँगा चट्टान', 'Das Riff', 'Le récif'],
+  'The Arena': ['Arena', 'La arena', 'A arena', 'Arena', 'Арена', 'अखाड़ा', 'Die Arena', 'L\'arène'],
+  'Funfair': ['Lunapark', 'Feria', 'Parque de diversões', 'Pasar Malam', 'Луна-парк', 'मेला', 'Rummelplatz', 'Fête foraine'],
+  'Red Planet': ['Kızıl Gezegen', 'Planeta rojo', 'Planeta vermelho', 'Planet Merah', 'Красная планета', 'लाल ग्रह', 'Roter Planet', 'Planète rouge'],
+  'Highlands': ['İskoç Yaylası', 'Tierras Altas', 'Terras Altas', 'Dataran Tinggi', 'Хайленд', 'हाइलैंड्स', 'Highlands', 'Highlands'],
+  'Tulip Fields': ['Lale Tarlası', 'Campos de tulipanes', 'Campos de tulipas', 'Ladang Tulip', 'Поля тюльпанов', 'ट्यूलिप के खेत', 'Tulpenfelder', 'Champs de tulipes'],
+  'Fiesta': ['Fiesta', 'Fiesta', 'Fiesta', 'Fiesta', 'Фиеста', 'फ़िएस्टा', 'Fiesta', 'Fiesta'],
+  'Rangoli': ['Rangoli', 'Rangoli', 'Rangoli', 'Rangoli', 'Ранголи', 'रंगोली', 'Rangoli', 'Rangoli'],
+  'Castle Keep': ['Kale', 'Castillo', 'Castelo', 'Kastel', 'Замок', 'किला', 'Burg', 'Château fort'],
+  'Red Square': ['Kızıl Meydan', 'Plaza Roja', 'Praça Vermelha', 'Lapangan Merah', 'Красная площадь', 'रेड स्क्वायर', 'Roter Platz', 'Place Rouge'],
+  'Nazca': ['Nazca', 'Nazca', 'Nazca', 'Nazca', 'Наска', 'नाज़का', 'Nazca', 'Nazca'],
+  'Outback': ['Avustralya Çölü', 'Outback', 'Outback', 'Outback', 'Аутбэк', 'आउटबैक', 'Outback', 'Outback'],
+  'Playground': ['Oyun Parkı', 'Parque infantil', 'Parquinho', 'Taman Bermain', 'Детская площадка', 'खेल का मैदान', 'Spielplatz', 'Aire de jeux'],
+  'Suburb Night': ['Mahallede Gece', 'Noche de barrio', 'Noite no bairro', 'Malam di Kompleks', 'Ночь в пригороде', 'मोहल्ले की रात', 'Vorstadtnacht', 'Nuit en banlieue'],
+  'Overgrown': ['Terk Edilmiş', 'Abandonado', 'Abandonado', 'Terbengkalai', 'Заросли', 'वीरान शहर', 'Überwuchert', 'À l\'abandon'],
+  'Academy': ['Akademi', 'Academia', 'Academia', 'Akademi', 'Академия', 'अकादमी', 'Akademie', 'Académie'],
+  'Savanna': ['Savana', 'Sabana', 'Savana', 'Sabana', 'Саванна', 'सवाना', 'Savanne', 'Savane'],
+  'Tikal': ['Tikal', 'Tikal', 'Tikal', 'Tikal', 'Тикаль', 'टिकल', 'Tikal', 'Tikal'],
+  'Jurassic': ['Jura Çağı', 'Jurásico', 'Jurássico', 'Zaman Jura', 'Юрский период', 'जुरासिक', 'Jurazeit', 'Jurassique'],
+  'Forbidden City': ['Yasak Şehir', 'Ciudad Prohibida', 'Cidade Proibida', 'Kota Terlarang', 'Запретный город', 'निषिद्ध नगर', 'Verbotene Stadt', 'Cité interdite'],
+  'Pirate Cove': ['Korsan Koyu', 'Cala pirata', 'Baía pirata', 'Teluk Bajak Laut', 'Пиратская бухта', 'समुद्री डाकू खाड़ी', 'Piratenbucht', 'Crique des pirates'],
+  'Frontier': ['Vahşi Batı', 'Salvaje Oeste', 'Velho Oeste', 'Barat Liar', 'Дикий Запад', 'वाइल्ड वेस्ट', 'Wilder Westen', 'Far West'],
+  'Valley of Kings': ['Krallar Vadisi', 'Valle de los Reyes', 'Vale dos Reis', 'Lembah Para Raja', 'Долина царей', 'राजाओं की घाटी', 'Tal der Könige', 'Vallée des Rois'],
+  'Matchday England': ['İngiltere\'de Maç Günü', 'Partido en Inglaterra', 'Jogo na Inglaterra', 'Laga di Inggris', 'Матч в Англии', 'इंग्लैंड में मैच', 'Spieltag in England', 'Match en Angleterre'],
+  'Matchday Spain': ['İspanya\'da Maç Günü', 'Partido en España', 'Jogo na Espanha', 'Laga di Spanyol', 'Матч в Испании', 'स्पेन में मैच', 'Spieltag in Spanien', 'Match en Espagne'],
+  'Matchday Italy': ['İtalya\'da Maç Günü', 'Partido en Italia', 'Jogo na Itália', 'Laga di Italia', 'Матч в Италии', 'इटली में मैच', 'Spieltag in Italien', 'Match en Italie'],
+  'Matchday Germany': ['Almanya\'da Maç Günü', 'Partido en Alemania', 'Jogo na Alemanha', 'Laga di Jerman', 'Матч в Германии', 'जर्मनी में मैच', 'Spieltag in Deutschland', 'Match en Allemagne'],
+  'Matchday France': ['Fransa\'da Maç Günü', 'Partido en Francia', 'Jogo na França', 'Laga di Prancis', 'Матч во Франции', 'फ़्रांस में मैच', 'Spieltag in Frankreich', 'Match en France'],
+  'Cup Night': ['Kupa Gecesi', 'Noche de copa', 'Noite da taça', 'Malam Piala', 'Ночь кубка', 'कप की रात', 'Pokalnacht', 'Soir de coupe'],
+  'Match Day': ['Maç Günü', 'Día de partido', 'Dia de jogo', 'Hari Laga', 'День матча', 'मैच का दिन', 'Spieltag', 'Jour de match'],
+  'Indoors': ['Ev İçi', 'En casa', 'Em casa', 'Di Rumah', 'Дома', 'घर के अंदर', 'Zu Hause', 'À la maison'],
+  'Snow Day': ['Kar Günü', 'Día de nieve', 'Dia de neve', 'Hari Salju', 'Снежный день', 'बर्फ़ का दिन', 'Schneetag', 'Jour de neige'],
+  'Holiday Lights': ['Yılbaşı Işıkları', 'Luces navideñas', 'Luzes de Natal', 'Lampu Liburan', 'Новогодние огни', 'छुट्टियों की रोशनी', 'Festtagslichter', 'Lumières des fêtes'],
+  'Payday': ['Maaş Günü', 'Día de pago', 'Dia do pagamento', 'Hari Gajian', 'День зарплаты', 'तनख़्वाह का दिन', 'Zahltag', 'Jour de paie'],
+  'Orbit': ['Yörünge', 'Órbita', 'Órbita', 'Orbit', 'Орбита', 'कक्षा', 'Umlaufbahn', 'Orbite'],
+  'Happy Hour': ['Kokteyl Saati', 'Hora del cóctel', 'Hora do drinque', 'Jam Koktail', 'Счастливый час', 'हैप्पी आवर', 'Happy Hour', 'Happy hour'],
+  'Drive-In': ['Arabaya Servis', 'Autoservicio', 'Drive-in', 'Drive-In', 'Драйв-ин', 'ड्राइव-इन', 'Drive-in', 'Drive-in'],
+  'Gadget Shop': ['Teknoloji Mağazası', 'Tienda tecno', 'Loja tech', 'Toko Gawai', 'Магазин техники', 'गैजेट की दुकान', 'Technikladen', 'Boutique high-tech'],
+  'Harvest': ['Hasat', 'Cosecha', 'Colheita', 'Panen', 'Урожай', 'फ़सल', 'Ernte', 'Récolte'],
+  'Market Day': ['Pazar Yeri', 'Día de mercado', 'Dia de feira', 'Hari Pasar', 'Рыночный день', 'बाज़ार का दिन', 'Markttag', 'Jour de marché'],
+  'Everything': ['Her Şey', 'De todo', 'De tudo', 'Segalanya', 'Всё подряд', 'सब कुछ', 'Alles', 'Un peu de tout'],
+  'Everywhere': ['Her Yer', 'En todas partes', 'Em todo lugar', 'Di Mana Saja', 'Повсюду', 'हर जगह', 'Überall', 'Partout'],
+  'Valentine’s Day': ['Sevgililer Günü', 'San Valentín', 'São Valentim', 'Hari Valentine', 'День влюблённых', 'वैलेंटाइन डे', 'Valentinstag', 'Saint-Valentin'],
+  'Mushroom': ['Mantar', 'Seta', 'Cogumelo', 'Jamur', 'Гриб', 'मशरूम', 'Pilz', 'Champignon'],
+  'Balloon': ['Balon', 'Globo', 'Balão', 'Balon', 'Воздушный шар', 'गुब्बारा', 'Ballon', 'Montgolfière'],
+  'Ice Cream': ['Dondurma', 'Helado', 'Sorvete', 'Es Krim', 'Мороженое', 'आइसक्रीम', 'Eis', 'Glace'],
+  'Strawberry': ['Çilek', 'Fresa', 'Morango', 'Stroberi', 'Клубника', 'स्ट्रॉबेरी', 'Erdbeere', 'Fraise'],
+  'Watermelon': ['Karpuz', 'Sandía', 'Melancia', 'Semangka', 'Арбуз', 'तरबूज़', 'Wassermelone', 'Pastèque'],
+  'Pineapple': ['Ananas', 'Piña', 'Abacaxi', 'Nanas', 'Ананас', 'अनानास', 'Ananas', 'Ananas'],
+  'Cherries': ['Kiraz', 'Cerezas', 'Cerejas', 'Ceri', 'Вишни', 'चेरी', 'Kirschen', 'Cerises'],
+  'Flower': ['Çiçek', 'Flor', 'Flor', 'Bunga', 'Цветок', 'फूल', 'Blume', 'Fleur'],
+  'Heart': ['Kalp', 'Corazón', 'Coração', 'Hati', 'Сердце', 'दिल', 'Herz', 'Cœur'],
+  'Pyramid': ['Piramit', 'Pirámide', 'Pirâmide', 'Piramida', 'Пирамида', 'पिरामिड', 'Pyramide', 'Pyramide'],
+  'Chevrons': ['Oklar', 'Galones', 'Divisas', 'Chevron', 'Шевроны', 'शेवरॉन', 'Winkel', 'Chevrons'],
+  'Piles': ['Yığınlar', 'Montones', 'Pilhas', 'Tumpukan', 'Груды', 'ढेर', 'Stapel', 'Piles'],
+  'Pillars': ['Sütunlar', 'Pilares', 'Pilares', 'Pilar', 'Колонны', 'खंभे', 'Säulen', 'Piliers'],
+  'Wave': ['Dalga', 'Ola', 'Onda', 'Ombak', 'Волна', 'लहर', 'Welle', 'Vague'],
+  'Walls': ['Duvarlar', 'Muros', 'Muros', 'Dinding', 'Стены', 'दीवारें', 'Mauern', 'Murs'],
+  'Blocks': ['Bloklar', 'Bloques', 'Blocos', 'Balok', 'Блоки', 'ब्लॉक', 'Blöcke', 'Blocs'],
+  'Stairs': ['Merdiven', 'Escalera', 'Escada', 'Tangga', 'Лестница', 'सीढ़ियाँ', 'Treppe', 'Escalier'],
+  'Ladder': ['El Merdiveni', 'Escalera de mano', 'Escada de mão', 'Tangga Lipat', 'Стремянка', 'नसेनी', 'Leiter', 'Échelle'],
+  'Star': ['Yıldız', 'Estrella', 'Estrela', 'Bintang', 'Звезда', 'तारा', 'Stern', 'Étoile'],
+  'Orchard': ['Meyve Bahçesi', 'Huerto', 'Pomar', 'Kebun Buah', 'Фруктовый сад', 'फलों का बाग', 'Obstgarten', 'Verger'],
+  'Island': ['Ada', 'Isla', 'Ilha', 'Pulau', 'Остров', 'द्वीप', 'Insel', 'Île'],
+  'Ring': ['Halka', 'Anillo', 'Anel', 'Cincin', 'Кольцо', 'छल्ला', 'Ring', 'Anneau'],
+  'Diamond': ['Elmas', 'Diamante', 'Diamante', 'Berlian', 'Ромб', 'हीरा', 'Raute', 'Losange'],
+  'Hourglass': ['Kum Saati', 'Reloj de arena', 'Ampulheta', 'Jam Pasir', 'Песочные часы', 'रेतघड़ी', 'Sanduhr', 'Sablier'],
+  'Spiral': ['Sarmal', 'Espiral', 'Espiral', 'Spiral', 'Спираль', 'सर्पिल', 'Spirale', 'Spirale'],
+  'Cross': ['Çapraz', 'Cruz', 'Cruz', 'Silang', 'Крест', 'क्रॉस', 'Kreuz', 'Croix'],
+  'Rings': ['Halkalar', 'Anillos', 'Anéis', 'Cincin-Cincin', 'Кольца', 'छल्ले', 'Ringe', 'Anneaux'],
+  'Checkers': ['Dama', 'Damero', 'Xadrez', 'Papan Catur', 'Шашки', 'चेकर्स', 'Schachbrett', 'Damier'],
+  'Bubbles': ['Baloncuklar', 'Burbujas', 'Bolhas', 'Gelembung', 'Пузыри', 'बुलबुले', 'Blasen', 'Bulles'],
+  'Orbits': ['Yörüngeler', 'Órbitas', 'Órbitas', 'Lintasan', 'Орбиты', 'कक्षाएँ', 'Bahnen', 'Orbites'],
+  'Whirl': ['Girdap', 'Remolino', 'Redemoinho', 'Pusaran', 'Вихрь', 'भँवर', 'Wirbel', 'Tourbillon'],
+  'Keep': ['Kule', 'Torreón', 'Torre', 'Menara', 'Башня', 'बुर्ज', 'Bergfried', 'Donjon'],
+  'Horseshoe': ['At Nalı', 'Herradura', 'Ferradura', 'Tapal Kuda', 'Подкова', 'घोड़े की नाल', 'Hufeisen', 'Fer à cheval'],
+  'Anchor': ['Çapa', 'Ancla', 'Âncora', 'Jangkar', 'Якорь', 'लंगर', 'Anker', 'Ancre'],
+  'Gate': ['Kapı', 'Puerta', 'Portão', 'Gerbang', 'Ворота', 'द्वार', 'Tor', 'Portail'],
+  'Track': ['Ayak İzi', 'Huella', 'Pegada', 'Jejak', 'След', 'पदचिह्न', 'Fährte', 'Empreinte'],
+  'Ballcourt': ['Top Sahası', 'Juego de pelota', 'Campo de bola', 'Lapangan Bola', 'Площадка для мяча', 'गेंद का मैदान', 'Ballspielplatz', 'Jeu de balle'],
+  'Patches': ['Benekler', 'Manchas', 'Manchas', 'Bercak', 'Пятна', 'धब्बे', 'Flecken', 'Taches'],
+  'Onion': ['Soğan', 'Cebolla', 'Cebola', 'Bawang', 'Луковица', 'प्याज़', 'Zwiebel', 'Oignon'],
+  'Condor': ['Kondor', 'Cóndor', 'Condor', 'Kondor', 'Кондор', 'कोंडोर', 'Kondor', 'Condor'],
+  'Boomerang': ['Bumerang', 'Bumerán', 'Bumerangue', 'Bumerang', 'Бумеранг', 'बूमरैंग', 'Bumerang', 'Boomerang'],
+  'Hopscotch': ['Seksek', 'Rayuela', 'Amarelinha', 'Engklek', 'Классики', 'स्टापू', 'Himmel und Hölle', 'Marelle'],
+  'House': ['Ev', 'Casa', 'Casa', 'Rumah', 'Дом', 'घर', 'Haus', 'Maison'],
+  'Crack': ['Çatlak', 'Grieta', 'Rachadura', 'Retakan', 'Трещина', 'दरार', 'Riss', 'Fissure'],
+  'Key': ['Anahtar', 'Llave', 'Chave', 'Kunci', 'Ключ', 'चाबी', 'Schlüssel', 'Clé'],
+  'Bloom': ['Tomurcuk', 'Floración', 'Florada', 'Mekar', 'Цветение', 'खिलना', 'Blüte', 'Floraison'],
+  'Crescent': ['Hilal', 'Luna creciente', 'Lua crescente', 'Bulan Sabit', 'Полумесяц', 'अर्धचंद्र', 'Mondsichel', 'Croissant de lune'],
+  'Lattice': ['Kafes', 'Celosía', 'Treliça', 'Kisi-Kisi', 'Решётка', 'जाली', 'Gitter', 'Treillis'],
+  'Comb': ['Tarak', 'Peine', 'Pente', 'Sisir', 'Гребень', 'कंघी', 'Kamm', 'Peigne'],
+  'Arrow': ['Ok', 'Flecha', 'Seta', 'Panah', 'Стрела', 'तीर', 'Pfeil', 'Flèche'],
+  'Ribs': ['Kaburga', 'Costillas', 'Costelas', 'Tulang Rusuk', 'Рёбра', 'पसलियाँ', 'Rippen', 'Côtes'],
+  'Maze': ['Labirent', 'Laberinto', 'Labirinto', 'Labirin', 'Лабиринт', 'भूलभुलैया', 'Labyrinth', 'Labyrinthe'],
+  'Blast': ['Patlama', 'Explosión', 'Explosão', 'Ledakan', 'Взрыв', 'धमाका', 'Explosion', 'Explosion'],
+  'Lanes': ['Şeritler', 'Carriles', 'Faixas', 'Lajur', 'Полосы', 'लेन', 'Spuren', 'Voies'],
+  'Cubes': ['Küpler', 'Cubos', 'Cubos', 'Kubus', 'Кубы', 'घन', 'Würfel', 'Cubes'],
+  'Bolt': ['Şimşek', 'Rayo', 'Raio', 'Petir', 'Молния', 'बिजली', 'Blitz', 'Éclair'],
+  'Circuit': ['Yarış Pisti', 'Circuito', 'Circuito', 'Sirkuit', 'Трасса', 'सर्किट', 'Rennstrecke', 'Circuit'],
+  'Flipper': ['Tilt', 'Flipper', 'Flipper', 'Flipper', 'Флиппер', 'फ़्लिपर', 'Flipper', 'Flipper'],
+  'Zone': ['Bölge', 'Zona', 'Zona', 'Zona', 'Зона', 'ज़ोन', 'Zone', 'Zone'],
+  'Crown': ['Taç', 'Corona', 'Coroa', 'Mahkota', 'Корона', 'ताज', 'Krone', 'Couronne'],
+  'Lens': ['Mercek', 'Lente', 'Lente', 'Lensa', 'Линза', 'लेंस', 'Linse', 'Lentille'],
+  'Cogs': ['Dişliler', 'Engranajes', 'Engrenagens', 'Roda Gigi', 'Шестерёнки', 'गियर', 'Zahnräder', 'Engrenages'],
+  'Dial': ['Kadran', 'Dial', 'Mostrador', 'Piringan', 'Циферблат', 'डायल', 'Zifferblatt', 'Cadran'],
+};
+
 // Dil kodları, `dil` sayısının sırasıyla. 0 ve 1 eskisi gibi (kayıtta
 // duran "0"/"1" aynı dili açsın), yenileri arkada.
 const DILLER = ['en', 'tr', 'es', 'pt', 'id', 'ru', 'hi', 'de', 'fr'];
@@ -3143,6 +3278,8 @@ const T = (k, ...a) => {
 // Meyve adı. Tablodaki `label` İngilizce duruyor ve kodun başka
 // yerlerinde kimlik gibi kullanılıyor; ekranda görünen ad buradan.
 const fruitAd = id => T('f_' + id);
+// Yer, düzen ya da resmin ekranda görünen adı.
+const yerAd = ad => (dil >= 1 && ADLAR[ad] && ADLAR[ad][dil - 1]) || ad;
 function dilUygula() {
   for (const el of document.querySelectorAll('[data-t]')) el.textContent = T(el.dataset.t);
   document.documentElement.lang = DILLER[dil] || 'en';
@@ -4067,18 +4204,41 @@ function notifText() {
     : { title: T('nTitle2'), body: T('nBody2') };
 }
 
+// Sevgililer etkinliğinin haberi: 1 Şubat 19:00, ayrı bir numarayla.
+//
+// Günlük bildirim yalnızca **bir** kez düşüyor: oyunu iki hafta açmayan
+// oyuncuya ikincisi gitmiyor. Etkinlik haberi asıl ona lazım, o yüzden
+// önceden kuruluyor. Kural değişmiyor: günde bir bildirim. Günlük olan
+// zaten 1 Şubat'a denk geliyorsa ikincisi kurulmuyor, onun metni değişiyor.
+// O gün oynamış oyuncuya da gitmiyor: haberi oyunun içinde gördü.
+const NOTIF_SEVGI_ID = 2;
+const NOTIF_SEVGI_GUN = 60;     // bundan uzaksa kurma: bir sonraki yıl için erken
+const sevgiGunuMu = d => d.getMonth() === 1 && d.getDate() === 1;
+function notifListesi() {
+  const now = new Date();
+  const gunluk = notifWhen();
+  const sevgi = { title: T('nSevT'), body: T('nSevB') };
+  const ayniGun = sevgiGunuMu(gunluk);
+  const out = [{ id: NOTIF_ID, at: gunluk, ...(ayniGun ? sevgi : notifText()) }];
+  // Aralıkta sıradaki 1 Şubat gelecek yılın.
+  const at = new Date(now.getFullYear() + (now.getMonth() > 1 ? 1 : 0), 1, 1, NOTIF_HOUR);
+  if (!ayniGun && !sevgiGunuMu(now) && at > now && at - now < NOTIF_SEVGI_GUN * 86400000) {
+    out.push({ id: NOTIF_SEVGI_ID, at, ...sevgi });
+  }
+  return out;
+}
+
 async function scheduleNotif() {
   if (!NOTIF_ON || !notif.granted) return;
   try {
     // Önce eskiyi sil: her açılışta yeniden kuruluyor, yoksa bugün oynamış
     // oyuncuya dünkü zamanlama gidiyor.
-    await _Notif.cancel({ notifications: [{ id: NOTIF_ID }] });
-    const t = notifText();
+    await _Notif.cancel({ notifications: [{ id: NOTIF_ID }, { id: NOTIF_SEVGI_ID }] });
     await _Notif.schedule({
-      notifications: [{
-        id: NOTIF_ID, title: t.title, body: t.body,
-        schedule: { at: notifWhen(), allowWhileIdle: true },
-      }],
+      notifications: notifListesi().map(n => ({
+        id: n.id, title: n.title, body: n.body,
+        schedule: { at: n.at, allowWhileIdle: true },
+      })),
     });
     _notifErr = '';
   } catch (e) { _notifErr = String((e && (e.message || e.errorMessage)) || e); }
@@ -4561,7 +4721,7 @@ function refreshMenuLevel() {
     // yer, rozette başka bir yer. İkisi artık aynı satırdan okuyor.
     const t = _patternsReady && !dailyRun ? THEMES[themeIdForLevel(level)] : null;
     banner.innerHTML = `<span class="bi">${(t && t.icon) || '🗺️'}</span>` +
-      `<span class="bt">${(t && t.name) || T('places')}</span>`;
+      `<span class="bt">${t && t.name ? yerAd(t.name) : T('places')}</span>`;
   } else if (next) {
     banner.innerHTML = iconHTML('lock', '🔒', 'bi') +
       `<span class="bt">${T('nextBoost', T('b_' + next.id), next.unlock)}</span>`;
@@ -4893,7 +5053,7 @@ function refreshLevelTag() {
       `${T('dailyCap')} <span id="levelN">${(chall.plays || 0) + 1}</span>`;
     const th = p && THEMES[p.theme];
     patternTagEl.textContent =
-      `📅 ${th ? th.icon + ' ' : ''}${p ? p.icon + ' ' + p.name : ''}`;
+      `📅 ${th ? th.icon + ' ' : ''}${p ? p.icon + ' ' + yerAd(p.name) : ''}`;
     return;
   }
   document.getElementById('levelBadge').innerHTML =
@@ -4953,11 +5113,11 @@ function refreshLevelTag() {
   //
   // Ad ile şekil arasında orta nokta `·` değil ince boşluk: ikisi aynı
   // şeyin iki yarısı, ayrı iki alan değil.
-  const yer = th ? `${th.icon} ${th.name} ` : '';
+  const yer = th ? `${th.icon} ${yerAd(th.name)} ` : '';
   patternTagEl.textContent = loop + ord +
     (isFinalLevel(level) ? T('finalTag') + ' · ' : isBossLevel(level) ? T('bossTag') + ' · ' : '') +
-    (resim ? `${yer}🎨 ${resim.name}`
-           : p ? `${yer}${p.icon} ${p.name}` : '') + best;
+    (resim ? `${yer}🎨 ${yerAd(resim.name)}`
+           : p ? `${yer}${p.icon} ${yerAd(p.name)}` : '') + best;
 }
 
 // ---------------------------------------------------------------------
@@ -5163,7 +5323,7 @@ function renderChall() {
   // Naming the field before you play it is the invitation: it says today is
   // a different board from yesterday without giving away how it is laid out.
   document.getElementById('challLine').textContent =
-    `${th ? th.icon + ' ' : ''}${p.icon} ${p.name}`;
+    `${th ? th.icon + ' ' : ''}${p.icon} ${yerAd(p.name)}`;
   const bits = [];
   bits.push(chall.plays ? T('bestToday', chall.best) : T('notPlayed'));
   if (chall.streak) bits.push(T('dayStreak', chall.streak));
@@ -15561,7 +15721,7 @@ function renderCollection() {
       return `<div class="coll${has ? ' got' : ''}">${img}</div>`;
     }).join('');
     const bulunan = g.ids.filter(id => found.has(id)).length;
-    return `<p class="sect">${g.icon} ${g.name} <small>${bulunan}/${g.ids.length}</small></p>
+    return `<p class="sect">${g.icon} ${yerAd(g.name)} <small>${bulunan}/${g.ids.length}</small></p>
       <div class="collGrid">${cells}</div>`;
   }).join('');
 }
@@ -29446,6 +29606,10 @@ window.fruitHoleDil = () => ({
   anahtar: Object.keys(METIN),
   // Öteki yedi dil: `ceviri[anahtar][dil - 2]`.
   ceviri: CEVIRI, diller: DILLER,
+  adlar: ADLAR,
+  // Oyuncunun adını görebildiği her şey: yerler, düzenler, resimler.
+  adGereken: [...new Set([...Object.values(THEMES), ...PATTERNS, ...PICTURES, KALP_RESIM]
+    .map(x => x.name).filter(Boolean).concat('Everywhere'))],
   isaretli: [...document.querySelectorAll('[data-t]')].map(e => e.dataset.t),
 });
 // Yazmayı bozmanın yolu: kotayı gerçekten doldurmak yerine `setItem`i
