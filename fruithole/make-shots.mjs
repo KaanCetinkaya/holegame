@@ -2,6 +2,8 @@
 //
 //   node build-www.mjs && node fruithole/make-shots.mjs
 //   -> fruithole/store/*.png ve fruithole/store/tablet/*.png
+//   node fruithole/make-shots.mjs --sevgi
+//   -> aynısı Sevgililer Günü bölümlerinden, fruithole/store/sevgi/ altına
 //
 // Elde çekilmiş bir set vardı ve meyveler voxel olunca hepsi bir anda oyunu
 // göstermez oldu. Bunun bir betik olmasının sebebi bu: görünüm her
@@ -21,7 +23,9 @@ import { fileURLToPath } from 'url';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
 const WWW = join(ROOT, 'www-fruithole');
-const OUT = join(HERE, 'store');
+// Etkinlik kareleri ayrı klasöre: şubat bitince mağazaya sıradan set döner.
+const SEVGI = process.argv.includes('--sevgi');
+const OUT = SEVGI ? join(HERE, 'store', 'sevgi') : join(HERE, 'store');
 const PORT = 8185;
 
 mkdirSync(OUT, { recursive: true });
@@ -67,7 +71,7 @@ async function sweep(pg, w, h, legs) {
 // ve bunu ancak resme bakan biri fark edebilirdi. Adla arandığında düzen
 // nereye taşınırsa taşınsın doğru tahta bulunuyor, bulunamazsa gürültüyle
 // duruyor.
-const SHOTS = [
+const SIRADAN = [
   // Yukarı sürükleme **saniyelerle** ölçülüyor, ve sebebi burada yazılı
   // olmazsa bir daha kısaltılır. Delik doğduğu yerde duruyorsa kare de orada
   // duruyor: kamera deliği takip ediyor, delik tahtanın alt kenarındayken
@@ -201,6 +205,30 @@ const SHOTS = [
     } },
 ];
 
+// Sevgililer Günü kareleri. Sıradan setin **ilk üçünün** yerine geçmek için:
+// arama sonucunda görünen onlar. Yazılarda tarih ve "sınırlı süre" yok; Play
+// mağaza görsellerinde süreye bağlı çağrı istemiyor.
+const SEVGI_KARELER = [
+  { name: '1-heart', level: 3, kind: 'resim', fit: true, cap: 'Swallow a whole heart' },
+  // Yazı tek tek nesne adı vermiyor: hangisinin kadraja geleceği rastgele,
+  // ilk çekimde "Love letters?" diyen karede tek mektup yoktu.
+  // 27. bölüm (Cubes): kalpli ızgaraların en kalabalığı, 474 parça.
+  { name: '2-field', level: 27, kind: 'ızgara', cap: 'A field of hearts, one hungry hole',
+    play: async (pg, w, h) => {
+      await pg.evaluate(() => window.fruitHoleSetSize(0.45));
+      await sweep(pg, w, h, [[0, -260, 5000], [80, -120, 900]]);
+    } },
+  { name: '3-skin', level: 11, kind: 'ızgara', skin: 'love', cap: 'Win 5 heart levels, keep this hole',
+    play: async (pg, w, h) => {
+      await pg.evaluate(() => window.fruitHoleSetSize(0.75));
+      await sweep(pg, w, h, [[0, -200, 4000]]);
+    } },
+];
+// `--only=2-field`: tek kareyi yeniden çekmek için.
+const TEK = (process.argv.find(a => a.startsWith('--only=')) || '').slice(7);
+const SHOTS = (SEVGI ? SEVGI_KARELER : SIRADAN).filter(s => !TEK || s.name === TEK);
+if (!SHOTS.length) throw new Error(`--only: bilinmeyen kare "${TEK}"`);
+
 // Düzen adı -> bölüm numarası. Oyunun kendi sırasından okunuyor.
 async function levelIndex() {
   const pg = await browser.newPage({ viewport: { width: 412, height: 915 } });
@@ -250,9 +278,11 @@ async function shoot(dir, width, height, scale) {
       localStorage.setItem('fruithole_level', a.level);
       if (a.purse) localStorage.setItem('fruithole_currency', JSON.stringify(a.purse));
       if (a.stars) localStorage.setItem('fruithole_stars', JSON.stringify(a.stars));
+      if (a.skin) localStorage.setItem('fruithole_skins', JSON.stringify({ active: a.skin, owned: ['classic', a.skin] }));
+      window.fhSevgi = a.sevgi; window.fhYilbasi = false;
       if (a.found) localStorage.setItem('fruithole_found', JSON.stringify(a.found));
     }, { level: String(s.level || 1), purse: s.purse || null, stars: s.stars || null,
-         found: s.found || null });
+         found: s.found || null, skin: s.skin || null, sevgi: SEVGI });
     await pg.goto(`http://localhost:${PORT}/`, { waitUntil: 'load' });
     await pg.waitForFunction(() => typeof window.fruitHoleProbe === 'function', null, { timeout: 30000 });
     // Günlük ödül penceresi ilk açılışta her şeyin önüne geliyor.
