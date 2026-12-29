@@ -12,12 +12,31 @@
 "satisfying". Bizim adımızda yok, ve 1 Aralık'ta denenen on genel aramanın
 hiçbirinde ilk 30'da değildik.
 
-## Ad (28/30)
+## Ad (21/30)
 ```
-Peelo: Black Hole Fruit Game
+Black Hole Fruit Game
 ```
-Peelo başta kalıyor. Türkçe ve öteki dillerin adları değişmiyor: onlar zaten
-yerel arama kelimesini taşıyor.
+**Kaan'ın kararı, 29 Aralık:** "black olacaksa Peelo çıksın". Öneri "Peelo:
+Black Hole Fruit Game" idi. Yalnızca İngilizce sayfa; Türkçe ve öteki dillerin
+adları için bir karar yok, "Peelo:" ile duruyorlar.
+
+Bakılanlar (29 Aralık, web araması; Play araması buradan açılmıyor):
+
+- Birebir aynı adlı oyun çıkmadı. Çok benzeyenler var: *Fruit Black Hole*
+  (TapTap), *Fruity Black Hole* (Max Gamer Studio), *Fruit hole: Black hole*.
+- Play'in **kurallarına** takılmıyor (30 karakter, emoji yok, büyük harf yok,
+  promosyon yok). Google'ın **tavsiyesi** ise adın benzersiz olması ve yaygın
+  kelimelerden kaçınması; bu ad o tavsiyeye uymuyor.
+- "peelo" araması 1 Aralık'ta bizi 1. sırada buluyordu. Ad değişince bunu
+  tek taşıyan uzun açıklama oluyor, o yüzden orada Peelo geçiyor (aşağıda).
+- Oyunun içindeki logo ve karakter "Peelo" olarak duruyor.
+
+## Uzun açıklama, ikinci paragraf
+`magaza-taslak.md`'deki İngilizce metin aynı kalıyor, yalnızca "Peelo: Fruit
+Hole is an offline hole game..." paragrafı değişiyor:
+```
+Meet Peelo, a small black hole with a big appetite. This is an offline fruit game you play with one finger. Drag anywhere to steer, swallow everything you touch and grow: berries first, then whole melons, then giants twice your size.
+```
 
 ## Kısa açıklama (77/80)
 ```
