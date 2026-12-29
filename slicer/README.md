@@ -526,7 +526,7 @@ kaldığını yazıyor; yeni açılan varsa hedeften önce onu gösteriyor.
 Görünümler eklenirken bıçağın **ters uçtuğu** görüldü: sarmalayıcının
 dönüşü -90 dereceydi, yani uç kameraya, sap parkura bakıyordu. Şimdi uç
 parkurda ve yarım radyan yana dönük, yani gövdenin yüzü görünüyor.
-Mağaza görselleri buna göre yeniden çekildi; `store/clips/` hâlâ eski.
+Mağaza görselleri ve klipler buna göre yeniden çekildi.
 
 ## Puan isteme
 
@@ -1042,52 +1042,28 @@ mi" sorusunun tek cevabı o.
 ## Klipler
 
     node build-www.mjs
-    node slicer/make-clips.mjs                 # hepsi
+    node slicer/make-clips.mjs                 # hepsi, ~10 dakika
     node slicer/make-clips.mjs --only=kesim    # tek klip
+    node slicer/make-clips.mjs --bak           # kurguyu ara, çizme
+    node slicer/make-clips.mjs --ornek=20      # yalnızca örnek kareler
 
-Dört klip, `store/clips/` altına 1080×1920 mp4: `kesim` (her şey gerçekten
-ikiye bölünüyor), `demir` (demirin arasından), `mayin` (hattı bırakmak
-zorundasın), `yer` (dört bölümde bir başka yer).
+Üç klip, `store/clips/` altına 1080×1920, 60 kare: `kesim` (hiç kaçırmadan,
+ilk ve son karpuz ağır çekimde), `demir` (kayan kapılar), `bicak` (on iki
+bıçak, altı yer). Açıklamaları ve atılma sırası `store/social.md`'de.
 
-Üç oyunun ikisinin klip aracı vardı ve kapalı testteki bu oyunun yoktu.
-Mağaza görselleri (`slshots`, `slframe`) duruyor ama onlar tek kare, ve bu
-oyunun anlattığı şey — bıçağın meyveyi ikiye bölmesi, demirin arasından
-geçmek — hareketsiz bir karede görünmüyor.
-
-Araç Motor Works'ünkiyle aynı iki kurala dayanıyor, ikisi de Fruit Hole'da
-ölçülerek öğrenildi: **sahte saat** (konteynerde GPU yok, gerçek saatle
-çekilen klipte oyun kareler arasında sıçrıyor) ve **sert ret** — klip
-anlatacağı şeyi anlatmadıysa dosya yazılmıyor.
-
-Fark oyuncuda: Motor Works'te ekonomi ileri sarılıyor, burada **turun
-kendisi oynanıyor**. Oyunun kendi otomatik sürücüsü kare kare sürüyor,
-yani klipteki tur gerçek — kaçırdığı meyve de, son anda kaçışı da. Her
-klibin kanıtı kendi iddiası: `kesim` için kesim sayısı, aynı anda havada
-duran yarım sayısı ve kombo; `demir` için geçilen demir, bıçağın gezdiği
-mesafe ve çarpmamış olması; `mayin` için geçilen ve **kesilmemiş** mayın;
-`yer` için dört ayrı tema ve her birinin ekranda yirmi kareden uzun
-durması.
-
-Üç şey ölçülerek eklendi ve üçü de ilk çekimin hatasıydı:
-
-- **Tur sürüyor mu.** Klip sekiz saniye, tur ondan kısa: bölüm bitince
-  kamera duruyor ve bitiş ekranı kalan saniyeleri yiyor. İlk çekimde `yer`
-  klibi beşinci saniyesini demire yapışmış hâlde geçirdi ve kanıtı bunu
-  görmedi, çünkü yalnızca temaya bakıyordu. Artık her klip turun
-  sürdüğünü de kanıtlıyor (240 karenin 240'ı, `yer` için 216) ve tur
-  bitince bir sonraki başlıyor.
-- **Sayaçlar tur başına.** Tur yenilenince parkur sıfırlanıyor, yani
-  "kaç demir geçildi" de sıfırlanıyor; toplam artık turların en yüksek
-  değerlerinin toplamı, son karenin değeri değil.
-- **Mayınlı tahta aranıyor.** Sekiz saniyede bıçak parkurun ilk ~120
-  biriminde kalıyor ve mayın orada olmayabiliyor — mayın parçası havuzda
-  bir seçenek ve yer bulamazsa vazgeçiyor (`slparca`: altı turun birinde).
-  İlk iki çekimde `mayin` klibi "0 mayın geçildi" deyip düştü. Araç artık
-  mayını erken olan bir tahta bulana kadar tahtayı yeniden kuruyor, seksen
-  denemede bulamazsa klibi çekmiyor.
-
-Ölçülen son çekim: 36 kesim ve havada sekiz yarım, sekiz demir geçildi
-çarpmadan, beş mayın geçildi hiçbiri kesilmeden, dört yer.
+- **Önce ara, sonra çiz.** Zar tohumlu, yani aynı tur yeniden oynanabiliyor.
+  Araç yüzlerce turu çizmeden oynatıp en iyisini seçiyor, sonra yalnızca onu
+  dört sayfada birden çiziyor. Çizilen kare provadan ayrılırsa klip düşüyor.
+- **Sert ret.** Klip iddiasını göstermiyorsa dosya yazılmıyor: `kesim`de tek
+  bir kaçırma, `demir`de çarpma, `bicak`ta eksik görünüm.
+- **Eski klipler iki kat hızlıydı.** İlk araç kare başına oyunu iki kez
+  ilerletiyordu (`sliceStep`, ardından `tick`). Eski bıçağı da gösterdikleri
+  için `mayin` ve `yer` silindi, öteki ikisi yeniden çekildi.
+- **Gök dokusu da zar atıyor.** Tema değişince zar sırası kayıyor ve aynı
+  tohum başka tahta kuruyordu; bölüm iki kez başlatılıyor, tohum ikincisinden
+  önce veriliyor.
+- **Adım 1/1024 ms'nin katı.** Yoksa kayan nokta yuvarlaması turun başladığı
+  ana göre değişiyor ve iki sayfa aynı turu ayrı oynuyor.
 
 ## Hedefler
 
