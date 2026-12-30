@@ -2205,8 +2205,16 @@ function pictureRows(pic) {
   return Math.max(12, Math.round((h * pictureAdim(pic) + 1.2) / CELL));
 }
 
+// 6. bölümün tahtası kareye yakın (31 Aralık): 13 sütun, 14 sıra.
+//
+// Sarmal 26 sıralık tahtada iki uçta kopuk yaylara dönüyordu ve ilk
+// karede düz çizgiler gibi duruyordu. Yalnızca kadrajı gören bot onu
+// 102-163 saniyede bitiriyordu, komşu bölümler 16-55 saniye. 14 sırada
+// 56-87 saniye ve sarmalın tamamı açılışta ekranda.
+const ILK_SARMAL_SIRA = 14;
 function rowsForLevel(n) {
   if (!dailyRun && isPictureLevel(n)) return pictureRows(pictureFor(n));
+  if (!dailyRun && n === RIBBON_AT) return ILK_SARMAL_SIRA;
   return Math.min(22 + Math.floor((n - 1) / 2) * 2, 34);
 }
 
@@ -27593,6 +27601,11 @@ const SWEEP_SLACK = 1.6;
 // %105-126'sı), 96'da %95'teydi. Rozet, piramit ve yıldız her turda bol
 // bol yetişiyor (%23-57). Tur sıkıştırması bu şekillerde yok: içinden
 // yenecek pay olmadığı ölçüldü.
+//
+// 31 Aralık: 6. bölümde ayrıca pay var. Çubuğu %55 iten bot saatin %96'sını
+// harcıyordu; tahta kısalınca saat de kısaldığı için oran değişmedi (%95).
+// Oyuncunun gördüğü ilk şerit bu, ×1.6 ile aynı bot %80'de bitiriyor.
+const ILK_SERIT_EK = 1.6;
 const SERIT_EK = { spiral: 1.35, loops: 1.35, rings: 1.35,
                    serpentine: 1.35, chevron: 1.35, spokes: 1.35 };
 
@@ -27674,7 +27687,8 @@ function levelTime() {
   // Sıkıştırma kart bölümünde de yok, ve sebebi siparişinkiyle aynı: kartın
   // saati zaten o tahtaya özel bir tur ölçümü, kaba bir üst sınır değil.
   // İçinde yenecek pay yok.
-  const serit = !dailyRun && isRibbonLevel(level) && SERIT_EK[ribbonForLevel(level)] || 1;
+  const serit = !dailyRun && isRibbonLevel(level) &&
+    (level === RIBBON_AT ? ILK_SERIT_EK : SERIT_EK[ribbonForLevel(level)]) || 1;
   const squeeze = (missionKind === 'order' || cards.length || serit > 1)
     ? 1
     // `tier()` değil, **tahtanın** turu: `tier()` oyuncunun bölümünü

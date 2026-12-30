@@ -7261,6 +7261,20 @@ bitiyor. Kaan üç tahtaya ek süre verdi (`SERIT_EK`, ×1.35):
 bölümlerin 1.6 kararına dokunulmadı. **Ölçen dosya
 `scratchpad/holeok.mjs`** (yavaş koşu).
 
+**31 Aralık: 6. bölüm kısaldı.** Firebase'de Fruit Hole'un gerçek kurulumu
+yedi taneydi ve bölümü bilinen iki oyuncu da 5'te bırakmıştı (1.18, ok
+yokken). 5'i ok çözüyor; hemen arkasındaki 6 ise çevresinin üç katı uzundu.
+Tahta 26 sıradan 14'e indi (`ILK_SARMAL_SIRA`), payı 1.6 oldu
+(`ILK_SERIT_EK`); yalnızca 6. bölüm, 106 ve 206 eskisi gibi:
+
+| çubuk | önce | şimdi |
+|---|---|---|
+| %85 | 102 sn, saatin %60'ı | 56 sn, %52 |
+| %70 | 134 sn, %79 | 71 sn, %66 |
+| %55 | 163 sn, %96 | 87 sn, %80 |
+
+Parça 427'den 228'e indi ve sarmalın tamamı artık ilk karede görünüyor.
+
 **27 Aralık: ek süre artık bölüme değil şekle bağlı.** Aynı yavaş bot
 60'tan sonra da kaybediyordu; şekiller 100 bölümde bir dönüyor:
 

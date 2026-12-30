@@ -20,6 +20,7 @@
 //      gerçekten hedef, ve kendisi ekranın içinde.
 //   4. Çubuğu %70 iten yavaş bot dar şerit tahtalarını saatinde bitiriyor.
 //   5. Bulmacada ok yok (sırayı söylerdi).
+//   6. Çubuğu %55 iten bot 6. bölümü saatin %90'ında ve 110 saniyede bitiriyor.
 //
 // Bot elini kusursuz tutmuyor: çubuğu %85 itiyor (yavaş koşuda %70). Çizim kapalı.
 import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';
@@ -131,6 +132,7 @@ is.push([18, 4242]);
 // Altı şeklin altısı da var; 206 aynı şeklin en sıkışık turu.
 const YAVAS = [6, 16, 56, 66, 76, 86, 96, 206];
 for (const l of YAVAS) is.push([l, 4242, .7]);
+is.push([6, 4242, .55]);
 const sonuc = [], dusen = [];
 // Üç sayfa ilk anda birden açılınca tarayıcının WebGL bağlamı düşüyor, oyun
 // da (doğru davranarak) duraklıyor. Isınma sayfası onu önlüyor; yine de
@@ -154,7 +156,7 @@ const check = (ok, ne, ek = '') => {
 };
 for (const r of sonuc) console.log(`  ${String(r.lv).padStart(3)} ${r.dal.padEnd(8)}${r.hiz ? ' yavaş' : ''} saat ${String(r.saat).padStart(6)} · bot ${String(r.bot).padStart(5)}` +
   `${r.bitti ? '' : ' bitmedi'} · hedefsiz ${r.kor} (en uzun ${r.enk}) · ok ${r.okVar} kez`);
-const bulmaca = sonuc.filter(r => r.tur === 'bulmaca'), oyun = sonuc.filter(r => r.tur !== 'bulmaca' && !r.hiz), yavas = sonuc.filter(r => r.hiz);
+const bulmaca = sonuc.filter(r => r.tur === 'bulmaca'), oyun = sonuc.filter(r => r.tur !== 'bulmaca' && !r.hiz), yavas = sonuc.filter(r => r.hiz === .7), agir = sonuc.filter(r => r.hiz === .55);
 const ad = rs => rs.map(r => `${r.lv}/${r.t}`).join(' ');
 check(!dusen.length, 'her koşu ölçülebildi', dusen.join(' '));
 const gec = oyun.filter(r => !r.bitti || r.bot > r.saat);
@@ -162,6 +164,9 @@ check(!gec.length, 'kadrajı bilen bot her bölümü saatinde bitiriyor', ad(gec
 // Ek süreden önce %95-126, ek süreyle %65-79. Koşu tohumlu, gürültüsüz.
 check(yavas.length === YAVAS.length && yavas.every(r => r.bitti && r.bot <= r.saat * .9), 'yavaş oyuncu dar şeritleri saatin %90\'ında bitiriyor',
   yavas.map(r => `${r.lv}:%${Math.round(100 * r.bot / r.saat)}`).join(' '));
+// 26 sıralık tahtada 163 sn ve %96, 14 sırada 87 sn ve %80 (31 Aralık).
+check(agir.length === 1 && agir[0].bitti && agir[0].bot <= agir[0].saat * .9 && agir[0].bot <= 110,
+  'en yavaş oyuncu 6. bölümü rahat ve kısa sürede bitiriyor', agir.map(r => `${r.bot} sn, %${Math.round(100 * r.bot / r.saat)}`).join(' '));
 // Devler görevi dışarıda: orada bot devi yutacak kadar büyümek için başka
 // meyve yiyor, yani hedefin ekranda olmaması aramak demek değil.
 // Ölçülen (dört tohum) en çok 9.6; ok kapatılınca 62.
