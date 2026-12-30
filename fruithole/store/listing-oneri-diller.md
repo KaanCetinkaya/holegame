@@ -4,6 +4,12 @@
 Buradaki metinler aynı işi öteki dokuz dilde yapıyor. **Kaan 30 Aralık'ta
 onayladı**, ad ve iki açıklama Play'e girildi; görsel yazıları girilmedi.
 
+Türkçe, İspanyolca ve Portekizce görseller 30 Aralık'ta çekildi:
+`store/dil/<tr|es|pt>/` (telefon) ve `tablet/` altında, sekizer kare. Yeniden
+çekmek için `make-shots.mjs --dil=tr`. Play'e **henüz yüklenmedi**: 67
+incelemede, yükleme incelemeyi baştan başlatır. İspanyolca set iki listeye de
+(es-419 ve es-ES) gidecek.
+
 ## Neye bakıldı
 
 30 Aralık'ta Play web araması, oturumsuz, her ülkenin kendi dili ve

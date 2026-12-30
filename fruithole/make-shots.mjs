@@ -4,6 +4,9 @@
 //   -> fruithole/store/*.png ve fruithole/store/tablet/*.png
 //   node fruithole/make-shots.mjs --sevgi
 //   -> aynısı Sevgililer Günü bölümlerinden, fruithole/store/sevgi/ altına
+//   node fruithole/make-shots.mjs --dil=tr    (ya da es, pt)
+//   -> sıradan set o dilde, fruithole/store/dil/<dil>/ altına. Oyun da o dilde
+//      açılıyor, yani yalnızca alttaki yazı değil ekranın içi de çevrili.
 //
 // Elde çekilmiş bir set vardı ve meyveler voxel olunca hepsi bir anda oyunu
 // göstermez oldu. Bunun bir betik olmasının sebebi bu: görünüm her
@@ -25,7 +28,14 @@ const ROOT = join(HERE, '..');
 const WWW = join(ROOT, 'www-fruithole');
 // Etkinlik kareleri ayrı klasöre: şubat bitince mağazaya sıradan set döner.
 const SEVGI = process.argv.includes('--sevgi');
-const OUT = SEVGI ? join(HERE, 'store', 'sevgi') : join(HERE, 'store');
+// Tarayıcının dili her çekimde açıkça veriliyor: oyun onu okuyor, ve Türkçe
+// bir makinede İngilizce set Türkçe çıkıyordu.
+const DIL = (process.argv.find(a => a.startsWith('--dil=')) || '--dil=en').slice(6);
+const YEREL = { en: 'en-US', tr: 'tr-TR', es: 'es-ES', pt: 'pt-BR' }[DIL];
+if (!YEREL) throw new Error(`--dil: bilinmeyen dil "${DIL}"`);
+if (SEVGI && DIL !== 'en') throw new Error('--sevgi yalnızca İngilizce çekiliyor');
+const OUT = SEVGI ? join(HERE, 'store', 'sevgi')
+  : DIL === 'en' ? join(HERE, 'store') : join(HERE, 'store', 'dil', DIL);
 const PORT = Number((process.argv.find(a => a.startsWith('--port=')) || '--port=8185').slice(7));
 
 mkdirSync(OUT, { recursive: true });
@@ -71,6 +81,20 @@ async function sweep(pg, w, h, legs) {
 // ve bunu ancak resme bakan biri fark edebilirdi. Adla arandığında düzen
 // nereye taşınırsa taşınsın doğru tahta bulunuyor, bulunamazsa gürültüyle
 // duruyor.
+//
+// Öteki dillerin yazıları (`store/listing-oneri-diller.md`). `#` yerine
+// İngilizcedeki gibi oyundan okunan sayı geliyor.
+const CEVIRI = {
+  tr: { '1-play': 'Meyveleri yut. Büyü.', '2-picture': 'Tek resim, # parça',
+        '3-place': 'Her bölüm yeni bir yer', '4-grown': 'Minik başla. Dev bitir.',
+        '5-rival': 'Rakip deliği yen', '8-collection': 'Bulunacak # nesne' },
+  es: { '1-play': 'Traga frutas. Crece.', '2-picture': 'Una imagen, # piezas',
+        '3-place': 'Cada nivel, otro lugar', '4-grown': 'Empieza mini. Acaba enorme.',
+        '5-rival': 'Vence al agujero rival', '8-collection': '# objetos por encontrar' },
+  pt: { '1-play': 'Engula frutas. Cresça.', '2-picture': 'Uma imagem, # peças',
+        '3-place': 'Cada fase, um novo lugar', '4-grown': 'Comece mini. Termine enorme.',
+        '5-rival': 'Vença o buraco rival', '8-collection': '# objetos para encontrar' },
+};
 const SIRADAN = [
   // İlk kare **büyümüş** bir delik ve kalabalık bir tahta. 29 Aralık'a kadar
   // burada Pyramid vardı: ekranın alt yarısı meyvenin rengindeki boş kum,
@@ -251,7 +275,7 @@ async function shoot(dir, width, height, scale) {
   for (const s of SHOTS) {
     if (s.pattern) s.level = LEVEL_OF[s.pattern];
     const pg = await browser.newPage({
-      viewport: { width: w, height: h }, deviceScaleFactor: scale });
+      viewport: { width: w, height: h }, deviceScaleFactor: scale, locale: YEREL });
     const errs = [];
     pg.on('pageerror', e => errs.push(String(e)));
     await pg.addInitScript(a => {
@@ -266,6 +290,8 @@ async function shoot(dir, width, height, scale) {
          found: s.found || null, skin: s.skin || null, sevgi: SEVGI });
     await pg.goto(`http://localhost:${PORT}/`, { waitUntil: 'load' });
     await pg.waitForFunction(() => typeof window.fruitHoleProbe === 'function', null, { timeout: 30000 });
+    const acik = await pg.evaluate(() => document.documentElement.lang);
+    if (!acik.startsWith(DIL)) throw new Error(`oyun "${acik}" dilinde açıldı, "${DIL}" bekleniyordu`);
     // Günlük ödül penceresi ilk açılışta her şeyin önüne geliyor.
     await pg.waitForSelector('#dailyBtn', { state: 'visible', timeout: 8000 }).catch(() => {});
     await pg.evaluate(() => { const d = document.getElementById('dailyBtn'); if (d) d.click(); });
@@ -339,7 +365,15 @@ async function shoot(dir, width, height, scale) {
     // parçayla çizilmiş" cümlesi, resim bir gün büyüyüp küçüldüğünde
     // sessizce yalan olurdu — üstelik aynı karede oyunun kendi sayacı doğru
     // sayıyı gösterirken.
-    const yazi = typeof s.cap === 'function' ? await s.cap(pg) : s.cap;
+    let yazi = typeof s.cap === 'function' ? await s.cap(pg) : s.cap;
+    if (yazi && DIL !== 'en') {
+      const c = CEVIRI[DIL][s.name];
+      if (!c) throw new Error(`${s.name}: ${DIL} yazısı yok`);
+      // Rakamla başlamalı: "One picture, 1,848" içindeki ilk virgül "0 parça" yazdırıyordu.
+      const n = Number((yazi.match(/\d[\d,]*/) || ['0'])[0].replace(/,/g, ''));
+      if (c.includes('#') && !n) throw new Error(`${s.name}: yazıda sayı bulunamadı`);
+      yazi = c.replace('#', n.toLocaleString(YEREL));
+    }
     if (yazi) {
       await pg.evaluate(text => {
         const d = document.createElement('div');
@@ -357,8 +391,10 @@ async function shoot(dir, width, height, scale) {
       await pg.waitForTimeout(120);
     }
 
-    await pg.screenshot({ path: join(dir, `${s.name}.png`) });
-    console.log(`  ${s.name}.png`, errs.length ? 'HATA: ' + errs[0] : '');
+    // Çeviri setleri JPEG: üç dil PNG olarak 70 MB tutuyordu.
+    const ad = DIL === 'en' ? `${s.name}.png` : `${s.name}.jpg`;
+    await pg.screenshot({ path: join(dir, ad), ...(DIL === 'en' ? {} : { type: 'jpeg', quality: 92 }) });
+    console.log(`  ${ad}`, errs.length ? 'HATA: ' + errs[0] : '');
     await pg.close();
   }
 }
