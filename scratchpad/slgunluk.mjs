@@ -168,7 +168,7 @@ await c.context().close();
 console.log('\n5) Yeni oyuncu');
 {
   const d = await ac({});
-  const r = await d.evaluate(() => { document.getElementById('chalPlay').click();
+  const r = await d.evaluate(() => { window.sliceMenu(); document.getElementById('chalPlay').click();
     return { kapali: !document.getElementById('chalBtn').offsetParent, acik: window.sliceProbe().state === 'playing' }; });
   ok(r.kapali && !r.acik, 'ilk iki bölüm bitmeden düğme yok, parkur başlamıyor');
   await d.context().close();

@@ -905,17 +905,26 @@ bırakırsa hiçbir şey ölçülmemiş oluyor. Fruit Hole'un bu sorusu vardı
 (`holefirst`), Slice Rush'ta yoktu — ve testçi alacak iki oyundan biri
 bu. `slice` oyunu açıp bir tur oynatıyor ama **yolu** ölçmüyor.
 
-`scratchpad/slilk.mjs` üç şeye bakıyor, tertemiz bir profille:
+**30 Aralık 2026'da açılış değişti.** Tertemiz profille ölçülen dört sorun:
 
-| ölçü | ölçülen | kapı |
-|---|---|---|
-| oynar hâle gelmek | **2 dokunuş** (günlük ödül + PLAY) | en çok 2 |
-| ilk ekranda kapalı öğe | **0** | 0 |
-| ilk kesim | **0.78 sn** | 2 sn |
+| önce | şimdi |
+|---|---|
+| ilk ekran günlük ödül, sonra menü: oyundan önce 2 dokunuş | oyun doğrudan 1. bölümle açılıyor: 0 dokunuş |
+| hiç kaydırmayan oyuncu 1. bölümü 12.3 sn'de "Bölüm tamam!" ile geçiyor | parkur ilk yüksek sıranın önünde yavaşlayıp bekliyor, yazı ve parmak ekranda |
+| aynı oyuncu 2. bölümün 4. saniyesinde ilk demire giriyor; demiri anlatan tek cümle menüde | 2. bölümün satırı "Demire çarpma, boşluktan geç" |
+| ilk çarpmada en büyük düğme reklam | ilk üç bölümde devam reklamsız (`ad_free`, `where: revive_new`) |
 
-İki dokunuş eşiği Fruit Hole'dan geliyor ve aynı olması bir tercih
-değil: ikisi de aynı kitleden besleniyor, TikTok'tan gelen insan
-üçüncü dokunuşta yok.
+Ders yalnızca 1. bölümü hiç geçmemiş oyuncuda, ve kendiliğinden yukarı
+kaydıran hiç beklemiyor. Menüye uğramayan oyuncu günlük ödülü kaçırmasın diye
+ödül 2. bölümden sonra çıkıyor, TOPLA 3. bölümü açıyor. Bir bölüm geçmiş
+oyuncunun açılışı değişmedi. Bunlar tasarım gerekçeleri, oyuncu verisi değil:
+testteki oyuncu sayısı sonuç çıkarmaya yetmiyor. `first_move` olayı bundan
+sonrası için.
+
+`scratchpad/slilk.mjs` bunların hepsine kapı kuruyor. Menüden başlaması
+gereken ölçümler `sliceMenu()` çağırıyor.
+
+İlk kesim **0.78 sn** (kapı 2 sn).
 
 **Beklenmeyen bulgu: yirmi tahtanın yirmisi de aynı sayıyı veriyor.**
 Parkur rastgele ama açılışı değil — `buildCourse` her tahtayı dört

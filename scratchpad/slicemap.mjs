@@ -125,9 +125,10 @@ console.log('\n4) Günlük ödül');
 await page.evaluate(() => { sliceReset(); });
 await page.waitForTimeout(400);
 await page.waitForFunction(() => window.sliceProbe);
+await page.evaluate(() => sliceMenu());
 
 let d = await page.evaluate(() => sliceDaily());
-check(d.open === true, 'ilk açılışta ödül ekranı çıktı');
+check(d.open === true, 'menüye ilk varışta ödül ekranı çıktı');
 check(d.pending === 1, '1. gün', d.pending);
 check(d.pay === 30, '30 para', d.pay);
 
@@ -140,6 +141,7 @@ check((await page.evaluate(() => sliceDaily().open)) === false, 'ekran kapandı'
 // Aynı gün ikinci kez: ödeme yok.
 await page.reload();
 await page.waitForFunction(() => window.sliceProbe);
+await page.evaluate(() => sliceMenu());
 check((await page.evaluate(() => sliceDaily().open)) === false, 'aynı gün tekrar ödemiyor');
 check((await page.evaluate(() => sliceMeta().coins)) === before + 30, 'kasa değişmedi');
 
@@ -152,6 +154,7 @@ check(d.pending === 2 && d.pay === 45, 'ertesi gün 2. güne geçti', [d.pending
 // Ödül alınmadan çıkılırsa gün yanmamalı.
 await page.reload();
 await page.waitForFunction(() => window.sliceProbe);
+await page.evaluate(() => sliceMenu());
 d = await page.evaluate(() => sliceDaily());
 check(d.pending === 2, 'almadan çıkınca ödül duruyor', d.pending);
 await page.evaluate(() => document.getElementById('dOk').click());

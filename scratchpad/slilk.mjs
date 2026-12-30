@@ -15,18 +15,15 @@
 // gösteriliyor mu, ve ilk kesim ne kadar sonra geliyor. Bu üçü bu
 // dosyanın işi.
 //
-// ## Ölçülen üç şey
+// ## Ölçülen
 //
-//   1. **Kaç dokunuş.** Soğuk açılıştan oynar hâle. Eşik Fruit Hole'la
-//      aynı: en çok iki. Bir menü düğmesi, bir de araya girebilen
-//      günlük ödül.
-//   2. **İlk ekranda kapalı öğe yok.** Oyuncunun ilk gördüğü ekranda
-//      basılamayan bir düğme, "kilitli" yazan bir satır olmamalı:
-//      karşılama ekranı oyunu tanıtır, eksiklerini saymaz.
-//   3. **İlk kesim ne kadar sonra.** Parkur bilerek dört meyveyle
-//      açılıyor ("tur kesmekle başlamalı, yoksa oyunun öğrettiği ilk
-//      şey kaybetmek olur") — bu satırın hâlâ doğru olup olmadığı
-//      ölçülüyor.
+//   1. **Kaç dokunuş.** Hiç: bölüm geçmemiş oyuncuda oyun 1. bölümle açılıyor.
+//   2. **İlk kesim ne kadar sonra.** Parkur bilerek dört meyveyle açılıyor.
+//   3. **Ders.** Kaydırmayan oyuncu bölümü geçemiyor, kaybetmiyor da: parkur
+//      ilk yüksek sıranın önünde bekliyor. Gerçek bir sürükleme onu açıyor.
+//   4. **İlk çarpma.** Devam etmek ilk üç bölümde reklamsız, sonra reklamlı.
+//   5. **Günlük ödül.** Menüye uğramayan oyuncuya 2. bölümden sonra çıkıyor.
+//   6. **Eski oyuncu.** İlk ekranı değişmedi: menü.
 import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';
 import { createServer } from 'http';
 import { readFileSync } from 'fs';
@@ -54,41 +51,29 @@ await pg.goto('http://localhost:8627/', { waitUntil: 'load' });
 await pg.waitForFunction(() => typeof window.sliceProbe === 'function', null, { timeout: 30000 });
 await pg.waitForTimeout(600);
 
-// --- 1. Karşılama ekranı -------------------------------------------
-const karsilama = await pg.evaluate(() => {
-  const ekran = document.querySelector('.screen.show');
-  const gorunur = el => {
-    const r = el.getBoundingClientRect();
-    return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden';
-  };
-  const dugmeler = [...(ekran ? ekran.querySelectorAll('button, .btn, .pill') : [])]
-    .filter(gorunur);
-  return {
-    id: ekran ? ekran.id : null,
-    dugme: dugmeler.map(d => d.textContent.replace(/\s+/g, ' ').trim().slice(0, 24)),
-    // Kapalı sayılan şeyler: `disabled`, kilit emojisi, "locked" yazısı.
-    kapali: dugmeler.filter(d => d.disabled || /🔒|locked/i.test(d.textContent))
-      .map(d => d.textContent.replace(/\s+/g, ' ').trim().slice(0, 24)),
-    yazi: (ekran ? ekran.textContent : '').replace(/\s+/g, ' ').trim().slice(0, 120),
-  };
-});
-console.log(`\n  ilk ekran: #${karsilama.id}`);
-console.log(`  düğmeler : ${karsilama.dugme.join(' · ')}`);
-console.log(`  yazı     : ${karsilama.yazi}`);
+const ekranlar = () => pg.evaluate(() =>
+  [...document.querySelectorAll('.screen.show')].map(e => e.id).join(','));
+const acilis = { ekran: await ekranlar(), durum: await pg.evaluate(() => window.sliceProbe().state) };
 
-// --- 2. Oynar hâle gelene kadar kaç dokunuş ------------------------
-// Dokunuşlar tek tek sayılıyor, çünkü ölçülen şey "açılıyor mu" değil
-// **kaç adımda** açıldığı. Günlük ödül araya girerse o da bir dokunuş.
-let dokunus = 0;
-const bas = async (sec) => {
-  if (await pg.isVisible(sec)) { await pg.click(sec); dokunus++; await pg.waitForTimeout(250); return true; }
-  return false;
-};
-await bas('#dOk');          // günlük ödül, varsa
-await bas('#playBtn');
-await pg.waitForTimeout(400);
-const durum = await pg.evaluate(() => window.sliceProbe().state);
-console.log(`  oynar hâle: ${dokunus} dokunuş · durum ${durum}`);
+// --- Gerçek zamanda ders: bekliyor mu, sürükleyince açılıyor mu ------
+await pg.waitForFunction(() => window.sliceIlk().parmak, null, { timeout: 60000 });
+// Kareler burada yavaş; durağa yerleşmesi adımla hızlandırılıyor.
+const bekle = await pg.evaluate(() => {
+  window.sliceDrawOff(true);
+  for (let i = 0; i < 600; i++) window.sliceStep(1 / 60);
+  return { ...window.sliceIlk(), dist: window.sliceProbe().dist, durum: window.sliceProbe().state,
+           ipucu: window.sliceIpucu().gorunur };
+});
+// Yanlış yöne kaydırmak dersi bitirmiyor; doğru yöne kaydırmak bitiriyor.
+await pg.mouse.move(200, 450); await pg.mouse.down();
+await pg.mouse.move(200, 520, { steps: 3 });
+await pg.waitForTimeout(100);
+const asagi = await pg.evaluate(() => window.sliceIlk().ders);
+await pg.mouse.move(200, 230, { steps: 6 }); await pg.mouse.up();
+const kaydi = await pg.evaluate(() => {
+  for (let i = 0; i < 60; i++) window.sliceStep(1 / 60);
+  return { ...window.sliceIlk(), dist: window.sliceProbe().dist, cut: window.sliceProbe().cut };
+});
 
 // --- 3. İlk kesim ne kadar sonra -----------------------------------
 // Yirmi tahta kuruluyor ve ölçülen şey beklenenden daha ilginç çıktı:
@@ -131,14 +116,12 @@ const check = (ok, ne, ek = '') => {
 };
 console.log('');
 
-check(karsilama.id === 'menu', 'ilk ekran menü', `#${karsilama.id}`);
-check(karsilama.kapali.length === 0, 'ilk ekranda kapalı öğe yok',
-  karsilama.kapali.join(', '));
-// Eşik Fruit Hole'dan: orada da "oynamak için en çok iki dokunuş".
-// İki ayrı oyunda aynı sayıyı tutmak bir tercih değil, aynı kitleden
-// geliyor olmaları — TikTok'tan gelen insan üçüncü dokunuşta yok.
-check(dokunus <= 2, 'oynamak için en çok iki dokunuş', `${dokunus} dokunuş`);
-check(durum === 'playing', 'tur başladı', durum);
+check(acilis.ekran === '' && acilis.durum === 'playing', 'yeni oyuncu dokunmadan bölümde', JSON.stringify(acilis));
+check(bekle.ders && bekle.parmak && bekle.ipucu && bekle.durum === 'playing' && bekle.dist < 13.6 - 1.5,
+  'kaydırmayana parkur bekliyor, satır ve parmak duruyor', JSON.stringify(bekle));
+check(asagi === true, 'aşağı kaydırmak dersi bitirmiyor');
+check(!kaydi.ders && !kaydi.parmak && kaydi.ilkTur === 2 && kaydi.cut > 4 && kaydi.dist > bekle.dist + 4,
+  'yukarı kaydırınca parkur akıyor ve kesiyor', JSON.stringify(kaydi));
 // Eşik seçilmedi, ölçüldü: üç koşuda da yirmi tahtanın yirmisi 0.78
 // saniye. İki saniye bunun iki katının üstünde, ve "açılış dört
 // meyveyle başlar" kuralı bozulursa — ilk nesne bir demire ya da
@@ -150,26 +133,86 @@ const ayniMi = new Set(saniye.map(v => v.toFixed(2))).size === 1;
 check(ayniMi, 'açılış her tahtada aynı — ilk kesim tasarımla sabit',
   `${new Set(saniye.map(v => v.toFixed(2))).size} ayrı değer: ` +
   [...new Set(saniye.map(v => v.toFixed(2)))].slice(0, 5).join(', '));
-// İlk iki bölüm ders. Hiç dokunmayan oyuncu 1. bölümü bitiriyor ama
-// yıldızını almıyor; 2. bölümde demir **tek**. Dersten önce ikisi de
-// tutmuyordu: 1. bölüm dokunmadan 25/25 bitebiliyordu.
 const ders = await pg.evaluate(() => {
-  let enCok = 0, oldu = 0;
-  for (let k = 0; k < 20; k++) {
-    window.sliceStart(1);
-    for (let i = 0; i < 1500 && window.sliceProbe().state === 'playing'; i++) window.sliceStep(1 / 60);
-    const p = window.sliceProbe();
-    if (p.state !== 'clear') oldu++;
-    enCok = Math.max(enCok, p.cut / p.total);
+  const oyna = () => { let p; for (let i = 0; i < 6000; i++) { window.sliceAutoPlay(); p = window.sliceStep(1 / 60);
+    if (p.state !== 'playing') break; } return p.state; };
+  // Durmadan kaydıran oyuncu hiç beklemiyor.
+  window.sliceStart(1);
+  let durdu = 0;
+  for (let i = 0; i < 6000 && window.sliceProbe().state === 'playing'; i++) {
+    window.sliceAutoPlay(); window.sliceStep(1 / 60);
+    if (window.sliceIlk().akis < 0.3) durdu++;
   }
   const demir = [];
   for (let k = 0; k < 20; k++) { window.sliceStart(2); demir.push(window.sliceBars().length); }
-  return { enCok, oldu, demir: [...new Set(demir)] };
+  return { bitti: window.sliceProbe().maxLevel, durdu, demir: [...new Set(demir)] };
 });
-check(ders.oldu === 0, '1. bölümde dokunmayan da ölmüyor', `${ders.oldu}/20`);
-// 0.4 oyunun kendi tek yıldız eşiği (endRun).
-check(ders.enCok < 0.4, '1. bölüm dokunmadan yıldız vermiyor', `en çok %${Math.round(ders.enCok * 100)}`);
+check(ders.bitti === 2 && ders.durdu < 30, 'kaydıran oyuncu 1. bölümü bitiriyor, durakta oyalanmıyor',
+  `${ders.durdu} kare`);
 check(ders.demir.length === 1 && ders.demir[0] === 1, '2. bölümde tek demir', ders.demir.join(', '));
+
+// --- 2. bölüm: demir satırı, ilk çarpma, reklamsız devam -------------
+const olay = ad => pg.evaluate(a => window.__fa.filter(e => e[0] === a), ad);
+const carp = n => pg.evaluate(n => {
+  window.sliceStart(n);
+  const ipucu = window.sliceIpucu();
+  for (let i = 0; i < 6000 && window.sliceProbe().state === 'playing'; i++) window.sliceStep(1 / 60);
+  return { ipucu: ipucu.gorunur && ipucu.yazi, durum: window.sliceProbe().state,
+           dugme: document.getElementById('reviveBtn').textContent };
+}, n);
+const c2 = await carp(2);
+check(/bar/i.test(c2.ipucu || ''), '2. bölümde satır demiri söylüyor', c2.ipucu || '—');
+check(c2.durum === 'over' && !/📺/.test(c2.dugme), 'ilk çarpmada devam reklamsız', c2.dugme);
+await pg.click('#reviveBtn');
+await pg.waitForTimeout(100);
+check(await pg.evaluate(() => window.sliceMeta().revived) && !(await olay('ad_rewarded')).length,
+  'devam etti, reklam istenmedi');
+
+// --- 2. bölümden sonra günlük ödül, TOPLA 3. bölümü açıyor -----------
+await pg.evaluate(() => {
+  window.sliceStart(2);
+  for (let i = 0; i < 6000 && window.sliceProbe().state === 'playing'; i++) { window.sliceAutoPlay(); window.sliceStep(1 / 60); }
+});
+const once = await ekranlar();
+await pg.click('#nextBtn');
+const odul = await ekranlar();
+await pg.click('#dOk');
+const p3 = await pg.evaluate(() => ({ ...window.sliceProbe(), gun: window.sliceDaily().streak }));
+check(once === 'clear' && odul === 'menu,daily', '2. bölümden sonra günlük ödül çıkıyor', `${once} → ${odul}`);
+check(p3.state === 'playing' && p3.level === 3 && p3.gun === 1, 'ödülü alınca 3. bölüm başlıyor', `${p3.state} ${p3.level}`);
+check((await olay('first_move')).length === 1, 'ilk hamle bir kez sayıldı');
+
+// --- Yeni satır dokuz dilde 360 piksele sığıyor -----------------------
+await pg.setViewportSize({ width: 360, height: 640 });
+const tasan = await pg.evaluate(() => {
+  const h = document.getElementById('hint'), out = [];
+  for (let k = 0; k < 9; k++) {
+    window.sliceStart(3); document.getElementById('langBtn').click();
+    h.textContent = window.sliceT('hintBar');
+    const r = document.createRange(); r.selectNodeContents(h);
+    const b = r.getBoundingClientRect();
+    if (b.width > 350 || b.height > 30) out.push(`${document.documentElement.lang} ${Math.round(b.width)}x${Math.round(b.height)}`);
+  }
+  return out;
+});
+check(tasan.length === 0, 'demir satırı dokuz dilde tek satır', tasan.join(', '));
+
+// --- 4. bölüme gelmiş oyuncu: ilk ekran menü, devam reklamlı ----------
+const eski = await (await br.newContext({ viewport: { width: 412, height: 915 } })).newPage();
+await eski.addInitScript(() => localStorage.setItem('slicerush_level', '4'));
+await eski.goto('http://localhost:8627/', { waitUntil: 'load' });
+await eski.waitForFunction(() => typeof window.sliceProbe === 'function', null, { timeout: 30000 });
+const e4 = await eski.evaluate(() => {
+  const ekran = [...document.querySelectorAll('.screen.show')].map(e => e.id).join(',');
+  window.sliceDrawOff(true);
+  window.sliceStart(1); const ders = window.sliceIlk().ders;
+  window.sliceStart(4);
+  for (let i = 0; i < 6000 && window.sliceProbe().state === 'playing'; i++) window.sliceStep(1 / 60);
+  return { ekran, ders, durum: window.sliceProbe().state, dugme: document.getElementById('reviveBtn').textContent };
+});
+check(e4.ekran === 'menu,daily', 'bölüm geçmiş oyuncu menüyle açılıyor', e4.ekran);
+check(!e4.ders, '1. bölümü tekrar oynayan bekletilmiyor');
+check(e4.durum === 'over' && /📺/.test(e4.dugme), '4. bölümden sonra devam yine reklamlı', e4.dugme);
 check(hata.length === 0, 'sayfa hatası yok', hata[0] || '');
 
 console.log(fails.length ? `\n${fails.length} HATA:\n  ` + fails.join('\n  ') : '\nhepsi geçti');

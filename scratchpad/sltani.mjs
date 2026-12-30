@@ -57,6 +57,7 @@ pg.on('pageerror', e => {
 await pg.addInitScript(() => localStorage.clear());
 await pg.goto('http://localhost:8632/', { waitUntil: 'load' });
 await pg.waitForFunction(() => typeof window.sliceTani === 'function', null, { timeout: 60000 });
+await pg.evaluate(() => window.sliceMenu());
 await pg.waitForTimeout(800);
 
 // Günlük ödül perdesi menünün önünü kapatıyor ve gerçek bir tık onu
@@ -105,6 +106,7 @@ check(!d.acik, 'dört dokunuş perdeyi açmıyor', d.acik ? 'açıldı' : '');
 
 await pg.reload({ waitUntil: 'load' });
 await pg.waitForFunction(() => typeof window.sliceTani === 'function', null, { timeout: 60000 });
+await pg.evaluate(() => window.sliceMenu());
 await pg.waitForTimeout(600);
 await hazirla();
 await yavas(5, 1400);
@@ -292,6 +294,7 @@ console.log('\n--- perde yalnızca okuyor ---');
 // açtı diye kaydı bozulursa, perde aradığı sorunun kendisi olur.
 await pg.reload({ waitUntil: 'load' });
 await pg.waitForFunction(() => typeof window.sliceTani === 'function', null, { timeout: 60000 });
+await pg.evaluate(() => window.sliceMenu());
 await pg.waitForTimeout(800);
 await hazirla();
 // Sayma işi **tek bir evaluate'in içinde**: iki anlık görüntü alıp

@@ -38,6 +38,8 @@ const ok = (c, ad, not = '') => { if (!c) fail++; console.log(`  ${c ? 'OK  ' : 
 const pg = await br.newPage({ viewport: { width: 412, height: 915 } });
 const hata = [];
 pg.on('pageerror', e => hata.push(String(e).split('\n')[0]));
+// Yeni oyuncu doğrudan 1. bölümle açılıyor; bu ölçüm menüyle açılan oyuncuda.
+await pg.addInitScript(() => localStorage.setItem('slicerush_level', '2'));
 await pg.goto('http://localhost:8784/', { waitUntil: 'load', timeout: 90000 });
 await pg.waitForFunction(() => typeof window.sliceProbe === 'function', null, { timeout: 60000 });
 await pg.evaluate(() => document.getElementById('dOk')?.click());

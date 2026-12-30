@@ -55,6 +55,8 @@ async function ac(kayit = {}, boy = { width: 412, height: 915 }) {
 const hazir = async pg => {
   await pg.waitForFunction(() => typeof window.sliceDaily === 'function', null, { timeout: 60000 });
   if (!KARE) await pg.evaluate(() => window.sliceDrawOff(true));
+  // Bölüm geçmemiş oyuncu menüsüz açılıyor (`slilk`); ödül menüde.
+  await pg.evaluate(() => { if (window.sliceProbe().state !== 'menu') window.sliceMenu(); });
 };
 const ileri = (pg, gun) => pg.evaluate(ms =>
   localStorage.setItem('test_kay', String(+(localStorage.getItem('test_kay') || 0) + ms)), gun * GUN);

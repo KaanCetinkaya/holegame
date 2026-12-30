@@ -174,9 +174,10 @@ geriye dönük girmez — sürümle aynı gün kaydet). Ölçümü
 | `level_start` | Bölüm başladı | `level`, `mode` (`story`/`daily`), `max` (ulaşılan en ileri bölüm) |
 | `level_end` | Geçti ya da çarptı | `level`, `mode`, `success`, `revived`, `cut_pct`, kaybedince `reason` (`bar`/`mine`), biten günün parkurunda `score` (0-10.000) |
 | `board_open` | Liderlik tablosuna dokunuldu | `ok` (tablo açıldı mı) |
+| `first_move` | İlk açılışta kendiliğinden başlayan 1. bölümde oyuncu parmağını ilk kez kaydırdı (Slice Rush 14'ten itibaren; `level_start` o açılışta dokunmadan gidiyor) | `level` |
 | `level_quit` | Duraklatıp menüye çıktı | `level`, `mode`, `cut_pct` |
 | `ad_rewarded` | `revive` ya da `double` | `where`, `ok`, `level` |
-| `ad_free` | Reklamları kaldırmış oyuncu ödülü videosuz aldı | `where`, `level` |
+| `ad_free` | Reklamları kaldırmış oyuncu ödülü videosuz aldı; `where: revive_new` ise ilk üç bölümde herkese reklamsız devam | `where`, `level` |
 | `iap_purchase` / `iap_cancel` | Satın alma (`iap_cancel` hata ve bekleyen ödemeyi de sayıyor) | `product`, `level` (en ileri bölüm) |
 | `blade_buy` | Parayla bıçak alındı | `blade`, `price`, `level` |
 | `rate_ask` | Play'den puan kartı istendi (gösterildiği ya da puan verildiği bilinmiyor) | `level`, `mode`, `count` |
