@@ -57,7 +57,7 @@ Nine of them, and every one pays coins: a hundred cuts, an unbroken chain, a wee
 One, two or three per level depending on how much you cut. Clearing everything is always possible — the question is the line you take. The level map keeps every score, so you can go back for a star you left behind.
 
 🎁 A REWARD EVERY DAY
-Come back tomorrow and the next reward is bigger — seven days in a row and it is a blade's worth of coins.
+Come back tomorrow and the next reward is bigger — come back on seven days and it is a blade's worth of coins.
 
 ⚡ ONE FINGER, FULLY OFFLINE
 One axis, one motion. No connection needed, no account, and your save lives on your phone. In nine languages.
@@ -108,7 +108,7 @@ Dokuz tane ve her biri altın ödüyor: yüz kesik, kesintisiz bir zincir, bir h
 Ne kadar kestiğine göre bölüm başına bir, iki ya da üç. Her şeyi temizlemek her zaman mümkün — mesele hangi çizgiyi seçtiğin. Bölüm haritası her skoru saklıyor; geride bıraktığın yıldız için geri dönebilirsin.
 
 🎁 HER GÜN BİR ÖDÜL
-Yarın gel, sonraki ödül daha büyük — yedi gün üst üste gelirsen bir bıçak değerinde altın.
+Yarın gel, sonraki ödül daha büyük — yedi ayrı gün gelirsen bir bıçak değerinde altın.
 
 ⚡ TEK PARMAK, TAMAMEN İNTERNETSİZ
 Tek eksen, tek hareket. Bağlantı yok, hesap yok, kaydın telefonunda duruyor. Dokuz dilde.
@@ -159,7 +159,7 @@ São nove, e todas pagam moedas: cem cortes, uma sequência sem falhas, uma sema
 Uma, duas ou três por fase, conforme quanto você corta. Limpar tudo é sempre possível — a questão é a linha que você escolhe. O mapa guarda cada pontuação, então dá para voltar atrás de uma estrela que ficou para trás.
 
 🎁 UM PRÊMIO POR DIA
-Volte amanhã e o próximo prêmio é maior — sete dias seguidos valem moedas de uma lâmina.
+Volte amanhã e o próximo prêmio é maior — sete dias de visita valem moedas de uma lâmina.
 
 ⚡ UM DEDO, TOTALMENTE OFFLINE
 Um eixo, um movimento. Sem conexão, sem conta, e seu progresso fica no seu celular. O jogo está em português.
@@ -210,7 +210,7 @@ Ada sembilan, dan semuanya membayar koin: seratus potongan, rantai tanpa putus, 
 Satu, dua, atau tiga per level tergantung seberapa banyak kamu memotong. Membersihkan semuanya selalu mungkin — pertanyaannya jalur mana yang kamu ambil. Peta level menyimpan setiap skor, jadi kamu bisa kembali untuk bintang yang tertinggal.
 
 🎁 HADIAH SETIAP HARI
-Kembali besok dan hadiah berikutnya lebih besar — tujuh hari berturut-turut bernilai koin satu pisau.
+Kembali besok dan hadiah berikutnya lebih besar — datang di tujuh hari berbeda bernilai koin satu pisau.
 
 ⚡ SATU JARI, SEPENUHNYA OFFLINE
 Satu sumbu, satu gerakan. Tanpa koneksi, tanpa akun, dan simpananmu ada di ponselmu. Game ini dalam bahasa Indonesia.
@@ -261,7 +261,7 @@ Slice Rush: Режь всё
 Одна, две или три за уровень — в зависимости от того, сколько ты разрезал. Срезать всё можно всегда, вопрос в том, какую линию ты выберешь. Карта уровней хранит каждый результат, так что за пропущенной звездой можно вернуться.
 
 🎁 НАГРАДА КАЖДЫЙ ДЕНЬ
-Заходи завтра — следующая награда больше, а за семь дней подряд — монеты на целое лезвие.
+Заходи завтра — следующая награда больше, а за семь разных дней — монеты на целое лезвие.
 
 ⚡ ОДИН ПАЛЕЦ, ПОЛНОСТЬЮ ОФЛАЙН
 Одна ось, одно движение. Без интернета, без аккаунта, сохранение хранится на твоём телефоне. Игра на русском языке.
@@ -312,7 +312,7 @@ Slice Rush: Cut It All
 तुमने कितना काटा, उसके हिसाब से हर लेवल पर एक, दो या तीन। सब कुछ साफ़ करना हमेशा मुमकिन है — सवाल है कि तुम कौन सी लाइन चुनते हो। लेवल मैप हर स्कोर याद रखता है, तो छूटे सितारे के लिए वापस जा सकते हो।
 
 🎁 हर दिन एक इनाम
-कल आओ, अगला इनाम बड़ा होगा — लगातार सात दिन में एक ब्लेड जितने सिक्के।
+कल आओ, अगला इनाम बड़ा होगा — सात अलग-अलग दिन आने पर एक ब्लेड जितने सिक्के।
 
 ⚡ एक उंगली, पूरी तरह ऑफ़लाइन
 एक दिशा, एक हरकत। न इंटरनेट, न अकाउंट, और तुम्हारा सेव तुम्हारे फ़ोन में रहता है। गेम हिंदी में भी है।
@@ -363,7 +363,7 @@ Neun Stück, und jedes zahlt Münzen: hundert Schnitte, eine ununterbrochene Ket
 Einer, zwei oder drei pro Level, je nachdem, wie viel du schneidest. Alles abzuräumen ist immer möglich — die Frage ist, welche Linie du wählst. Die Levelkarte speichert jeden Punktestand, also kannst du für einen liegengelassenen Stern zurückkehren.
 
 🎁 JEDEN TAG EINE BELOHNUNG
-Komm morgen wieder, und die nächste Belohnung ist größer — sieben Tage am Stück bringen Münzen für eine ganze Klinge.
+Komm morgen wieder, und die nächste Belohnung ist größer — sieben verschiedene Tage bringen Münzen für eine ganze Klinge.
 
 ⚡ EIN FINGER, KOMPLETT OFFLINE
 Eine Achse, eine Bewegung. Keine Verbindung, kein Konto, und dein Spielstand bleibt auf deinem Handy. Das Spiel ist auf Deutsch.
@@ -414,7 +414,7 @@ Neuf, et chacun paie en pièces : cent coupes, une chaîne sans faute, une semai
 Une, deux ou trois par niveau selon ce que tu coupes. Tout nettoyer est toujours possible — la question, c’est la ligne que tu choisis. La carte des niveaux garde chaque score : tu peux revenir chercher une étoile oubliée.
 
 🎁 UNE RÉCOMPENSE CHAQUE JOUR
-Reviens demain et la récompense suivante est plus grosse — sept jours d’affilée valent les pièces d’une lame.
+Reviens demain et la récompense suivante est plus grosse — sept jours de visite, même espacés, valent les pièces d’une lame.
 
 ⚡ UN DOIGT, ENTIÈREMENT HORS LIGNE
 Un axe, un geste. Pas de connexion, pas de compte, et ta sauvegarde reste sur ton téléphone. Le jeu est en français.
@@ -465,7 +465,7 @@ Nueve, y todos pagan monedas: cien cortes, una cadena sin fallos, una semana vol
 Una, dos o tres por nivel según cuánto cortes. Limpiarlo todo siempre es posible — la cuestión es la línea que eliges. El mapa de niveles guarda cada puntuación, así que puedes volver por una estrella que dejaste atrás.
 
 🎁 UN PREMIO CADA DÍA
-Vuelve mañana y el siguiente premio es mayor — siete días seguidos y son monedas para una cuchilla.
+Vuelve mañana y el siguiente premio es mayor — ven siete días distintos y son monedas para una cuchilla.
 
 ⚡ UN DEDO, SIN CONEXIÓN
 Un eje, un movimiento. Sin conexión, sin cuenta, y tu partida se guarda en tu teléfono. El juego está en español.
