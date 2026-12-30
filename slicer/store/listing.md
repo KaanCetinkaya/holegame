@@ -82,8 +82,8 @@ everything is always possible — the question is the line you take. The level
 map keeps every score, so you can go back for a star you left behind.
 
 🎁 A REWARD EVERY DAY
-Come back tomorrow and the next reward is bigger — seven days in a row and
-it is a blade's worth of coins.
+Come back tomorrow and the next reward is bigger — come back on seven days
+and it is a blade's worth of coins.
 
 ⚡ ONE FINGER, FULLY OFFLINE
 One axis, one motion. No connection needed, no account, and your save lives
