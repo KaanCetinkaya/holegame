@@ -9,7 +9,26 @@ beri değişti, ve kapalı testteki kişinin neye bakacağını söyleyen tek
 
 ---
 
-## Bu sürüm (sürüm kodu 13)
+## Bu sürüm (sürüm kodu 14)
+
+Yeni oyuncunun ilk dakikası (`scratchpad/slilk.mjs`, README "Yeni oyuncunun
+ilk yarım dakikası").
+
+### İngilizce — `en-US` (153 karakter)
+
+```
+• New players start right in the first level, and the course waits until you learn to steer
+• Carrying on after a crash is free in the first three levels
+```
+
+### Türkçe — `tr-TR` (134 karakter)
+
+```
+• Yeni oyuncu doğrudan ilk bölümle başlıyor, parkur kaydırmayı öğrenene kadar bekliyor
+• İlk üç bölümde çarpınca devam etmek reklamsız
+```
+
+## Önceki sürüm (sürüm kodu 13)
 
 Günlük ödül seri olmaktan çıktı, yedi ayrı günün sonunda Ejder görünümü var
 (`scratchpad/slyedi.mjs`).

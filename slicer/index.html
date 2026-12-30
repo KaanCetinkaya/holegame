@@ -85,6 +85,17 @@
     opacity: 0; transition: opacity .3s;
   }
   #hint.show { opacity: .92; }
+  /* İlk derste parkur beklerken: ne yapılacağını yazı değil hareket anlatıyor. */
+  #parmak { position: absolute; left: 76%; bottom: 23%; font-size: 52px; line-height: 1;
+    display: none; pointer-events: none; filter: drop-shadow(0 3px 6px rgba(0,0,0,.5));
+    animation: kaydir 1.3s ease-in-out infinite; }
+  #parmak.show { display: block; }
+  @keyframes kaydir {
+    0%   { opacity: 0; transform: translate(-50%, 0); }
+    20%  { opacity: 1; transform: translate(-50%, 0); }
+    75%  { opacity: 1; transform: translate(-50%, -110px); }
+    100% { opacity: 0; transform: translate(-50%, -110px); }
+  }
 
   /* ---- full screens -------------------------------------------------- */
   /* `safe center` ile `overflow-y`, ikisi birden.
@@ -343,6 +354,7 @@
   <div id="barWrap"><div id="bar"></div></div>
   <div id="combo"></div>
   <div id="hint" data-t="hintSlide">Slide your finger up and down</div>
+  <div id="parmak">👆</div>
 
   <div class="screen show" id="menu">
     <h1>🔪 Slice Rush</h1>
@@ -535,6 +547,7 @@ const $ = id => document.getElementById(id);
 // bırakmıyor. Teşhis perdesi çevrilmiyor; o oyuncu için değil bizim için.
 const METIN = {
   hintSlide: ['Slide your finger up and down', 'Parmağını yukarı aşağı kaydır'],
+  hintBar:   ['Miss the bars — go through the gap', 'Demire çarpma, boşluktan geç'],
   tagline:   ['The blade flies itself. You only set its height —<br>cut everything, miss the bars.',
               'Bıçak kendi uçar, sen yüksekliğini ayarla —<br>her şeyi kes, demirlere çarpma.'],
   mLevel:   ['Level', 'Bölüm'],
@@ -667,6 +680,7 @@ const METIN = {
 // İngilizceye düşüyor; `sldil` tablonun tam olduğunu ölçüyor.
 const CEVIRI = {
   hintSlide: ["Desliza el dedo arriba y abajo","Deslize o dedo para cima e para baixo","Geser jarimu ke atas dan ke bawah","Води пальцем вверх и вниз","उंगली ऊपर-नीचे खिसकाओ","Wisch mit dem Finger hoch und runter","Glisse ton doigt de haut en bas"],
+  hintBar: ["Esquiva las barras: pasa por el hueco","Desvie das barras: passe pelo vão","Hindari palang, lewati celahnya","Не задень брус — лети в проход","सलाखों से बचो, खाली जगह से निकलो","Weich den Balken aus, flieg durch die Lücke","Évite les barres, passe par l'ouverture"],
   tagline: ["La hoja vuela sola. Tú solo eliges la altura —<br>córtalo todo, esquiva las barras.","A lâmina voa sozinha. Você só escolhe a altura —<br>corte tudo, desvie das barras.","Pisau terbang sendiri. Kamu hanya atur tingginya —<br>potong semuanya, hindari palang.","Клинок летит сам. Ты задаёшь только высоту —<br>режь всё, не задевай брусья.","ब्लेड खुद उड़ता है। तुम बस ऊँचाई चुनो —<br>सब कुछ काटो, सलाखों से बचो।","Die Klinge fliegt allein. Du wählst nur die Höhe —<br>schneide alles, weich den Balken aus.","La lame vole toute seule. Tu choisis juste la hauteur —<br>coupe tout, évite les barres."],
   mLevel: ["Nivel","Fase","Level","Уровень","लेवल","Level","Niveau"],
   mStars: ["Estrellas totales","Estrelas no total","Total bintang","Всего звёзд","कुल सितारे","Sterne gesamt","Étoiles au total"],
@@ -2914,6 +2928,11 @@ let hamPuan = 0;               // günün parkurunun puanı, ölçeklenmeden (bk
 let oyunSaati = 0;
 let runCoins = 0, revived = false, hitItem = null, paidOut = false;
 let last = performance.now();
+// Yeni oyuncunun ilk açılışı. `ilkTur`: 0 değil, 1 bölüm kendiliğinden
+// başladı, 2 oyuncu parmağını oynattı. `ders`: parkur ilk yüksek sıranın
+// önünde bekliyor mu; `akis` parkurun o anki hız çarpanı (bkz. `adim`).
+let ilkTur = 0, ders = false, akis = 1;
+let ipucuSaat = 0;
 
 // Haritaya eklenmeyen bir ekran açılmıyor: showScreen hepsini gizliyor ve
 // hiçbirini göstermiyor, yani düğme çalışıyor gibi görünüp boş bir sahne
@@ -2927,7 +2946,8 @@ function showScreen(name) {
   $('barWrap').classList.toggle('show', name === null);
   // Gün tur ortasında döndüyse ödül menüye varınca çıkıyor; günde bir kez
   // yoklanıyor, yoksa geri tuşuyla kapatılan ekran hemen yeniden açılırdı.
-  if (name === 'menu' && gunYoklandi && gunYoklandi !== dayNumber()) checkDaily();
+  // Yeni oyuncu menüyü görmeden bölüme giriyor; ödül onu da burada buluyor.
+  if (name === 'menu' && gunYoklandi !== dayNumber()) checkDaily();
   geriGuncelle();
 }
 
@@ -3531,6 +3551,7 @@ const goalClaimable = g => goalVisible(g) && goalDone(g) && !goalTaken[g.id];
 const anyGoalClaimable = () => GOALS.some(goalClaimable);
 
 let gunYoklandi = 0;
+let odulSonra = 0;               // ödül alınınca açılacak bölüm; 0: menüde kal
 const gunNo = () => Math.min(DAILY.length, dayStreak + 1);
 
 function checkDaily() {
@@ -3567,7 +3588,8 @@ $('dOk').onclick = () => {
   sfx.clear();
   hatirlatKur();
   // Ejder az önce açıldı: menüde bir nokta bırakmak yerine kendisini göster.
-  if (!ejderdi && gorunumVar(EJDER)) looksAc();
+  if (!ejderdi && gorunumVar(EJDER)) { odulSonra = 0; looksAc(); }
+  if (odulSonra) { const n = odulSonra; odulSonra = 0; bolumBaslat(n); }
 };
 
 // ---------------------------------------------------------------------
@@ -3733,6 +3755,9 @@ function ipucuSec(n) {
   // Kontrol satırı, oyuncu üçüncü bölümü geçene kadar. `level`e değil
   // `maxLevel`e bakıyor: birinci bölümü sonradan tekrar oynayan birine
   // parmağını nasıl kaydıracağını anlatmak gerekmiyor.
+  // 2. bölüm ilk demirin bölümü: menüyü görmeden gelen oyuncu "demirlere
+  // çarpma" cümlesini hiç okumadı.
+  if (n === 2 && maxLevel === 2) return T('hintBar');
   if (maxLevel <= 3) return T('hintSlide');
   return null;
 }
@@ -3751,6 +3776,9 @@ function startLevel() {
   oyunSaati = 0;
   bladeY = targetY = (LANE_LOW + LANE_HIGH) / 2;
   speed = Math.min(8 + (level - 1) * 0.45, 15);
+  ilkTur = 0; akis = 1;
+  ders = level === 1 && maxLevel === 1 && !gunlukGun;
+  $('parmak').classList.remove('show');
   history.length = 0;
   for (const s of shards) {
     scene.remove(s.g);
@@ -3766,14 +3794,42 @@ function startLevel() {
   showScreen(null);
   analitik('level_start', { level, mode: turKipi(), max: maxLevel });
   const ipucu = ipucuSec(level);
+  // Tek saat: önceki turdan kalan, bu turun satırını erken söndürüyordu.
+  clearTimeout(ipucuSaat);
   if (ipucu) {
     $('hint').textContent = ipucu;
     $('hint').classList.add('show');
-    setTimeout(() => $('hint').classList.remove('show'), 2600);
+    // Derste satır, oyuncu kaydırana kadar duruyor (`dersBitti`).
+    if (!ders) ipucuSaat = setTimeout(() => $('hint').classList.remove('show'), 2600);
   } else {
     $('hint').classList.remove('show');
   }
 }
+
+// İlk ders: parkur, dört meyveden sonra ilk yüksek sıranın önünde bekliyor.
+//
+// Ölçüldü (30 Aralık 2026): hiç dokunmayan oyuncu 1. bölümü 12 saniyede
+// "Bölüm tamam!" ile bitiriyor, kontrol satırı 2.6 saniyede sönüyor ve aynı
+// oyuncu 2. bölümün 4. saniyesinde ilk demire giriyordu. Yani kaydırmayı
+// öğrenmeden geçiyor, öğrendiği ilk şey kaybetmek oluyordu. Şimdi yazı ve
+// parmak, bıçak yükselene kadar ekranda. Kendiliğinden kaydıran beklemiyor.
+const DERS_DUR = 3 * SPACING + 0.6, DERS_YUKARI = 0.8;
+function dersAdimi(dt) {
+  if (ders && targetY >= (LANE_LOW + LANE_HIGH) / 2 + DERS_YUKARI) {
+    ders = false;
+    $('parmak').classList.remove('show');
+    clearTimeout(ipucuSaat);
+    ipucuSaat = setTimeout(() => $('hint').classList.remove('show'), 1500);
+  }
+  if (ders) {
+    // Durağa yaklaşırken yavaşlıyor: ani duruş takılma gibi okunur.
+    akis = Math.max(0, Math.min(1, (DERS_DUR - dist) / 2.5));
+    if (akis < 0.5) $('parmak').classList.add('show');
+  } else if (akis < 1) akis = Math.min(1, akis + dt * 3);
+}
+// İlk üç bölümde devam etmek reklamsız: ilk kez çarpan oyuncunun önüne ilk
+// düğme olarak reklam koymak, oyunu öğrenmeden kapatması demek.
+const bedavaDevam = () => !!iap.remove_ads || (!gunlukGun && maxLevel <= 3);
 
 // Coins are banked here rather than as they are cut, so a crash costs the
 // run's takings unless the player continues. paidOut guards the double: the
@@ -3888,7 +3944,7 @@ function endRun(ok) {
     // patience rather than steering.
     $('reviveBtn').style.display = revived ? 'none' : '';
     $('reviveBtn').disabled = false;
-    $('reviveBtn').textContent = T(iap.remove_ads ? 'reviveFree' : 'revive');
+    $('reviveBtn').textContent = T(bedavaDevam() ? 'reviveFree' : 'revive');
     state = 'over';
     showScreen('over');
     sfx.crash();
@@ -3905,12 +3961,16 @@ let dragging = false, lastPointerY = 0;
 
 app.addEventListener('pointerdown', e => {
   if (state !== 'playing') return;
+  audio();                       // OYNA'ya basmadan başlayan turda sesi açan ilk dokunuş bu
   dragging = true;
   lastPointerY = e.clientY;
   app.setPointerCapture?.(e.pointerId);
 });
 app.addEventListener('pointermove', e => {
   if (!dragging || state !== 'playing') return;
+  // `level_start` ilk açılışta kendiliğinden gidiyor, yani "oyuncu başladı"
+  // demek değil; onu bu olay söylüyor (Fruit Hole'daki gibi).
+  if (ilkTur === 1 && e.clientY !== lastPointerY) { ilkTur = 2; analitik('first_move', { level }); }
   // A drag across the full height of the screen covers the whole lane, on
   // any screen: tie it to pixels and the game is twice as twitchy on a
   // tablet as on a phone.
@@ -3996,8 +4056,11 @@ $('reviveBtn').onclick = async () => {
   const b = $('reviveBtn');
   if (b.disabled || revived) return;
   b.disabled = true;
-  if (!iap.remove_ads) b.textContent = T('opening');
-  const ok = await showRewarded('revive');
+  const bedava = bedavaDevam();
+  if (!bedava) b.textContent = T('opening');
+  // Satın almanın verdiği `ad_free`den ayrı yazılıyor.
+  if (bedava && !iap.remove_ads) analitik('ad_free', { where: 'revive_new', level });
+  const ok = bedava && !iap.remove_ads ? true : await showRewarded('revive');
   if (!ok) { b.disabled = false; b.textContent = T('revive'); return; }
   revived = true;
   if (hitItem) {
@@ -4051,6 +4114,14 @@ $('retryBtn').onclick     = () => { leaveRun(); startLevel(); };
 $('clearRetry').onclick   = () => { leaveRun(); startLevel(); };
 $('overQuitBtn').onclick  = () => { leaveRun(); state = 'menu'; refreshMenu(); showScreen('menu'); };
 $('nextBtn').onclick      = () => { leaveRun();
+  // Menüye hiç uğramayan yeni oyuncu günlük ödülü de görmezdi, oysa yarın
+  // gelmenin sebebi o. 2. bölümden sonra çıkıyor (3.'de bildirim izni var)
+  // ve TOPLA doğrudan sonraki bölümü açıyor.
+  if (!gunlukGun && !gunYoklandi && maxLevel >= 3 && dayLast !== dayNumber()) {
+    state = 'menu'; odulSonra = Math.min(level + 1, maxLevel);
+    refreshMenu(); showScreen('menu');
+    return;
+  }
   // Günün parkurundan sonra oyuncunun kaldığı bölüm.
   bolumBaslat(gunlukGun ? maxLevel : Math.min(level + 1, maxLevel)); };
 $('siradaki').onclick = () => {
@@ -4199,7 +4270,8 @@ function adim(dt) {
     // ölmek demek.
     salinanlariOynat();
     const d0 = dist, y0 = bladeY;
-    dist += speed * dt;
+    dersAdimi(dt);
+    dist += speed * akis * dt;
     // Follow rather than snap: the lag is what makes the blade feel like an
     // object with weight instead of a cursor.
     const k = 1 - Math.pow(0.0008, dt);
@@ -4724,6 +4796,11 @@ window.sliceMines = () => items.filter(i => i.kind === 'mine').map(i => ({
   d: +i.d.toFixed(2), y: +i.y.toFixed(2), r: i.r,
 })).sort((a, b) => a.d - b.d);
 window.slicePayAyar = o => ({ ...Object.assign(PAY_AYAR, o || {}) });
+// Yeni oyuncunun açılışı: `sliceMenu` onu atlayıp eski ilk ekrana gidiyor.
+window.sliceIlk = () => ({ ilkTur, ders, akis: +akis.toFixed(2),
+  parmak: $('parmak').classList.contains('show') });
+window.sliceT = T;
+window.sliceMenu = () => { state = 'menu'; refreshMenu(); showScreen('menu'); };
 window.sliceStart = n => bolumBaslat(n || level);
 // Günün parkuru ve görünümler. `gun` verilirse o günün parkuru kuruluyor.
 window.sliceChal = () => ({ ...chal, acik: chalAcik(), bugun: dayNumber(), oynanan: gunlukGun,
@@ -4847,7 +4924,9 @@ if (window.Bulut) window.Bulut.kur({
   anahtar: k => k.startsWith('slicerush_') && !BULUT_HARIC.includes(k),
   // Günlük ödül açılışta kendiliğinden çıkıyor; onu beklemek, yeni telefonda
   // kaydı oyuncunun ilk dokunuşlarından sonraya bırakırdı.
-  rahat: () => state === 'menu' && screens.menu.classList.contains('show'),
+  // Telefon değiştiren oyuncu da ilk açılışta "yeni": menü beklenseydi kaydı
+  // ilk bölümden sonra gelirdi. Parmağını oynatmadıysa kaybedecek şeyi yok.
+  rahat: () => (ilkTur === 1 && state === 'playing') || state === 'menu' && screens.menu.classList.contains('show'),
   ilerleme: kv => {
     const j = (k, d) => { try { return JSON.parse(kv['slicerush_' + k]) ?? d; } catch { return d; } };
     const bolum = +j('level', 1) || 1, para = +j('coins', 0) || 0;
@@ -4862,7 +4941,10 @@ dilUygula();
 sesYaz();
 buildCourse(level);
 refreshMenu();
-checkDaily();
+// Yeni oyuncu ne ödülü ne menüyü görüyor: henüz bölüm geçmediyse oyun
+// doğrudan 1. bölümle açılıyor. Fruit Hole'daki açılışın aynısı.
+if (maxLevel === 1) { bolumBaslat(1); ilkTur = 1; }
+else checkDaily();
 iapYenile();
 hatirlatAc();
 if (TABLO_VAR) gamesGiris(true);

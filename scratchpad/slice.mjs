@@ -25,6 +25,7 @@ console.log('menu   ', JSON.stringify(await pg.evaluate(() => window.sliceProbe(
 // yutuyor. Bu dosya ödül ekranı eklenmeden önce yazılmıştı; o gün sessizce
 // bozuldu ve hata "playBtn tıklanamıyor" diye değil, otuz saniyelik bir zaman
 // aşımı olarak göründü — yani testin ne ölçtüğüyle ilgisiz bir mesaj.
+await pg.evaluate(() => window.sliceMenu());   // yeni oyuncu menüsüz açılıyor (`slilk`)
 if (await pg.isVisible('#dOk')) await pg.click('#dOk');
 await pg.waitForSelector('#playBtn', { state: 'visible', timeout: 15000 });
 

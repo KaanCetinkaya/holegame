@@ -40,7 +40,8 @@ const hata = [];
 pg.on('pageerror', e => hata.push(String(e).split('\n')[0]));
 await pg.goto('http://localhost:8776/', { waitUntil: 'load', timeout: 90000 });
 await pg.waitForFunction(() => typeof window.sliceProbe === 'function', null, { timeout: 60000 });
-await pg.evaluate(() => document.getElementById('dOk')?.click());
+// Yeni oyuncu doğrudan 1. bölümle açılıyor; bu ölçüm menüden başlıyor.
+await pg.evaluate(() => { window.sliceMenu(); document.getElementById('dOk')?.click(); });
 
 const gizle = (on) => pg.evaluate(o => {
   Object.defineProperty(document, 'hidden', { configurable: true, get: () => o });
