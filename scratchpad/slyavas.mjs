@@ -63,12 +63,13 @@ const grup = async (ad, liste, KOSU = 16) => {
   console.log(`     ${ad.padEnd(6)} %${Math.round(o * 100)}   ${s.join(' · ')}`);
   return o;
 };
-const ilk = await grup('ilk', [3, 4]), orta = await grup('orta', [18, 20, 26]), duvar = await grup('30-33', [30, 31, 32, 33], 48), gec = await grup('geç', [36, 40]);
+const ilk = await grup('ilk', [3, 4]), orta = await grup('orta', [18, 20, 26]), duvar = await grup('30-33', [30, 31, 32, 33], 48), gec = await grup('geç', [36, 40], 64);
 ok(ilk >= 0.85, 'ilk demirli bölümler insanı durdurmuyor', `%${Math.round(ilk * 100)}`);
 // Ölçülen: payla %90, paysız %38.
 ok(orta >= 0.7, '18-26 arasında uçurum yok', `%${Math.round(orta * 100)}`);
 // Kapan 28'de geliyor, pay 30'da dibe iniyor: ikisi birleşince duvardı.
 ok(duvar >= 0.6, '30-33 arasında duvar yok', `%${Math.round(duvar * 100)}`);
+// 64 koşu: 16 ile kapı gürültüden düşüyordu (31 Aralık: %94; 512 koşuda gerçek oran %75).
 ok(gec <= 0.9, 'geç bölümler hâlâ zor', `%${Math.round(gec * 100)}`);
 console.log(fail ? `\n${fail} kontrol düştü` : '\nhepsi geçti');
 await br.close(); srv.close(); process.exit(fail ? 1 : 0);
