@@ -641,6 +641,7 @@ ikisini birden). Tek tek de koşturulabilir:
     node scratchpad/slyildiz.mjs   # yıldız ekonomisi: üç yıldız alınabiliyor mu
     node scratchpad/slparca.mjs    # her parça tahtaya çıkıyor ve engelini koyuyor mu
     node scratchpad/slsabit.mjs   # dokunmadan ya da tek uçta bekleyerek bölüm bitiyor mu
+    node scratchpad/slorta.mjs    # 4-17: yavaş oyuncu, düzlük, yeni parça
     node scratchpad/slilk.mjs     # yeni oyuncunun ilk yarım dakikası
     node scratchpad/slipucu.mjs   # tur başındaki satır: doğru anda mı, bir kez mi
     node scratchpad/sltani.mjs    # teşhis perdesi: el hareketi, beş bölüm, oyun bozukken
@@ -938,6 +939,34 @@ kötü tahtaya düşen oyuncu kimsenin ölçmediği yerde kaybolur. Hatayı
 geri koyarak denendi — açılıştaki dört meyve rastgele yüksekliğe
 dağıtılınca ortalama 1.42'ye, en kötü tahta **2.92 saniyeye** çıkıyor
 ve iki kapı birden düşüyor.
+
+## 4-15. bölümler
+
+31 Aralık 2026. İlk üç bölümden sonrası iki botla ölçüldü (`scratchpad/slorta.mjs`,
+oyuncu verisi değil): sıradan (0.25 sn geç tepki, 6 birim/sn) ve yavaş (0.35 sn,
+4.5 birim/sn). Bulunanlar ve düzeltmeler:
+
+| bulgu | düzeltme |
+|---|---|
+| 9. bölüm 10-13'ten zordu (sıradan bot %80-85, ötekiler %100): zıt iki kapı üç yuva, 0.88 sn arayla gelebiliyordu | tepki payı 3-10'da 0.6 sn, 18'de eski eğriye iniyor (`erkenPay`) |
+| 14'te sıradan botun bütün ölümleri mayından 0.74 sn sonraki demirdi | `yetisir` mayının kaçış yüksekliğini de sayıyor |
+| 13 saniyelik bölümde parmak 8.9 sn aynı yerde durabiliyordu | uzun düzlükten sonra sıra başka hizada, kapı öbür taraftan (`DUZ_SIRA`, `DUZ_KAPI`) |
+| 9 sn'yi aşan engelsiz koşular | dört saniye engelsiz geçince sıradaki parça kapı (`ENGELSIZ`) |
+| "Mayınları kesme" diyen 8. bölümün üçte birinde mayın, 12. bölümün %85'inde mengene yoktu; satır bir kez çıkıyor | yeni parça kendi bölümünde her tahtada (18, 23, 28 ve 36 dahil) |
+
+| yavaş botun bitirdiği | önce | sonra |
+|---|---|---|
+| 4-13 | %83 | %100 |
+| 14-15 | %63 | %90-94 |
+| 16-17 | %52 | %54-60 |
+
+16-17 bilerek bırakıldı: orada başlayan zorluk 18 sonrasına bağlanıyor. Günün
+parkuru değişmedi (42 gün, iki yapımda birebir aynı tahta), tablodaki puanlar
+karşılaştırılabilir kalıyor.
+
+Bedeli: parmak daha çok gezdiği için aynı bot meyvenin %71'i yerine %65'ini
+kesiyor. Üç yıldız hâlâ alınabiliyor: tahtaların %83-100'ünde meyvenin %90'ına
+hızlı parmakla yetişiliyor.
 
 ## Tur başındaki satır
 
