@@ -191,6 +191,44 @@ Complete and stable: endless levels, six blades, nine goals, a daily challenge, 
 Since the 17 December review, builds 9 to 12 shipped to testers: a daily challenge, a leaderboard, more to collect, and early levels that no longer clear by holding still. I also simulated a slow player and removed difficulty jumps at levels 18-26 and 30-33.
 ```
 
+### 1 Ocak 2027: düğme açık, cevaplar 14'e göre yenilendi
+
+Üç şart da tikli, "Üretime başvur" basılabiliyor. 14 (1.0) kapalı testte
+yayında (31 Aralık 02:15). Son 28 gün: aylık etkin cihaz **3** (%0 değişim),
+edinme, ilk açılış ve 7 gün elde tutma için veri yok. Yani üç rette de duran
+tablo değişmedi. Kaan "gönder" demeden gönderilmiyor. Aşağıdakiler yukarıdaki
+28 Aralık metinlerinin yerine geçer; gönderilen gün "3" yeniden okunur.
+
+*Testçileri nereden buldunuz?* (292 karakter)
+```
+Developer test-exchange groups on Telegram, where independent Android developers test each other's apps, plus friends in Turkey I asked directly. All joined through the Google Group linked to the closed test and installed from Play. At least twelve have stayed opted in since the last review.
+```
+
+*Etkileşim beklentiyle tutarlı mı?* (289 karakter)
+```
+No, it was lower. Play Console shows 3 monthly active devices in the last 28 days: most testers opened the game once or twice and left. We expected people to return. So the builds since then work on the first minutes and add a daily course, the same for everyone, as a reason to come back.
+```
+
+*Geri bildirim ve nasıl toplandı?* (276 karakter)
+```
+Via direct messages with screenshots, Play Console engagement data and my own play on a phone. The clearest finding was that people did not return after the first session; Turkish players also wanted their own language. The game is now in nine languages and has daily content.
+```
+
+*Ne değiştirdiniz?* (278 karakter)
+```
+New players now start right in level 1, and the course waits until they learn to steer. Carrying on after a crash is free in the first three levels. We added a daily challenge, a leaderboard and a 7-day reward, and gave more time to react between gates that come close together.
+```
+
+*Üretime hazır olduğuna nasıl karar verdiniz?* (268 karakter)
+```
+It is complete: endless levels, six blades, nine goals, a daily challenge, offline play. Automated checks play the packaged game before each release. Rewarded video is always optional, and two one-time purchases (remove ads, starter pack) are never needed to progress.
+```
+
+*Bu sefer neleri farklı yaptınız?* (241 karakter)
+```
+Since the 17 December review, builds 9 to 14 shipped to testers: a daily challenge, a leaderboard, more blade looks to collect and a gentler first minute. I also simulated a slow player and removed difficulty jumps at levels 18-26 and 30-33.
+```
+
 Başvurudan önce:
 
 - [ ] `[N]` doldurulmuş, cümle o sayıyla hâlâ doğru.
