@@ -1050,3 +1050,53 @@ nesneleri gibi. Resim bölümleri (3, 23, 43) etkinlikte kalp çiziyor.
 Aynı sürümde bir düzeltme: her bölüm sonunda üç WebGL bağlamı açılıp
 bırakılmıyordu (`renderIcons`). Art arda kazanılan beş bölümde tarayıcı en
 eski bağlamı, yani oyunun kendisini düşürüyordu; oyun duraklıyordu.
+
+## 68 (1.21) — kısa 6. bölüm
+
+6. bölümün tahtası 26 sıradan 14'e indi, saati bollaştı (README, "31 Aralık:
+6. bölüm kısaldı"). 29 yükleme öncesi ölçümün hepsi geçti, telefonda
+denenmedi. Etkinlik satırı duruyor: 67'yi atlayan oyuncu onu da görsün.
+Paketin kopyası: `paketler/fruithole-68-1.21.aab`. On dilde:
+
+```
+<en-US>
+- Level 6 is shorter and easier to read: the whole spiral now fits on the first screen
+- Coming February 1 to 15: Valentine's Day levels with hearts, roses and a hole you can only earn during the event 💖
+</en-US>
+<tr-TR>
+- 6. bölüm kısaldı: sarmalın tamamı artık ilk ekranda görünüyor
+- 1-15 Şubat'ta geliyor: kalpli, güllü Sevgililer Günü bölümleri ve yalnızca etkinlikte kazanılan bir delik 💖
+</tr-TR>
+<es-419>
+- El nivel 6 es más corto y claro: ahora ves toda la espiral desde el principio
+- Del 1 al 15 de febrero: niveles de San Valentín con corazones, rosas y un agujero que solo se gana durante el evento 💖
+</es-419>
+<es-ES>
+- El nivel 6 es más corto y claro: ahora ves toda la espiral desde el principio
+- Del 1 al 15 de febrero: niveles de San Valentín con corazones, rosas y un agujero que solo se gana durante el evento 💖
+</es-ES>
+<pt-BR>
+- O nível 6 ficou mais curto e claro: agora você vê a espiral inteira desde o início
+- De 1 a 15 de fevereiro: níveis de São Valentim com corações, rosas e um buraco que só dá para ganhar durante o evento 💖
+</pt-BR>
+<id>
+- Level 6 lebih pendek dan jelas: seluruh spiral kini terlihat sejak awal
+- 1-15 Februari: level Valentine dengan hati, mawar, dan lubang yang hanya bisa didapat selama acara 💖
+</id>
+<ru-RU>
+- Уровень 6 стал короче и понятнее: вся спираль видна с самого начала
+- С 1 по 15 февраля: уровни ко Дню святого Валентина с сердечками, розами и дырой, которую можно получить только во время события 💖
+</ru-RU>
+<hi-IN>
+- लेवल 6 अब छोटा और साफ़ है: पूरा सर्पिल शुरू से ही दिखता है
+- 1 से 15 फ़रवरी: दिलों और गुलाबों वाले वैलेंटाइन लेवल, और एक छेद जो सिर्फ़ इवेंट में मिलता है 💖
+</hi-IN>
+<de-DE>
+- Level 6 ist kürzer und klarer: Die ganze Spirale ist jetzt von Anfang an zu sehen
+- 1. bis 15. Februar: Valentinstag-Level mit Herzen, Rosen und einem Loch, das es nur während des Events gibt 💖
+</de-DE>
+<fr-FR>
+- Le niveau 6 est plus court et plus lisible : toute la spirale est visible dès le début
+- Du 1er au 15 février : des niveaux de Saint-Valentin avec des cœurs, des roses et un trou à gagner uniquement pendant l'événement 💖
+</fr-FR>
+```
