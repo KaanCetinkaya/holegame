@@ -1,4 +1,4 @@
-# Öteki dillerin mağaza sayfası — 30 Aralık 2026  *(30 Aralık'ta yayına girdi; görseller 31 Aralık'tan beri incelemede)*
+# Öteki dillerin mağaza sayfası — 30 Aralık 2026  *(30 Aralık'ta yayına girdi; görseller 31 Aralık'ta)*
 
 İngilizce sayfa 29 Aralık'ta "Black Hole Fruit Game" oldu (`magaza-oneri.md`).
 Buradaki metinler aynı işi öteki dokuz dilde yapıyor. **Kaan 30 Aralık'ta
@@ -8,7 +8,7 @@ Türkçe, İspanyolca ve Portekizce görseller 30 Aralık'ta çekildi:
 `store/dil/<tr|es|pt>/` (telefon) ve `tablet/` altında, sekizer kare. Yeniden
 çekmek için `make-shots.mjs --dil=tr`. 67
 yayına girdikten sonra, 31 Aralık'ta dört listeye (tr-TR, es-419, es-ES,
-pt-BR) yüklenip **incelemeye gönderildi**. İspanyolca set iki listede ortak.
+pt-BR) yüklenip gönderildi, aynı gün **yayına girdi**. İspanyolca set iki listede ortak.
 
 ## Neye bakıldı
 

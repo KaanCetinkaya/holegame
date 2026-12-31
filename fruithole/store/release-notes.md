@@ -1051,7 +1051,7 @@ Aynı sürümde bir düzeltme: her bölüm sonunda üç WebGL bağlamı açılı
 bırakılmıyordu (`renderIcons`). Art arda kazanılan beş bölümde tarayıcı en
 eski bağlamı, yani oyunun kendisini düşürüyordu; oyun duraklıyordu.
 
-## 68 (1.21) — kısa 6. bölüm
+## 68 (1.21) — kısa 6. bölüm  *(31 Aralık'ta üretim incelemesine gönderildi, %100)*
 
 6. bölümün tahtası 26 sıradan 14'e indi, saati bollaştı (README, "31 Aralık:
 6. bölüm kısaldı"). 29 yükleme öncesi ölçümün hepsi geçti, telefonda
