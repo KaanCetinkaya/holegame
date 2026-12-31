@@ -1409,10 +1409,31 @@ ortamKur();
 // Telefon belleği daraldığında ekran kartı bağlamı düşebiliyor: resim donuyor
 // ama saat işliyordu ve oyuncu göremediği bir turu kaybediyordu. Dokuları
 // three kendisi geri yüklüyor; ortam haritası GPU'da üretildiği için bizden.
+//
+// Bağlam açılışın ilk saniyelerinde de düşüp hemen dönebiliyor. İlk meyveye
+// varılmadıysa ya da parkur ilk derste bekliyorsa kaybedilecek bir şey yok:
+// oyun kendisi sürüyor. Yoksa yeni oyuncunun gördüğü ilk ekran, basmadığı
+// bir duraklatma oluyordu (`slilk` yakaladı, 1 Ocak 2027). Perde yalnızca
+// bağlam üç saniyede dönmezse çıkıyor (ölçülen dönüş 1 saniye).
+let baglamDurdu = false, baglamSaat = 0;
 renderer.domElement.addEventListener('webglcontextlost', () => {
-  if (state === 'playing') { state = 'paused'; showScreen('pause'); }
+  if (state !== 'playing') return;
+  baglamDurdu = ders || dist < 0;
+  state = 'paused';
+  if (!baglamDurdu) { showScreen('pause'); return; }
+  clearTimeout(baglamSaat);
+  baglamSaat = setTimeout(baglamPerde, 3000);
 });
-renderer.domElement.addEventListener('webglcontextrestored', ortamKur);
+function baglamPerde() {
+  clearTimeout(baglamSaat);
+  if (baglamDurdu && state === 'paused') showScreen('pause');
+  baglamDurdu = false;
+}
+renderer.domElement.addEventListener('webglcontextrestored', () => {
+  ortamKur();
+  if (baglamDurdu && state === 'paused' && !document.hidden) { baglamDurdu = false; $('resumeBtn').click(); }
+  baglamPerde();                 // arka plandayken döndüyse perde bekliyor
+});
 
 const sky = new THREE.Mesh(
   new THREE.PlaneGeometry(150, SKY_H),

@@ -241,15 +241,24 @@ const VAKA = {
   },
   'ekran kartı düşünce tur duruyor': async (ok, ac) => {
     const pg = await ac();
-    const d = await pg.evaluate(async () => {
+    const dene = (ileri, bekle = 0) => pg.evaluate(async ([ileri, bekle]) => {
       window.sliceStart(6);
+      for (let i = 0; i < 600 && ileri && window.sliceProbe().dist < 5; i++) { window.sliceAutoPlay(); window.sliceStep(1 / 60); }
       const c = document.querySelector('canvas'), x = c.getContext('webgl2').getExtension('WEBGL_lose_context');
-      x.loseContext(); await new Promise(r => setTimeout(r, 300));
-      const s = window.sliceProbe().state;
-      x.restoreContext(); await new Promise(r => setTimeout(r, 300));
-      return s;
-    });
-    ok(d === 'paused', 'duraklatıldı', d);
+      const olay = ad => new Promise(r => c.addEventListener(ad, () => setTimeout(r, 50), { once: true }));
+      let b = olay('webglcontextlost'); x.loseContext(); await b;
+      const dustu = window.sliceProbe().state;
+      const perde = () => [...document.querySelectorAll('.screen.show')].map(e => e.id).join(',');
+      const kisa = perde();
+      if (bekle) await new Promise(r => setTimeout(r, bekle));
+      const uzun = perde();
+      b = olay('webglcontextrestored'); x.restoreContext(); await b;
+      return { dustu, dondu: window.sliceProbe().state, kisa, uzun, perde: perde() };
+    }, [ileri, bekle]);
+    const orta = await dene(true), bas = await dene(false), gec = await dene(false, 3500);
+    ok(orta.dustu === 'paused' && orta.dondu === 'paused', 'tur ortasında duraklatıldı, oyuncuyu bekliyor', JSON.stringify(orta));
+    ok(bas.dustu === 'paused' && bas.dondu === 'playing' && !bas.kisa && !bas.perde, 'ilk meyveden önce düşüp dönünce oyun kendisi sürüyor', JSON.stringify(bas));
+    ok(gec.uzun === 'pause' && gec.dondu === 'paused' && gec.perde === 'pause', 'üç saniyede dönmezse perde çıkıyor ve bekliyor', JSON.stringify(gec));
   },
 };
 

@@ -192,15 +192,14 @@ const son = await pg.evaluate(async () => {
   // değinceye kadar yeniden deneniyor.
   let state = null, baslik = '';
   for (let deneme = 0; deneme < 12; deneme++) {
-    await new Promise(res => {
-      const t = setInterval(() => {
-        window.sliceSetTarget(m.y);
-        if (window.sliceProbe().state !== 'playing' || window.sliceProbe().dist > m.d + 3) {
-          clearInterval(t); res();
-        }
-      }, 16);
-      setTimeout(() => { clearInterval(t); res(); }, 20000);
-    });
+    // Saatle değil adımla: kare en fazla 0.05 saniye ilerliyor, yani betikler
+    // yan yana koşarken 20 saniyelik gerçek süre mayına varmaya yetmiyordu
+    // ve kapı "playing" diye düşüyordu (1 Ocak).
+    for (let i = 0; i < 6000; i++) {
+      window.sliceSetTarget(m.y);
+      const p = window.sliceStep(1 / 60);
+      if (p.state !== 'playing' || p.dist > m.d + 3) break;
+    }
     state = window.sliceProbe().state;
     baslik = document.getElementById('overTitle').textContent;
     if (state === 'over' && baslik.includes('mine')) break;

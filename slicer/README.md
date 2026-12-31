@@ -1228,6 +1228,9 @@ kapısı `scratchpad/slhata.mjs` (~20 saniye); eski yapımda düşüyorlar. Sür
   hedefi alamıyordu. Reklamla devam edilen turun kesimleri iki kez
   sayılıyordu.
 - **Ekran kartı bağlamı** düşünce resim donuyor, tur işlemeye devam ediyordu.
+  Şimdi tur duruyor. İlk meyveden önce ya da ilk derste düşerse perde
+  çıkmadan bekliyor ve bağlam dönünce kendisi sürüyor; yoksa yeni oyuncunun
+  ilk gördüğü ekran basmadığı bir duraklatma oluyordu.
 - **Küçükler.** İlk dersi bırakanın yazısı menünün altında kalıyordu; dil
   değişince bölüm etiketi ve kurulu hatırlatma eski dilde kalıyordu;
   duraklatma düğmesi fareyle çalışmıyordu.

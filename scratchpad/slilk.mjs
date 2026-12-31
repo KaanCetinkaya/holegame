@@ -50,6 +50,9 @@ await pg.addInitScript(() => localStorage.clear());
 await pg.goto('http://localhost:8627/', { waitUntil: 'load' });
 await pg.waitForFunction(() => typeof window.sliceProbe === 'function', null, { timeout: 30000 });
 await pg.waitForTimeout(600);
+// Taze tarayıcıda yazılım ekran kartı bir kez düşüp dönebiliyor; oyun o
+// saniyede duruyor ve kendisi sürmeli. Sürmezse ilk kapı düşüyor.
+await pg.waitForFunction(() => window.sliceProbe().state === 'playing', null, { timeout: 10000 }).catch(() => {});
 
 const ekranlar = () => pg.evaluate(() =>
   [...document.querySelectorAll('.screen.show')].map(e => e.id).join(','));
