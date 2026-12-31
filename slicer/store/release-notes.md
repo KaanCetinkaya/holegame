@@ -9,7 +9,7 @@ beri değişti, ve kapalı testteki kişinin neye bakacağını söyleyen tek
 
 ---
 
-## Bu sürüm (sürüm kodu 15)
+## Bu sürüm (sürüm kodu 15) — 1 Ocak 2027'de kapalı test incelemesine gönderildi
 
 4. bölümden sonrası (`scratchpad/slorta.mjs` ve `scratchpad/slgec.mjs`, README
 "4-15. bölümler" ve "16. bölüm ve sonrası") ve hata avı

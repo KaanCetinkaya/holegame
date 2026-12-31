@@ -226,7 +226,7 @@ It is complete: endless levels, six blades, nine goals, a daily challenge, offli
 
 *Bu sefer neleri farklı yaptınız?* (241 karakter)
 ```
-Since the 17 December review, builds 9 to 14 shipped to testers: a daily challenge, a leaderboard, more blade looks to collect and a gentler first minute. I also simulated a slow player and removed difficulty jumps at levels 18-26 and 30-33.
+Since the 17 December review, builds 9 to 15 shipped to testers: a daily challenge, a leaderboard, more blade looks to collect and a gentler first minute. I also simulated a slow player and removed difficulty jumps at levels 18-26 and 30-33.
 ```
 
 Başvurudan önce:
