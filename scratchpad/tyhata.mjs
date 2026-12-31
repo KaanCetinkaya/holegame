@@ -213,7 +213,9 @@ const VAKA = {
     await pg.evaluate(async () => { document.getElementById('closeMenu').click(); await null;
       document.getElementById('menuBtn').click(); });
     await uyu(300);
-    ok(await pg.evaluate(() => !!history.state?.mw), 'peş peşe açılan pencerede de geri tuşu oyundan çıkarmıyor');
+    await pg.goBack({ waitUntil: 'commit' }).catch(() => {}); await uyu(300);
+    const son = await pg.evaluate(() => document.getElementById('menu')?.classList.contains('show'));
+    ok(son === false, 'peş peşe açılan pencereyi de geri tuşu kapatıyor, oyundan çıkmıyor', `menü açık: ${son}`);
     return pg;
   },
   async 'panel: parası yetmeyen oyuncuya MAX fiyatı yazıyor'(ok) {
