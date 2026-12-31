@@ -7310,3 +7310,35 @@ yerinde, beş **ayrı** bölüm kazanan kaplamayı hep saklıyor.
   bölümü): 49'u da bitti, ortanca %44, en sıkısı 271. bölüm %74. Kapı %90.
 
 **Ölçen dosyalar `scratchpad/holesevgi.mjs` ve `holenotif.mjs`.**
+
+## Hata avı (31 Aralık 2026)
+
+Oyunun akışı baştan sona okundu. Buradakilerin çoğu `holehata`da kapıda
+(~1 dakika); betik eski kodda koşturuldu ve on dört başlığın hepsi düştü.
+Kapısı olmayanların yanında **(ölçülmedi)** yazıyor.
+
+- **Harita.** Eski bir bölümü tekrar oynayıp menüye dönen oyuncu o bölümde
+  kalıyordu: sonrası kilitleniyor, OYNA eski bölümü açıyordu.
+- **Günlük koşu menüde bitmiyordu.** Mağaza bütün yükseltmeleri sıfır gösterip
+  dolmuşu bir daha satıyordu.
+- **Son meyve** deliğe düşerken saat biterse bölüm kayıp sayılıyordu; o anda
+  duraklatılırsa bölüm hiç bitmiyordu.
+- **Devam reklamı** yüklenirken Tekrar'a basanın yeni turu 15 saniyeye
+  iniyordu. İki katı düğmelerinde aynı bekleyiş ödülü iki kez veriyordu.
+- **Ara reklam** ilk yüklemede düşerse bütün oturum gelmiyordu; açıkken oyun
+  arkada akıyordu.
+- **Satın alımları geri yükle** cevabını hiç göstermiyordu.
+- **Gün değişimi.** Oyunu kapatmayana ertesi gün ödül gelmiyordu; yaz
+  saatinin bittiği gece seri kırılıyordu; gece yarısını geçen günlük koşu
+  ertesi güne yazılıyordu.
+- **Sayaçlar.** Kaybedilen turda yenen meyveler, oyun kapanınca görevlerden
+  siliniyordu.
+- **Güçlendiriciler** işe yaramayacağı yerde de harcanıyordu, mıknatısın süresi
+  duraklamada akıyordu, yazıları her dilde İngilizceydi.
+- **Üst üste binenler.** Puan sorusu sonraki bölümün üstüne açılıyordu.
+- **Tahta.** Ulaşılmayan meyveyi ayıklama önceki bölümün deliğiyle
+  yapılıyordu; aynı tohum iki tahta verebiliyordu. Bulmacadan çıkınca menü
+  bulmacanın kadrajında kalıyordu.
+- **(ölçülmedi)** Merdane düşüş sırasında yanlış yerde duruyordu; mıknatısın
+  çektiği meyve yerinde görünüyordu; ücretsiz sandığın sayacı açıkken
+  ilerlemiyordu; reklam kaldırma alınırken açılan banner kalıyordu.

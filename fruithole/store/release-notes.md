@@ -1116,6 +1116,7 @@ Blossom Days are coming to Peelo! 🌸
 - March 20 to April 4: every fourth level turns into a flower meadow
 - New things to swallow: ladybugs, butterflies, bees, frogs and a giant blossom tree
 - Win 5 blossom levels to earn the Blossom hole. It can only be earned during the event, and it's yours to keep
+- Many bug fixes
 </en-US>
 <tr-TR>
 Peelo'ya Çiçek Günleri geliyor! 🌸
@@ -1123,6 +1124,7 @@ Peelo'ya Çiçek Günleri geliyor! 🌸
 - 20 Mart - 4 Nisan: her dört bölümden biri çiçekli bir çayır
 - Yutacak yeni şeyler: uğur böcekleri, kelebekler, arılar, kurbağalar ve çiçek açmış dev bir ağaç
 - 5 çiçekli bölüm kazan, Çiçekli delik senin olsun. Yalnızca etkinlikte kazanılıyor ve hep sende kalıyor
+- Birçok hata düzeltildi
 </tr-TR>
 <es-419>
 ¡Llegan los Días de flores a Peelo! 🌸
@@ -1130,6 +1132,7 @@ Peelo'ya Çiçek Günleri geliyor! 🌸
 - Del 20 de marzo al 4 de abril, uno de cada cuatro niveles es un prado de flores
 - Cosas nuevas que tragar: mariquitas, mariposas, abejas, ranas y un árbol gigante en flor
 - Gana 5 niveles de flores y consigue el agujero de flores. Solo durante el evento, y es tuyo para siempre
+- Muchos errores corregidos
 </es-419>
 <es-ES>
 ¡Llegan los Días de flores a Peelo! 🌸
@@ -1137,6 +1140,7 @@ Peelo'ya Çiçek Günleri geliyor! 🌸
 - Del 20 de marzo al 4 de abril, uno de cada cuatro niveles es un prado de flores
 - Cosas nuevas que tragar: mariquitas, mariposas, abejas, ranas y un árbol gigante en flor
 - Gana 5 niveles de flores y consigue el agujero de flores. Solo durante el evento, y es tuyo para siempre
+- Muchos errores corregidos
 </es-ES>
 <pt-BR>
 Os Dias floridos chegam ao Peelo! 🌸
@@ -1144,6 +1148,7 @@ Os Dias floridos chegam ao Peelo! 🌸
 - De 20 de março a 4 de abril, um em cada quatro níveis vira um campo de flores
 - Novidades para engolir: joaninhas, borboletas, abelhas, sapos e uma árvore gigante em flor
 - Vença 5 níveis de flores e ganhe o buraco de flores. Só durante o evento, e é seu para sempre
+- Muitos erros corrigidos
 </pt-BR>
 <id>
 Hari Bunga hadir di Peelo! 🌸
@@ -1151,6 +1156,7 @@ Hari Bunga hadir di Peelo! 🌸
 - 20 Maret-4 April: satu dari empat level menjadi padang bunga
 - Hal baru untuk ditelan: kepik, kupu-kupu, lebah, katak, dan pohon bunga raksasa
 - Menangkan 5 level bunga untuk mendapat lubang bunga. Hanya selama acara, dan jadi milikmu selamanya
+- Banyak perbaikan bug
 </id>
 <ru-RU>
 Дни цветения в Peelo! 🌸
@@ -1158,6 +1164,7 @@ Hari Bunga hadir di Peelo! 🌸
 - С 20 марта по 4 апреля каждый четвёртый уровень превращается в цветочный луг
 - Новые предметы: божьи коровки, бабочки, пчёлы, лягушки и гигантское цветущее дерево
 - Пройди 5 уровней с цветочками и получи дыру с цветочками. Только во время события, и она останется у тебя навсегда
+- Исправлено много ошибок
 </ru-RU>
 <hi-IN>
 Peelo में फूलों के दिन! 🌸
@@ -1165,6 +1172,7 @@ Peelo में फूलों के दिन! 🌸
 - 20 मार्च से 4 अप्रैल: हर चौथा लेवल फूलों का मैदान
 - निगलने के लिए नई चीज़ें: लेडीबग, तितलियाँ, मधुमक्खियाँ, मेंढक और फूलों वाला विशाल पेड़
 - 5 फूल वाले लेवल जीतो और फूल वाला छेद पाओ। सिर्फ़ इवेंट के दौरान, और हमेशा तुम्हारा
+- कई गड़बड़ियाँ ठीक की गईं
 </hi-IN>
 <de-DE>
 Blütentage bei Peelo! 🌸
@@ -1172,6 +1180,7 @@ Blütentage bei Peelo! 🌸
 - 20. März bis 4. April: Jedes vierte Level wird zur Blumenwiese
 - Neues zum Verschlucken: Marienkäfer, Schmetterlinge, Bienen, Frösche und ein riesiger Blütenbaum
 - Gewinne 5 Blüten-Level und hol dir das Blüten-Loch. Nur während des Events, und es bleibt für immer deins
+- Viele Fehler behoben
 </de-DE>
 <fr-FR>
 Les Jours fleuris arrivent dans Peelo ! 🌸
@@ -1179,5 +1188,6 @@ Les Jours fleuris arrivent dans Peelo ! 🌸
 - Du 20 mars au 4 avril, un niveau sur quatre devient une prairie fleurie
 - À avaler : des coccinelles, des papillons, des abeilles, des grenouilles et un arbre en fleurs géant
 - Gagne 5 niveaux à fleurs pour obtenir le trou à fleurs. Seulement pendant l'événement, et il est à toi pour toujours
+- De nombreux bugs corrigés
 </fr-FR>
 ```
