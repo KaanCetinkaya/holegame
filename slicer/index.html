@@ -1396,7 +1396,7 @@ const SKY_H = 62;
 //
 // Bütün `MeshStandardMaterial`'lar bundan payını alıyor — meyvelerin
 // kabuğundaki hafif parlaklık da buradan geliyor.
-{
+function ortamKur() {
   const eq = skyTexture();
   eq.mapping = THREE.EquirectangularReflectionMapping;
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -1405,6 +1405,14 @@ const SKY_H = 62;
   pmrem.dispose();
   eq.dispose();
 }
+ortamKur();
+// Telefon belleği daraldığında ekran kartı bağlamı düşebiliyor: resim donuyor
+// ama saat işliyordu ve oyuncu göremediği bir turu kaybediyordu. Dokuları
+// three kendisi geri yüklüyor; ortam haritası GPU'da üretildiği için bizden.
+renderer.domElement.addEventListener('webglcontextlost', () => {
+  if (state === 'playing') { state = 'paused'; showScreen('pause'); }
+});
+renderer.domElement.addEventListener('webglcontextrestored', ortamKur);
 
 const sky = new THREE.Mesh(
   new THREE.PlaneGeometry(150, SKY_H),
@@ -2995,6 +3003,7 @@ let hamPuan = 0;               // günün parkurunun puanı, ölçeklenmeden (bk
 // açılışta çalışan bir satır, daha aşağıda duran bir bağı okuyor ve
 // oyun hiç açılmıyor.
 let oyunSaati = 0;
+let sayilanKesim = 0;          // bu turdan `stats.cuts`a yazılmış olan
 let runCoins = 0, revived = false, hitItem = null, paidOut = false;
 // Kaçıncı tur: reklam beklerken başka tura geçildi mi, buradan biliniyor.
 let turNo = 0;
@@ -3015,6 +3024,8 @@ function showScreen(name) {
   for (const k in screens) screens[k].classList.toggle('show', k === name);
   $('hud').classList.toggle('show', name === null);
   $('barWrap').classList.toggle('show', name === null);
+  // İlk dersi yarıda bırakanın yazısıyla parmağı menünün altında kalıyordu.
+  if (name === 'menu') { $('parmak').classList.remove('show'); $('hint').classList.remove('show'); }
   // Gün tur ortasında döndüyse ödül menüye varınca çıkıyor; günde bir kez
   // yoklanıyor, yoksa geri tuşuyla kapatılan ekran hemen yeniden açılırdı.
   // Yeni oyuncu menüyü görmeden bölüme giriyor; ödül onu da burada buluyor.
@@ -3044,13 +3055,16 @@ function showScreen(name) {
 // `history.pushState` bir dizide tanımsız, çağrı `TypeError` atıyor,
 // try/catch onu yutuyordu ve geri tuşu hiç çalışmıyordu — sessizce.
 // Ölçüm (`slgeri`) bunu "geçmişe bir girdi kondu" düşerek söyledi.
-let geriDerin = false;
+// Sayfa bizim girdimizin üstündeyken yenilenmiş olabilir (bulut kaydı).
+let geriDerin = !!(window.history.state && window.history.state.sl);
 // Kendi temizliğimizle oyuncunun basışını ayırmak için: menüye
 // dönerken koyduğumuz girdiyi geri alıyoruz ve o da bir `popstate`
 // doğuruyor. Bayrak olmasa oyun o olayı "oyuncu geri bastı" sanardı.
 let geriAtiyor = false;
 function geriDerinMi() {
   if (document.querySelector('#bulutPerde.show')) return true;
+  // Ödül menünün **üstünde** açılıyor, yani aşağıdaki sorgu menüyü buluyor.
+  if ($('daily').classList.contains('show')) return true;
   // Teşhis perdesi bir `.screen` değil, o yüzden burada ayrıca
   // soruluyor: sorulmazsa menünün üstünde açık bir perdeyken geri
   // tuşu uygulamadan çıkıyor — testçi ekranı okurken.
@@ -3080,9 +3094,11 @@ function geriBas() {
   // açıkken geri tuşu onu kapatıyor, altındaki ekrana dokunmuyor.
   const perde = document.getElementById('tani');
   if (perde.classList.contains('show')) { perde.classList.remove('show'); return; }
+  // Ekranın tek düğmesi var ve geri tuşu da onu yapıyor: ödülü alıp kapatıyor.
+  if ($('daily').classList.contains('show')) { $('dOk').click(); return; }
   const a = document.querySelector('.screen.show');
   const id = a ? a.id : null;
-  if (id === 'map' || id === 'shop' || id === 'goals' || id === 'daily' ||
+  if (id === 'map' || id === 'shop' || id === 'goals' ||
       id === 'chal' || id === 'lookbook') {
     showScreen('menu'); return;
   }
@@ -3095,7 +3111,12 @@ function geriBas() {
   showScreen('menu');
 }
 addEventListener('popstate', () => {
-  if (geriAtiyor) { geriAtiyor = false; return; }
+  if (geriAtiyor) {
+    geriAtiyor = false;
+    // Girdi geri alınırken yeni bir ekran açıldıysa onunki de gitti.
+    if (geriDerin) { geriDerin = false; geriGuncelle(); }
+    return;
+  }
   // Tarayıcı girdiyi zaten attı; `geriGuncelle` gerekirse yenisini koyar.
   geriDerin = false;
   geriBas();
@@ -3384,7 +3405,7 @@ const iapHata = e => { _iapSon = String(e && (e.message || e.errorMessage) || e)
 function teslimEt(p, ode, jeton) {
   if (ode && p.altin && !(jeton && iap.odenen === jeton)) {
     coins += p.altin;
-    store.set('slicerush_coins', coins);
+    kasaYaz();
     if (jeton) iap.odenen = jeton;
   }
   iap[p.key] = true;
@@ -3641,6 +3662,7 @@ function checkDaily() {
       `<div class="d">${alindi ? '✓' : i + 1}</div><div class="c">${c}</div></div>`;
   }).join('');
   $('daily').classList.add('show');
+  geriGuncelle();
 }
 
 $('dOk').onclick = () => {
@@ -3661,6 +3683,7 @@ $('dOk').onclick = () => {
   // Ejder az önce açıldı: menüde bir nokta bırakmak yerine kendisini göster.
   if (!ejderdi && gorunumVar(EJDER)) { odulSonra = 0; looksAc(); }
   if (odulSonra) { const n = odulSonra; odulSonra = 0; bolumBaslat(n); }
+  geriGuncelle();
 };
 
 // ---------------------------------------------------------------------
@@ -3836,13 +3859,14 @@ function ipucuSec(n) {
 // Analitikte bölümle günün parkurunu ayıran alan; Fruit Hole'unkiyle aynı.
 const turKipi = () => gunlukGun ? 'daily' : 'story';
 
+const etiketYaz = () => { $('levelTag').textContent = gunlukGun ? T('chalTag') : T('levelTag', level); };
 function startLevel() {
   turNo++;
   temaUygula(level);
   if (gunlukGun) rast = tohumlu(gunlukGun);
   totalCuts = buildCourse(level);
   rast = () => Math.random();
-  cutCount = 0; streak = 0; runBest = 0; hamPuan = 0;
+  cutCount = sayilanKesim = 0; streak = 0; runBest = 0; hamPuan = 0;
   runCoins = 0; revived = false; hitItem = null; paidOut = false;
   dist = START_D;
   oyunSaati = 0;
@@ -3858,7 +3882,7 @@ function startLevel() {
     for (const gg of s.geos) gg.dispose();
   }
   shards.length = 0;
-  $('levelTag').textContent = gunlukGun ? T('chalTag') : T('levelTag', level);
+  etiketYaz();
   $('scoreTag').textContent = '🔪 0';
   $('coinTag').textContent = '🪙 0';
   $('bar').style.width = '0%';
@@ -3907,6 +3931,13 @@ const bedavaDevam = () => !!iap.remove_ads || (!gunlukGun && maxLevel <= 3);
 // run's takings unless the player continues. paidOut guards the double: the
 // clear screen's two buttons both bank, and without it a fast pair of taps
 // paid twice.
+//
+// Kasa ancak çıkışta artıyor (×2 onu ikiye katlıyor), ama kayıt beklemiyor:
+// bitiş ekranı açıkken uygulamayı kapatan oyuncu turun parasını kaybediyordu.
+function kasaYaz() {
+  const bekleyen = (state === 'clear' || state === 'over') && !paidOut ? runCoins : 0;
+  store.set('slicerush_coins', coins + bekleyen);
+}
 function bankCoins(mult) {
   if (paidOut) return 0;
   paidOut = true;
@@ -3914,7 +3945,7 @@ function bankCoins(mult) {
   coins += got;
   stats.coins += got;
   saveStats();
-  store.set('slicerush_coins', coins);
+  kasaYaz();
   refreshMenu();
   return got;
 }
@@ -3961,10 +3992,15 @@ function siradakiYaz() {
 function endRun(ok) {
   // Ömür boyu sayaçlar, turun iyi ya da kötü bitmesinden bağımsız: kesilen
   // kesilmiştir. Hedeflerin okuduğu yer burası.
-  stats.cuts += cutCount;
-  stats.runs += 1;
+  // Reklamla devam edilen tur buraya iki kez geliyor; ikincisinde yalnızca
+  // arada kesilenler ekleniyor.
+  stats.cuts += cutCount - sayilanKesim;
+  sayilanKesim = cutCount;
+  if (!revived) stats.runs += 1;
   if (ok) stats.cleared += 1;
   saveStats();
+  // Kombo da öyle: x10 yapıp sonra çarpan oyuncuya hedef açılmıyordu.
+  if (runBest > bestCombo) { bestCombo = runBest; store.set('slicerush_combo', bestCombo); }
   // Kaybetmenin sebebi de gidiyor: çubuk mu mayın mı. Bir bölümde
   // düşüş varsa hangisinin yaptığını ayırmak için.
   analitik('level_end', {
@@ -3981,7 +4017,6 @@ function endRun(ok) {
       starsByLvl[level] = Math.max(starsByLvl[level] || 0, stars);
       store.set('slicerush_stars', starsByLvl);
     }
-    if (runBest > bestCombo) { bestCombo = runBest; store.set('slicerush_combo', bestCombo); }
     // Only the frontier moves here. `level` advances when the player asks
     // for the next one, so clearing an old level again does not skip them
     // forward through levels they were replaying past.
@@ -4021,6 +4056,7 @@ function endRun(ok) {
     showScreen('over');
     sfx.crash();
   }
+  kasaYaz();
   refreshMenu();
 }
 
@@ -4029,28 +4065,35 @@ function endRun(ok) {
 // ---------------------------------------------------------------------
 // Relative rather than absolute: mapping the blade to where the finger is on
 // the screen means the thumb covers the blade for the whole run.
-let dragging = false, lastPointerY = 0;
+//
+// Her parmak kendi izini taşıyor. Tek bir son yükseklik tutulurken ekrana
+// değen ikinci parmak (avuç, öteki el) bıçağı uca fırlatıyor, kalkınca da ilk
+// parmağı sağır bırakıyordu.
+const parmaklar = new Map();
 
 app.addEventListener('pointerdown', e => {
-  if (state !== 'playing') return;
+  // Yakalanan fare tıklaması düğmeye değil sahneye gidiyor.
+  if (state !== 'playing' || e.target.closest('#pauseBtn')) return;
   audio();                       // OYNA'ya basmadan başlayan turda sesi açan ilk dokunuş bu
-  dragging = true;
-  lastPointerY = e.clientY;
-  app.setPointerCapture?.(e.pointerId);
+  parmaklar.set(e.pointerId, e.clientY);
+  try { app.setPointerCapture(e.pointerId); } catch {}
 });
 app.addEventListener('pointermove', e => {
-  if (!dragging || state !== 'playing') return;
+  const once = parmaklar.get(e.pointerId);
+  if (once === undefined) return;
+  // Dururken de izleniyor: devam edince aradaki yol birden eklenmesin.
+  parmaklar.set(e.pointerId, e.clientY);
+  if (state !== 'playing') return;
   // `level_start` ilk açılışta kendiliğinden gidiyor, yani "oyuncu başladı"
   // demek değil; onu bu olay söylüyor (Fruit Hole'daki gibi).
-  if (ilkTur === 1 && e.clientY !== lastPointerY) { ilkTur = 2; analitik('first_move', { level }); }
+  if (ilkTur === 1 && e.clientY !== once) { ilkTur = 2; analitik('first_move', { level }); }
   // A drag across the full height of the screen covers the whole lane, on
   // any screen: tie it to pixels and the game is twice as twitchy on a
   // tablet as on a phone.
-  targetY -= ((e.clientY - lastPointerY) / innerHeight) * (LANE_HIGH - LANE_LOW) * 1.7;
+  targetY -= ((e.clientY - once) / innerHeight) * (LANE_HIGH - LANE_LOW) * 1.7;
   targetY = Math.max(LANE_LOW, Math.min(LANE_HIGH, targetY));
-  lastPointerY = e.clientY;
 });
-const stopDrag = () => { dragging = false; };
+const stopDrag = e => { parmaklar.delete(e.pointerId); };
 app.addEventListener('pointerup', stopDrag);
 app.addEventListener('pointercancel', stopDrag);
 
@@ -4074,7 +4117,11 @@ document.addEventListener('visibilitychange', () => {
     last = performance.now();
     // Android uygulamayı günlerce açık tutuyor: ertesi gün geri dönen oyuncu
     // sayfayı yeniden yüklemiyor ve ödülünü hiç görmüyordu.
-    if (state === 'menu' && screens.menu.classList.contains('show')) checkDaily();
+    if (state === 'menu' && screens.menu.classList.contains('show')) { checkDaily(); refreshMenu(); }
+    if (screens.chal.classList.contains('show')) renderChal();
+    // Aynı sebeple: hatırlatma ve çevrimdışı kalan puan yeni bir açılış beklemesin.
+    hatirlatKur();
+    tabloGonder();
   }
 });
 
@@ -4124,6 +4171,7 @@ $('goalsClose').onclick   = () => showScreen('menu');
 // the blade is nudged past where it stood — dropping the player back in
 // front of the same obstacle at the same height is not a continue, it is the
 // same crash again.
+const DEVAM_SANIYE = 1.3;
 $('reviveBtn').onclick = async () => {
   const b = $('reviveBtn');
   if (b.disabled || revived) return;
@@ -4138,17 +4186,24 @@ $('reviveBtn').onclick = async () => {
   if (!gecerli()) return;
   if (!ok) { b.disabled = false; b.textContent = T('revive'); return; }
   revived = true;
-  if (hitItem) {
-    scene.remove(hitItem.mesh);
-    const i = items.indexOf(hitItem);
-    if (i >= 0) items.splice(i, 1);
-    hitItem = null;
-  }
   dist += 2.5;
+  // Çarpılanla birlikte ilk `DEVAM_SANIYE`nin engelleri de kalkıyor: parmak
+  // düğmeden ekrana dönene kadar bıçak çarptığı yükseklikte uçuyor. Ölçüldü:
+  // 0.9 saniye dokunmayan oyuncu 26-30. bölümlerde her iki devamdan birinde
+  // hemen yeniden ölüyordu, reklamı izlemiş olarak.
+  const temiz = dist + speed * DEVAM_SANIYE;
+  items = items.filter(it => {
+    if (it !== hitItem && (it.kind === 'fruit' || it.d < dist || it.d > temiz)) return true;
+    scene.remove(it.mesh);
+    if (it.shadow) scene.remove(it.shadow);
+    return false;
+  });
+  hitItem = null;
   streak = 0;
   history.length = 0;
   last = performance.now();
   state = 'playing';
+  kasaYaz();                     // tur sürüyor, parası yine turda
   showScreen(null);
 };
 
@@ -4175,7 +4230,9 @@ $('langBtn').onclick      = () => {
   store.set('slicerush_lang', dil);
   dilUygula();
   sesYaz();
+  etiketYaz();
   refreshMenu();
+  hatirlatKur();
 };
 sesYaz();
 $('pauseBtn').onclick     = () => { if (state === 'playing') { state = 'paused'; showScreen('pause'); } };
@@ -4188,15 +4245,22 @@ $('quitBtn').onclick      = () => {
 // the clear screen's own button meant quitting to the menu threw the level's
 // takings away without saying so.
 const leaveRun = () => { bankCoins(1); };
-$('retryBtn').onclick     = () => { leaveRun(); startLevel(); };
+// Gece yarısından sonra "tekrar" yeni günün parkuru: dünkünün puanı gitmiyor.
+const tekrar = () => {
+  leaveRun();
+  if (gunlukGun && gunlukGun !== dayNumber()) { gunlukGun = dayNumber(); level = chalZorluk(gunlukGun); }
+  startLevel();
+};
+$('retryBtn').onclick     = tekrar;
 // Günün parkurunda puan yarışı var, o yüzden hemen bir daha denenebiliyor.
-$('clearRetry').onclick   = () => { leaveRun(); startLevel(); };
+$('clearRetry').onclick   = tekrar;
 $('overQuitBtn').onclick  = () => { leaveRun(); state = 'menu'; refreshMenu(); showScreen('menu'); };
 $('nextBtn').onclick      = () => { leaveRun();
-  // Menüye hiç uğramayan yeni oyuncu günlük ödülü de görmezdi, oysa yarın
+  // Menüye hiç uğramayan oyuncu (yeni gelen, ya da oyunu dünden açık
+  // bırakan) günlük ödülü görmezdi, oysa yarın
   // gelmenin sebebi o. 2. bölümden sonra çıkıyor (3.'de bildirim izni var)
   // ve TOPLA doğrudan sonraki bölümü açıyor.
-  if (!gunlukGun && !gunYoklandi && maxLevel >= 3 && dayLast !== dayNumber()) {
+  if (!gunlukGun && gunYoklandi !== dayNumber() && maxLevel >= 3 && dayLast !== dayNumber()) {
     state = 'menu'; odulSonra = Math.min(level + 1, maxLevel);
     refreshMenu(); showScreen('menu');
     return;
@@ -5024,6 +5088,7 @@ refreshMenu();
 // doğrudan 1. bölümle açılıyor. Fruit Hole'daki açılışın aynısı.
 if (maxLevel === 1) { bolumBaslat(1); ilkTur = 1; }
 else checkDaily();
+geriGuncelle();
 iapYenile();
 hatirlatAc();
 if (TABLO_VAR) gamesGiris(true);

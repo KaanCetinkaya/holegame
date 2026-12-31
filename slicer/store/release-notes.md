@@ -11,24 +11,31 @@ beri değişti, ve kapalı testteki kişinin neye bakacağını söyleyen tek
 
 ## Bu sürüm (sürüm kodu 15)
 
-4-17. bölümler (`scratchpad/slorta.mjs`, README "4-15. bölümler").
+4-17. bölümler (`scratchpad/slorta.mjs`, README "4-15. bölümler") ve hata avı
+(`scratchpad/slhata.mjs`, README "Hata avı").
 
-### İngilizce — `en-US` (254 karakter)
+### İngilizce — `en-US` (437 karakter)
 
 ```
 • Levels 4 to 17 are fairer: more time to react between two gates and after a mine
 • Fewer long stretches with nothing to do
 • Every new obstacle now shows up in the level that introduces it
-• Fixed: the ad buttons could get stuck when an ad did not open
+• Carrying on after a crash gives you a clear start
+• Fixed: coins lost when closing the game on the result screen
+• Fixed: a second finger on the screen threw the blade off
+• Fixed: stuck ad buttons, and the daily reward not showing the next day
 ```
 
-### Türkçe — `tr-TR` (252 karakter)
+### Türkçe — `tr-TR` (417 karakter)
 
 ```
 • 4-17. bölümler daha adil: iki kapı arasında ve mayından sonra tepki verecek zaman var
 • Hiçbir şey olmayan uzun aralar azaldı
 • Her yeni engel, tanıtıldığı bölümde mutlaka çıkıyor
-• Düzeltildi: reklam açılmayınca reklam düğmeleri takılı kalabiliyordu
+• Çarpınca devam edenin önü bir süre açık
+• Düzeltildi: bitiş ekranında kapatınca altınlar kayboluyordu
+• Düzeltildi: ekrana değen ikinci parmak bıçağı savuruyordu
+• Düzeltildi: takılan reklam düğmeleri, ertesi gün çıkmayan günlük ödül
 ```
 
 ## Önceki sürüm (sürüm kodu 14)
@@ -285,4 +292,4 @@ Kapalı testte bakılacak şeyler (4'te çıkanlar; 5'in yenileri 8-10):
 10. **Hatırlatma** — üçüncü bölüm geçilince izin bir kez soruluyor, 19:00'a
     tek bildirim kuruluyor. Telefonda henüz denenmedi (1 Aralık).
 
-Ölçümler: `npm run test:slicer` (36 ölçüm betiği).
+Ölçümler: `npm run test:slicer` (37 ölçüm betiği).

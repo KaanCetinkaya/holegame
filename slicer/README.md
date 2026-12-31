@@ -64,6 +64,8 @@ Para **tur sonunda** banka yazılıyor, kesildikçe değil: çarpınca turun
 kazancı gidiyor, devam etmediğin sürece. Bitiş ekranından çıkan bütün yollar
 (sonraki bölüm, tekrar, ana menü) önce parayı yatırıyor — bunu yalnızca
 "×2 al" düğmesine bırakmak, menüye çıkanın kazancını sessizce çöpe atıyordu.
+Bitiş ekranı açıkken kapatılan oyun da kaybetmiyor: kayda turun parası
+eklenmiş hâli yazılıyor (`kasaYaz`), ×2 alınırsa üstüne yazılıyor.
 `paidOut` bayrağı ikinci ödemeyi engelliyor; onsuz hızlı iki dokunuş iki kez
 ödüyordu.
 
@@ -74,7 +76,8 @@ Yalnızca **ödüllü video**, iki yerde, ikisi de oyuncunun istemesiyle:
 - **Çarpınca devam et** — tur başına bir kez. Çarpılan demir parkurdan
   siliniyor ve bıçak durduğu yerin biraz ilerisine bırakılıyor: aynı engelin
   önüne aynı yükseklikte düşürmek devam etmek değil, aynı kazayı tekrar
-  yaşamaktır. İki hak vermek de bölümü sürüş değil sabır meselesine
+  yaşamaktır. Önündeki 1.3 saniyenin engelleri de kalkıyor (`DEVAM_SANIYE`):
+  parmak düğmeden ekrana dönene kadar bıçağı kimse yönetmiyor. İki hak vermek de bölümü sürüş değil sabır meselesine
   çeviriyor.
 - **Bölüm sonunda ×2 para.**
 
@@ -654,6 +657,7 @@ ikisini birden). Tek tek de koşturulabilir:
     node scratchpad/sltani.mjs    # teşhis perdesi: el hareketi, beş bölüm, oyun bozukken
     node scratchpad/slpuan.mjs    # puan isteği: doğru anda mı, sık mı, turun üstüne biniyor mu
     node scratchpad/slreklam.mjs  # reklam açılmazsa ya da geç açılırsa düğme, tur ve para doğru mu
+    node scratchpad/slhata.mjs    # hata avında bulunanlar geri gelmiş mi (aşağıda)
     node scratchpad/slbelge.mjs    # bu dosya oyunla aynı şeyi mi anlatıyor
 
 Sonuncusu belgenin bayatlayan kısımlarını ölçüyor: parça tablosu, betik
@@ -1176,6 +1180,36 @@ olmayan bir ad verilince **hepsini gizliyor ve hiçbirini göstermiyor** —
 düğme çalışıyor gibi görünüp boş bir sahne bırakıyor. Hedef ekranı bir tur
 böyle unutuldu ve testler bunu görmedi, çünkü hepsi probe okuyordu.
 `slicegoals.mjs` artık DOM'a da bakıyor.
+
+## Hata avı (31 Aralık 2026)
+
+Oyunun betiği baştan sona okundu, şüpheli yerler oyunda denendi. Hepsinin
+kapısı `scratchpad/slhata.mjs` (~20 saniye); eski yapımda düşüyorlar. Sürüm
+15 ile gidiyor.
+
+- **Para.** Bölüm bitince ya da çarpınca, ekrandan çıkmadan kapatılan oyun
+  turun parasını kaybediyordu.
+- **Reklamla devam.** Bıçak hemen yola çıkıyor, parmak ise düğmeden dönüyor:
+  0.9 saniye dokunmayan oyuncu 26. bölümde 50 devamın 19'unda, 30. bölümde
+  53'ün 25'inde hemen yeniden ölüyordu. Yakındaki engeller artık kalkıyor.
+- **İkinci parmak.** Ekrana değen ikinci parmak bıçağı şeridin ucuna atıyor,
+  kalkınca ilk parmak da bıçağı yönetemiyordu.
+- **Geri tuşu** günlük ödül ekranında oyunu kapatıyordu; şimdi ödülü alıyor.
+- **Gün değişimi.** Oyunu kapatmayan ve hep "sonraki bölüm" diyen oyuncu
+  ertesi günün ödülünü görmüyordu. Gece yarısından sonra "tekrar" dünün
+  parkurunu açıyordu. Parkur ekranı dünkü sonucu bugününki diye gösteriyordu.
+  Hatırlatma ve çevrimdışı biten parkurun puanı yeni bir açılış bekliyordu.
+- **Hedefler.** Kombo yalnızca biten turda sayılıyordu; x10 yapıp çarpan
+  hedefi alamıyordu. Reklamla devam edilen turun kesimleri iki kez
+  sayılıyordu.
+- **Ekran kartı bağlamı** düşünce resim donuyor, tur işlemeye devam ediyordu.
+- **Küçükler.** İlk dersi bırakanın yazısı menünün altında kalıyordu; dil
+  değişince bölüm etiketi ve kurulu hatırlatma eski dilde kalıyordu;
+  duraklatma düğmesi fareyle çalışmıyordu.
+
+Öteki iki oyunda çıkan türlerden burada **olmayanlar**: iki kez verilen reklam
+ödülü (`paidOut`), ödenmemiş alımın teslimi (`purchaseState`), pes edilmiş
+reklamın yeni tura açılması (sürüm 15'te zaten düzeltilmişti).
 
 ## Eksikler
 
