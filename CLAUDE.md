@@ -83,7 +83,7 @@ Slice Rush (35, 19 dakika), toplam **85 ölçüm, ~25 dakika**. Tek tek:
 `npm run test:tycoon`,
 `npm run test:slicer`. İkisinden önce `bulut` da koşuyor (üç oyunun bulut
 kaydı, ~1.5 dakika; tek başına `npm run test:bulut`). Fruit Hole ayrı, çünkü 93 ölçümü var:
-`npm run test:fruithole` yükleme öncesi bakılacak **29 ölçüm, ~44 dakika
+`npm run test:fruithole` yükleme öncesi bakılacak **30 ölçüm, ~45 dakika
 (Kaan'ın makinesinde ~48)**,
 `npm run test:fruithole:tam` hepsi (saatler). Hepsi birden:
 `npm run test:all`.
@@ -142,8 +142,13 @@ haberi telefona haftalar önceden kuruluyor ve yanlış kurulursa bunu o gün
 oyuncu görür. Kural günde **bir** bildirim; betik yedi ayrı günde sahte saatle
 eklentiye ne gönderildiğine bakıyor.
 
+Listeye `holehata` da eklendi (31 Aralık, ~1 dakika): hata avında bulunan on
+dört akış hatası (menüye dönüş, reklam yüklenirken basılan düğme, gün
+değişimi, duraklama). Reklamı ve Play'i betiğin yönettiği tek ölçüm o; akışa
+dair yeni bir hata bulununca `VAKA`ya bir madde yaz.
+
 Takımın süresinin neredeyse tamamı tek betikte: `holeboot` ~1000 saniye,
-kalan on yedisi toplam ~720. Sebebi ölçtüğü şey değil, **çizim**: altmış
+kalan on sekizi toplam ~720. Sebebi ölçtüğü şey değil, **çizim**: altmış
 bölümü altmışar kare oynatıyor ve bu konteynerde bir kare 300-450 ms.
 Bayrağı açmıyor ve açmamalı: aradığı şey "bu bölüm oynanırken bir yer
 patlıyor mu" ve çizim o yolun yarısı — `renderer.render` atlanırsa orada

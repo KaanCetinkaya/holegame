@@ -2572,9 +2572,11 @@ const METIN = {
   a_giant5d:  ['Clear the giants on 5 levels', '5 bölümde devleri temizle'],
   // Güçlendiriciler
   b_time:     ['Time', 'Süre'],
+  b_timed:    ['+{0} seconds', '+{0} saniye'],
   b_grow:     ['Grow', 'Büyüme'],
   b_growd:    ['Hole grows at once', 'Delik bir anda büyüyor'],
   b_magnet:   ['Super magnet', 'Süper mıknatıs'],
+  b_magnetd:  ['{0} seconds of strong pull', '{0} saniye güçlü çekim'],
   b_twister:  ['Twister', 'Kasırga'],
   b_twisterd: ['Sweeps everything around you', 'Çevrendeki her şeyi süpürüyor'],
   // Kaplamalar
@@ -2686,6 +2688,8 @@ const METIN = {
   buy:       ['Buy', 'Al'],
   freeLow:   ['free', 'bedava'],
   restored:  ['Purchases restored.', 'Satın alımlar geri yüklendi.'],
+  restoreNone:['Nothing to restore.', 'Geri yüklenecek satın alım yok.'],
+  restoreFail:['Google Play could not be reached. Try again later.', 'Google Play\'e ulaşılamadı. Biraz sonra yeniden dene.'],
   restoreApp:['Restoring works only in the app.', 'Geri yükleme yalnızca uygulamada çalışıyor.'],
   streakDay: ['Day {0} streak', '{0}. gün serisi'],
   streakBack:['Day {0} streak — come back tomorrow', '{0}. gün serisi — yarın yine gel'],
@@ -2899,9 +2903,11 @@ const CEVIRI = {
   a_giant5:  ['Trabajo pesado', 'Trabalho pesado', 'Kerja berat', 'Тяжёлая работа', 'भारी काम', 'Schwerarbeit', 'Poids lourd'],
   a_giant5d: ['Traga los gigantes en 5 niveles', 'Engula os gigantes em 5 níveis', 'Telan raksasa di 5 level', 'Проглоти гигантов на 5 уровнях', '5 लेवल में सारे विशाल फल निगलें', 'Schluck die Riesen in 5 Leveln', 'Avale les géants sur 5 niveaux'],
   b_time:    ['Tiempo', 'Tempo', 'Waktu', 'Время', 'समय', 'Zeit', 'Temps'],
+  b_timed:   ['+{0} segundos', '+{0} segundos', '+{0} detik', '+{0} секунд', '+{0} सेकंड', '+{0} Sekunden', '+{0} secondes'],
   b_grow:    ['Crecer', 'Crescer', 'Membesar', 'Рост', 'बढ़ो', 'Wachsen', 'Grandir'],
   b_growd:   ['El agujero crece al instante', 'O buraco cresce na hora', 'Lubang langsung membesar', 'Дыра сразу растёт', 'छेद तुरंत बड़ा होता है', 'Das Loch wächst sofort', 'Le trou grandit d’un coup'],
   b_magnet:  ['Superimán', 'Superímã', 'Magnet super', 'Супермагнит', 'सुपर चुंबक', 'Supermagnet', 'Super-aimant'],
+  b_magnetd: ['{0} segundos de atracción fuerte', '{0} segundos de atração forte', 'Tarikan kuat selama {0} detik', 'Сильное притяжение: {0} секунд', '{0} सेकंड तक तेज़ खिंचाव', '{0} Sekunden starker Sog', '{0} secondes d’attraction forte'],
   b_twister: ['Tornado', 'Tornado', 'Puting beliung', 'Смерч', 'बवंडर', 'Wirbelsturm', 'Tornade'],
   b_twisterd:['Barre todo a tu alrededor', 'Varre tudo ao seu redor', 'Menyapu semua di sekitarmu', 'Сметает всё вокруг', 'आसपास सब कुछ समेट लेता है', 'Fegt alles um dich herum weg', 'Balaie tout autour de toi'],
   s_classic: ['Clásico', 'Clássico', 'Klasik', 'Классика', 'क्लासिक', 'Klassisch', 'Classique'],
@@ -3082,6 +3088,8 @@ const CEVIRI = {
   buy:       ['Comprar', 'Comprar', 'Beli', 'Купить', 'खरीदें', 'Kaufen', 'Acheter'],
   freeLow:   ['gratis', 'grátis', 'gratis', 'бесплатно', 'मुफ़्त', 'gratis', 'gratuit'],
   restored:  ['Compras restauradas.', 'Compras restauradas.', 'Pembelian dipulihkan.', 'Покупки восстановлены.', 'खरीदारी वापस आ गई।', 'Käufe wiederhergestellt.', 'Achats restaurés.'],
+  restoreNone:['No hay nada que restaurar.', 'Não há nada para restaurar.', 'Tidak ada yang perlu dipulihkan.', 'Восстанавливать нечего.', 'वापस लाने को कुछ नहीं है।', 'Nichts wiederherzustellen.', 'Rien à restaurer.'],
+  restoreFail:['No se pudo conectar con Google Play. Inténtalo más tarde.', 'Não foi possível conectar ao Google Play. Tente mais tarde.', 'Google Play tidak dapat dihubungi. Coba lagi nanti.', 'Не удалось связаться с Google Play. Попробуйте позже.', 'Google Play से संपर्क नहीं हो सका। बाद में फिर कोशिश करें।', 'Google Play ist nicht erreichbar. Versuche es später noch einmal.', 'Google Play est injoignable. Réessaie plus tard.'],
   restoreApp:['Restaurar solo funciona en la app.', 'Restaurar só funciona no app.', 'Pemulihan hanya berfungsi di aplikasi.', 'Восстановление работает только в приложении.', 'वापस लाना सिर्फ़ ऐप में होता है।', 'Wiederherstellen geht nur in der App.', 'La restauration ne marche que dans l’appli.'],
   streakDay: ['Racha de {0} días', 'Sequência de {0} dias', '{0} hari beruntun', 'Серия: {0} дн.', '{0} दिन का सिलसिला', '{0} Tage in Folge', 'Série de {0} jours'],
   streakBack:['Racha de {0} días: vuelve mañana', 'Sequência de {0} dias: volte amanhã', '{0} hari beruntun: kembali besok', 'Серия: {0} дн. — возвращайся завтра', '{0} दिन का सिलसिला — कल फिर आएँ', '{0} Tage in Folge: komm morgen wieder', 'Série de {0} jours : reviens demain'],
@@ -3497,9 +3505,17 @@ let forcedPattern = null;
 const chall = fhOku('fruithole_chall', {});
 function saveChall() { fhYaz('fruithole_chall', JSON.stringify(chall)); }
 function challKey() { return dayKey(new Date()); }
+// Bir günün anahtarından bir öncekininki. 24 saat çıkarmak yaz saatinin
+// başladığı ya da bittiği gece yanlış günü veriyor ve seri kırılıyordu.
+function oncekiGun(key) {
+  const [y, a, g] = key.split('-').map(Number);
+  return dayKey(new Date(y, a - 1, g - 1));
+}
 function ensureChall() {
   const key = challKey();
   if (chall.day === key) return;
+  // Kırılmış seri yeni koşuya kadar "5 günlük seri" diye durmasın.
+  if (chall.lastPlayed !== oncekiGun(key) && chall.lastPlayed !== key) chall.streak = 0;
   chall.day = key;
   chall.best = 0;
   chall.plays = 0;
@@ -3508,11 +3524,13 @@ function ensureChall() {
 // The streak counts days played, not days opened, and it is only moved on
 // the first finished run of a day — otherwise a second attempt would count
 // as a second day.
+//
+// `ensureChall` burada çağrılmıyor: koşu gece yarısını geçtiyse skor başladığı
+// günün, yani o tarlanın. Çağrılınca dünkü tarlanın skoru bugünün en iyisi
+// olarak yazılıyordu.
 function recordChall(score) {
-  ensureChall();
   if (!chall.plays) {
-    const yesterday = dayKey(new Date(Date.now() - 86400000));
-    chall.streak = chall.lastPlayed === yesterday ? (chall.streak || 0) + 1 : 1;
+    chall.streak = chall.lastPlayed === oncekiGun(chall.day) ? (chall.streak || 0) + 1 : 1;
     chall.lastPlayed = chall.day;
   }
   chall.plays++;
@@ -3523,7 +3541,9 @@ function recordChall(score) {
 }
 
 const upgrades = fhOku('fruithole_upgrades', {});
-UPGRADES.forEach(u => { if (!(u.id in upgrades)) upgrades[u.id] = 0; });
+// Üst sınır da: günlük koşudan sonra mağaza seviyeyi 0 sanıp dolmuş bir
+// yükseltmeyi bir kez daha satabiliyordu (bkz. `toMenu`).
+UPGRADES.forEach(u => { upgrades[u.id] = Math.min(upgMax(u), upgrades[u.id] || 0); });
 function saveUpgrades() { fhYaz('fruithole_upgrades', JSON.stringify(upgrades)); }
 // Upgrades are switched off for the whole of a daily run.
 //
@@ -3702,8 +3722,7 @@ function saveDaily() { fhYaz('fruithole_daily', JSON.stringify(daily)); }
 function ensureDaily() {
   const key = dayKey(new Date());
   if (daily.date === key) return;
-  const yesterday = dayKey(new Date(Date.now() - 86400000));
-  daily.streak = daily.date === yesterday ? (daily.streak || 0) + 1 : 1;
+  daily.streak = daily.date === oncekiGun(key) ? (daily.streak || 0) + 1 : 1;
   daily.date = key;
   daily.fruits = 0; daily.levels = 0; daily.stars = 0; daily.bestCombo = 0;
   daily.missions = [...MISSION_POOL]
@@ -3759,7 +3778,7 @@ const ACHIEVEMENTS = [
   // Hedef, oyundaki nesne sayısıyla birebir. Açıklamada sayı yazmıyor:
   // tema eklendiğinde 63 yazan bir cümle sessizce yalan olurdu. Sayının
   // kaydığını `holeawards.mjs` yakalıyor.
-  { id: 'findall',  icon: '🏅', name: 'Nothing left',  desc: 'Find every object', goal: 80, at: () => found.size, pay: 'banana', reward: 2000, after: 'find40' },
+  { id: 'findall',  icon: '🏅', name: 'Nothing left',  desc: 'Find every object', goal: 80, at: () => ALL_PROPS.filter(id => found.has(id)).length, pay: 'banana', reward: 2000, after: 'find40' },
 
   { id: 'streak7',  icon: '📆', name: 'Seven days',    desc: 'Reach a 7 day streak', goal: 7, at: () => daily.streak || 0, pay: 'lychee', reward: 900 },
 
@@ -3911,14 +3930,24 @@ let _interReady = false;
 
 async function adsInit() {
   if (!ADS_ON) return;
+  // Ara reklam yeni bölümün üstüne açılıyor. Android'de reklam ayrı bir ekran
+  // ama sayfa her cihazda "gizlendi" demiyor; durduran, eklentinin kendi olayı.
+  try { await _AdMob.addListener('interstitialAdShowed', () => { pauseGame(); music.stop(); }); } catch (e) { }
+  try { await _AdMob.addListener('interstitialAdDismissed', () => refreshMusic()); } catch (e) { }
   try { await _AdMob.initialize({ initializeForTesting: ADS_TESTING }); prepareInterstitial(); } catch (e) { }
 }
+let _interYukler = false;
 async function prepareInterstitial() {
-  if (!ADS_ON) return;
+  if (!ADS_ON || _interYukler) return;
+  _interYukler = true;
   try { await _AdMob.prepareInterstitial({ adId: AD_UNITS.interstitial }); _interReady = true; } catch (e) { _interReady = false; }
+  _interYukler = false;
 }
 async function showInterstitial() {
-  if (!ADS_ON || adsRemoved() || !_interReady) return;
+  if (!ADS_ON || adsRemoved()) return;
+  // Açılışta internet yoktuysa yükleme bir kez deneniyor ve oturum boyunca bir
+  // daha denenmiyordu. Sırası gelen reklam yoksa bir sonraki için yükleniyor.
+  if (!_interReady) { prepareInterstitial(); return; }
   // Reklamın ekranda olduğu aralık işaretleniyor: bağlam kaybı tam o sırada
   // olduysa defter söylesin. Reklam WebView'in önüne başka bir yüzey koyuyor
   // ve şüphelilerden biri bu.
@@ -3945,7 +3974,14 @@ const REWARD_WATCHDOG_MS = 90000;
 // ölçülünce, dönüş ekranının ikiye katlama hakkını sessizce yaktığı
 // çıktı.
 let adSim = null;
-async function _odulluReklam() {
+// Kaçıncı tur (menü de bir tur): reklam beklerken ekran değişti mi, buradan.
+let turNo = 0;
+// Aynı anda tek ödüllü reklam: iki istek aynı olayları dinliyor ve biri
+// ötekinin ödülünü alıyordu.
+let _reklamSurer = false;
+// `gecerli`: reklamı isteyen ekran hâlâ duruyor mu. Yükleme saniyeler sürüyor;
+// o arada "Tekrar" ya da "Menü" diyen oyuncunun önüne reklam çıkmasın.
+async function _odulluReklam(gecerli) {
   if (adSim !== null) return adSim;
   if (!ADS_ON) return true;
   return new Promise(async (resolve) => {
@@ -3966,14 +4002,22 @@ async function _odulluReklam() {
       await on('onRewardedVideoAdFailedToLoad', () => finish(false));
       await on('onRewardedVideoAdFailedToShow', () => finish(false));
       await _AdMob.prepareRewardVideoAd({ adId: AD_UNITS.rewarded });
+      if (done) return;
+      if (!gecerli()) { finish(false); return; }
+      // Bekçi baştan: yavaş yüklenen reklamın izlenme süresinden yemesin.
+      clearTimeout(timer);
+      timer = setTimeout(() => finish(got), REWARD_WATCHDOG_MS);
       await _AdMob.showRewardVideoAd();
     } catch (e) { finish(false); }
   });
 }
 // Ödüllü reklamın tek kapısı, ve analitiğin reklam satırı burada: hangi
 // teklifin (`where`) kaç kez açıldığı ve kaçında ödülün verildiği.
-async function showRewarded(where) {
-  const ok = await _odulluReklam();
+async function showRewarded(where, gecerli = () => true) {
+  if (_reklamSurer) return false;
+  _reklamSurer = true;
+  let ok = false;
+  try { ok = await _odulluReklam(gecerli); } finally { _reklamSurer = false; }
   analitik('ad_rewarded', { where: where || '?', ok: ok ? 1 : 0, level });
   return ok;
 }
@@ -3991,11 +4035,13 @@ async function showRewarded(where) {
 // isteğiyle izlediği, karşılığında bir şey aldığı bir reklam, kaldırılmasını
 // istediği reklam değil.
 async function watchAdFor(btn, grant) {
-  if (!btn || btn.disabled) return false;
+  if (!btn || btn.disabled || _reklamSurer) return false;
+  const tur = turNo;
   const was = btn.innerHTML;
   btn.disabled = true;
   btn.textContent = '…';
-  const ok = await showRewarded(btn.id || 'teklif');
+  const ok = await showRewarded(btn.id || 'teklif',
+    () => turNo === tur && btn.getClientRects().length > 0);
   btn.innerHTML = was;
   if (!ok) { btn.disabled = false; return false; }
   grant();
@@ -4241,6 +4287,8 @@ async function showBanner() {
     setAdPad(60);
     await _AdMob.showBanner({ adId: AD_UNITS.banner, adSize: 'ADAPTIVE_BANNER', position: 'BOTTOM_CENTER', margin: 0 });
     _bannerShown = true;
+    // Banner açılırken satın alındıysa `hideBanner` onu daha göremedi.
+    if (adsRemoved()) hideBanner();
   } catch (e) { setAdPad(0); }
 }
 async function hideBanner() {
@@ -4460,7 +4508,8 @@ async function purchase(product) {
 // fix — and it is also the second chance at consuming a pack whose consume
 // call did not land the first time.
 async function syncPurchases() {
-  if (!IAP_ON) return false;
+  if (!IAP_ON) return null;
+  let n = 0;                     // geri gelen ürün
   try {
     // Not restorePurchases(): on Android all it does is acknowledge every
     // purchase, which wipes the one sign that a pack was never delivered.
@@ -4472,6 +4521,7 @@ async function syncPurchases() {
       // "1" is paid. A pending payment (cash, say) is listed too, and nothing
       // is handed over until the money arrives.
       if (tx.purchaseState !== undefined && tx.purchaseState !== '1') continue;
+      n++;
       if (isConsumable(p)) {
         // Still owned means it was never consumed, so it was paid for and
         // never handed over. Grant it, then consume it so it can be bought
@@ -4494,9 +4544,9 @@ async function syncPurchases() {
     }
     saveIap();
     if (adsRemoved()) hideBanner();
-    return true;
+    return n;
   } catch (e) {
-    return false;
+    return -1;                   // Play'e ulaşılamadı
   }
 }
 // Kept under the old name because the Restore button calls it.
@@ -4742,8 +4792,11 @@ document.addEventListener('pointerdown', (e) => {
 // it too. Pausing puts the panel up, so coming back is a deliberate tap
 // instead of a scramble for a hole you left mid-drag.
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { pauseGame(); music.stop(); }
-  else refreshMusic();
+  if (document.hidden) { pauseGame(); music.stop(); return; }
+  refreshMusic();
+  // Oyunu hiç kapatmayan oyuncu da ertesi gün ödülünü görsün; başka bir ekran
+  // açıksa o kapanınca `showMenu` bakıyor.
+  if (state === 'menu' && [...document.querySelectorAll('.screen.show')].every(e => e === menuEl)) yeniGunBak();
 });
 
 // ---------------------------------------------------------------------
@@ -5158,14 +5211,17 @@ function peeloKonus() {
 function showMenu() {
   if (goalTagEl) goalTagEl.classList.remove('show');
   state = 'menu';
+  turNo++;
   refreshMusic();
   buildMenuDiorama();
+  fitCamera();          // bulmacadan ya da açılışın ortasından gelen geniş kadraj kalmasın
   buildMenuWallet();
   refreshMenuLevel();
   refreshTchestBtn();
   refreshDigerBtn();
   menuEl.classList.add('show');
   durakKartiKapat();
+  if (yeniGunBak()) return;
   peeloKonus();
 }
 function bumpCurrency(id, amount) {
@@ -5378,7 +5434,7 @@ function renderBoostShop() {
       iconHTML(BOOSTER_ICON[b.id], b.icon, 'ico') +
       `<span class="mid">` +
         `<span class="nm">${T('b_' + b.id)}</span>` +
-        `<div class="ds">${METIN['b_' + b.id + 'd'] ? T('b_' + b.id + 'd') : ''}</div>` +
+        `<div class="ds">${T('b_' + b.id + 'd', b.sayi)}</div>` +
         `<div class="own">${locked ? T('unlockAt', b.unlock) : T('ownedN', boosters[b.id] || 0)}</div>` +
       `</span>`;
 
@@ -5562,6 +5618,14 @@ function refreshGoalsBadge() {
 // no way to reach upgrades or goals again once a run has started.
 function toMenu() {
   state = 'menu';
+  // Günlük koşu burada bitiyor. Açık kalınca `upg()` menüde de 0 diyordu:
+  // mağaza bütün yükseltmeleri sıfır gösterip ilk seviyenin fiyatına satıyordu.
+  dailyRun = false;
+  forcedPattern = null;
+  // Eski bir bölümü tekrar oynarken çıkan oyuncu kendi bölümüne dönüyor.
+  // `level` o eski bölümde kalıyordu: harita ondan sonrasını kilitliyor, Oyna
+  // onu açıyor, güçlendiriciler ve kaplamalar kapanıyordu.
+  level = Math.max(level, parseInt(fhHam('fruithole_level') || '1', 10) || 1);
   refreshMusic();
   overlayEl.classList.remove('show');
   boosterBarEl.classList.remove('show');
@@ -5583,11 +5647,17 @@ document.getElementById('toMenuBtn').addEventListener('click', toMenu);
 // the countdown in one lump.
 // ---------------------------------------------------------------------
 let pausedFrom = null;
+let duraklaAn = 0;
+// Sayaçlar yalnızca kazanılan bölümde yazılıyordu: kaybedip oyunu kapatanın
+// yediği meyve görevlerden ve başarımlardan siliniyordu.
+function sayacYaz() { saveStats(); saveDaily(); }
 
 function pauseGame() {
   if (state !== 'playing') return;
   pausedFrom = state;
   state = 'paused';
+  duraklaAn = performance.now();
+  sayacYaz();
   refreshMusic();
   joyX = 0; joyY = 0; touchId = null;
   joyBaseEl.classList.remove('drag'); joyKnobEl.classList.remove('drag');
@@ -5611,7 +5681,14 @@ function resumeGame() {
   lastT = performance.now();
   state = pausedFrom || 'playing';
   pausedFrom = null;
+  // Mıknatıs ile zincir duvar saatine bakıyor; duraklama onlardan yemesin.
+  const durdu = lastT - duraklaAn;
+  if (magnetBoostUntil > duraklaAn) magnetBoostUntil += durdu;
+  lastEatAt += durdu;
   refreshMusic();
+  // Son meyve yutulurken duraklatıldıysa bitiş o anda sorulup geçiliyordu ve
+  // bölüm bir daha bitmiyordu (bulmacada saat de yok: sonsuza kadar).
+  if (levelDone()) onCleared();
 }
 
 // ---------------------------------------------------------------------
@@ -5662,6 +5739,9 @@ function geriDerinMi() {
   return state === 'playing' || state === 'paused' || !!geriAcikEkran();
 }
 function geriGuncelle() {
+  // Kapanan ekranın girdisi hâlâ geri alınıyor: şimdi konacak yenisini o geri
+  // alış silerdi. `popstate` gelince yeniden bakılıyor.
+  if (geriAtiyor) return;
   const derin = geriDerinMi();
   if (derin === geriDerin) return;
   if (derin) {
@@ -5681,13 +5761,14 @@ function geriBas() {
     const b = document.getElementById(GERI_EKRAN[id]);
     if (b && !b.disabled && !b.hidden) { b.click(); return; }
     document.getElementById(id).classList.remove('show');
-    showMenu();
+    // Grafik yokken "Devam" kapalı; turun göstergeleri menünün üstünde kalmasın.
+    if (id === 'pause') toMenu(); else showMenu();
     return;
   }
   if (state === 'playing') { pauseGame(); return; }
 }
 addEventListener('popstate', () => {
-  if (geriAtiyor) { geriAtiyor = false; return; }
+  if (geriAtiyor) { geriAtiyor = false; geriGuncelle(); return; }
   geriDerin = false;
   geriBas();
   geriGuncelle();
@@ -6137,12 +6218,14 @@ document.getElementById('shopClose').addEventListener('click', () => {
 });
 document.getElementById('restoreBtn').addEventListener('click', async (e) => {
   e.target.disabled = true;
-  const ok = await restorePurchases();
-  e.target.disabled = false;
-  document.getElementById('shopNote').textContent = ok
-    ? T('restored')
-    : T('restoreApp');
+  const btn = e.target;
+  const n = await restorePurchases();
+  btn.disabled = false;
+  // Önce liste: `renderShop` aynı satıra kendi notunu yazıyor ve cevap hiç
+  // görünmüyordu.
   renderShop();
+  document.getElementById('shopNote').textContent =
+    T(n === null ? 'restoreApp' : n < 0 ? 'restoreFail' : n ? 'restored' : 'restoreNone');
 });
 
 // ---------------------------------------------------------------------
@@ -6174,6 +6257,7 @@ function showDaily() {
 document.getElementById('daily2x').addEventListener('click', (e) => {
   if (daily.rewardClaimed) return;
   watchAdFor(e.currentTarget, () => {
+    if (daily.rewardClaimed) return;
     daily.rewardClaimed = true;
     saveDaily();
     bumpCurrency(daily.loot.type, daily.loot.amount * 2);
@@ -6206,6 +6290,16 @@ function maybeShowDaily() {
   ensureDaily();
   if (!playedBefore()) return false;
   return daily.rewardClaimed ? false : showDaily();
+}
+// Oyun açıkken gün döndüyse. Günlük ödül yalnızca açılışta çıkıyordu ve oyunu
+// arka planda tutan oyuncunun günü hiç sayılmıyor, serisi kırılıyordu.
+let _sonGun = daily.date;
+function yeniGunBak() {
+  ensureDaily();
+  if (_sonGun === daily.date) return false;
+  _sonGun = daily.date;
+  refreshGoalsBadge();
+  return maybeShowDaily();
 }
 
 document.getElementById('dailyBtn').addEventListener('click', () => {
@@ -6470,8 +6564,7 @@ const GL_LOG_MAX = 10;
 // yazılmadan ayırt edilemez, ve üçüncüsünde reklam hatırlanmıyordu.
 let _buildAt = 0;
 let _adUp = false;
-let glLog = [];
-try { glLog = JSON.parse(fhHam('fruithole_gllog') || '[]'); } catch (e) { }
+let glLog = fhOku('fruithole_gllog', []);
 function glLogYaz(tip, ek) {
   try {
     const bilgi = renderer && renderer.info;
@@ -25130,6 +25223,7 @@ function placeRival() {
 //     kalmayan bir şeyi isterse bölüm sessizce bitirilemez oluyor.
 function rivalCanEat(f) {
   if (f.eaten || f.bomb || f.prop || f.giant || f.colossus) return false;
+  if (!cards.length) return false;     // hedef tahtanın tamamı: yediği bölümü bitirilemez yapar
   const k = cards.find(c => c.type === f.type);
   if (!k) return true;
   const kalan = Math.max(0, k.need - k.got);
@@ -25304,6 +25398,9 @@ function placeRollers() {
     const mesh = ROLLER_GEO.clone(true);
     mesh.scale.setScalar(ROLLER_R);
     mesh.traverse(o => { if (o.isMesh) o.castShadow = true; });
+    // Yeri şimdiden: tahta dökülürken merdane kendi şeridinde değil, tahtanın
+    // ortasında duruyordu.
+    mesh.position.set(-yariBoy, 0, z);
     fieldGroup.add(mesh);
     rollers.push({ x: -yariBoy, z, r: ROLLER_R, mesh,
                    x0: -yariBoy, x1: yariBoy, yon: 1 });
@@ -26806,6 +26903,8 @@ const MAGNET_BOOST_REACH = 1.6;
 //
 // Sayısız olanlar ('Hole grows at once', 'Sweeps everything around you')
 // olduğu gibi duruyor: içinde çürüyecek bir sayı yok.
+BOOSTERS.find(b => b.id === 'time').sayi = BOOST_TIME_SEC;
+BOOSTERS.find(b => b.id === 'magnet').sayi = MAGNET_BOOST_MS / 1000;
 BOOSTERS.find(b => b.id === 'time').desc = `+${BOOST_TIME_SEC} seconds`;
 BOOSTERS.find(b => b.id === 'magnet').desc =
   `${MAGNET_BOOST_MS / 1000} seconds of strong pull`;
@@ -27302,7 +27401,7 @@ function fitCamera() {
   // İlk hâlinde görülmüyordu: delik koridorda doğuyor, koridor tahtanın sağ
   // ucunda, ve odalar ekranın solunda kalıyordu. Ekranda görünen tek şey boş
   // kum ve bir kaya duvarıydı — yani bulmaca ekranda hiç yoktu.
-  const halfH = (!dailyRun && isPuzzleLevel(level)) ? fieldHalfX + 0.5 : VIEW_HALF_X;
+  const halfH = (state !== 'menu' && !dailyRun && isPuzzleLevel(level)) ? fieldHalfX + 0.5 : VIEW_HALF_X;
   const halfV = halfH / aspect;
   camera.left = -halfH; camera.right = halfH;
   camera.top = halfV; camera.bottom = -halfV;
@@ -27497,7 +27596,7 @@ let state = 'menu';           // 'menu' | 'playing' | 'won' | 'lost'
 let timeLeft = 0;
 let lastWholeSecond = -1;
 let streak = 0, lastEatAt = -9999;
-let runStart = 0;
+let turSn = 0;                // oynanan saniye: duraklama ve reklam sayılmıyor
 let revivedThisLevel = false;
 // Bu bölümde saatin gerçekten işlediği saniye (canlanmadan sonrası dahil).
 // Analitiğe `time_used` / `time_pct` diye gidiyor: `holesaat` "saat gereğinin
@@ -28331,7 +28430,7 @@ function renderBoosters() {
     btn.className = 'slot' + (n <= 0 ? ' empty' : '');
     btn.innerHTML = iconHTML(BOOSTER_ICON[b.id], b.icon, 'ic3') +
       (n > 0 ? `<span class="badge">${n}</span>` : '');
-    btn.disabled = n <= 0;
+    btn.disabled = n <= 0 || (b.id === 'time' && missionKind === 'puzzle');
     btn.onclick = () => useBooster(b);
     boosterBarEl.appendChild(btn);
   });
@@ -28354,10 +28453,11 @@ function renderBoosters() {
 //     ödülü bu oyunda zincir. Tek tek yemiş gibi ödemek, aynı işi yapan iki
 //     yoldan birini sebepsiz ucuzlatırdı.
 const TWISTER_R = 4.5;
+const twisterAlir = () => fruits.filter(f =>
+  !f.eaten && !f.bomb && f.r <= holeRadius * 0.92 &&
+  Math.hypot(f.x - holeX, f.z - holeZ) <= TWISTER_R);
 function twister(now) {
-  const alinan = fruits.filter(f =>
-    !f.eaten && !f.bomb && f.r <= holeRadius * 0.92 &&
-    Math.hypot(f.x - holeX, f.z - holeZ) <= TWISTER_R);
+  const alinan = twisterAlir();
   // Zinciri tavana çıkarmak için hepsi aynı zaman damgasıyla yeniliyor:
   // `eatFruit` ardışıklığı `now - lastEatAt < 900` ile ölçüyor.
   for (const f of alinan) eatFruit(f, now);
@@ -28366,6 +28466,11 @@ function twister(now) {
 
 function useBooster(b) {
   if (state !== 'playing' || !boosterUnlocked(b) || (boosters[b.id] || 0) <= 0) return;
+  // Hiçbir şey yapmayacaksa harcanmıyor: bulmacada saat yok, delik tavanda,
+  // kasırganın alacağı meyve yok.
+  if ((b.id === 'time' && missionKind === 'puzzle') ||
+      (b.id === 'grow' && holeRadius >= HOLE_MAX) ||
+      (b.id === 'twister' && !twisterAlir().length)) { sfx.blocked(); return; }
   boosters[b.id]--;
   saveBoosters();
 
@@ -28382,13 +28487,14 @@ function useBooster(b) {
   } else if (b.id === 'grow') {
     holeRadius = Math.min(HOLE_MAX, holeRadius + 0.4);
   } else if (b.id === 'magnet') {
-    magnetBoostUntil = performance.now() + MAGNET_BOOST_MS;
+    // İkincisi birincinin kalanına ekleniyor, üstüne yazmıyor.
+    magnetBoostUntil = Math.max(performance.now(), magnetBoostUntil) + MAGNET_BOOST_MS;
   } else if (b.id === 'twister') {
     twister(performance.now());
   }
 
   sfx.booster();
-  flash(`${b.icon} ${b.desc}`);
+  flash(`${b.icon} ${T('b_' + b.id + 'd', b.sayi)}`);   // `b.desc` İngilizce
   renderBoosters();
 }
 
@@ -28461,7 +28567,7 @@ function startLevel() {
 // söz, tam okunması gereken oyuncuya hiç gösterilmiyordu. Kart yeni bir
 // durağın ilk girişinde, bir kez, oyunun içinde çıkıyor. Görülen en büyük
 // durak kayıtta; ilk bölüm de bir durak (1. durak = "Merhaba, ben Peelo").
-let _durakKartGizle = 0;
+let _durakKartGizle = 0, _durakKartAc = 0;
 function durakKarti() {
   const d = durakNo(level);
   if (d <= fhOku('fruithole_durak', 0)) { durakKartiKapat(); return; }
@@ -28474,10 +28580,12 @@ function durakKarti() {
   document.getElementById('durakKartM').textContent = durakSoz(d);
   clearTimeout(_durakKartGizle);
   el.classList.remove('show');
-  setTimeout(() => el.classList.add('show'), 700);
+  clearTimeout(_durakKartAc);
+  _durakKartAc = setTimeout(() => el.classList.add('show'), 700);
   _durakKartGizle = setTimeout(() => el.classList.remove('show'), 700 + 6500);
 }
 function durakKartiKapat() {
+  clearTimeout(_durakKartAc);     // yoksa kart hemen menüye dönenin menüsünde açılıp kalıyor
   clearTimeout(_durakKartGizle);
   const el = document.getElementById('durakKart');
   if (el) el.classList.remove('show');
@@ -28488,6 +28596,9 @@ function durakKartiKapat() {
 // second copy of this would eventually drift.
 function startRun() {
   ilkTur = 0;
+  turNo++;
+  ensureDaily();                  // gece yarısından sonraki tur yeni güne sayılsın
+  joyX = 0; joyY = 0; touchId = null;
   resetHole();
   camX = holeX; camZ = holeZ;
   // Açılış: kamera tahtanın ortasından başlıyor, deliğe iniyor.
@@ -28495,13 +28606,12 @@ function startRun() {
   camX = 0; camZ = 0;
   fitCamera();
   timeLeft = timeFull = levelTime();
-  clockRun = 0;
+  clockRun = 0; turSn = 0;
   lastWholeSecond = -1;
   streak = 0;
   shotHits = 0;
   earlyGiven = 0;
   revivedThisLevel = false;
-  runStart = performance.now();
   showBanner();
   sfx.drop();
   refreshLevelTag();
@@ -28650,7 +28760,9 @@ function takeReward() {
     saveSkins();
     // Two lines of news at once is one line too many; the skin waits a beat
     // so it is read as its own event.
+    const tur = turNo;
     setTimeout(() => {
+      if (turNo !== tur) return;        // "Sonraki"ye basılmış
       rewardLineEl.textContent = T('newSkin', T('s_' + skin.id));
       burstPips(chestEl, skin.rim);
       sfx.win();
@@ -28706,10 +28818,16 @@ function showOverlay(title, sub, btnText, action, offerRevive) {
 // carry on with the field exactly as it was.
 async function revive() {
   if (revivedThisLevel || state !== 'lost') return;
+  const tur = turNo, gecerli = () => state === 'lost' && turNo === tur;
+  const yazi = reviveBtnEl.innerHTML;
   reviveBtnEl.disabled = true;
-  const ok = await showRewarded('revive');
+  reviveBtnEl.textContent = '…';
+  const ok = await showRewarded('revive', gecerli);
+  reviveBtnEl.innerHTML = yazi;
   reviveBtnEl.disabled = false;
-  if (!ok) return;
+  // Beklerken "Tekrar" ya da "Menü" denmiş: yeni turun saatini 15'e indiriyor,
+  // menüdeyken de oyunu menünün arkasında başlatıyordu.
+  if (!ok || !gecerli()) return;
   revivedThisLevel = true;
   timeLeft = 15;
   lastWholeSecond = -1;
@@ -28754,7 +28872,7 @@ function yildizlariDoldur(n) {
   }
 }
 function fillStats(earnedStars) {
-  const secs = Math.round((performance.now() - runStart) / 1000);
+  const secs = Math.round(turSn);
   yildizlariDoldur(earnedStars || 0);
   // Siparişte iki sayı var ve ikisi de anlamlı: görev ne kadar tamamlandı, ve
   // yolda toplam ne yendi. Yalnızca toplamı göstermek, bölümü bitiren işi
@@ -28782,8 +28900,10 @@ function endDailyRun(swept) {
   // Every run is submitted, not only a personal best: Play keeps the highest
   // per player itself, and sending only bests would lose the first score of
   // a day that happened to be worse than yesterday's.
-  submitDailyScore(score);
+  // Gece yarısını geçen koşu gönderilmiyor: tablo artık yeni günün.
+  if (chall.day === challKey()) submitDailyScore(score);
   state = swept ? 'won' : 'lost';
+  sayacYaz();
   analitik('level_end', { level: dailyLvl, mode: 'daily', success: swept ? 1 : 0, score });
   if (swept) sfx.win(); else sfx.lose();
   fillStats(0);
@@ -28813,6 +28933,7 @@ function onCleared() {
   const isBest = earned > prevBest;
   if (isBest) { stars[cleared] = earned; saveStars(); }
 
+  ensureDaily();
   stats.levels++;
   stats.stars += earned;
   // Görev bölümleri ayrı sayılıyor. Bölüm sayısına karışsalardı "on görev
@@ -28845,7 +28966,10 @@ function onCleared() {
   offerReward(earned, cleared, advanced ? level : 0, kazanc && kazanc.kaplama);
   // Sandıktan sonra: ödül anının üstüne binmesin, oyuncu kazandığını
   // görsün, sonra sorulsun.
-  if (rateDue(earned)) setTimeout(askRate, 2600);
+  // "Sonraki"ye çoktan basana sorulmuyor: soru yeni bölümün üstüne açılıyor
+  // ve arkasında saat işliyordu.
+  const tur = turNo;
+  if (rateDue(earned)) setTimeout(() => { if (state === 'won' && turNo === tur) askRate(); }, 2600);
   // Bildirim: izin üçüncü bölümden sonra bir kez sorulur, zamanlama her
   // bölümde tazelenir — bugün oynamış oyuncuya bugün için bildirim gitmesin.
   askNotif();
@@ -28900,12 +29024,18 @@ document.getElementById('tchestTake').addEventListener('click', () => {
 });
 document.getElementById('tchest2x').addEventListener('click', (e) => {
   if (tchestLeft() > 0) return;
-  watchAdFor(e.currentTarget, () => { takeTchest(2); closeTchest(); });
+  watchAdFor(e.currentTarget, () => {
+    if (tchestLeft() > 0) return;
+    takeTchest(2); closeTchest();
+  });
 });
 // Sayaç yalnızca menü açıkken tikliyor: oynarken saniyede bir DOM yazmanın
 // hiçbir karşılığı yok.
 setInterval(() => {
   if (menuEl.classList.contains('show')) refreshTchestBtn();
+  // Ekranı açık bekleyenin sayacı da işlesin, dolunca düğme gelsin.
+  else if (document.getElementById('tchest').classList.contains('show')
+           && document.getElementById('tchestTake').hidden) showTchest();
 }, 1000);
 // Oyuncunun bölümü. Tek değiştirme yolu kaydı yazıp sayfayı yeniden
 // yüklemekti; altmış bölümü taramak altmış açılış demekti ve her
@@ -28989,9 +29119,12 @@ document.getElementById('rateLater').addEventListener('click', () => {
 
 function onTimeUp() {
   if (state !== 'playing') return;
+  // Son meyve yutuldu ama daha düşüyor: bölüm bitti, saat değil.
+  if (levelDone()) { onCleared(); return; }
   flushPerf();
   if (dailyRun) { endDailyRun(false); return; }
   state = 'lost';
+  sayacYaz();
   analitik('level_end', { level, mode: 'story', success: 0, reason: 'time',
                          revived: revivedThisLevel ? 1 : 0, ...saatAlanlari() });
   sfx.lose();
@@ -29024,6 +29157,7 @@ function onStuck() {
   if (state !== 'playing') return;
   flushPerf();
   state = 'lost';
+  sayacYaz();
   analitik('level_end', { level, mode: 'story', success: 0, reason: 'stuck' });
   sfx.lose();
   fillStats();
@@ -30537,6 +30671,12 @@ window.fruitHoleForceBoss = (v) => { forceBoss = v; };
 window.fruitHoleStartDaily = () => startDailyRun();
 window.fruitHoleStartLevel = () => startLevel();
 window.fruitHoleTimeUp = () => onTimeUp();
+// Hata avının ölçümü (`scratchpad/holehata.mjs`) için.
+window.fruitHoleYut = () => {      // tahtayı ye ama bitişi sorma: yutulma animasyonunun ortası
+  for (const f of fruits) if (!f.eaten) eatFruit(f, performance.now());
+};
+window.fruitHoleTur = () => ({ level, state, dailyRun, tur: turNo, oynanan: turSn,
+  kadraj: camera.right, halfX: fieldHalfX, upg: { ...upgrades }, yemis: stats.fruits });
 // Whether the run is a daily one, what it is standing on, and — the number
 // the whole design rests on — what upg() is reporting while it runs.
 window.fruitHoleDailyState = () => ({
@@ -31187,13 +31327,17 @@ function dropUnreachable() {
   // "oda 1 boş değil — 0") — yani oyunun tasarımını hata sayıp sildi.
   if (isPuzzleLevel(level) && !dailyRun) return;
 
-  const bakilacak = [holeRadius];
+  // Deliğin **bu** bölümdeki başlangıcı. Tahta `resetHole`dan önce kuruluyor,
+  // yani `holeRadius` ile `holeX` bir önceki bölümün sonundan kalma: tarama
+  // büyümüş bir delikle, onun durduğu yerden yapılıyordu.
+  const bas = startHoleRadius();
+  const bakilacak = [bas];
   for (const f of fruits) {
     if (f.eaten || !f.big) continue;
     const gerek = Math.min(HOLE_MAX, f.r / 0.92);
     if (!bakilacak.some(v => Math.abs(v - gerek) < 0.01)) bakilacak.push(gerek);
   }
-  for (const R of bakilacak) dropUnreachableAt(R, R === holeRadius);
+  for (const R of bakilacak) dropUnreachableAt(R, R === bas);
 }
 
 function dropUnreachableAt(R, hepsi) {
@@ -31211,8 +31355,8 @@ function dropUnreachableAt(R, hepsi) {
   const idx = (i, j) => i * nz + j;
   const gorulen = new Uint8Array(nx * nz);
   const xOf = i => -fieldHalfX + i * ADIM, zOf = j => -fieldHalfZ + j * ADIM;
-  const i0 = Math.round((holeX + fieldHalfX) / ADIM);
-  const j0 = Math.round((holeZ + fieldHalfZ) / ADIM);
+  const i0 = Math.round((SPAWN_X + fieldHalfX) / ADIM);
+  const j0 = Math.round((spawnZ() + fieldHalfZ) / ADIM);
   const yigin = [];
   if (i0 >= 0 && i0 < nx && j0 >= 0 && j0 < nz && acik(xOf(i0), zOf(j0))) {
     gorulen[idx(i0, j0)] = 1; yigin.push([i0, j0]);
@@ -32374,6 +32518,7 @@ function tick(now) {
     // countdown follows wall-clock so it is not slowed by a low frame rate,
     // but a backgrounded tab must not drain the whole clock at once
     // Bulmacada saat hiç işlemiyor: kaybettiren şey süre değil sıra.
+    if (ilkTur !== 1) turSn += Math.min(0.25, elapsed);
     if (ilkTur === 1) {
       // Kendiliğinden başlayan ilk bölümde saat ilk hamleyi bekliyor: oyuncu
       // "Oyna"ya basmadı, ekrana bakıp ne olduğunu anlamaya çalışıyor.
@@ -32448,6 +32593,7 @@ function tick(now) {
           f.z += (dz / d) * pull;
           f.mesh.position.x = f.x;
           f.mesh.position.z = f.z;
+          fruitFlush(f);        // yoksa çekilen meyve ekranda yerinde duruyor
         }
       }
     }
@@ -32543,7 +32689,10 @@ function tick(now) {
       const t = 1 - acilis / ACILIS_SN;
       const e = t * t * (3 - 2 * t);
       const genis = fieldHalfX + 1;
-      const halfH = genis + (VIEW_HALF_X - genis) * e;
+      // Bulmaca geniş kadrajda kalıyor (`fitCamera`): normale inip son karede
+      // geri sıçrıyordu.
+      const son = bulmacaKam ? fieldHalfX + 0.5 : VIEW_HALF_X;
+      const halfH = genis + (son - genis) * e;
       const aspect = innerWidth / innerHeight;
       camera.left = -halfH; camera.right = halfH;
       camera.top = halfH / aspect; camera.bottom = -halfH / aspect;
