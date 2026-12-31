@@ -143,6 +143,9 @@
     background: rgba(12,14,19,.88); backdrop-filter: blur(3px); z-index: 5;
   }
   .screen.show { display: flex; }
+  /* Menü açıkken arka plana gidip dönen oyuncu bunları menünün üstünde görmeli. */
+  #welcome { z-index: 6; }
+  #daily { z-index: 7; }
   /* Kısa ekranda menü sığmıyordu (705 piksel içerik, 640 piksel ekran)
      ve en alttaki KAPAT düğmesi erişilemiyordu. */
   .screen { overflow-y: auto; }
@@ -1440,15 +1443,22 @@ async function adsInit() {
 // açılmadığı hâl sık — ağ yok, envanter boş — ve o hâlde oyuncunun ne
 // gördüğü ancak buradan zorlanarak ölçülebiliyor.
 let reklamSim = null;
+// Yüklenen ya da ekranda duran reklamın yeri (`where`), yoksa ''. Yükleme
+// saniyeler sürüyor ve bu arada düğmeye ikinci kez dokunan oyuncu ikinci bir
+// reklam açıyordu; iki istek aynı olayları dinlediği için de karışıyorlardı.
+let reklamSurer = '';
 function _odulluReklam() {
   if (reklamSim !== null) return Promise.resolve(reklamSim);
   if (!ADS_ON) return Promise.resolve(true);
   return new Promise(async resolve => {
-    let got = false, subR = null, subD = null;
-    const cleanup = () => { subR?.remove?.(); subD?.remove?.(); };
+    let got = false, subR = null, subD = null, subF = null;
+    const cleanup = () => { subR?.remove?.(); subD?.remove?.(); subF?.remove?.(); };
     try {
       subR = await _AdMob.addListener('onRewardedVideoAdReward', () => { got = true; });
       subD = await _AdMob.addListener('onRewardedVideoAdDismissed', () => { cleanup(); resolve(got); });
+      // Yüklenip gösterilemeyen reklam: `showRewardVideoAd` ne dönüyor ne
+      // hata veriyor, yalnızca bu olay geliyor.
+      subF = await _AdMob.addListener('onRewardedVideoAdFailedToShow', () => { cleanup(); resolve(false); });
       await _AdMob.prepareRewardVideoAd({ adId: AD_UNITS.rewarded });
       await _AdMob.showRewardVideoAd();
     } catch (e) { cleanup(); resolve(false); }
@@ -1457,7 +1467,9 @@ function _odulluReklam() {
 // Ödüllü reklamın tek kapısı, ve analitiğin reklam satırı burada: hangi
 // teklifin (`where`) kaç kez açıldığı ve kaçında ödülün verildiği.
 async function showRewarded(where) {
-  const ok = await _odulluReklam();
+  reklamSurer = where || '?';
+  let ok = false;
+  try { ok = await _odulluReklam(); } finally { reklamSurer = ''; }
   analitik('ad_rewarded', { where: where || '?', ok: ok ? 1 : 0, branch: G.branches + 1 });
   return ok;
 }
@@ -1734,6 +1746,7 @@ const G = Object.assign({
   boostReady: 0,
   dayLast: 0,             // gün numarası, ardışıklığı bundan buluyoruz
   dayStreak: 0,
+  dayBekle: 0,            // günlük ödül çıktı ama henüz alınmadı
   // İlk sevkiyat hediyesi: 0 = yok (eski kayıtlar), 1 = bekliyor, 2 = ödendi.
   ilkSevk: 0,
   boosts: 0,
@@ -2133,7 +2146,10 @@ function offlineCatchUp() {
   }
   // Darboğaz çarpansız zincirden okunuyor: kutu darboğazı
   // değiştirmiyor, bütün istasyonları aynı oranda hızlandırıyor.
-  for (let i = 0; i < G.buf.length; i++) G.buf[i] = i < sade.neck ? roomOf(i) : 0;
+  // Duran hatta tampona dokunulmuyor: elle taşınan mal, oyuncu bir dakika
+  // başka uygulamaya bakınca siliniyordu.
+  if (sade.flow > 0)
+    for (let i = 0; i < G.buf.length; i++) G.buf[i] = i < sade.neck ? roomOf(i) : 0;
   G.cash += got;
   G.totalEarned += got;
   // Kazanç sıfırken de dönülüyor, ve sebebi önemli.
@@ -2300,29 +2316,33 @@ async function purchase(p) {
 async function syncPurchases() {
   if (!IAP_ON) return false;
   try {
+    let n = 0;                    // geri gelen ürün: hiç yoksa "geri yüklendi" denmiyor
     await _Purchases.restorePurchases();
     const res = await _Purchases.getPurchases({ productType: 'inapp' });
     for (const tx of (res && res.purchases) || []) {
       const p = SKU_BY_ID[tx.productIdentifier || tx.productId];
       if (!p) continue;
+      // Yalnızca ödenmiş olan ('1'). Nakit ya da havale gibi bekleyen bir
+      // ödeme de bu listede geliyor ve parası gelmeden teslim ediliyordu.
+      if (tx.purchaseState !== undefined && String(tx.purchaseState) !== '1') continue;
       if (isConsumable(p)) {
         // Hâlâ sahip görünüyorsa tüketilmemiş demek: parası ödenmiş ama
         // teslim edilmemiş. Ver, sonra tüket ki tekrar alınabilsin.
         if (tx.purchaseToken) {
           try {
             await _Purchases.consumePurchase({ purchaseToken: tx.purchaseToken });
-            applyProduct(p, true);
+            applyProduct(p, true); n++;
           } catch (e) { /* sahipliği bırak, bir sonraki açılış dener */ }
         }
       } else {
-        applyProduct(p, false);
+        applyProduct(p, false); n++;
         if (tx.purchaseToken) {
           try { await _Purchases.acknowledgePurchase({ purchaseToken: tx.purchaseToken }); }
           catch (e) { }
         }
       }
     }
-    return true;
+    return n > 0;
   } catch (e) { return false; }
 }
 
@@ -2447,7 +2467,9 @@ if (window.Bulut) window.Bulut.kur({
   sade: (k, ham) => { try { const o = JSON.parse(ham); delete o.seen; return JSON.stringify(o); } catch { return ham; } },
   imza: kv => { const o = JSON.parse(kv[KEY]);
     return JSON.stringify([o.lvl, o.mgr, o.res, o.branches, (o.claimed || []).length]); },
-  yaz: () => { G.seen = Date.now(); saveNow(); },
+  // Arka planda `seen`e dokunulmuyor: orada internet geri gelince de
+  // eşitleniyor ve o ana kadarki yokluğun kazancı siliniyordu.
+  yaz: () => { if (!document.hidden) G.seen = Date.now(); saveNow(); },
   // Dönüş ve günlük ödül ekranları açılışta kendiliğinden çıkıyor; onları
   // beklemek kaydı oyuncunun ilk dokunuşlarından sonraya bırakırdı.
   rahat: () => [null, 'welcome', 'daily'].includes(geriAcikPerde()),
@@ -2576,6 +2598,17 @@ function tutDurum() {
 // bir sonraki turda öğretici kendi metniyle üzerine yazıyordu. Ölçüm
 // yakaladı (`scratchpad/tyogretici.mjs`), ekranda ipucu hiç durmuyordu.
 let tipUntil = 0;
+// Şeride bir ipucu koy. Kaldıran `tutGuncelle`: süresi dolunca. Ayrı bir
+// zamanlayıcı da vardı ve sırada bekleyen ipucunu çıktığı anda kapatabiliyordu.
+function ipucu(metin, sure = TIP_SURE) {
+  const el = $('tut');
+  el.innerHTML = metin;
+  el.classList.add('show');
+  tipUntil = Date.now() + sure;
+}
+// Bir kez çıkan ipucu şeridi başkasınınken ya da açık bir pencerenin
+// altındayken çıkmıyor: orada dokuz saniyesi görülmeden doluyordu.
+const ipucuOlur = () => Date.now() >= tipUntil && !geriAcikPerde();
 
 function tutGuncelle() {
   // Müdürü olanın öğreticisi bitmiş sayılıyor. Müdür malı kendisi taşıdığı
@@ -2615,14 +2648,10 @@ function tutMudurIpucu() {
   // Öğretici bitmeden araya girmiyor: iki ders aynı anda verilmez, ve
   // şerit bir tane.
   if (G.tut < TUT.length) return;
-  if (G.lvl[0] < 8 || G.cash < mgrCostOf(0)) return;
+  if (G.lvl[0] < 8 || G.cash < mgrCostOf(0) || !ipucuOlur()) return;
   G.tipMgr = 1;
   saveNow();
-  const el = $('tut');
-  el.innerHTML = T('tipMgr');
-  el.classList.add('show');
-  tipUntil = Date.now() + TIP_SURE;
-  setTimeout(() => { el.classList.remove('show'); }, TIP_SURE);
+  ipucu(T('tipMgr'));
 }
 
 // Nezaret ipucu. Müdür ipucuyla aynı kalıp: bir kez, ve ancak o ders
@@ -2634,14 +2663,10 @@ function tutMudurIpucu() {
 function tutNezaretIpucu() {
   if (G.tipNez || G.tut < TUT.length) return;
   if (!G.mgr.slice(0, LAST).every(Boolean)) return;   // hâlâ taşıyacak mal var
-  if (Date.now() < tipUntil) return;                  // şerit şu an başkasının
+  if (!ipucuOlur()) return;
   G.tipNez = 1;
   saveNow();
-  const el = $('tut');
-  el.innerHTML = T('tipNez', SUPERVISE);
-  el.classList.add('show');
-  tipUntil = Date.now() + TIP_SURE;
-  setTimeout(() => { el.classList.remove('show'); }, TIP_SURE);
+  ipucu(T('tipNez', SUPERVISE));
 }
 
 // Şube devri ipucu. Bir kez, ve yalnızca hiç devretmemiş oyuncuya; sonraki
@@ -2651,14 +2676,10 @@ function tutDevirIpucu() {
   $('menuBtn').classList.toggle('devir', hazir);
   $('prestigeBtn').classList.toggle('devir', hazir);
   if (!hazir || G.tipDevir || G.branches > 0 || G.tut < TUT.length) return;
-  if (Date.now() < tipUntil) return;                  // şerit şu an başkasının
+  if (!ipucuOlur()) return;
   G.tipDevir = 1;
   saveNow();
-  const el = $('tut');
-  el.innerHTML = T('tipDevir', fmt(pendingPoints()), Math.floor(devirKat()));
-  el.classList.add('show');
-  tipUntil = Date.now() + TIP_SURE;
-  setTimeout(() => { el.classList.remove('show'); }, TIP_SURE);
+  ipucu(T('tipDevir', fmt(pendingPoints()), Math.floor(devirKat())));
 }
 
 // --- Bildirimin ne zaman ve ne diyeceği ---
@@ -3927,7 +3948,8 @@ function refreshPanel() {
   for (let i = 0; i < STATIONS.length; i++) {
     const s = STATIONS[i], r = rows[i];
     const n = buyCount(i);
-    const cost = n > 0 ? costOf(i, n) : Infinity;
+    // MAX'ta hiçbirine para yetmiyorsa bir seviyenin fiyatı ("∞" yazıyordu).
+    const cost = costOf(i, Math.max(1, n));
     r.lvl.textContent = G.lvl[i];
     r.el.classList.toggle('neck', i === al);
     const hits = milestonesHit(i), nxt = nextMilestone(i);
@@ -4193,6 +4215,12 @@ $('pGo').onclick = () => {
   // that is left alone. Rate is ×2 on every station equally, so the chain's
   // flow is ×2, not ×16.
   G.buf = [0, 0, 0];
+  // Yerdeki ve eldeki mal da eski fabrikanın. Kalınca 1. seviyedeki şube
+  // milyonlarca hazır arabayla açılıyordu, ve müdürü eksik oyuncunun eli
+  // saatlerce boşalmıyordu. Bekleyen müşterinin ödülü de eski hızdan.
+  G.pile = [0, 0, 0];
+  carryN = 0; carryKind = -1; setCarryVisual(0, 0);
+  if (mus) musBitir();
   for (const b of belts) { for (const c of b.crates) dropCrate(c.m); b.crates.length = 0; }
   saveNow();
   $('prestige').classList.remove('show');
@@ -4498,6 +4526,7 @@ $('langBtn').onclick = () => {
   renderResearch();
   renderShop();
   tutGuncelle();
+  window.Bulut?.ciz?.();
   $('menuBtn').onclick();
 };
 
@@ -4522,13 +4551,15 @@ const dailyPay = () => chain().income / boostMult() * 1800 * Math.min(7, G.daySt
 // seçiliyor, gün dönünce yenileniyor. Buradaki fark hedeflerin
 // fabrikaya göre olması ve **oyuncunun ölçeğine göre** büyümesi —
 // 110. seviyedeki biri için "10 sevkiyat" diye bir görev, görev değil.
+// Hedefler hız kutusuna bölünüyor: ödüller de öyle, ve kutu açıkken dönen
+// gün üç katı bir hedefle donuyordu.
 const GOREVLER = [
   { id: 'sevk',  adT: 'gorevSevk', say: () => G.gun.sevk,
-    hedef: () => Math.max(50, Math.round(autoChain().flow * 90)) },
+    hedef: () => Math.max(50, Math.round(autoChain().flow / boostMult() * 90)) },
   { id: 'yukselt', adT: 'gorevYuk', say: () => G.gun.yukseltme,
     hedef: () => 15 },
   { id: 'kazan', adT: 'gorevKazan', say: () => G.gun.kazanc, para: true,
-    hedef: () => Math.max(1000, Math.round(chain().income * 300)) },
+    hedef: () => Math.max(1000, Math.round(chain().income / boostMult() * 300)) },
   { id: 'boost', adT: 'gorevBoost', say: () => G.gun.boost,
     hedef: () => 2 },
   { id: 'cark',  adT: 'gorevCark', say: () => G.gun.yukseltme,
@@ -4596,15 +4627,15 @@ function ilkSevkiyat() {
   saveNow();
   ping(880, 0.22);
   floatCash('+' + fmt(ILK_SEVK));
-  const el = $('tut');
-  el.innerHTML = T('ilkSevk', fmt(ILK_SEVK));
-  el.classList.add('show');
-  tipUntil = Date.now() + ILK_SEVK_SURE;
+  ipucu(T('ilkSevk', fmt(ILK_SEVK)), ILK_SEVK_SURE);
 }
 
+// Açılışta ve arka plandan her dönüşte. Yalnızca açılıştayken, oyunu hiç
+// kapatmayan oyuncuya ertesi gün ödül gelmiyor ve serisi kırılıyordu.
+let gunTutar = null;               // ekranda yazan tutar; ödenen de o
 function checkDaily() {
   const d = dayNumber();
-  if (G.dayLast === d) return;
+  if (G.dayLast === d) { if (G.dayBekle && !$('daily').classList.contains('show')) gunGoster(); return; }
   if (yeniOyuncu()) {
     G.dayStreak = 1;
     G.dayLast = d;
@@ -4614,13 +4645,20 @@ function checkDaily() {
   }
   G.dayStreak = (d - G.dayLast === 1) ? G.dayStreak + 1 : 1;
   G.dayLast = d;
+  G.dayBekle = 1;
   saveNow();
+  gunGoster();
+}
+function gunGoster() {
+  gunTutar = dailyPay();
   $('dStreak').textContent = T('day') + ' ' + G.dayStreak + (G.dayStreak >= 7 ? T('topRun') : '');
-  $('dCash').textContent = fmt(dailyPay());
+  $('dCash').textContent = fmt(gunTutar);
   $('daily').classList.add('show');
 }
 $('dOk').onclick = () => {
-  const pay = dailyPay();
+  const pay = gunTutar ?? dailyPay();
+  gunTutar = null;
+  G.dayBekle = 0;
   G.cash += pay;
   // Hedeflerle aynı sebep: ödül, kendi ölçüsünü büyütmemeli.
   saveNow();
@@ -4632,11 +4670,14 @@ $('dOk').onclick = () => {
 // ---------------------------------------------------------------------
 // Offline, doubled
 // ---------------------------------------------------------------------
-let pendingOffline = 0;
+let pendingOffline = 0, donus = null;     // donus: ekranda duran dönüşün kendisi
 $('wOk').onclick = () => { pendingOffline = 0; $('welcome').classList.remove('show'); };
 $('wDouble').onclick = async () => {
   const btn = $('wDouble');
-  if (btn.disabled) return;
+  if (btn.disabled || reklamSurer) return;
+  // Hak dokunulduğu andaki para: reklam yüklenirken "AL"a basan oyuncu da
+  // reklamı izliyor ve eskiden karşılığında hiçbir şey almıyordu.
+  const hak = pendingOffline;
   btn.disabled = true;
   btn.textContent = T('openingAd');
   const ok = await showRewarded('offline_double');
@@ -4653,10 +4694,11 @@ $('wDouble').onclick = async () => {
     setTimeout(() => { if (!btn.disabled) btn.textContent = T('watchDouble'); }, 2500);
     return;
   }
-  if (pendingOffline > 0) {
-    G.cash += pendingOffline;
-    G.totalEarned += pendingOffline;
-    floatCash('+' + fmt(pendingOffline));
+  const kat = Math.max(hak, pendingOffline);
+  if (kat > 0) {
+    G.cash += kat;
+    G.totalEarned += kat;
+    floatCash('+' + fmt(kat));
     ping(900, 0.24);
     saveNow();
   }
@@ -4674,11 +4716,11 @@ $('wDouble').onclick = async () => {
 // bitmesini bekleyemiyordu ve "hız kullanıldı" sayacı hep sıfır
 // görünüyordu.
 const boostTikla = async () => {
-  if (boostLeft() > 0) return;
+  if (boostLeft() > 0 || reklamSurer) return;
   if (!ADS_ON && Date.now() < G.boostReady) return;
-  const t = $('boostTxt');
-  t.textContent = '…';
-  const ok = await showRewarded('boost');
+  const izle = showRewarded('boost');
+  refreshBoost();                       // reklam yüklenirken "…"
+  const ok = await izle;
   // Reklam açılmazsa söylenmesi gerekiyor. Hap "×3"e dönüp susuyordu
   // ve oyuncunun gördüğü şey, dokunduğu düğmenin hiçbir şey
   // yapmaması. Yazı hapa sığmıyor — o yüzden kasanın üstünde
@@ -4725,8 +4767,10 @@ const GERI_PERDE = {
   // kapatır, perde ekranda asılı kalırdı.
   tani: 'taniClose',
   bulutPerde: 'bulutKapat',
-  welcome: 'wOk',
+  // Günlük ödül dönüş ekranının üstünde çiziliyor: önce o. Tersi, geri
+  // tuşuna basanın görmediği ekranı kapatıp ×2 hakkını yakıyordu.
   daily: 'dOk',
+  welcome: 'wOk',
   prestige: 'pNo',
   research: 'resClose',
   goals: 'goalsClose',
@@ -4743,6 +4787,9 @@ function geriAcikPerde() {
   return null;
 }
 function geriGuncelle() {
+  // Kapanan pencerenin girdisi hâlâ geri alınıyor: şimdi konacak yenisini o
+  // geri alış silerdi. `popstate` gelince yeniden bakılıyor.
+  if (geriAtiyor) return;
   const derin = !!geriAcikPerde();
   if (derin === geriDerin) return;
   if (derin) {
@@ -4755,7 +4802,7 @@ function geriGuncelle() {
   }
 }
 addEventListener('popstate', () => {
-  if (geriAtiyor) { geriAtiyor = false; return; }
+  if (geriAtiyor) { geriAtiyor = false; geriGuncelle(); return; }
   geriDerin = false;
   const id = geriAcikPerde();
   if (id) {
@@ -4783,6 +4830,7 @@ function refreshBoost() {
   el.classList.toggle('on', left > 0);
   el.classList.toggle('cool', left <= 0 && cool > 0);
   if (left > 0) t.textContent = Math.ceil(left) + T('uS');
+  else if (reklamSurer === 'boost') t.textContent = '…';
   else if (!ADS_ON && cool > 0) t.textContent = fmtTime(cool);
   else t.textContent = '×' + BOOST_MULT;
 }
@@ -5055,11 +5103,7 @@ function sipAl(odul, hedef) {
   analitik('order_start', { branch: G.branches + 1 });
   if (!G.tipSip && Date.now() >= tipUntil) {
     G.tipSip = 1;
-    const el = $('tut');
-    el.innerHTML = T('tipSip', fmt(G.siparis.hedef));
-    el.classList.add('show');
-    tipUntil = Date.now() + TIP_SURE;
-    setTimeout(() => { el.classList.remove('show'); }, TIP_SURE);
+    ipucu(T('tipSip', fmt(G.siparis.hedef)));
   }
   ping(660, 0.2);
   saveNow();
@@ -5281,13 +5325,9 @@ function yarisCiz() {
   }
   if (y?.goster && !geriAcikPerde()) yarisAc();
   else if ($('yaris').classList.contains('show')) renderYaris();
-  if (!b.hidden && !kosu && !G.tipYaris && Date.now() >= tipUntil && !geriAcikPerde()) {
+  if (!b.hidden && !kosu && !G.tipYaris && ipucuOlur()) {
     G.tipYaris = 1;
-    const el = $('tut');
-    el.innerHTML = T('tipYaris');
-    el.classList.add('show');
-    tipUntil = Date.now() + TIP_SURE;
-    setTimeout(() => { el.classList.remove('show'); }, TIP_SURE);
+    ipucu(T('tipYaris'));
   }
 }
 function yarisAc() {
@@ -5432,6 +5472,7 @@ function musBelir(sip = sipSira <= 0 && sipUygun()) {
 
 function musBitir() {
   if (musGrup) scene.remove(musGrup);
+  if (mus && !mus.sip) sipSira--;      // dokunulmadan giden de sayılıyor
   mus = null;
   const [en, ec] = musAra();
   musSayac = en + Math.random() * (ec - en);
@@ -5484,7 +5525,6 @@ function musDokun(px, py) {
     musBitir();                        // kart açıldı, kamyon yolu boşaltıyor
     return 0;
   }
-  sipSira--;
   G.cash += pay;
   yarisIlerle(MUS_SN);
   // `G.totalEarned`'a yazılmıyor: hedeflerde ve günlük görevlerde
@@ -5521,7 +5561,8 @@ let spawnAcc = [0, 0, 0];
 let _cizme = false;
 window.jeDrawOff = (v) => { _cizme = v !== false; return _cizme; };
 function tick(now) {
-  const dt = Math.min(0.25, (now - last) / 1000);
+  // Arka plandan dönünce `last` karenin kendi saatinden ileride olabiliyor.
+  const dt = Math.max(0, Math.min(0.25, (now - last) / 1000));
   last = now;
 
   const earned = runFactory(dt);
@@ -5677,11 +5718,17 @@ function tick(now) {
 // time is only counted when the app is fully closed.
 addEventListener('visibilitychange', () => {
   if (document.hidden) { G.seen = Date.now(); saveNow(); scheduleNotif(); }
-  else { last = performance.now(); const r = offlineCatchUp(); if (r) showWelcome(r); G.seen = Date.now(); scheduleNotif(); }
+  else { last = performance.now(); const r = offlineCatchUp(); if (r) showWelcome(r); G.seen = Date.now(); checkDaily(); scheduleNotif(); }
 });
 addEventListener('pagehide', () => { G.seen = Date.now(); saveNow(); scheduleNotif(); });
 
 function showWelcome(r) {
+  // Ekran hâlâ duruyorsa iki yokluk toplanıyor. Bir dakikayı geçen bir reklam
+  // da "yokluk"tu ve saatlerin ikiye katlama hakkını o dakikanınkiyle eziyordu.
+  if (donus && $('welcome').classList.contains('show'))
+    r = { ...r, gone: r.gone + donus.gone, got: r.got + donus.got,
+          gercek: r.gercek + donus.gercek, kesilen: r.kesilen + donus.kesilen };
+  donus = r;
   pendingOffline = r.got;         // the same again, if they watch
   // Geri dönüşün kendisi Firebase'in oturumu; burada ne kadar uzak
   // kaldığı ve tavana değip değmediği (değdiyse bildirim geç kalmış).
@@ -5838,7 +5885,7 @@ window.jeWipeProgress = () => {
   // bekleme süresini bırakırsa, silme sonrası ilk hız sessizce
   // reddediliyor ve ölçüm "sayaç artmadı" diye yanlış sonuç veriyor.
   G.claimed = []; G.goalVal = {}; G.res = {}; G.boosts = 0;
-  G.boostUntil = 0; G.boostReady = 0;
+  G.boostUntil = 0; G.boostReady = 0; G.dayBekle = 0;
   G.tut = 0; G.tipMgr = 0; G.tipNez = 0; tipUntil = 0; tutYurudu = false;
   // Hediye ölçümlerin kasasına karışmasın; onu ölçen betik kendisi kuruyor.
   G.ilkSevk = 0;
@@ -6387,10 +6434,9 @@ window.jeResBuy = (id, n = 1) => {
   return resLvl(id);
 };
 
-// A boost does not run while the app is shut: the away calculation reads the
-// chain's rate at the moment of return, and a boost still ticking would pay
-// triple for hours nobody watched.
-if (G.boostUntil > Date.now()) G.boostUntil = 0;
+// Süren hız kutusuna açılışta dokunulmuyor: çevrimdışı hesap kutuyu yalnızca
+// kesiştiği dakikalar için sayıyor (`offlineCatchUp`). Eskiden burada
+// siliniyordu ve reklamı izleyip oyunu kapatıp açan, kalan dakikaları kaybediyordu.
 
 // Statik yazılar önce: `showWelcome` ve `checkDaily` kendi ekranlarını
 // açıyor ve açıldıkları anda doğru dilde olmaları gerekiyor.

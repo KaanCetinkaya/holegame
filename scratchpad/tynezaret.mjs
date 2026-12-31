@@ -192,6 +192,8 @@ const ipucu = await pg.evaluate(async () => {
   window.jeWipeProgress(); window.jeTutSkip();
   const el = document.getElementById('tut');
   el.classList.remove('show');
+  // İpucu açık bir pencerenin altında çıkmıyor.
+  for (const e of document.querySelectorAll('.screen.show')) e.classList.remove('show');
   window.jeGive(1e9);
   for (let i = 0; i < 4; i++) window.jeSetLevel(i, 40);
   // Henüz müdür yok: ipucu çıkmamalı.
