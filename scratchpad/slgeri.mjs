@@ -39,7 +39,14 @@ const pg = await br.newPage({ viewport: { width: 412, height: 915 } });
 const hata = [];
 pg.on('pageerror', e => hata.push(String(e).split('\n')[0]));
 // Yeni oyuncu doğrudan 1. bölümle açılıyor; bu ölçüm menüyle açılan oyuncuda.
-await pg.addInitScript(() => localStorage.setItem('slicerush_level', '2'));
+// Bugünün ödülü alınmış: ödül ekranı geçmişe kendi girdisini koyuyor ve kapanınca
+// ileride duran girdi, aşağıdaki uzunluk sayımını baştan doldururdu
+// (ödülün geri tuşu `slhata`da).
+await pg.addInitScript(() => {
+  const t = new Date();
+  localStorage.setItem('slicerush_level', '2');
+  localStorage.setItem('slicerush_dayLast', String(Math.floor((t - t.getTimezoneOffset() * 60000) / 86400000)));
+});
 await pg.goto('http://localhost:8784/', { waitUntil: 'load', timeout: 90000 });
 await pg.waitForFunction(() => typeof window.sliceProbe === 'function', null, { timeout: 60000 });
 await pg.evaluate(() => document.getElementById('dOk')?.click());
