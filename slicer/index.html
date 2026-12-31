@@ -976,15 +976,28 @@ async function adsInit() {
 }
 // Son reklam hatası, teşhis perdesi için.
 let _reklamSon = '';
-function _odulluReklam() {
+// `gecerli`: reklamı isteyen ekran hâlâ duruyor mu. Yükleme saniyeler sürüyor
+// ve o arada oyuncu "tekrar" ya da "menü" diyebiliyor; reklam yeni turun
+// üstüne açılmasın diye gösterilmeden hemen önce soruluyor.
+function _odulluReklam(gecerli) {
   if (!ADS_ON) return Promise.resolve(true);
   return new Promise(async resolve => {
-    let got = false, subR = null, subD = null;
-    const cleanup = () => { subR?.remove?.(); subD?.remove?.(); };
+    let got = false, subR = null, subD = null, subF = null;
+    const cleanup = () => { subR?.remove?.(); subD?.remove?.(); subF?.remove?.(); };
     try {
+      // Dinleyiciler yüklemeden sonra: vazgeçilmiş bir istek, arkasından
+      // açılan başka bir reklamın olaylarını duymasın.
+      await _AdMob.prepareRewardVideoAd({ adId: AD_UNITS.rewarded });
+      if (!gecerli()) { resolve(false); return; }
       subR = await _AdMob.addListener('onRewardedVideoAdReward', () => { got = true; });
       subD = await _AdMob.addListener('onRewardedVideoAdDismissed', () => { cleanup(); resolve(got); });
-      await _AdMob.prepareRewardVideoAd({ adId: AD_UNITS.rewarded });
+      // Yüklenip gösterilemeyen reklam: `showRewardVideoAd` ne dönüyor ne
+      // hata veriyor, yalnızca bu olay geliyor. Dinlenmezken düğme sonsuza
+      // kadar "REKLAM AÇILIYOR…" yazısında kilitli kalıyordu.
+      subF = await _AdMob.addListener('onRewardedVideoAdFailedToShow', e => {
+        _reklamSon = String(e && e.message || 'gosterilemedi').slice(0, 80);
+        cleanup(); resolve(false);
+      });
       await _AdMob.showRewardVideoAd();
     } catch (e) {
       // Sebep saklanıyor. `resolve(false)` oyuncuya "ödül yok" demenin
@@ -1002,9 +1015,9 @@ function _odulluReklam() {
 // Reklamları kaldırmış oyuncu ödülü videosuz alıyor. Oyunda zorunlu reklam
 // yok, yani "reklamları kaldır"ın verdiği şey tam olarak bu. Ayrı bir olay
 // yazılıyor: gösterilmemiş bir reklam `ad_rewarded` sayısını şişirmesin.
-async function showRewarded(where) {
+async function showRewarded(where, gecerli = () => true) {
   if (iap.remove_ads) { analitik('ad_free', { where: where || '?', level }); return true; }
-  const ok = await _odulluReklam();
+  const ok = await _odulluReklam(gecerli);
   analitik('ad_rewarded', { where: where || '?', ok: ok ? 1 : 0, level });
   return ok;
 }
@@ -2983,6 +2996,8 @@ let hamPuan = 0;               // günün parkurunun puanı, ölçeklenmeden (bk
 // oyun hiç açılmıyor.
 let oyunSaati = 0;
 let runCoins = 0, revived = false, hitItem = null, paidOut = false;
+// Kaçıncı tur: reklam beklerken başka tura geçildi mi, buradan biliniyor.
+let turNo = 0;
 let last = performance.now();
 // Yeni oyuncunun ilk açılışı. `ilkTur`: 0 değil, 1 bölüm kendiliğinden
 // başladı, 2 oyuncu parmağını oynattı. `ders`: parkur ilk yüksek sıranın
@@ -3822,6 +3837,7 @@ function ipucuSec(n) {
 const turKipi = () => gunlukGun ? 'daily' : 'story';
 
 function startLevel() {
+  turNo++;
   temaUygula(level);
   if (gunlukGun) rast = tohumlu(gunlukGun);
   totalCuts = buildCourse(level);
@@ -4113,10 +4129,13 @@ $('reviveBtn').onclick = async () => {
   if (b.disabled || revived) return;
   b.disabled = true;
   const bedava = bedavaDevam();
+  const tur = turNo, gecerli = () => state === 'over' && turNo === tur;
   if (!bedava) b.textContent = T('opening');
   // Satın almanın verdiği `ad_free`den ayrı yazılıyor.
   if (bedava && !iap.remove_ads) analitik('ad_free', { where: 'revive_new', level });
-  const ok = bedava && !iap.remove_ads ? true : await showRewarded('revive');
+  const ok = bedava && !iap.remove_ads ? true : await showRewarded('revive', gecerli);
+  // Beklerken tekrar ya da menü denmiş: o tur bitti, yenisine dokunma.
+  if (!gecerli()) return;
   if (!ok) { b.disabled = false; b.textContent = T('revive'); return; }
   revived = true;
   if (hitItem) {
@@ -4138,7 +4157,11 @@ $('dblBtn').onclick = async () => {
   if (b.disabled) return;
   b.disabled = true;
   if (!iap.remove_ads) b.textContent = T('opening');
-  const ok = await showRewarded('double');
+  const tur = turNo, gecerli = () => state === 'clear' && turNo === tur;
+  const ok = await showRewarded('double', gecerli);
+  // Çıkarken para bir kat yazıldı. Burada durulmazsa yeni turun yarım
+  // kazancı kasaya yazılıp gerisi yanıyordu (`paidOut`).
+  if (!gecerli()) return;
   const got = bankCoins(ok ? 2 : 1);
   $('cCoins').textContent = '🪙 ' + got;
   b.textContent = T(ok ? 'doubled' : 'adFailed');

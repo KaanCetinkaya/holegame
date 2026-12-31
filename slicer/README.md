@@ -81,6 +81,13 @@ Yalnızca **ödüllü video**, iki yerde, ikisi de oyuncunun istemesiyle:
 Bölüm arası geçiş reklamı **bilerek yok** — bu tür bir oyunda en bariz yer
 orası, ve oyuncuların uygulamayı sildiği reklam tam olarak o.
 
+Reklam yüklenip gösterilemezse eklenti ne dönüyor ne hata veriyor, yalnızca
+`onRewardedVideoAdFailedToShow` yolluyor. Sürüm 14'e kadar dinlenmiyordu ve
+düğme "REKLAM AÇILIYOR…" yazısında kilitli kalıyordu. Yükleme saniyeler
+sürdüğü için reklam, onu isteyen ekran hâlâ duruyorsa gösteriliyor: beklerken
+"tekrar" ya da "menü" diyen oyuncunun yeni turuna dokunmuyor
+(`scratchpad/slreklam.mjs`).
+
 ## Satın alma
 
 Bıçaklar ekranının altında iki paket, ikisi de kalıcı ve bir kez alınıyor:
@@ -646,6 +653,7 @@ ikisini birden). Tek tek de koşturulabilir:
     node scratchpad/slipucu.mjs   # tur başındaki satır: doğru anda mı, bir kez mi
     node scratchpad/sltani.mjs    # teşhis perdesi: el hareketi, beş bölüm, oyun bozukken
     node scratchpad/slpuan.mjs    # puan isteği: doğru anda mı, sık mı, turun üstüne biniyor mu
+    node scratchpad/slreklam.mjs  # reklam açılmazsa ya da geç açılırsa düğme, tur ve para doğru mu
     node scratchpad/slbelge.mjs    # bu dosya oyunla aynı şeyi mi anlatıyor
 
 Sonuncusu belgenin bayatlayan kısımlarını ölçüyor: parça tablosu, betik
