@@ -413,5 +413,6 @@
     durum: () => ({ acik: !!c, giris: girisVar, durum, hata: sonHata, karar: !!karar,
                     son: meta.an || 0, rev: meta.rev || 0 }),
     esitle,
+    ciz,                        // dil değişince düğmenin yazısı için
   };
 })();

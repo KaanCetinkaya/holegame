@@ -231,8 +231,12 @@ const ilkSon = [satir[0], satir2[0]].map(k => Math.max(...k.lvl));
 const sonSon = [satir[satir.length - 1], satir2[satir2.length - 1]]
   .map(k => Math.max(...k.lvl));
 // Bir koşuda altının devir sonunda ilk görüldüğü devir; hiç yoksa sonsuz.
+// En az **iki** istasyon altın. Tek istasyona bakınca sayı kararsızdı: yalnızca
+// hatta yatıran oyuncu 12-20. devirlerde 338-352 arasında geziyor ve son bir
+// toplu alımın 350'ye değmesi cevabı 19'dan 15'e oynatıyordu, iki koşunun
+// seviyeleri birbirinden en çok birkaç basamak farklıyken (31 Aralık).
 const ilkAltin = satirlar => satirlar.find(k =>
-  k.donanim.some(d => d.kademe === kaplamaSayisi - 1))?.tur ?? Infinity;
+  k.donanim.filter(d => d.kademe === kaplamaSayisi - 1).length >= 2)?.tur ?? Infinity;
 const altinHat = Math.min(ilkAltin(satir), ilkAltin(satir2));
 const altinArastirma = ilkAltin(satir4);
 check(gorulen.size === kaplamaSayisi, 'beş kaplamanın beşi de görülüyor',

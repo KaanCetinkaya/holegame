@@ -178,7 +178,11 @@ const ekran = await pg.evaluate(() => {
              gercek: Math.round(r.gercek), odenen: Math.round(r.gone),
              kesilen: Math.round(r.kesilen) };
   };
-  return { kisa: olc(2 * 3600), uzun: olc(20 * 3600) };
+  // Ekran alınmadan ikinci yokluk gelirse süreler toplanıyor; burada ayrı ayrı.
+  const al = () => document.getElementById('wOk').click();
+  al();
+  const kisa = olc(2 * 3600); al();
+  return { kisa, uzun: olc(20 * 3600) };
 });
 for (const [ad, d] of Object.entries(ekran))
   console.log(`     ${ad.padEnd(5)} ekranda "${d.sure}" · gerçek ${d.gercek}sn · ödenen ${d.odenen}sn`);

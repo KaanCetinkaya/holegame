@@ -354,8 +354,8 @@ tek hamlede değil, adım adım yürütülüyor.
 bir beklemenin arkasındaydı; şekil zaten doğruydu — oyuncu istiyor, bitiyor,
 tekrar isteyebiliyor — reklam yalnızca beklemenin yerini aldı.
 
-Kapalıyken boost işlemiyor: çevrimdışı hesap dönüş anındaki hızı okuyor,
-boost hâlâ işliyor olsaydı kimsenin izlemediği saatler için üç kat öderdi.
+Kapalıyken kutu yalnızca kesiştiği dakikalar için sayılıyor; oyunu kapatıp
+açan oyuncunun kalan süresi duruyor.
 
 ## Görevler
 
@@ -617,6 +617,7 @@ mağaza), `tysatin` (satın alınan teslim ediliyor mu), `tyreklam`
 perdeyi mi kapatıyor), `typlaygames`,
 `tysurum` (sürüm numarası ve reklam anahtarı), `tytani` (teşhis
 perdesi — gizli el hareketi, beş bölüm, ve oyun bozukken),
+`tyhata` (31 Aralık hata avında bulunan on dört hata, aşağıda),
 `tylisting` (mağaza metni
 oyunla uyuşuyor mu), `tybelge` (bu dosya oyunla aynı şeyi mi anlatıyor; sürüm notunun
 dil başına 500 karakterlik Play sınırına sığdığını ve başlığındaki
@@ -901,6 +902,35 @@ hata kutusu beşte duruyor ve aynı mesajı sayıyor, sonda bozukken perde
 yine beş bölümü yazıp sebebini söylüyor, ve perde kaydı değiştirmiyor.
 Sonuncusu bir teşhis ekranı için ayrı bir iddia: aradığı sorunun kendisi
 olmamalı.
+
+## Hata avı (31 Aralık 2026)
+
+Oyun baştan sona okundu, sonra rastgele basan bir bot altı kayıtla şube
+devrederek dolaştı. Bulunanların hepsi `tyhata`da kapıda; betik eski kodda
+koşturuldu ve her madde düştü.
+
+- **Reklam.** Yüklenirken ikinci dokunuş ikinci bir reklam açıyordu ve düğme
+  beklediğini göstermiyordu. Yüklenip gösterilemeyen reklam dönüş
+  ekranındaki düğmeyi kilitliyordu.
+- **Dönüş ×2.** Bir dakikayı geçen reklam, saatlerin ikiye katlama hakkını o
+  dakikanınkiyle eziyordu. Reklam yüklenirken AL'a basan hiçbir şey almıyordu.
+- **Hız kutusu.** Oyunu kapatıp açınca kalan süre siliniyordu.
+- **Satın alma.** Parası henüz ödenmemiş (bekleyen) alım, sonraki açılışta
+  teslim ediliyordu. Geri yükleme de hiç ürün yokken "geri yüklendi" diyordu.
+- **Şube devri.** Yerdeki ve eldeki mal ile bekleyen müşterinin eski ödülü yeni
+  şubeye geçiyordu; müdürü eksik oyuncunun eli saatlerce dolu kalıyordu.
+- **Günlük ödül.** Oyunu hiç kapatmayana ertesi gün gelmiyor, seri kırılıyordu;
+  almadan kapatanınki yanıyordu.
+- **Günlük görev.** Hız kutusu açıkken kurulan hedef üç katıydı.
+- **Bulut.** Arka planda internet gelince o ana kadarki yokluğun kazancı
+  siliniyordu.
+- **Müdürsüz fabrika.** Bir dakikalık ara tampondaki malı siliyordu.
+- **Geri tuşu.** Üstteki günlük ödülü değil alttaki dönüş ekranını kapatıyordu;
+  peş peşe açılan pencerede oyundan çıkarabiliyordu.
+- **Dönüş ekranı** açık menünün altında kalıyordu.
+- **İpuçları** açık pencerenin altında görülmeden harcanıyordu.
+- **MAX** parası yetmeyen oyuncuya "∞" yazıyordu.
+- **Özel sipariş.** Kaçırılan müşteri sayılmıyor, sipariş bir daha gelmiyordu.
 
 ## Eksikler
 

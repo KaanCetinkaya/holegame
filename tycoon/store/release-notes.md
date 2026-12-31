@@ -8,7 +8,29 @@ altında; karakter sayıları başlıkların yanında.
 
 ---
 
-## Bu sürüm (sürüm kodu 21)
+## Bu sürüm (sürüm kodu 22)
+
+Hata avı (ayrıntısı README, "Hata avı"; ölçümü `scratchpad/tyhata.mjs`).
+
+### İngilizce — `en-US` (243 karakter)
+
+```
+• The daily reward now arrives even if you never close the game, and it waits until you claim it
+• The ×3 boost keeps its remaining time when you reopen the game
+• Ads: one tap opens one ad, and your ×2 reward is always paid
+• Many small fixes
+```
+
+### Türkçe — `tr-TR` (222 karakter)
+
+```
+• Günlük ödül oyunu hiç kapatmasan da geliyor ve sen alana kadar bekliyor
+• Oyunu kapatıp açınca ×3 hızın kalan süresi duruyor
+• Reklamlar: bir dokunuş tek reklam açıyor, ×2 ödülün her zaman yatıyor
+• Birçok küçük düzeltme
+```
+
+## Önceki sürüm (sürüm kodu 21)
 
 Hafta sonu yarışı (ayrıntısı README, "Hafta sonu yarışı"; ölçümü
 `scratchpad/tyyaris.mjs`).
