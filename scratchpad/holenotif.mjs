@@ -197,17 +197,22 @@ console.log('\n4. metin duruma göre');
   await pg.close();
 }
 
-console.log('\n5. 1 Şubat etkinlik haberi');
+console.log('\n5. etkinlik haberleri: 1 Şubat ve 20 Mart');
 {
-  // [saat, bugün oynadı mı, beklenen günler, etkinlik metni kaçıncıda]
+  // [saat, bugün oynadı mı, beklenen günler, her birinin metni]
+  // g: günlük, k: kalpli, c: çiçekli
   const hal = [
-    ['2026-10-20T12:00:00', false, ['10-20'], -1, 'çok erken: yalnız günlük'],
-    ['2026-12-29T12:00:00', false, ['12-29', '2-1'], 1, 'aralıkta: gelecek yılın 1 Şubat\'ı'],
-    ['2027-01-31T12:00:00', false, ['1-31', '2-1'], 1, 'bir gün önce, oynamamış'],
-    ['2027-01-31T12:00:00', true, ['2-1'], 0, 'bir gün önce, oynamış: tek bildirim, metni etkinlik'],
-    ['2027-02-01T12:00:00', false, ['2-1'], 0, '1 Şubat, oynamamış: tek bildirim, metni etkinlik'],
-    ['2027-02-01T12:00:00', true, ['2-2'], -1, '1 Şubat, oynamış: haber gitmiyor'],
-    ['2027-02-05T12:00:00', false, ['2-5'], -1, 'etkinlik sürerken: yalnız günlük'],
+    ['2026-10-20T12:00:00', false, ['10-20'], 'g', 'çok erken: yalnız günlük'],
+    ['2026-12-29T12:00:00', false, ['12-29', '2-1'], 'gk', 'aralıkta: gelecek yılın 1 Şubat\'ı'],
+    ['2027-01-31T12:00:00', false, ['1-31', '2-1', '3-20'], 'gkc', 'bir gün önce, oynamamış'],
+    ['2027-01-31T12:00:00', true, ['2-1', '3-20'], 'kc', 'bir gün önce, oynamış: günlüğün metni etkinlik'],
+    ['2027-02-01T12:00:00', false, ['2-1', '3-20'], 'kc', '1 Şubat, oynamamış: günlüğün metni etkinlik'],
+    ['2027-02-01T12:00:00', true, ['2-2', '3-20'], 'gc', '1 Şubat, oynamış: kalp haberi gitmiyor'],
+    ['2027-02-05T12:00:00', false, ['2-5', '3-20'], 'gc', 'kalpler sürerken: günlük ve çiçekler'],
+    ['2027-03-19T12:00:00', true, ['3-20'], 'c', '19 Mart, oynamış: tek bildirim, metni çiçekler'],
+    ['2027-03-20T12:00:00', false, ['3-20'], 'c', '20 Mart, oynamamış: tek bildirim, metni çiçekler'],
+    ['2027-03-20T12:00:00', true, ['3-21'], 'g', '20 Mart, oynamış: haber gitmiyor'],
+    ['2027-03-25T12:00:00', false, ['3-25'], 'g', 'çiçekler sürerken: yalnız günlük'],
   ];
   for (const [saat, oynadi, gunler, sira, ad] of hal) {
     const g = new Date(saat);
@@ -219,12 +224,12 @@ console.log('\n5. 1 Şubat etkinlik haberi');
     const s = c.filter(x => x.name === 'schedule').pop();
     const n = s ? s.n.map(x => ({ ...x, at: new Date(x.schedule.at) })) : [];
     const gor = n.map(x => `${x.at.getMonth() + 1}-${x.at.getDate()}`);
-    const kalp = n.findIndex(x => /heart levels/i.test(x.title));
-    check(gor.join() === gunler.join() && kalp === sira
+    const tur = n.map(x => /heart levels/i.test(x.title) ? 'k' : /blossom levels/i.test(x.title) ? 'c' : 'g').join('');
+    check(gor.join() === gunler.join() && tur === sira
       && n.every(x => x.at > g && x.at.getHours() === 19)
-      && new Set(n.map(x => x.id)).size === n.length, ad, `${gor.join(' + ')} · kalp ${kalp}`);
+      && new Set(n.map(x => x.id)).size === n.length, ad, `${gor.join(' + ')} · ${tur}`);
     const iptal = c.find(x => x.name === 'cancel');
-    check(!!iptal && [1, 2].every(i => iptal.n.some(x => x.id === i)), '  ikisi de önce iptal ediliyor');
+    check(!!iptal && [1, 2, 3].every(i => iptal.n.some(x => x.id === i)), '  hepsi önce iptal ediliyor');
     await pg.close();
   }
 }

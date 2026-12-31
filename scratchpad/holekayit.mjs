@@ -86,6 +86,8 @@ const VAKALAR = [
   ['rate dizi',          { fruithole_rate: '[1,2]' }],
   ['tchest sayı',        { fruithole_tchest: '9' }],
   ['sevgi dizi',         { fruithole_sevgi: '[3,7]' }],
+  ['bahar dizi',         { fruithole_bahar: '[3,7]' }],
+  ['bahar lv metin',     { fruithole_bahar: '{"yil":2027,"lv":"abc"}' }],
   ['sevgi lv metin',     { fruithole_sevgi: '{"yil":2027,"lv":"abc"}' }],
   // Dil (19 Ekim) ve Peelo'nun durağı (8 Aralık): kapı ikisini de
   // kaynaktan buldu ve vakası yazılana kadar düştü.

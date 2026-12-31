@@ -724,7 +724,7 @@ for (const clip of CLIPS) {
   }, clip.level);
   // Mevsim telefonun tarihinden geliyor; klip onu beklemiyor. Tersi de
   // yazılıyor: aralıkta çekilen sıradan bir klip yılbaşı tahtası olmasın.
-  await pg.addInitScript(v => { window.fhSevgi = v; window.fhYilbasi = false; }, !!clip.sevgi);
+  await pg.addInitScript(v => { window.fhSevgi = v; window.fhYilbasi = false; window.fhBahar = false; }, !!clip.sevgi);
 
   await pg.goto(`http://localhost:${PORT}/`, { waitUntil: 'domcontentloaded' });
 

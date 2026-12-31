@@ -104,7 +104,7 @@ console.log('\n3. ekran');
   const pg = await open(['bucket', 'donut', 'penguin', 'lolly', 'car']);
   // Mevsim kapalı: aşağıdaki sayımlar yılın her günü aynı olsun. Yılbaşı
   // bölümü ayrıca, "4. mevsimlik" altında.
-  await pg.evaluate(() => { window.fhYilbasi = false; window.fhSevgi = false; });
+  await pg.evaluate(() => { window.fhYilbasi = false; window.fhSevgi = false; window.fhBahar = false; });
   await ekraniAc(pg);
   check(await pg.evaluate(() => document.getElementById('collection').classList.contains('show')),
     'Goals üzerinden açılıyor');

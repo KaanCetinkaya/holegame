@@ -392,7 +392,7 @@ console.log('\n7b) Bölüm etiketi her dilde');
 {
   const p3 = await br.newPage({ viewport: { width: 360, height: 740 }, locale: 'en-US' });
   p3.on('pageerror', e => hata.push(String(e).split('\n')[0]));
-  await p3.addInitScript(() => { localStorage.clear(); window.fhSevgi = false; window.fhYilbasi = false; });
+  await p3.addInitScript(() => { localStorage.clear(); window.fhSevgi = false; window.fhBahar = false; window.fhYilbasi = false; });
   await p3.goto('http://localhost:8669/', { waitUntil: 'load' });
   await p3.waitForFunction(() => typeof window.fruitHoleDil === 'function', null, { timeout: 60000 });
   await p3.waitForTimeout(800);
