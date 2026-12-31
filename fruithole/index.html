@@ -336,7 +336,15 @@
   /* Desenli kaplama (Sevgililer Günü): bandı geniş, üstünde dört kalp. */
   .skinDot.desen { position: relative; background:
     radial-gradient(circle at 50% 50%, #140c06 0 34%, var(--rim) 34% 40%, var(--lip) 40% 64%, var(--rim) 64% 100%); }
-  .skinDot.desen::after { content: '♥'; position: absolute; inset: 0; display: grid; place-content: center;
+  /* Çiçekli: dört çiçek yazıyla değil gradyanla, çiçek işareti her telefonun
+     yazı tipinde yok. */
+  .skinDot.cicek { background:
+    radial-gradient(circle at 50% 18%, #ffd23f 0 2px, #f0659a 2.5px 5.5px, transparent 6px),
+    radial-gradient(circle at 50% 82%, #ffd23f 0 2px, #f0659a 2.5px 5.5px, transparent 6px),
+    radial-gradient(circle at 18% 50%, #ffd23f 0 2px, #f0659a 2.5px 5.5px, transparent 6px),
+    radial-gradient(circle at 82% 50%, #ffd23f 0 2px, #f0659a 2.5px 5.5px, transparent 6px),
+    radial-gradient(circle at 50% 50%, #140c06 0 34%, var(--rim) 34% 40%, var(--lip) 40% 64%, var(--rim) 64% 100%); }
+  .skinDot.kalp::after { content: '♥'; position: absolute; inset: 0; display: grid; place-content: center;
     font: 900 11px/1 sans-serif; color: transparent;
     text-shadow: 0 -15px var(--rim), 0 15px var(--rim), -15px 0 var(--rim), 15px 0 var(--rim); }
   .upg.on { outline: 2px solid #8fd94a; outline-offset: -2px; }
@@ -423,8 +431,8 @@
     box-shadow: inset 0 2px 0 rgba(255,255,255,.4), 0 4px 0 #5d33a3; }
   .lvBtn.boss:active { box-shadow: 0 2px 0 #5d33a3; }
   .lvBtn.boss .n { -webkit-text-stroke-color: #40206f; }
-  .lvBtn.kalpli { position: relative; }
-  .lvBtn.kalpli::after { content: '💖'; position: absolute; top: -5px; right: -4px; font-size: 17px; }
+  .lvBtn.etk { position: relative; }
+  .lvBtn.etk::after { content: attr(data-etk); position: absolute; top: -5px; right: -4px; font-size: 17px; }
   .lvBtn .n { display: block; color: #fff; font-size: 19px; font-weight: 800;
     -webkit-text-stroke: 2px #1f6b18; paint-order: stroke fill; }
   .lvBtn .s { display: block; font-size: 11px; color: #ffe27a; letter-spacing: 1px; }
@@ -1430,7 +1438,7 @@ function themeIdForLevel(n) {
   // Yılbaşında dört bölümden biri Holiday Lights. Final hiç kaymıyor: onun
   // yeri yukarıda ayrıca seçiliyor ve kupa o yere bağlı.
   if (ham !== FINAL_THEME && yilbasiBolumu(n)) return 'xmas';
-  if (ham !== FINAL_THEME && sevgiBolumu(n)) return 'love';
+  if (ham !== FINAL_THEME && etkinlikBolumu(n)) return acikEtkinlik().id;
   return ham;
 }
 // Yılbaşı mevsimi: 1 Aralık – 7 Ocak, telefonun kendi takvimiyle.
@@ -1456,9 +1464,35 @@ function sevgiMi(d = new Date()) {
   if (typeof window !== 'undefined' && typeof window.fhSevgi === 'boolean') return window.fhSevgi;
   return d.getMonth() === 1 && d.getDate() <= 15;
 }
-function sevgiBolumu(n) { return n > 0 && n % 4 === 3 && sevgiMi(); }
+// Çiçek Günleri (bahar): 20 Mart – 4 Nisan, aynı kural ve aynı bölümler.
+// Adı bilerek "bahar" değil: oyuncunun yarısı güney yarıkürede ve orada
+// martın adı sonbahar. `window.fhBahar` ölçümler için.
+function baharMi(d = new Date()) {
+  if (typeof window !== 'undefined' && typeof window.fhBahar === 'boolean') return window.fhBahar;
+  const ay = d.getMonth(), gun = d.getDate();
+  return (ay === 2 && gun >= 20) || (ay === 3 && gun <= 4);
+}
+// Kaplama kazandıran etkinlikler. `id` üç şeyin birden adı: tema, kaplama ve
+// nesnelerin `mevsim` işareti. Yeni bir etkinlik buraya bir satır, `THEMES`
+// ile `SKINS`e birer girdi. Aynı güne iki etkinlik konmaz: banner ve
+// bölümler ilk açık olanı alıyor.
+//   kayit: kazanılan bölümler (telefonda; adı değişirse sayaç sıfırlanır)
+//   bas:   ilk gün [ay, gün], haberi o gün 19:00'da düşüyor
+//   bildirim: haberin numarası, her etkinliğe ayrı
+const ETKINLIKLER = [
+  { id: 'love', ikon: '💖', acik: sevgiMi, hedef: 5, kayit: 'fruithole_sevgi', olay: 'valentine',
+    bas: [1, 1], bildirim: 2, bant: 'loveBant', gorev: 'loveGorev', haber: ['nSevT', 'nSevB'],
+    resim: () => KALP_RESIM },
+  { id: 'spring', ikon: '🌸', acik: baharMi, hedef: 5, kayit: 'fruithole_bahar', olay: 'blossom',
+    bas: [2, 20], bildirim: 3, bant: 'bahBant', gorev: 'bahGorev', haber: ['nBahT', 'nBahB'],
+    // 3 kelebek, 23 lale, 43 kelebek …
+    resim: n => BAHAR_RESIM[Math.floor((n - 3) / 20) % BAHAR_RESIM.length] },
+];
+const etkinlikById = id => ETKINLIKLER.find(e => e.id === id);
+function acikEtkinlik() { return ETKINLIKLER.find(e => e.acik()); }
+function etkinlikBolumu(n) { return n > 0 && n % 4 === 3 && !!acikEtkinlik(); }
 // Bir temanın ya da kaplamanın `mevsim` işareti şu an açık mı.
-function mevsimAcik(m) { return m === 'love' ? sevgiMi() : yilbasiMi(); }
+function mevsimAcik(m) { const e = etkinlikById(m); return e ? e.acik() : yilbasiMi(); }
 // İki şart daha, ve ikisi de ölçülerek eklendi.
 //
 // **Tahta ızgara olmalı.** `buildField`, bulmaca/resim/şerit tahtalarında
@@ -2183,11 +2217,74 @@ const KALP_RESIM = { name: 'Heart', art: [
   '...BBB..........BBB...',
   '....B............B....',
 ] };
+// Çiçek Günleri'nin iki resmi, aynı sebeple `PICTURES`in dışında. Lale,
+// `PICTURES`teki çiçekten bilerek ayrı: o tepeden bakılan bir papatya, bu
+// yandan görünen, yapraklı bir sap.
+const BAHAR_RESIM = [
+  { name: 'Butterfly', art: [
+    '......MM......MM......',
+    '.......MM....MM.......',
+    '.RRR....MM..MM....RRR.',
+    'RRRRRR...M..M...RRRRRR',
+    'RRRRRRRR.MMMM.RRRRRRRR',
+    'RRAARRRRRRMMRRRRRRAARR',
+    'RAAAARRRRRMMRRRRRAAAAR',
+    'RAABAARRRRMMRRRRAABAAR',
+    'RAABBAARRRMMRRRAABBAAR',
+    'RRAABBAARRMMRRAABBAARR',
+    '.RRAAAAARRMMRRAAAAARR.',
+    '.RRRAAARRRMMRRRAAARRR.',
+    '..RRRRRRRRMMRRRRRRRR..',
+    '...RRRRRRRMMRRRRRRR...',
+    '.....RRRRRMMRRRRR.....',
+    '...BBBBBBBMMBBBBBBB...',
+    '..BBBBBBBBMMBBBBBBBB..',
+    '.BBBAAABBBMMBBBAAABBB.',
+    '.BBAARAABBMMBBAARAABB.',
+    '.BBAARAABBMMBBAARAABB.',
+    '.BBBAAABB.MM.BBAAABBB.',
+    '..BBBBBBB.MM.BBBBBBB..',
+    '..BBBBBB..MM..BBBBBB..',
+    '...BBBB...MM...BBBB...',
+    '....BB..........BB....',
+  ] },
+  { name: 'Tulip', art: [
+    '..........RR..........',
+    '...R.....RRRR.....R...',
+    '..RR....RRRRRR....RR..',
+    '..RRR..RRRRRRRR..RRR..',
+    '..RRRRRRRRRRRRRRRRRR..',
+    '..RRRRRRRRRRRRRRRRRR..',
+    '..RRRARRRRRRRRRRARRR..',
+    '..RRRARRRARRARRRARRR..',
+    '..RRRAARRARRARRAARRR..',
+    '..RRRRARRARRARRARRRR..',
+    '..RRRRAARRRRRRAARRRR..',
+    '...RRRRRRRRRRRRRRRR...',
+    '...RRRRRRRRRRRRRRRR...',
+    '....RRRRRRRRRRRRRR....',
+    '......RRRRRRRRRR......',
+    '..........MM..........',
+    '..........MM..........',
+    'M.........MM.........M',
+    'MM........MM........MM',
+    'MMM.......MM.......MMM',
+    '.MMM......MM......MMM.',
+    '.MMMM.....MM.....MMMM.',
+    '..MMMM....MM....MMMM..',
+    '..MMMMM...MM...MMMMM..',
+    '...MMMMM..MM..MMMMM...',
+    '....MMMMM.MM.MMMMM....',
+    '.....MMMMMMMMMMMM.....',
+    '.......MMMMMMMM.......',
+  ] },
+];
 function pictureFor(n) {
   // `_patternsReady`: üst satır modül kurulurken de çiziliyor ve desen
   // tablosu o an yok. Bayraksız hâli, kaydı 3, 13, 23 … bölümünde duran
   // oyuncuda oyunu mevsim ne olursa olsun hiç açmıyordu (`holedaily` yakaladı).
-  if (_patternsReady && themeIdForLevel(n) === 'love') return KALP_RESIM;
+  const e = _patternsReady && etkinlikById(themeIdForLevel(n));
+  if (e) return e.resim(n);
   return PICTURES[Math.floor((n - 3) / 10) % PICTURES.length];
 }
 
@@ -2492,6 +2589,9 @@ const METIN = {
   s_gold:    ['Gold', 'Altın'],
   s_chrome:  ['Chrome', 'Krom'],
   s_love:    ['Sweetheart', 'Kalpli'],
+  s_spring:  ['Blossom', 'Çiçekli'],
+  bahBant:   ['Blossom hole: {0}/{1} blossom levels', 'Çiçekli delik: {0}/{1} çiçekli bölüm'],
+  bahGorev:  ['Win {1} blossom levels by Apr 4 ({0}/{1})', '4 Nisan\'a kadar {1} çiçekli bölüm kazan ({0}/{1})'],
   loveBant:  ['Heart hole: {0}/{1} heart levels', 'Kalpli delik: {0}/{1} kalpli bölüm'],
   loveGorev: ['Win {1} heart levels by Feb 15 ({0}/{1})', '15 Şubat\'a kadar {1} kalpli bölüm kazan ({0}/{1})'],
   // Yükseltmeler
@@ -2599,6 +2699,9 @@ const METIN = {
   nTitle2:   ["Today's field is up", 'Bugünün tarlası hazır'],
   nBody2:    ['A new Daily Challenge — the same board for everyone.',
               'Yeni Günlük Meydan Okuma — herkese aynı tahta.'],
+  nBahT:     ['Blossom levels are here 🌸', 'Çiçekli bölümler başladı 🌸'],
+  nBahB:     ['Until April 4. Clear 5 of them and keep the Blossom hole.',
+              '4 Nisan\'a kadar. 5 tanesini bitir, Çiçekli delik senin olsun.'],
   nSevT:     ['Heart levels are here 💕', 'Kalpli bölümler başladı 💕'],
   nSevB:     ['Until February 15. Clear 5 of them and keep the Sweetheart hole.',
               '15 Şubat\'a kadar. 5 tanesini bitir, Kalpli delik senin olsun.'],
@@ -2812,6 +2915,16 @@ const CEVIRI = {
   s_gold:    ['Oro', 'Ouro', 'Emas', 'Золото', 'सोना', 'Gold', 'Or'],
   s_chrome:  ['Cromo', 'Cromo', 'Krom', 'Хром', 'क्रोम', 'Chrom', 'Chrome'],
   s_love:    ['Corazones', 'Corações', 'Hati', 'Сердечки', 'दिल', 'Herzchen', 'Cœurs'],
+  s_spring:  ['Flores', 'Flores', 'Bunga', 'Цветочки', 'फूल', 'Blüten', 'Fleurs'],
+  bahBant:   ['Agujero de flores: {0}/{1} niveles', 'Buraco de flores: {0}/{1} níveis', 'Lubang bunga: {0}/{1} level bunga',
+              'Дыра с цветочками: {0}/{1} уровней', 'फूल वाला छेद: {0}/{1} फूल लेवल', 'Blüten-Loch: {0}/{1} Blüten-Level', 'Trou à fleurs : {0}/{1} niveaux'],
+  bahGorev:  ['Gana {1} niveles de flores hasta el 4 de abril ({0}/{1})',
+              'Vença {1} níveis de flores até 4 de abril ({0}/{1})',
+              'Menangkan {1} level bunga sampai 4 April ({0}/{1})',
+              'Уровни с цветочками до 4 апреля: пройди {1} ({0}/{1})',
+              '4 अप्रैल तक {1} फूल लेवल जीतो ({0}/{1})',
+              'Gewinne bis 4. April {1} Blüten-Level ({0}/{1})',
+              'Gagne {1} niveaux à fleurs avant le 4 avril ({0}/{1})'],
   loveBant:  ['Agujero de corazones: {0}/{1} niveles', 'Buraco de corações: {0}/{1} níveis', 'Lubang hati: {0}/{1} level hati',
               'Дыра с сердечками: {0}/{1} уровней', 'दिल वाला छेद: {0}/{1} दिल लेवल', 'Herzchen-Loch: {0}/{1} Herz-Level', 'Trou à cœurs : {0}/{1} niveaux'],
   loveGorev: ['Gana {1} niveles de corazones hasta el 15 de febrero ({0}/{1})',
@@ -2980,6 +3093,8 @@ const CEVIRI = {
   nBody1:    ['El campo de hoy te espera. Mantén la racha.', 'O campo de hoje está esperando. Mantenha a sequência.', 'Papan hari ini menunggumu. Jaga rekor beruntunmu.', 'Сегодняшнее поле ждёт. Не прерывай серию.', 'आज का मैदान इंतज़ार कर रहा है। सिलसिला बनाए रखें।', 'Das heutige Feld wartet. Halte deine Serie.', 'Le terrain du jour t’attend. Garde ta série.'],
   nTitle2:   ['Ya está el campo de hoy', 'O campo de hoje chegou', 'Papan hari ini sudah ada', 'Новое поле дня', 'आज का मैदान आ गया', 'Das Feld von heute ist da', 'Le terrain du jour est là'],
   nBody2:    ['Un nuevo desafío diario: el mismo tablero para todos.', 'Um novo desafio diário: o mesmo tabuleiro para todos.', 'Tantangan harian baru: papan yang sama untuk semua.', 'Новое задание дня: одно поле для всех.', 'नई रोज़ की चुनौती: सबके लिए एक ही बोर्ड।', 'Eine neue Tages-Challenge: das gleiche Feld für alle.', 'Un nouveau défi du jour : le même plateau pour tous.'],
+  nBahT:     ['Llegaron los niveles de flores 🌸', 'As fases de flores chegaram 🌸', 'Level bunga sudah hadir 🌸', 'Уровни с цветочками уже здесь 🌸', 'फूल वाले लेवल आ गए 🌸', 'Die Blüten-Level sind da 🌸', 'Les niveaux à fleurs sont là 🌸'],
+  nBahB:     ['Hasta el 4 de abril. Supera 5 y quédate con el agujero de flores.', 'Até 4 de abril. Vença 5 e fique com o buraco de flores.', 'Sampai 4 April. Selesaikan 5 dan dapatkan lubang bunga.', 'До 4 апреля. Пройди 5 и оставь себе дыру с цветочками.', '4 अप्रैल तक। 5 पूरे करो और फूल वाला होल हमेशा के लिए पाओ।', 'Bis 4. April. Schaffe 5 und behalte das Blüten-Loch.', 'Jusqu\'au 4 avril. Réussis-en 5 et garde le trou à fleurs.'],
   nSevT:     ['Llegaron los niveles de corazones 💕', 'As fases de coração chegaram 💕', 'Level hati sudah hadir 💕', 'Уровни с сердечками уже здесь 💕', 'दिल वाले लेवल आ गए 💕', 'Die Herz-Level sind da 💕', 'Les niveaux cœur sont là 💕'],
   nSevB:     ['Hasta el 15 de febrero. Supera 5 y quédate con el agujero de corazones.', 'Até 15 de fevereiro. Vença 5 e fique com o buraco de corações.', 'Sampai 15 Februari. Selesaikan 5 dan dapatkan lubang hati.', 'До 15 февраля. Пройди 5 и оставь себе дыру с сердечками.', '15 फ़रवरी तक। 5 पूरे करो और दिल वाला होल हमेशा के लिए पाओ।', 'Bis 15. Februar. Schaffe 5 und behalte das Herz-Loch.', 'Jusqu\'au 15 février. Réussis-en 5 et garde le trou à cœurs.'],
   newSkin:   ['¡Nuevo aspecto: {0}!', 'Novo visual: {0}!', 'Skin baru: {0}!', 'Новый скин: {0}!', 'नई स्किन: {0}!', 'Neuer Skin: {0}!', 'Nouvelle apparence : {0} !'],
@@ -3190,6 +3305,9 @@ const ADLAR = {
   'Everything': ['Her Şey', 'De todo', 'De tudo', 'Segalanya', 'Всё подряд', 'सब कुछ', 'Alles', 'Un peu de tout'],
   'Everywhere': ['Her Yer', 'En todas partes', 'Em todo lugar', 'Di Mana Saja', 'Повсюду', 'हर जगह', 'Überall', 'Partout'],
   'Valentine’s Day': ['Sevgililer Günü', 'San Valentín', 'São Valentim', 'Hari Valentine', 'День влюблённых', 'वैलेंटाइन डे', 'Valentinstag', 'Saint-Valentin'],
+  'Blossom Days': ['Çiçek Günleri', 'Días de flores', 'Dias floridos', 'Hari Bunga', 'Дни цветения', 'फूलों के दिन', 'Blütentage', 'Jours fleuris'],
+  'Butterfly': ['Kelebek', 'Mariposa', 'Borboleta', 'Kupu-kupu', 'Бабочка', 'तितली', 'Schmetterling', 'Papillon'],
+  'Tulip': ['Lale', 'Tulipán', 'Tulipa', 'Tulip', 'Тюльпан', 'ट्यूलिप', 'Tulpe', 'Tulipe'],
   'Mushroom': ['Mantar', 'Seta', 'Cogumelo', 'Jamur', 'Гриб', 'मशरूम', 'Pilz', 'Champignon'],
   'Balloon': ['Balon', 'Globo', 'Balão', 'Balon', 'Воздушный шар', 'गुब्बारा', 'Ballon', 'Montgolfière'],
   'Ice Cream': ['Dondurma', 'Helado', 'Sorvete', 'Es Krim', 'Мороженое', 'आइसक्रीम', 'Eis', 'Glace'],
@@ -3497,6 +3615,9 @@ const SKINS = [
   // tahtalarını kazanarak açılıyor. Coral ile Candy zaten kırmızı ve pembe;
   // bunu ayıran şey renk değil, yakanın üstündeki kalpler (`desen`).
   { id: 'love',    name: 'Sweetheart', rim: '#e0244e', lip: '#fff0f4', desen: 'kalp', mevsim: 'love' },
+  // Çiçek Günleri'nin kaplaması. Mint ve Lime düz yeşil; bunun yakası soluk,
+  // üstünde sekiz pembe çiçek.
+  { id: 'spring',  name: 'Blossom', rim: '#3f9d4f', lip: '#e9f8cf', desen: 'cicek', mevsim: 'spring' },
 ];
 
 const skinStore = fhOku('fruithole_skins', {});
@@ -3513,31 +3634,30 @@ function skinOwned(s) {
   return ownedSkins.has(s.id) || (s.level !== undefined && level >= s.level);
 }
 
-// Sevgililer Günü kaplaması: beş **ayrı** kalpli bölüm kazanmak. Ayrı,
+// Etkinlik kaplaması: beş **ayrı** etkinlik bölümü kazanmak. Ayrı,
 // çünkü aynı kısa bölümü beş kez oynamak bir etkinlik değil; haritadan
 // eskilere dönmek ise serbest, yani doksanıncı bölümdeki oyuncu da yeni
 // oyuncu da aynı işi yapıyor. Sayaç yıla bağlı: yarım kalan gelecek yıl
 // baştan başlıyor. Kazanılan kaplama kalıcı.
-const SEVGI_HEDEF = 5;
-function sevgiKazanilan() {
-  const k = fhOku('fruithole_sevgi', {});
+function etkinlikKazanilan(e) {
+  const k = fhOku(e.kayit, {});
   return k.yil === new Date().getFullYear() && Array.isArray(k.lv) ? k.lv : [];
 }
-// Kalpli bölüm kazanıldı: sayılıyor, hedef dolduysa kaplama o an kayda
+// Etkinlik bölümü kazanıldı: sayılıyor, hedef dolduysa kaplama o an kayda
 // geçiyor. Sandığa bırakılmıyor — sandığa dokunmadan Next'e basan oyuncu,
 // mevsim bitince bir daha kazanamayacağı şeyi kaybederdi.
-function sevgiBolumBitti(n) {
-  if (ownedSkins.has('love')) return null;
-  const lv = sevgiKazanilan();
+function etkinlikBolumBitti(e, n) {
+  if (ownedSkins.has(e.id)) return null;
+  const lv = etkinlikKazanilan(e);
   if (!lv.includes(n)) lv.push(n);
-  fhYaz('fruithole_sevgi', JSON.stringify({ yil: new Date().getFullYear(), lv }));
-  const kaplama = lv.length >= SEVGI_HEDEF ? skinById('love') : null;
+  fhYaz(e.kayit, JSON.stringify({ yil: new Date().getFullYear(), lv }));
+  const kaplama = lv.length >= e.hedef ? skinById(e.id) : null;
   if (kaplama) {
-    ownedSkins.add('love');
+    ownedSkins.add(e.id);
     saveSkins();
-    analitik('event_skin', { where: 'valentine', level: n });
+    analitik('event_skin', { where: e.olay, level: n });
   }
-  return { n: Math.min(lv.length, SEVGI_HEDEF), kaplama };
+  return { ikon: e.ikon, n: Math.min(lv.length, e.hedef), hedef: e.hedef, kaplama };
 }
 
 const boosterStore = fhOku('fruithole_boosters', null);
@@ -4213,26 +4333,27 @@ function notifText() {
     : { title: T('nTitle2'), body: T('nBody2') };
 }
 
-// Sevgililer etkinliğinin haberi: 1 Şubat 19:00, ayrı bir numarayla.
+// Etkinlik haberi: ilk gün 19:00, her etkinliğe ayrı bir numarayla.
 //
 // Günlük bildirim yalnızca **bir** kez düşüyor: oyunu iki hafta açmayan
 // oyuncuya ikincisi gitmiyor. Etkinlik haberi asıl ona lazım, o yüzden
 // önceden kuruluyor. Kural değişmiyor: günde bir bildirim. Günlük olan
-// zaten 1 Şubat'a denk geliyorsa ikincisi kurulmuyor, onun metni değişiyor.
-// O gün oynamış oyuncuya da gitmiyor: haberi oyunun içinde gördü.
-const NOTIF_SEVGI_ID = 2;
-const NOTIF_SEVGI_GUN = 60;     // bundan uzaksa kurma: bir sonraki yıl için erken
-const sevgiGunuMu = d => d.getMonth() === 1 && d.getDate() === 1;
+// zaten etkinliğin ilk gününe denk geliyorsa ikincisi kurulmuyor, onun metni
+// değişiyor. O gün oynamış oyuncuya da gitmiyor: haberi oyunun içinde gördü.
+const NOTIF_ETK_GUN = 60;     // bundan uzaksa kurma: bir sonraki yıl için erken
+const ilkGunuMu = (e, d) => d.getMonth() === e.bas[0] && d.getDate() === e.bas[1];
 function notifListesi() {
   const now = new Date();
   const gunluk = notifWhen();
-  const sevgi = { title: T('nSevT'), body: T('nSevB') };
-  const ayniGun = sevgiGunuMu(gunluk);
-  const out = [{ id: NOTIF_ID, at: gunluk, ...(ayniGun ? sevgi : notifText()) }];
-  // Aralıkta sıradaki 1 Şubat gelecek yılın.
-  const at = new Date(now.getFullYear() + (now.getMonth() > 1 ? 1 : 0), 1, 1, NOTIF_HOUR);
-  if (!ayniGun && !sevgiGunuMu(now) && at > now && at - now < NOTIF_SEVGI_GUN * 86400000) {
-    out.push({ id: NOTIF_SEVGI_ID, at, ...sevgi });
+  const haber = e => ({ title: T(e.haber[0]), body: T(e.haber[1]) });
+  const bugunku = ETKINLIKLER.find(e => ilkGunuMu(e, gunluk));
+  const out = [{ id: NOTIF_ID, at: gunluk, ...(bugunku ? haber(bugunku) : notifText()) }];
+  for (const e of ETKINLIKLER) {
+    if (e === bugunku || ilkGunuMu(e, now)) continue;
+    // Bu yılınki geçtiyse sıradaki gelecek yılın.
+    let at = new Date(now.getFullYear(), e.bas[0], e.bas[1], NOTIF_HOUR);
+    if (at <= now) at = new Date(now.getFullYear() + 1, e.bas[0], e.bas[1], NOTIF_HOUR);
+    if (at - now < NOTIF_ETK_GUN * 86400000) out.push({ id: e.bildirim, at, ...haber(e) });
   }
   return out;
 }
@@ -4242,7 +4363,7 @@ async function scheduleNotif() {
   try {
     // Önce eskiyi sil: her açılışta yeniden kuruluyor, yoksa bugün oynamış
     // oyuncuya dünkü zamanlama gidiyor.
-    await _Notif.cancel({ notifications: [{ id: NOTIF_ID }, { id: NOTIF_SEVGI_ID }] });
+    await _Notif.cancel({ notifications: [{ id: NOTIF_ID }, ...ETKINLIKLER.map(e => ({ id: e.bildirim }))] });
     await _Notif.schedule({
       notifications: notifListesi().map(n => ({
         id: n.id, title: n.title, body: n.body,
@@ -4714,9 +4835,10 @@ function refreshMenuLevel() {
   const acilmisVar = BOOSTERS.some(b => boosterUnlocked(b));
   // Etkinlik açıkken banner onun: süresi dolan tek şey o. Kaplama
   // kazanılınca banner eski işine dönüyor.
-  if (sevgiMi() && !ownedSkins.has('love')) {
-    banner.innerHTML = `<span class="bi">💖</span>` +
-      `<span class="bt">${T('loveBant', sevgiKazanilan().length, SEVGI_HEDEF)}</span>`;
+  const etk = acikEtkinlik();
+  if (etk && !ownedSkins.has(etk.id)) {
+    banner.innerHTML = `<span class="bi">${etk.ikon}</span>` +
+      `<span class="bt">${T(etk.bant, etkinlikKazanilan(etk).length, etk.hedef)}</span>`;
   } else if (!acilmisVar) {
     // `_patternsReady` şart: bu fonksiyon modül kurulurken bir kez
     // çalışıyor ve `themeForLevel` `PATTERNS`'i okuyor — desen tablosu
@@ -5183,13 +5305,14 @@ function renderSkinShop() {
     if (sk.mevsim && !owned && !mevsimAcik(sk.mevsim)) continue;
     const active = activeSkin === sk.id;
     const pay = sk.pay ? TYPE_BY_ID[sk.pay] : null;
+    const etk = etkinlikById(sk.mevsim);
 
     const row = document.createElement('div');
     row.className = 'upg' + (active ? ' on' : '');
     // The swatch is the collar and the lip in the same relationship they have
     // on the board, so what you are buying is what you will be steering.
     row.innerHTML =
-      `<span class="ico skinDot${sk.desen ? ' desen' : ''}" style="--rim:${sk.rim};--lip:${sk.lip}"></span>` +
+      `<span class="ico skinDot${sk.desen ? ' desen ' + sk.desen : ''}" style="--rim:${sk.rim};--lip:${sk.lip}"></span>` +
       `<span class="mid">` +
         `<span class="nm">${T('s_' + sk.id)}</span>` +
         // The price is already on the button; repeating it here just made
@@ -5197,7 +5320,7 @@ function renderSkinShop() {
         `<div class="ds">${
           owned ? (active ? T('inUse') : T('tapWear'))
                 : sk.level !== undefined ? T('reachLvl', sk.level)
-                : sk.mevsim ? T('loveGorev', sevgiKazanilan().length, SEVGI_HEDEF)
+                : etk ? T(etk.gorev, etkinlikKazanilan(etk).length, etk.hedef)
                 : T('notYours')}</div>` +
       `</span>`;
 
@@ -5752,7 +5875,8 @@ function renderLevels() {
   document.getElementById('levelsSub').textContent =
     T('lvlSummary', done, Object.values(stars).reduce((a, b) => a + b, 0));
   grid.innerHTML = '';
-  const kalpBitti = sevgiKazanilan();
+  const etk = acikEtkinlik();
+  const etkBitti = etk ? etkinlikKazanilan(etk) : [];
   for (let n = 1; n <= top; n++) {
     // A chapter head every ten levels, carrying the stars taken in it.
     // The map used to be one unbroken wall of numbers, which is the same
@@ -5787,10 +5911,11 @@ function renderLevels() {
     // öteki 5 ve 8'de.
     const pic = isPictureLevel(n);
     const b = document.createElement('button');
-    // Kalp rozeti: etkinlikte hangi bölümlerin sayıldığı. Kazanılan bölümün
-    // rozeti kalkıyor, yani haritada kalan kalpler kalan iş.
-    const kalpli = themeIdForLevel(n) === 'love' && !kalpBitti.includes(n);
-    b.className = 'lvBtn' + (n === level ? ' now' : locked ? ' locked' : '') + (boss ? ' boss' : '') + (kalpli ? ' kalpli' : '');
+    // Etkinlik rozeti: etkinlikte hangi bölümlerin sayıldığı. Kazanılan bölümün
+    // rozeti kalkıyor, yani haritada kalan rozetler kalan iş.
+    const rozet = !!etk && themeIdForLevel(n) === etk.id && !etkBitti.includes(n);
+    if (rozet) b.dataset.etk = etk.ikon;
+    b.className = 'lvBtn' + (n === level ? ' now' : locked ? ' locked' : '') + (boss ? ' boss' : '') + (rozet ? ' etk' : '');
     b.innerHTML = `<span class="n">${boss ? '👑' : ord ? MISSION_ICON[ord] : pic ? '🎨' : ''}${n}</span>` +
       `<span class="s">${locked
         ? (ICONS.lock ? `<span class="icoImg" style="background-image:url(${ICONS.lock});width:17px;height:17px;margin:0 auto"></span>` : '🔒')
@@ -14930,6 +15055,150 @@ function propTemplates() {
     T.heartcake = { g: topla(g), h: 1.22, currency: 'melon', only: 'giant', upright: true, mevsim: 'love' };
   }
 
+  // --- Çiçek Günleri (mevsimlik) -------------------------------------
+  //
+  // Beşi de tepeden okunsun diye seçildi: uğur böceği, kelebek ve arı
+  // sırtından, kurbağa nilüfer yaprağının üstünde. Meyveleri kalpli
+  // tahtanın beşiyle aynı sırada dağılıyor.
+  const kure = (g, mat, x, y, z, sx, sy, sz, ry = 0, dilim = 14) => {
+    const m = put(g, new THREE.Mesh(new THREE.SphereGeometry(1, dilim, Math.round(dilim * 0.7)), mat), x, y, z, 0, ry, 0);
+    m.scale.set(sx, sy, sz);
+    return m;
+  };
+
+  // Uğur böceği: kırmızı kubbe, ortasından geçen çizgi, yedi benek.
+  {
+    const g = new THREE.Group();
+    const kirmizi = PROP_MAT('#e5322d', 0.25), kara = PROP_MAT('#23222a', 0.4), ak = PROP_MAT('#ffffff', 0.4);
+    kure(g, kara, 0, 0.2, -0.46, 0.3, 0.24, 0.24);
+    kure(g, kirmizi, 0, 0.12, 0.06, 0.56, 0.44, 0.6, 0, 22);
+    // Benekler kubbenin üstüne oturuyor: yükseklik kürenin denkleminden.
+    const ust = (x, z) => 0.12 + 0.44 * Math.sqrt(Math.max(0, 1 - (x / 0.56) ** 2 - ((z - 0.06) / 0.6) ** 2));
+    for (let i = 0; i < 9; i++) {
+      const z = -0.44 + i * 0.125;
+      kure(g, kara, 0, ust(0, z) - 0.005, z, 0.026, 0.026, 0.085, 0, 8);
+    }
+    for (const [x, z, b] of [[0.22, -0.2, 0.1], [0.3, 0.12, 0.11], [0.17, 0.38, 0.1]])
+      for (const s of [-1, 1]) kure(g, kara, s * x, ust(x, z) - 0.02, z, b, 0.05, b, 0, 10);
+    for (const s of [-1, 1]) {
+      kure(g, ak, s * 0.15, 0.36, -0.56, 0.075, 0.06, 0.075, 0, 10);
+      put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.26, 6), kara), s * 0.13, 0.3, -0.72, 1.2, 0, -s * 0.5);
+    }
+    T.ladybug = { g: topla(g), h: 0.58, currency: 'berry', mevsim: 'spring' };
+  }
+
+  // Kelebek: dört kanat, her birinde açık bir göz. Kanatlar uçlara doğru
+  // hafif kalkık, yoksa zemine yapışmış bir çıkartma gibi duruyor.
+  {
+    const g = new THREE.Group();
+    const mor = PROP_MAT('#8b5be0', 0.4), lila = PROP_MAT('#cdb2ff', 0.4), sari = PROP_MAT('#ffd65a', 0.4);
+    const govde = PROP_MAT('#3a2a52', 0.5);
+    for (const s of [-1, 1]) {
+      const k = new THREE.Group();
+      const kanat = (mat, x, y, z, sx, sz, a) => {
+        const m = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 10), mat);
+        m.scale.set(sx, 0.05, sz);
+        return put(k, m, s * x, y, z, 0, s * a, 0);
+      };
+      kanat(mor, 0.42, 0, -0.24, 0.44, 0.32, 0.55);
+      kanat(lila, 0.46, 0.03, -0.27, 0.27, 0.18, 0.55);
+      kanat(sari, 0.52, 0.055, -0.3, 0.1, 0.09, 0);
+      kanat(mor, 0.33, -0.01, 0.3, 0.33, 0.27, -0.6);
+      kanat(lila, 0.36, 0.02, 0.33, 0.19, 0.15, -0.6);
+      kanat(sari, 0.39, 0.045, 0.36, 0.08, 0.075, 0);
+      // `topla` alt grupları okumuyor: kanatlar tek tek dışarı alınıyor.
+      k.position.y = 0.22; k.rotation.z = s * 0.2;
+      k.updateMatrix();
+      for (const m of [...k.children]) {
+        m.updateMatrix(); m.applyMatrix4(k.matrix); m.castShadow = true; g.add(m);
+      }
+      put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.34, 6), govde), s * 0.1, 0.28, -0.56, 1.35, 0, -s * 0.45);
+      kure(g, govde, s * 0.17, 0.31, -0.71, 0.04, 0.04, 0.04, 0, 8);
+    }
+    kure(g, govde, 0, 0.24, 0.04, 0.085, 0.1, 0.42);
+    kure(g, govde, 0, 0.27, -0.4, 0.12, 0.12, 0.12);
+    T.butterfly = { g: topla(g), h: 0.44, currency: 'lychee', mevsim: 'spring' };
+  }
+
+  // Arı: sarı gövde, üç kara kuşak, iki saydama yakın kanat.
+  {
+    const g = new THREE.Group();
+    const sari = PROP_MAT('#ffc62e', 0.35), kara = PROP_MAT('#2b2320', 0.45), kanat = PROP_MAT('#eaf6ff', 0.2);
+    kure(g, sari, 0, 0.36, 0.1, 0.36, 0.34, 0.52, 0, 20);
+    // Kuşaklar gövdeden bir tık geniş halkalar: yarıçap kürenin o kesiti.
+    for (const z of [-0.08, 0.14, 0.36]) {
+      const q = Math.sqrt(1 - ((z - 0.1) / 0.52) ** 2);
+      const m = put(g, new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 0.11, 22), kara), 0, 0.36, z, Math.PI / 2, 0, 0);
+      m.scale.set(0.36 * q + 0.018, 1, 0.34 * q + 0.018);
+    }
+    kure(g, kara, 0, 0.36, -0.42, 0.25, 0.24, 0.2);
+    put(g, new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.18, 8), kara), 0, 0.34, 0.68, Math.PI / 2, 0, 0);
+    for (const s of [-1, 1]) {
+      kure(g, kanat, s * 0.44, 0.66, 0.0, 0.38, 0.045, 0.2, s * 0.35);
+      kure(g, kanat, s * 0.36, 0.64, 0.24, 0.26, 0.04, 0.15, -s * 0.35);
+      kure(g, PROP_MAT('#ffffff', 0.3), s * 0.11, 0.5, -0.52, 0.07, 0.07, 0.07, 0, 10);
+    }
+    T.bee = { g: topla(g), h: 0.7, currency: 'banana', mevsim: 'spring' };
+  }
+
+  // Kurbağa, nilüfer yaprağında: çentikli koyu daire ve üstünde açık yeşil
+  // gövde. Yaprak olmasa yeşil bir top, zeminin üstünde kayboluyor.
+  {
+    const g = new THREE.Group();
+    const yaprak = PROP_MAT('#1f7f57', 0.6), damar = PROP_MAT('#3da274', 0.6);
+    const yesil = PROP_MAT('#7ed03a', 0.35), karin = PROP_MAT('#d9f59a', 0.4);
+    const ak = PROP_MAT('#ffffff', 0.3), kara = PROP_MAT('#1c1c22', 0.3), pembe = PROP_MAT('#ff8fb4', 0.4);
+    put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.86, 0.82, 0.07, 30, 1, false, 0.25, Math.PI * 2 - 0.5), yaprak), 0, 0.035, 0);
+    for (let k = 1; k < 7; k++) {
+      const a = (k / 7) * Math.PI * 2;
+      put(g, new THREE.Mesh(bevelBox(0.035, 0.02, 0.6, 0.008), damar), Math.sin(a) * 0.44, 0.078, Math.cos(a) * 0.44, 0, a, 0);
+    }
+    kure(g, yesil, 0, 0.27, 0.06, 0.36, 0.26, 0.42, 0, 18);
+    kure(g, yesil, 0, 0.34, -0.26, 0.34, 0.22, 0.26, 0, 18);
+    kure(g, karin, 0, 0.24, -0.4, 0.24, 0.1, 0.13);
+    for (const s of [-1, 1]) {
+      kure(g, yesil, s * 0.36, 0.17, 0.26, 0.17, 0.13, 0.28, s * 0.5);
+      kure(g, yesil, s * 0.46, 0.1, 0.04, 0.16, 0.05, 0.09, s * 0.4, 10);
+      kure(g, yesil, s * 0.32, 0.12, -0.36, 0.09, 0.07, 0.16, -s * 0.5, 10);
+      kure(g, ak, s * 0.19, 0.52, -0.32, 0.12, 0.12, 0.12);
+      kure(g, kara, s * 0.19, 0.6, -0.37, 0.065, 0.055, 0.065, 0, 10);
+      kure(g, pembe, s * 0.23, 0.45, -0.45, 0.05, 0.03, 0.04, 0, 8);
+    }
+    T.frog = { g: topla(g), h: 0.66, currency: 'melon', mevsim: 'spring' };
+  }
+
+  // Çiçek açmış ağaç: yerin dev nesnesi. Tepeden görünen şey taç, o yüzden
+  // üç ton pembe öbek ve üstünde açık renk çiçekler.
+  {
+    const g = new THREE.Group();
+    const dal = PROP_MAT('#6d4a34', 0.8);
+    const ton = ['#f48db2', '#f9b3cb', '#ea6f9c'].map(c => PROP_MAT(c, 0.6));
+    const ak = PROP_MAT('#fff3f7', 0.5), sari = PROP_MAT('#ffd23f', 0.5), cim = PROP_MAT('#6fb14d', 0.7);
+    kure(g, cim, 0, 0, 0, 0.62, 0.1, 0.62);
+    put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.22, 0.95, 10), dal), 0, 0.48, 0);
+    for (const [a, e] of [[0.4, 0.7], [2.5, 0.7], [4.5, 0.65]])
+      put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.09, 0.6, 8), dal),
+          Math.sin(a) * 0.24, 0.98, Math.cos(a) * 0.24, Math.cos(a) * e, 0, -Math.sin(a) * e);
+    const obek = [[0, 1.72, 0, 0.56]];
+    for (let k = 0; k < 6; k++) {
+      const a = (k / 6) * Math.PI * 2;
+      obek.push([Math.sin(a) * 0.62, 1.34 + (k % 2) * 0.12, Math.cos(a) * 0.62, 0.42 + (k % 2) * 0.05]);
+    }
+    obek.forEach(([x, y, z, b], i) => kure(g, ton[i % 3], x, y, z, b, b * 0.82, b, 0, 16));
+    // Çiçekler öbeklerin tepesinde: beş yaprak bir göbek.
+    obek.forEach(([x, y, z, b], i) => {
+      for (const [ox, oz] of i ? [[0.1, -0.06]] : [[-0.2, -0.1], [0.2, 0.12]]) {
+        const cy = y + b * 0.82 * Math.sqrt(1 - (ox * ox + oz * oz) / (b * b));
+        for (let k = 0; k < 5; k++) {
+          const a = (k / 5) * Math.PI * 2 + i;
+          kure(g, ak, x + ox + Math.sin(a) * 0.09, cy + 0.01, z + oz + Math.cos(a) * 0.09, 0.055, 0.035, 0.075, a, 8);
+        }
+        kure(g, sari, x + ox, cy + 0.035, z + oz, 0.05, 0.035, 0.05, 0, 8);
+      }
+    });
+    T.blossomtree = { g: topla(g), h: 2.18, currency: 'melon', only: 'giant', mevsim: 'spring' };
+  }
+
   return T;
 }
 
@@ -17992,6 +18261,35 @@ function kalpZemin(taban, leke, kalp, yaprak, tekrar) {
   return tex;
 }
 
+// Çiçek Günleri zemini: taze çimen, üstünde silik papatyalar ve düşmüş çiçek
+// yaprakları. Kalpli zeminle aynı kural: desen zemine yakın tonda kalıyor.
+function cicekZemin(taban, leke, papatya, yaprak, tekrar) {
+  const S = 256, [c, ctx] = newCanvas(S);
+  ctx.fillStyle = taban;
+  ctx.fillRect(0, 0, S, S);
+  for (let i = 0; i < 700; i++) {
+    ctx.globalAlpha = 0.06 + Math.random() * 0.1;
+    ctx.fillStyle = Math.random() < 0.6 ? leke : '#ffffff';
+    const x = Math.random() * S, y = Math.random() * S;
+    ctx.fillRect(x, y, 1.6, 4 + Math.random() * 6);
+  }
+  // Çiçekler kenardan uzakta: karo tekrar ediyor, yarım çiçek dikişi ele verir.
+  ctx.globalAlpha = 0.6;
+  for (const [x, y, s, d] of [[58, 60, 17, 0.2], [186, 48, 12, 0.7], [126, 142, 14, 0], [48, 198, 12, 0.5], [206, 200, 18, 0.9]])
+    cicekCiz(ctx, x, y, s, d, papatya, '#f3dc84');
+  ctx.fillStyle = yaprak;
+  for (let i = 0; i < 14; i++) {
+    ctx.globalAlpha = 0.3 + Math.random() * 0.3;
+    const x = 10 + Math.random() * (S - 20), y = 10 + Math.random() * (S - 20);
+    ctx.beginPath(); ctx.ellipse(x, y, 5, 3, Math.random() * 3, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  const tex = finishTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(tekrar, tekrar);
+  return tex;
+}
+
 // Polished stone with gold seams — a bank floor. The seams are the whole
 // point: an unbroken slab of marble reads as fog at this camera distance,
 // and the grid is what tells you the ground is a floor rather than a haze.
@@ -18371,6 +18669,7 @@ const GROUND_MAKERS = { sand: groundTexture, blacksand: blackSandTexture,
   gravel: gravelTexture, grass: grassTexture,
   wood: woodTexture, snow: snowTexture, marble: marbleTexture,
   blush: () => kalpZemin('#fbdde2', '#f3bcc7', '#f5bfca', '#ea8fa3', 6),
+  daisies: () => cicekZemin('#cfe8a6', '#a5cf78', '#f4fae4', '#f3b3c8', 6),
   deck: deckTexture, bar: barTexture, asphalt: asphaltTexture,
   tiles: tileTexture, soil: soilTexture, cobbles: cobbleTexture };
 const groundTex = kind => GROUND_TEX[kind] || (GROUND_TEX[kind] = GROUND_MAKERS[kind]());
@@ -19186,6 +19485,7 @@ const SURROUND_MAKERS = {
   stars: starfieldTexture,
   ice: iceTexture,
   rosebed: () => kalpZemin('#b8395c', '#8f2444', '#cf5a7b', '#e58aa2', 24),
+  blossombed: () => cicekZemin('#5f9f4c', '#4a8539', '#7db566', '#e79ab6', 24),
   pitchside: () => mownTexture('#243141', '#1e2937', '#33455a', 18),
   meadow: () => mownTexture('#3f6b2e', '#487934', '#5f9a44', 22),
   concrete: () => speckTexture('#2d3b4d', '#212c3a', '#41536a', 16),
@@ -20278,6 +20578,19 @@ const THEMES = {
     air: { n: 70, size: 11, colour: '#e4577a', opacity: 0.75, fall: 0.9, drift: 1.2, top: 9 },
     beyond: 'rosebed',
     light: { sky: '#fff4f6', bounce: '#ffdcd8', hemi: 1.5, amb: '#fff1ec', ambI: 0.5, sun: '#ffe9d6', sunI: 0.7 },
+  },
+  // Çiçek Günleri (bahar), aynı biçimde mevsimlik ve aynı sebeple en sonda.
+  spring: {
+    name: 'Blossom Days', icon: '🌸', mevsim: 'spring',
+    ground: 'daisies', surround: '#5f9f4c', ripples: false,
+    edge: '#fff9ec', surf: null,
+    props: ['ladybug', 'butterfly', 'bee', 'frog', 'blossomtree',
+            'eggs', 'tulips', 'wateringcan', 'fruitbasket'],
+    hero: ['blossomtree', 'butterfly'],
+    // Ağaçtan süzülen çiçek yaprakları.
+    air: { n: 70, size: 11, colour: '#f48fb4', opacity: 0.8, fall: 0.8, drift: 1.4, top: 9 },
+    beyond: 'blossombed',
+    light: { sky: '#f4fbff', bounce: '#e2f0c4', hemi: 1.5, amb: '#fffaf0', ambI: 0.48, sun: '#fff3d0', sunI: 0.74 },
   },
 };
 // Aynı şekil, ikinci turda başka bir yerde.
@@ -26662,6 +26975,31 @@ function kalpYaka() {
   return (_kalpYaka = finishTexture(c));
 }
 
+// Çiçekli yaka: kalpli yakanın yerleşimi, kalp yerine beş yapraklı çiçek.
+function cicekCiz(ctx, x, y, s, don, yaprak, gobek) {
+  ctx.fillStyle = yaprak;
+  for (let k = 0; k < 5; k++) {
+    const a = don + (k / 5) * Math.PI * 2;
+    ctx.beginPath();
+    ctx.ellipse(x + Math.sin(a) * s * 0.56, y - Math.cos(a) * s * 0.56, s * 0.36, s * 0.46, a, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.fillStyle = gobek;
+  ctx.beginPath(); ctx.arc(x, y, s * 0.3, 0, Math.PI * 2); ctx.fill();
+}
+let _cicekYaka = null;
+function cicekYaka() {
+  if (_cicekYaka) return _cicekYaka;
+  const S = 512, [c, ctx] = newCanvas(S);
+  ctx.drawImage(COLLAR_SHADE.image, 0, 0, S, S);
+  const N = 8;
+  for (let i = 0; i < N; i++) {
+    const a = (i / N) * Math.PI * 2;
+    cicekCiz(ctx, S / 2 + Math.sin(a) * S * 0.425, S / 2 - Math.cos(a) * S * 0.425, S * 0.066, a, '#f0508c', '#ffd23f');
+  }
+  return (_cicekYaka = finishTexture(c));
+}
+
 // Zemindeki temas gölgesi.
 //
 // Delik zeminin **üstünde** duruyordu, içinde değil: yakanın dışında hiçbir
@@ -26708,7 +27046,7 @@ function applySkin(id) {
   HOLE_RIM_MAT.metalness = s.metal ?? 0.05;
   HOLE_RIM_MAT.roughness = s.rough ?? 0.35;
   HOLE_LIP_MAT.color.set(s.lip);
-  HOLE_LIP_MAT.map = s.desen === 'kalp' ? kalpYaka() : COLLAR_SHADE;
+  HOLE_LIP_MAT.map = s.desen === 'kalp' ? kalpYaka() : s.desen === 'cicek' ? cicekYaka() : COLLAR_SHADE;
   HOLE_LIP_MAT.metalness = s.metal ? s.metal * 0.6 : 0;
   HOLE_LIP_MAT.roughness = s.rough ?? 0.5;
 }
@@ -28499,11 +28837,12 @@ function onCleared() {
   refreshMenuLevel();
   // Kurulmuş tahtaya bakılıyor, takvime değil: 15 Şubat gece yarısına beş
   // kala başlayan kalpli bölüm, gece yarısını geçince de sayılıyor.
-  const sevgi = currentTheme === THEMES.love ? sevgiBolumBitti(cleared) : null;
+  const etk = etkinlikById(currentTheme && currentTheme.mevsim);
+  const kazanc = etk ? etkinlikBolumBitti(etk, cleared) : null;
   const sub = (isBest && prevBest > 0 ? T('bestNew') : T('nextLvl', level)) +
-    (sevgi ? ` · 💖 ${sevgi.n}/${SEVGI_HEDEF}` : '');
+    (kazanc ? ` · ${kazanc.ikon} ${kazanc.n}/${kazanc.hedef}` : '');
   showOverlay(T('complete') + ' 🎉', sub, T('next'), nextLevel, false);
-  offerReward(earned, cleared, advanced ? level : 0, sevgi && sevgi.kaplama);
+  offerReward(earned, cleared, advanced ? level : 0, kazanc && kazanc.kaplama);
   // Sandıktan sonra: ödül anının üstüne binmesin, oyuncu kazandığını
   // görsün, sonra sorulsun.
   if (rateDue(earned)) setTimeout(askRate, 2600);
@@ -29623,7 +29962,7 @@ window.fruitHoleDil = () => ({
   ceviri: CEVIRI, diller: DILLER,
   adlar: ADLAR,
   // Oyuncunun adını görebildiği her şey: yerler, düzenler, resimler.
-  adGereken: [...new Set([...Object.values(THEMES), ...PATTERNS, ...PICTURES, KALP_RESIM]
+  adGereken: [...new Set([...Object.values(THEMES), ...PATTERNS, ...PICTURES, KALP_RESIM, ...BAHAR_RESIM]
     .map(x => x.name).filter(Boolean).concat('Everywhere'))],
   isaretli: [...document.querySelectorAll('[data-t]')].map(e => e.dataset.t),
 });
@@ -29831,7 +30170,11 @@ window.fruitHoleSkin = () => ({
   rim: '#' + HOLE_RIM_MAT.color.getHexString(),
   metal: +HOLE_RIM_MAT.metalness.toFixed(2),
 });
-window.fruitHoleSevgi = () => ({ acik: sevgiMi(), lv: sevgiKazanilan(), hedef: SEVGI_HEDEF });
+window.fruitHoleEtkinlik = id => {
+  const e = etkinlikById(id);
+  return { acik: e.acik(), lv: etkinlikKazanilan(e), hedef: e.hedef };
+};
+window.fruitHoleSevgi = () => window.fruitHoleEtkinlik('love');
 window.fruitHoleSkinOwned = id => skinOwned(skinById(id));
 window.fruitHoleWear = id => wearSkin(skinById(id));
 window.fruitHoleBuySkin = id => buySkin(skinById(id));

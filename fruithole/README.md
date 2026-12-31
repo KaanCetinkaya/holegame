@@ -7292,3 +7292,21 @@ Parça 427'den 228'e indi ve sarmalın tamamı artık ilk karede görünüyor.
 Rozet, piramit ve yıldız (126, 136: %57, %27) olduğu gibi. Ek süreli
 şekillerde tur sıkıştırması da yok; bu yüzden 56'nın saati 207'den 223'e
 çıktı.
+
+## Etkinlikler: tek tablo (31 Aralık)
+
+Sevgililer Günü (1-15 Şubat) kendi adıyla yazılmıştı; ikincisi, Çiçek
+Günleri (20 Mart – 4 Nisan), gelince ikisi `ETKINLIKLER` tablosuna taşındı.
+Takvim, sayaç, menü bandı, harita rozeti, mağaza satırı, resim bölümü ve
+bildirim oradan okuyor. Kural ikisinde de aynı: 3, 7, 11 … bölümler etkinlik
+yerinde, beş **ayrı** bölüm kazanan kaplamayı hep saklıyor.
+
+- Adı "bahar" değil: oyuncunun bir kısmı güney yarıkürede, orada mart
+  sonbahar.
+- Sevgililer'in kayıt anahtarı (`fruithole_sevgi`) değişmedi, değişseydi
+  sayaçlar sıfırlanırdı.
+- Tarayıcıda erken bakmak için: `window.fhBahar = true`.
+- Saatler `holekartsaat`in botuyla ölçüldü (1-330 arası 49 kartlı etkinlik
+  bölümü): 49'u da bitti, ortanca %44, en sıkısı 271. bölüm %74. Kapı %90.
+
+**Ölçen dosyalar `scratchpad/holesevgi.mjs` ve `holenotif.mjs`.**

@@ -284,7 +284,7 @@ async function shoot(dir, width, height, scale) {
       if (a.purse) localStorage.setItem('fruithole_currency', JSON.stringify(a.purse));
       if (a.stars) localStorage.setItem('fruithole_stars', JSON.stringify(a.stars));
       if (a.skin) localStorage.setItem('fruithole_skins', JSON.stringify({ active: a.skin, owned: ['classic', a.skin] }));
-      window.fhSevgi = a.sevgi; window.fhYilbasi = false;
+      window.fhSevgi = a.sevgi; window.fhYilbasi = false; window.fhBahar = false;
       if (a.found) localStorage.setItem('fruithole_found', JSON.stringify(a.found));
     }, { level: String(s.level || 1), purse: s.purse || null, stars: s.stars || null,
          found: s.found || null, skin: s.skin || null, sevgi: SEVGI });

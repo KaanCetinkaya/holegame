@@ -134,6 +134,8 @@ Listeye `holesevgi` de eklendi (29 Aralık, ~1 dakika): Sevgililer Günü
 etkinliği 1 Şubat'ta kendiliğinden açılıyor ve o güne kadar oyunda görünmüyor,
 yani bozulursa bunu ilk gören oyuncu olurdu. Takvimi tarayıcının saatini
 değiştirerek ölçüyor. `--kare` ile `/tmp/sevgi` altına ekran görüntüsü alıyor.
+31 Aralık'tan beri bahar etkinliğini de (Çiçek Günleri, 20 Mart – 4 Nisan)
+aynı kapılardan geçiriyor; yeni bir etkinlik betiğin başındaki tabloya bir satır.
 
 Listeye `holenotif` de eklendi (29 Aralık, ~1 dakika), aynı sebeple: 1 Şubat
 haberi telefona haftalar önceden kuruluyor ve yanlış kurulursa bunu o gün
