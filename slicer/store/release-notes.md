@@ -11,13 +11,15 @@ beri değişti, ve kapalı testteki kişinin neye bakacağını söyleyen tek
 
 ## Bu sürüm (sürüm kodu 15)
 
-4-17. bölümler (`scratchpad/slorta.mjs`, README "4-15. bölümler") ve hata avı
+4. bölümden sonrası (`scratchpad/slorta.mjs` ve `scratchpad/slgec.mjs`, README
+"4-15. bölümler" ve "16. bölüm ve sonrası") ve hata avı
 (`scratchpad/slhata.mjs`, README "Hata avı").
 
-### İngilizce — `en-US` (437 karakter)
+### İngilizce — `en-US` (486 karakter)
 
 ```
-• Levels 4 to 17 are fairer: more time to react between two gates and after a mine
+• Fairer from level 4 on: more time to react between gates and after a mine
+• Later levels get harder step by step, not all at once
 • Fewer long stretches with nothing to do
 • Every new obstacle now shows up in the level that introduces it
 • Carrying on after a crash gives you a clear start
@@ -26,10 +28,11 @@ beri değişti, ve kapalı testteki kişinin neye bakacağını söyleyen tek
 • Fixed: stuck ad buttons, and the daily reward not showing the next day
 ```
 
-### Türkçe — `tr-TR` (417 karakter)
+### Türkçe — `tr-TR` (466 karakter)
 
 ```
-• 4-17. bölümler daha adil: iki kapı arasında ve mayından sonra tepki verecek zaman var
+• 4. bölümden sonrası daha adil: kapılar arasında ve mayından sonra tepki zamanı var
+• İleri bölümler birden değil, adım adım zorlaşıyor
 • Hiçbir şey olmayan uzun aralar azaldı
 • Her yeni engel, tanıtıldığı bölümde mutlaka çıkıyor
 • Çarpınca devam edenin önü bir süre açık
@@ -292,4 +295,4 @@ Kapalı testte bakılacak şeyler (4'te çıkanlar; 5'in yenileri 8-10):
 10. **Hatırlatma** — üçüncü bölüm geçilince izin bir kez soruluyor, 19:00'a
     tek bildirim kuruluyor. Telefonda henüz denenmedi (1 Aralık).
 
-Ölçümler: `npm run test:slicer` (37 ölçüm betiği).
+Ölçümler: `npm run test:slicer` (38 ölçüm betiği).

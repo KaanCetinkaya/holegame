@@ -2288,7 +2288,7 @@ const PIECES = [
       // Oyuncu zaten bir süredir aynı hizadaysa sıra başka hizada kuruluyor
       // (bkz. `DUZ_SIRA`); aradaki tek meyve yolu gösteriyor.
       let y = c.y;
-      if (c.erken && c.duz() >= DUZ_SIRA) {
+      if (c.hikaye && c.duz() >= DUZ_SIRA) {
         y = c.clamp(c.y + (c.y > (LANE_LOW + LANE_HIGH) / 2 ? -1 : 1) * (1.4 + rast() * 0.6));
         c.fruit((c.y + y) / 2);
       }
@@ -2440,7 +2440,12 @@ const PIECES = [
       let son = c.y;
       for (let i = 0; i < 3; i++) {
         const gap = üst ? LANE_LOW + 0.55 : LANE_HIGH - 0.55;
-        if (!c.bar(üst, gap)) { c.fruit(son); break; }
+        // Yer yetmiyorsa vazgeçme, birer meyveyle aç. Tepki payı geldiğinden
+        // beri zıt iki kapı en az dört yuva istiyor, buradaki aralık üç:
+        // ölçüldü, 300'ü aşkın salınımın hepsi tek kapıda bitiyordu.
+        let kondu = c.bar(üst, gap);
+        for (let k = 0; c.hikaye && !kondu && k < 3; k++) { c.fruit(son); kondu = c.bar(üst, gap); }
+        if (!kondu) { c.fruit(son); break; }
         for (let k = 0; k < 2; k++) c.fruit(gap);
         son = gap;
         üst = !üst;
@@ -2493,7 +2498,7 @@ const PIECES = [
       if (!c.window(gap)) { for (let k = 0; k < 4; k++) c.fruit(c.y); return c.y; }
       for (let k = 0; k < 2; k++) c.fruit(gap);
       c.skip(1);                       // tırmanacak yer
-      if (!c.mine(gap)) { for (let k = 0; k < 3; k++) c.fruit(gap); return gap; }
+      if (!c.mine(gap, kaçış)) { for (let k = 0; k < 3; k++) c.fruit(gap); return gap; }
       for (let k = 0; k < 3 + ((rast() * 3) | 0); k++) c.fruit(kaçış);
       return kaçış;
     } },
@@ -2675,17 +2680,27 @@ const tepkiPayi = n => PAY_AYAR.son + (PAY_AYAR.bas - PAY_AYAR.son) *
 // 0.29'luk pay bunu kıl payı geçiriyordu; 10. bölümde aynı dizi dört yuva
 // istiyor. 14'te ise ölümlerin hepsi mayından 0.74 saniye sonra gelen
 // demirdi: `yetisir` yalnızca önceki demire bakıyordu, mayına değil.
-// 17'den sonrası değişmedi, oranın zorluğu ayrı ayarlandı.
+// 18 ve sonrası aşağıda, `rahatlik`ta.
 const ERKEN_BAS = 3;
 const ERKEN_PAY = { pay: 0.6, duz: 10 };
 const erkenPay = n => n <= ERKEN_PAY.duz ? ERKEN_PAY.pay
   : ERKEN_PAY.pay + (tepkiPayi(SERT_BAS + 1) - ERKEN_PAY.pay) *
     (n - ERKEN_PAY.duz) / (SERT_BAS + 1 - ERKEN_PAY.duz);
+// 16. bölümden sonra: sıkışık geçişler birdenbire değil, seyrekten sıka geliyor.
+//
+// Yuvalar tam sayı olduğu için pay bir eşikte atlıyor: zıt iki kapı 15'te beş
+// yuva arayla, 16'da dört. Ölçüldü (31 Aralık 2026, `scratchpad/slgec.mjs`):
+// yavaş oyuncu 15'i hep bitirirken 16'yı yarı yarıya kaybediyordu ve
+// 50'ye kadar aynı yerde kalıyordu, yani zorluk eğri değil tek basamaktı.
+// Şimdi her geçiş kendi zarını atıyor: `rahatlik(n)` olasılıkla geniş pay.
+const RAHAT = { pay: 0.6, bas: 19, bit: 45, taban: 0.5 };
+const rahatlik = n => Math.max(RAHAT.taban,
+  Math.min(1, 1 - (1 - RAHAT.taban) * (n - RAHAT.bas) / (RAHAT.bit - RAHAT.bas)));
 // Aynı hizada kaç yuvadan sonra tahta oyuncuyu kıpırdatıyor. Eskiden bir
 // kapının ardına sıra, onun ardına aynı taraftan kapı gelebiliyordu: 13
 // saniyelik bölümün 9 saniyesi parmak oynamadan geçen tahtalar vardı.
 const DUZ_SIRA = 3, DUZ_KAPI = 5;
-// Kaç saniye engelsiz geçince sıradaki parça kapı oluyor (4-17. bölümler).
+// Kaç saniye engelsiz geçince sıradaki parça kapı oluyor (4. bölümden sonra).
 const ENGELSIZ = 4;
 function buildCourse(n) {
   for (const it of items) { scene.remove(it.mesh); if (it.shadow) scene.remove(it.shadow); }
@@ -2700,12 +2715,15 @@ function buildCourse(n) {
   const CLIMB = 5;
   // Tepki payı (saniye): boşluğun yeri değişiyorsa iki engel arasına
   // tırmanma süresinin üstüne ekleniyor. Bkz. `tepkiPayi`.
-  const erken = n >= ERKEN_BAS && n <= SERT_BAS && !gunlukGun;
-  const PAY = erken ? erkenPay(n) : tepkiPayi(n);
+  //
+  // `hikaye`: günün parkuru dışarıda, orada sürümler aynı tahtayı kurmalı.
+  const hikaye = n >= ERKEN_BAS && !gunlukGun;
+  const PAY = hikaye && n <= SERT_BAS ? erkenPay(n) : tepkiPayi(n);
   const yetisir = (d, gapY, oynak) => {
     if (!lastBar) return true;
     const yol = Math.abs(gapY - lastBar.gapY) + oynak;
-    return (d - lastBar.d) / runSpeed >= yol / CLIMB + (yol > 0.4 ? PAY : 0);
+    const pay = hikaye && rast() < rahatlik(n) ? Math.max(PAY, RAHAT.pay) : PAY;
+    return (d - lastBar.d) / runSpeed >= yol / CLIMB + (yol > 0.4 ? pay : 0);
   };
 
   let slot = 0;
@@ -2727,7 +2745,7 @@ function buildCourse(n) {
     // zor bir hâlini kurabilmeleri için. Eskiden yalnızca `pool` filtresi
     // vardı, yani bir parça ya vardı ya yoktu — arası yoktu.
     lvl: n,
-    erken,
+    hikaye,
     // Yükseklik en son kaç yuva önce değişti?
     duz() {
       let k = 0;
@@ -2847,7 +2865,7 @@ function buildCourse(n) {
       scene.add(shadow);
 
       items.push({ kind: 'mine', mesh, shadow, d, y: at, r: MINE_R });
-      if (erken && kacis != null) lastBar = { d, gapY: kacis, genlik: 0 };
+      if (hikaye && kacis != null) lastBar = { d, gapY: kacis, genlik: 0 };
       return true;
     },
   };
@@ -2935,7 +2953,7 @@ function buildCourse(n) {
   const orta = (LANE_LOW + LANE_HIGH) / 2;
   const gate = havuz.find(p => p.id === 'gate');
   const eksikYan = () => {
-    if (erken && n > ERKEN_BAS &&
+    if (hikaye && n > ERKEN_BAS &&
         (slot * SPACING - (lastBar ? lastBar.d : 0)) / runSpeed >= ENGELSIZ) return c.y > orta;
     if (n < 3 || n > SERT_BAS || gunlukGun || slot < slots * 0.3) return null;
     const demir = items.filter(i => i.kind === 'bar');
@@ -2968,7 +2986,7 @@ function buildCourse(n) {
       let roll = rast() * total;
       pick = havuz[0];
       for (const p of havuz) { roll -= agirlik(p, n); if (roll <= 0) { pick = p; break; } }
-      if (erken && c.duz() >= DUZ_KAPI && (pick === gate || pick.id === 'tunnel')) yan = c.y > orta;
+      if (hikaye && c.duz() >= DUZ_KAPI && (pick === gate || pick.id === 'tunnel')) yan = c.y > orta;
     }
     const once = sayac();
     c.y = c.clamp(pick.build(c, yan));

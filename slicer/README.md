@@ -652,6 +652,7 @@ ikisini birden). Tek tek de koşturulabilir:
     node scratchpad/slparca.mjs    # her parça tahtaya çıkıyor ve engelini koyuyor mu
     node scratchpad/slsabit.mjs   # dokunmadan ya da tek uçta bekleyerek bölüm bitiyor mu
     node scratchpad/slorta.mjs    # 4-17: yavaş oyuncu, düzlük, yeni parça
+    node scratchpad/slgec.mjs     # 16 ve sonrası: zorluk kademeli mi, üç kapı üç mü
     node scratchpad/slilk.mjs     # yeni oyuncunun ilk yarım dakikası
     node scratchpad/slipucu.mjs   # tur başındaki satır: doğru anda mı, bir kez mi
     node scratchpad/sltani.mjs    # teşhis perdesi: el hareketi, beş bölüm, oyun bozukken
@@ -972,13 +973,37 @@ oyuncu verisi değil): sıradan (0.25 sn geç tepki, 6 birim/sn) ve yavaş (0.35
 | 14-15 | %63 | %90-94 |
 | 16-17 | %52 | %54-60 |
 
-16-17 bilerek bırakıldı: orada başlayan zorluk 18 sonrasına bağlanıyor. Günün
+16-17 o gün bırakıldı, aşağıdaki bölümde düzeltildi. Günün
 parkuru değişmedi (42 gün, iki yapımda birebir aynı tahta), tablodaki puanlar
 karşılaştırılabilir kalıyor.
 
 Bedeli: parmak daha çok gezdiği için aynı bot meyvenin %71'i yerine %65'ini
 kesiyor. Üç yıldız hâlâ alınabiliyor: tahtaların %83-100'ünde meyvenin %90'ına
 hızlı parmakla yetişiliyor.
+
+## 16. bölüm ve sonrası
+
+31 Aralık 2026. Aynı iki botla 14-80 ölçüldü (`scratchpad/slgec.mjs`, oyuncu
+verisi değil).
+
+| bulgu | düzeltme |
+|---|---|
+| Zorluk eğri değil tek basamaktı: yavaş bot 15'i bitirip 16'yı yarı yarıya kaybediyor, sonra 80'e kadar aynı yerde kalıyordu. Yuvalar tam sayı, zıt iki kapının arası 16'da beşten dörde düşüyor | her geçiş kendi zarını atıyor (`rahatlik`): 19'a kadar hep geniş pay, 45'te yarı yarıya |
+| `sweep` "sırayla üç kapı" ama 27 Aralık'taki tepki payından beri üç yuvalık aralığa sığmıyordu: 300'ü aşkın salınımın hepsi tek kapıydı, yani 18. bölümün yeni parçası oyunda yoktu | yer yetmezse meyveyle açılıyor; dörtte üçü üç kapı |
+| sıradan botun geç bölümlerdeki ölümleri: üç yuva sonra gelen pencere, ve mayının hemen ardındaki demir (17'den sonra mayın sayılmıyordu) | mayının kaçış yüksekliği her bölümde sayılıyor, kapanın mayını dahil |
+| 18'den sonra parmak 8.8 sn aynı yerde durabiliyordu | `DUZ_SIRA`, `DUZ_KAPI` ve `ENGELSIZ` 17'de bitmiyor |
+
+| yavaş botun bitirdiği (32-60 koşu) | önce | sonra |
+|---|---|---|
+| 16-20 | %62-64 | %98 |
+| 22-28 | %62-69 | %76-88 |
+| 36-48 | %67-69 | %57-60 |
+
+Sıradan bot 30'a kadar neredeyse hiç kaybetmiyor, sonrasında %88-100 bitiriyor
+(önce %78-98). Geç bölümler yavaş oyuncuya eskisinden biraz zor: `sweep` artık
+gerçekten üç kapı. Günün parkuru değişmedi (60 gün, iki yapımda aynı tahta).
+
+48'den sonra yeni bir şey açılmıyor; orası içerik işi, ayar işi değil.
 
 ## Tur başındaki satır
 
