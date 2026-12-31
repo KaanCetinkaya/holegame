@@ -79,7 +79,7 @@ npm test
 ```
 
 Bu, geliştirilen iki oyunu koşturuyor: Motor Works (49 ölçüm, 5 dakika) ve
-Slice Rush (34, 18 dakika), toplam **83 ölçüm, ~24 dakika**. Tek tek:
+Slice Rush (35, 19 dakika), toplam **84 ölçüm, ~25 dakika**. Tek tek:
 `npm run test:tycoon`,
 `npm run test:slicer`. İkisinden önce `bulut` da koşuyor (üç oyunun bulut
 kaydı, ~1.5 dakika; tek başına `npm run test:bulut`). Fruit Hole ayrı, çünkü 93 ölçümü var:
