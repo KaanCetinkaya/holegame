@@ -1051,7 +1051,7 @@ Aynı sürümde bir düzeltme: her bölüm sonunda üç WebGL bağlamı açılı
 bırakılmıyordu (`renderIcons`). Art arda kazanılan beş bölümde tarayıcı en
 eski bağlamı, yani oyunun kendisini düşürüyordu; oyun duraklıyordu.
 
-## 68 (1.21) — kısa 6. bölüm  *(31 Aralık'ta üretim incelemesine gönderildi, %100)*
+## 68 (1.21) — kısa 6. bölüm  *(31 Aralık'ta üretimde yayına girdi, %100)*
 
 6. bölümün tahtası 26 sıradan 14'e indi, saati bollaştı (README, "31 Aralık:
 6. bölüm kısaldı"). 29 yükleme öncesi ölçümün hepsi geçti, telefonda
@@ -1101,19 +1101,20 @@ Paketin kopyası: `paketler/fruithole-68-1.21.aab`. On dilde:
 </fr-FR>
 ```
 
-## 69 (1.22) — Çiçek Günleri  *(derlenmedi, gönderilmedi)*
+## 69 (1.22) — Çiçek Günleri  *(1 Ocak 2027'de üretim incelemesine gönderildi, %100)*
 
 Etkinlik telefonun tarihiyle **20 Mart**'ta açılıp **4 Nisan** gece yarısı
 kapanıyor (`baharMi`). İnceleme birkaç gün sürebiliyor: **en geç 12 Mart'ta**
 üretime gönderilmeli. Daha erken giderse zararı yok, tarih gelene kadar
 oyunda görünmüyor. 1 Şubat'tan önce giden bir sürümün notuna Sevgililer
-satırı da eklenmeli. Telefonda denenmedi.
-1 Ocak'ta içine gelmeyen oyuncunun 3. ve 7. gün haberi ve dönüş hediyesi de girdi. On dilde:
+satırı da eklenmeli. Telefonda denenmedi. Paketin kopyası: `paketler/fruithole-69-1.22.aab`.
+1 Ocak'ta içine gelmeyen oyuncunun 3. ve 7. gün haberi ve dönüş hediyesi de girdi. Sevgililer satırı eklendi; 500 sınırı için es, pt, ru ve fr'de "hata düzeltildi" satırı çıktı. On dilde:
 
 ```
 <en-US>
 Blossom Days are coming to Peelo! 🌸
 
+- Coming February 1 to 15: Valentine's Day levels with hearts, roses and a hole you can only earn during the event 💖
 - March 20 to April 4: every fourth level turns into a flower meadow
 - New things to swallow: ladybugs, butterflies, bees, frogs and a giant blossom tree
 - Win 5 blossom levels to earn the Blossom hole. It can only be earned during the event, and it's yours to keep
@@ -1123,6 +1124,7 @@ Blossom Days are coming to Peelo! 🌸
 <tr-TR>
 Peelo'ya Çiçek Günleri geliyor! 🌸
 
+- 1-15 Şubat'ta geliyor: kalpli, güllü Sevgililer Günü bölümleri ve yalnızca etkinlikte kazanılan bir delik 💖
 - 20 Mart - 4 Nisan: her dört bölümden biri çiçekli bir çayır
 - Yutacak yeni şeyler: uğur böcekleri, kelebekler, arılar, kurbağalar ve çiçek açmış dev bir ağaç
 - 5 çiçekli bölüm kazan, Çiçekli delik senin olsun. Yalnızca etkinlikte kazanılıyor ve hep sende kalıyor
@@ -1132,33 +1134,34 @@ Peelo'ya Çiçek Günleri geliyor! 🌸
 <es-419>
 ¡Llegan los Días de flores a Peelo! 🌸
 
+- Del 1 al 15 de febrero: niveles de San Valentín con corazones, rosas y un agujero que solo se gana durante el evento 💖
 - Del 20 de marzo al 4 de abril, uno de cada cuatro niveles es un prado de flores
 - Cosas nuevas que tragar: mariquitas, mariposas, abejas, ranas y un árbol gigante en flor
 - Gana 5 niveles de flores y consigue el agujero de flores. Solo durante el evento, y es tuyo para siempre
 - ¿3 días o más sin jugar? Te espera un regalo
-- Muchos errores corregidos
 </es-419>
 <es-ES>
 ¡Llegan los Días de flores a Peelo! 🌸
 
+- Del 1 al 15 de febrero: niveles de San Valentín con corazones, rosas y un agujero que solo se gana durante el evento 💖
 - Del 20 de marzo al 4 de abril, uno de cada cuatro niveles es un prado de flores
 - Cosas nuevas que tragar: mariquitas, mariposas, abejas, ranas y un árbol gigante en flor
 - Gana 5 niveles de flores y consigue el agujero de flores. Solo durante el evento, y es tuyo para siempre
 - ¿3 días o más sin jugar? Te espera un regalo
-- Muchos errores corregidos
 </es-ES>
 <pt-BR>
 Os Dias floridos chegam ao Peelo! 🌸
 
+- De 1 a 15 de fevereiro: níveis de São Valentim com corações, rosas e um buraco que só dá para ganhar durante o evento 💖
 - De 20 de março a 4 de abril, um em cada quatro níveis vira um campo de flores
 - Novidades para engolir: joaninhas, borboletas, abelhas, sapos e uma árvore gigante em flor
 - Vença 5 níveis de flores e ganhe o buraco de flores. Só durante o evento, e é seu para sempre
 - Ficou 3 dias ou mais sem jogar? Um presente espera você
-- Muitos erros corrigidos
 </pt-BR>
 <id>
 Hari Bunga hadir di Peelo! 🌸
 
+- 1-15 Februari: level Valentine dengan hati, mawar, dan lubang yang hanya bisa didapat selama acara 💖
 - 20 Maret-4 April: satu dari empat level menjadi padang bunga
 - Hal baru untuk ditelan: kepik, kupu-kupu, lebah, katak, dan pohon bunga raksasa
 - Menangkan 5 level bunga untuk mendapat lubang bunga. Hanya selama acara, dan jadi milikmu selamanya
@@ -1168,15 +1171,16 @@ Hari Bunga hadir di Peelo! 🌸
 <ru-RU>
 Дни цветения в Peelo! 🌸
 
+- С 1 по 15 февраля: уровни ко Дню святого Валентина с сердечками, розами и дырой, которую можно получить только во время события 💖
 - С 20 марта по 4 апреля каждый четвёртый уровень превращается в цветочный луг
 - Новые предметы: божьи коровки, бабочки, пчёлы, лягушки и гигантское цветущее дерево
 - Пройди 5 уровней с цветочками и получи дыру с цветочками. Только во время события, и она останется у тебя навсегда
 - Не играли 3 дня или больше? Вас ждёт подарок
-- Исправлено много ошибок
 </ru-RU>
 <hi-IN>
 Peelo में फूलों के दिन! 🌸
 
+- 1 से 15 फ़रवरी: दिलों और गुलाबों वाले वैलेंटाइन लेवल, और एक छेद जो सिर्फ़ इवेंट में मिलता है 💖
 - 20 मार्च से 4 अप्रैल: हर चौथा लेवल फूलों का मैदान
 - निगलने के लिए नई चीज़ें: लेडीबग, तितलियाँ, मधुमक्खियाँ, मेंढक और फूलों वाला विशाल पेड़
 - 5 फूल वाले लेवल जीतो और फूल वाला छेद पाओ। सिर्फ़ इवेंट के दौरान, और हमेशा तुम्हारा
@@ -1186,6 +1190,7 @@ Peelo में फूलों के दिन! 🌸
 <de-DE>
 Blütentage bei Peelo! 🌸
 
+- 1. bis 15. Februar: Valentinstag-Level mit Herzen, Rosen und einem Loch, das es nur während des Events gibt 💖
 - 20. März bis 4. April: Jedes vierte Level wird zur Blumenwiese
 - Neues zum Verschlucken: Marienkäfer, Schmetterlinge, Bienen, Frösche und ein riesiger Blütenbaum
 - Gewinne 5 Blüten-Level und hol dir das Blüten-Loch. Nur während des Events, und es bleibt für immer deins
@@ -1195,10 +1200,10 @@ Blütentage bei Peelo! 🌸
 <fr-FR>
 Les Jours fleuris arrivent dans Peelo ! 🌸
 
+- Du 1er au 15 février : niveaux de Saint-Valentin avec cœurs, roses et un trou à gagner uniquement pendant l'événement 💖
 - Du 20 mars au 4 avril, un niveau sur quatre devient une prairie fleurie
-- À avaler : des coccinelles, des papillons, des abeilles, des grenouilles et un arbre en fleurs géant
+- À avaler : coccinelles, papillons, abeilles, grenouilles et un arbre en fleurs géant
 - Gagne 5 niveaux à fleurs pour obtenir le trou à fleurs. Seulement pendant l'événement, et il est à toi pour toujours
 - Absent 3 jours ou plus ? Un cadeau t’attend
-- De nombreux bugs corrigés
 </fr-FR>
 ```
