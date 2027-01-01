@@ -139,7 +139,8 @@ console.log('\n2. zamanlama');
   check(iIptal !== -1 && iIptal < iKur, 'önce eskisi iptal ediliyor', `${iIptal} < ${iKur}`);
 
   const s = c.find(x => x.name === 'schedule');
-  check(!!s && s.n.length === 1, 'tek bildirim kuruluyor', s ? String(s.n.length) : '-');
+  // 11 ve 12 gelmeyen oyuncunun 3. ve 7. gün haberi; onları `holedonus` ölçüyor.
+  check(!!s && s.n.filter(x => x.id < 11).length === 1, 'tek günlük bildirim kuruluyor', s ? String(s.n.length) : '-');
   check(!!s && !!s.n[0].title && !!s.n[0].body, 'başlık ve metin dolu',
     s ? `${s.n[0].title} — ${s.n[0].body}` : '-');
   await pg.close();
@@ -222,12 +223,14 @@ console.log('\n5. etkinlik haberleri: 1 Şubat ve 20 Mart');
     });
     const c = await cagri(pg);
     const s = c.filter(x => x.name === 'schedule').pop();
-    const n = s ? s.n.map(x => ({ ...x, at: new Date(x.schedule.at) })) : [];
+    const hepsi = s ? s.n.map(x => ({ ...x, at: new Date(x.schedule.at) })) : [];
+    const n = hepsi.filter(x => x.id < 11);
     const gor = n.map(x => `${x.at.getMonth() + 1}-${x.at.getDate()}`);
     const tur = n.map(x => /heart levels/i.test(x.title) ? 'k' : /blossom levels/i.test(x.title) ? 'c' : 'g').join('');
     check(gor.join() === gunler.join() && tur === sira
       && n.every(x => x.at > g && x.at.getHours() === 19)
       && new Set(n.map(x => x.id)).size === n.length, ad, `${gor.join(' + ')} · ${tur}`);
+    check(new Set(hepsi.map(x => x.at.toDateString())).size === hepsi.length, '  hiçbir güne iki haber düşmüyor');
     const iptal = c.find(x => x.name === 'cancel');
     check(!!iptal && [1, 2, 3].every(i => iptal.n.some(x => x.id === i)), '  hepsi önce iptal ediliyor');
     await pg.close();

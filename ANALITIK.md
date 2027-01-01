@@ -148,6 +148,7 @@ her olayda boş; o kayıtlar geri gelmiyor. Fruit Hole 62, Slice Rush 9 ve Motor
 | `ad_interstitial` | Geçiş reklamı gösterildi | `level` |
 | `iap_purchase` / `iap_cancel` | Satın alma | `product`, `level` |
 | `event_skin` | Etkinlik kaplaması kazanıldı (Sevgililer Günü ya da Çiçek Günleri, beşinci etkinlik bölümü) | `where` (`valentine`/`blossom`), `level` |
+| `return_gift` | Üç gün ve daha uzun aradan sonra dönüş hediyesi alındı (69'dan itibaren) | `days` (kaç gündür yoktu), `level` |
 | `cross_promo` | Menü → Oyunlar'da öteki oyunun **İndir**'ine basıldı | `game` (`slicerush`/`motorworks`), `level` |
 
 **`level_start` ilk açılışta artık "oyuncu başladı" demek değil (24 Aralık).**

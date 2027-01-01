@@ -3272,6 +3272,17 @@ oynamış birine akşam "tarlan hazır" demek oyuna değil bildirime karşı tep
 Her kurulumdan önce eskisi iptal ediliyor — yoksa her açılış bir bildirim
 daha ekler.
 
+**Gelmeyen oyuncu: 3. ve 7. gün haberi, dönüş hediyesi (1 Ocak 2027).**
+Günlük haber bir kez düşüyor; ondan sonra, etkinlik yoksa, oyun susuyordu.
+Ve uzun aradan dönen oyuncu en küçük günlük ödülü alıyordu (210), çünkü
+seri 1'e dönüyor. Şimdi son açılan günden 3 ve 7 gün sonra 19:00'da
+"Hediyen hazır" gidiyor, ve üç gün ya da daha uzun gelmeyen, yokluğu kadar
+günün serisi gibi ödeniyor: 3 günde 330, 7 ve üstünde 570. 570 her gün
+gelenin 7. gün aldığıyla aynı, yani mağazanın dengesi değişmiyor.
+Alınmayan hediye ertesi gün küçülmüyor. Günde bir haber kuralı aynı:
+etkinliğin ilk gününe denk gelen atlanıyor. Ölçümü `holedonus`, alınan
+hediye `return_gift` olayıyla sayılıyor.
+
 **Ölçen dosya `scratchpad/holenotif.mjs`.** Bildirimin gerçekten düşmesi
 Android'in işi ve buradan görülemez; ölçülen şey eklentiye **ne
 gönderdiğimiz**. Testin 4. bölümü ilk yazışımda kendi kurduğu durumu

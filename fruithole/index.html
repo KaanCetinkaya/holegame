@@ -2700,6 +2700,9 @@ const METIN = {
   tryAgain:  ['Try again', 'Tekrar dene'],
   nBody1:    ["Today's field is waiting. Keep the streak going.",
               'Bugünün tarlası seni bekliyor. Seriyi bozma.'],
+  donusSub:  ['A gift was waiting for you: {0} days away', 'Seni bir hediye bekliyordu: {0} gündür yoktun'],
+  nDonT:     ['Your gift is ready 🎁', 'Hediyen hazır 🎁'],
+  nDonB:     ['We kept a bag of fruit for you. Come and take it.', 'Sana bir torba meyve ayırdık. Gel, al.'],
   nTitle2:   ["Today's field is up", 'Bugünün tarlası hazır'],
   nBody2:    ['A new Daily Challenge — the same board for everyone.',
               'Yeni Günlük Meydan Okuma — herkese aynı tahta.'],
@@ -3099,6 +3102,9 @@ const CEVIRI = {
   retry:     ['Reintentar', 'Tentar de novo', 'Coba lagi', 'Ещё раз', 'फिर कोशिश करें', 'Nochmal', 'Réessayer'],
   tryAgain:  ['Intentar de nuevo', 'Tentar de novo', 'Coba lagi', 'Попробовать снова', 'फिर से कोशिश करें', 'Nochmal versuchen', 'Réessayer'],
   nBody1:    ['El campo de hoy te espera. Mantén la racha.', 'O campo de hoje está esperando. Mantenha a sequência.', 'Papan hari ini menunggumu. Jaga rekor beruntunmu.', 'Сегодняшнее поле ждёт. Не прерывай серию.', 'आज का मैदान इंतज़ार कर रहा है। सिलसिला बनाए रखें।', 'Das heutige Feld wartet. Halte deine Serie.', 'Le terrain du jour t’attend. Garde ta série.'],
+  donusSub:  ['Te esperaba un regalo: {0} días sin verte', 'Um presente esperava por você: {0} dias longe', 'Hadiah sudah menunggumu: {0} hari tidak bermain', 'Тебя ждал подарок: тебя не было {0} дн.', 'तुम्हारे लिए तोहफ़ा रखा था: {0} दिन बाद लौटे', 'Ein Geschenk hat gewartet: {0} Tage nicht gespielt', 'Un cadeau t’attendait : {0} jours d’absence'],
+  nDonT:     ['Tu regalo está listo 🎁', 'Seu presente está pronto 🎁', 'Hadiahmu sudah siap 🎁', 'Твой подарок готов 🎁', 'तुम्हारा तोहफ़ा तैयार है 🎁', 'Dein Geschenk ist da 🎁', 'Ton cadeau est prêt 🎁'],
+  nDonB:     ['Te guardamos una bolsa de fruta. Ven a buscarla.', 'Guardamos um saco de frutas para você. Venha pegar.', 'Kami simpan sekantong buah untukmu. Ayo ambil.', 'Мы отложили для тебя мешок фруктов. Забирай.', 'हमने तुम्हारे लिए फलों का थैला रखा है। आओ और ले लो।', 'Wir haben dir einen Beutel Obst aufgehoben. Hol ihn dir.', 'On t’a gardé un sac de fruits. Viens le chercher.'],
   nTitle2:   ['Ya está el campo de hoy', 'O campo de hoje chegou', 'Papan hari ini sudah ada', 'Новое поле дня', 'आज का मैदान आ गया', 'Das Feld von heute ist da', 'Le terrain du jour est là'],
   nBody2:    ['Un nuevo desafío diario: el mismo tablero para todos.', 'Um novo desafio diário: o mesmo tabuleiro para todos.', 'Tantangan harian baru: papan yang sama untuk semua.', 'Новое задание дня: одно поле для всех.', 'नई रोज़ की चुनौती: सबके लिए एक ही बोर्ड।', 'Eine neue Tages-Challenge: das gleiche Feld für alle.', 'Un nouveau défi du jour : le même plateau pour tous.'],
   nBahT:     ['Llegaron los niveles de flores 🌸', 'As fases de flores chegaram 🌸', 'Level bunga sudah hadir 🌸', 'Уровни с цветочками уже здесь 🌸', 'फूल वाले लेवल आ गए 🌸', 'Die Blüten-Level sind da 🌸', 'Les niveaux à fleurs sont là 🌸'],
@@ -3719,9 +3725,20 @@ const MISSION_REWARD = 250;
 const daily = fhOku('fruithole_daily', {});
 function saveDaily() { fhYaz('fruithole_daily', JSON.stringify(daily)); }
 
+// Dönüş hediyesi: üç gün ve daha uzun gelmeyene, yokluğu kadar günün serisi
+// gibi ödeniyor. Seri 1'e dönüyor ve eskiden en uzun süre gelmeyen en küçük
+// ödülü alıyordu. Tavan her gün gelenin 7. gün aldığı (570), yani mağazanın
+// dengesi aynı. Alınmayan hediye ertesi gün küçülmüyor.
+const DONUS_GUN = 3;
+function gunFarki(a, b) {
+  const t = k => { const [y, m, d] = String(k).split('-').map(Number); return Date.UTC(y, m - 1, d); };
+  return Math.round((t(b) - t(a)) / 86400000) || 0;     // okunamayan tarih: 0
+}
 function ensureDaily() {
   const key = dayKey(new Date());
   if (daily.date === key) return;
+  const ara = gunFarki(daily.date, key);
+  daily.donus = Math.max(ara >= DONUS_GUN ? ara : 0, daily.rewardClaimed ? 0 : (+daily.donus || 0));
   daily.streak = daily.date === oncekiGun(key) ? (daily.streak || 0) + 1 : 1;
   daily.date = key;
   daily.fruits = 0; daily.levels = 0; daily.stars = 0; daily.bestCombo = 0;
@@ -3732,7 +3749,7 @@ function ensureDaily() {
   daily.rewardClaimed = false;
   daily.freeBoosters = {};
   const t = TYPES[Math.floor(Math.random() * TYPES.length)];
-  daily.loot = { type: t.id, amount: 150 + Math.min(daily.streak, 7) * 60 };
+  daily.loot = { type: t.id, amount: 150 + Math.min(Math.max(daily.streak, daily.donus), 7) * 60 };
   saveDaily();
 }
 ensureDaily();
@@ -4388,6 +4405,7 @@ function notifText() {
 // önceden kuruluyor. Kural değişmiyor: günde bir bildirim. Günlük olan
 // zaten etkinliğin ilk gününe denk geliyorsa ikincisi kurulmuyor, onun metni
 // değişiyor. O gün oynamış oyuncuya da gitmiyor: haberi oyunun içinde gördü.
+const NOTIF_DONUS = [DONUS_GUN, 7], NOTIF_DONUS_ID = 11;   // 11, 12: etkinliklere yer kalsın
 const NOTIF_ETK_GUN = 60;     // bundan uzaksa kurma: bir sonraki yıl için erken
 const ilkGunuMu = (e, d) => d.getMonth() === e.bas[0] && d.getDate() === e.bas[1];
 function notifListesi() {
@@ -4403,6 +4421,15 @@ function notifListesi() {
     if (at <= now) at = new Date(now.getFullYear() + 1, e.bas[0], e.bas[1], NOTIF_HOUR);
     if (at - now < NOTIF_ETK_GUN * 86400000) out.push({ id: e.bildirim, at, ...haber(e) });
   }
+  // Günlük haber bir kez düşüyor; gelmeyen oyuncuya 3. ve 7. gün hediyesi
+  // söyleniyor (`ensureDaily` aynı günden sayıyor, yani hediye gerçekten
+  // orada). Günde bir: etkinliğin ilk gününe denk gelen atlanıyor.
+  const [y, a, g] = String(daily.date).split('-').map(Number);
+  NOTIF_DONUS.forEach((gun, i) => {
+    const at = new Date(y, a - 1, g + gun, NOTIF_HOUR);
+    if (at > now && !out.some(n => n.at.toDateString() === at.toDateString()))
+      out.push({ id: NOTIF_DONUS_ID + i, at, title: T('nDonT'), body: T('nDonB') });
+  });
   return out;
 }
 
@@ -4411,7 +4438,8 @@ async function scheduleNotif() {
   try {
     // Önce eskiyi sil: her açılışta yeniden kuruluyor, yoksa bugün oynamış
     // oyuncuya dünkü zamanlama gidiyor.
-    await _Notif.cancel({ notifications: [{ id: NOTIF_ID }, ...ETKINLIKLER.map(e => ({ id: e.bildirim }))] });
+    await _Notif.cancel({ notifications: [NOTIF_ID, ...ETKINLIKLER.map(e => e.bildirim),
+      ...NOTIF_DONUS.map((_, i) => NOTIF_DONUS_ID + i)].map(id => ({ id })) });
     await _Notif.schedule({
       notifications: notifListesi().map(n => ({
         id: n.id, title: n.title, body: n.body,
@@ -6240,7 +6268,7 @@ function showDaily() {
   const got = daily.rewardClaimed;
   document.getElementById('dailySub').textContent = got
     ? T('streakBack', daily.streak)
-    : T('streakDay', daily.streak);
+    : daily.donus ? T('donusSub', daily.donus) : T('streakDay', daily.streak);
   document.getElementById('dailyLoot').innerHTML =
     `<span class="pill">${daily.loot.amount} ${fruitAd(t.id)}</span>`;
   document.getElementById('dailyBtn').textContent = got ? T('close') : T('claim');
@@ -6254,11 +6282,15 @@ function showDaily() {
   return !got;
 }
 
+function donusAlindi() {
+  if (daily.donus) analitik('return_gift', { days: daily.donus, level });
+}
 document.getElementById('daily2x').addEventListener('click', (e) => {
   if (daily.rewardClaimed) return;
   watchAdFor(e.currentTarget, () => {
     if (daily.rewardClaimed) return;
     daily.rewardClaimed = true;
+    donusAlindi();
     saveDaily();
     bumpCurrency(daily.loot.type, daily.loot.amount * 2);
     sfx.win();
@@ -6298,6 +6330,7 @@ function yeniGunBak() {
   ensureDaily();
   if (_sonGun === daily.date) return false;
   _sonGun = daily.date;
+  scheduleNotif();          // gün oyunda döndü: bugünün haberi artık eski
   refreshGoalsBadge();
   return maybeShowDaily();
 }
@@ -6305,6 +6338,7 @@ function yeniGunBak() {
 document.getElementById('dailyBtn').addEventListener('click', () => {
   if (!daily.rewardClaimed) {
     daily.rewardClaimed = true;
+    donusAlindi();
     saveDaily();
     bumpCurrency(daily.loot.type, daily.loot.amount);
     sfx.win();

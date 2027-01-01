@@ -2705,12 +2705,22 @@ function tutDevirIpucu() {
 //   O oyuncuya "deponuz doldu" demek yalan olur. Ona ertesi akşam, eksik
 //   olanın ne olduğu söyleniyor.
 const NOTIF_HOUR = 19;          // akşamüstü: gün bitmeden oynayacak vakit var
+// Gece haber yok: 22:00 ile 09:00 arasına düşen sabah 09:00'a kalıyor. Akşam
+// 23:30'da çıkanın önlüğü 03:30'da doluyordu ve haber o saatte gidiyordu.
+// Söylediği sabah da doğru: önlük hâlâ dolu, kaç saatlik olduğu değişmiyor.
+const GECE = 22, SABAH = 9;
+function geceDegil(at) {
+  const s = at.getHours();
+  if (s >= GECE) at.setDate(at.getDate() + 1);
+  if (s >= GECE || s < SABAH) at.setHours(SABAH, 0, 0, 0);
+  return at;
+}
 function notifPlan() {
   const ch = autoChain();
   if (ch.flow > 0) {
     const saat = Math.round(offlineCap() / 3600);
     return {
-      at: new Date(Date.now() + offlineCap() * 1000),
+      at: geceDegil(new Date(Date.now() + offlineCap() * 1000)),
       title: T('notifFullT'),
       body: T('notifFullB', saat),
     };
@@ -2754,13 +2764,13 @@ function yarisNotifPlan() {
 const DONUS_GUN = [2, 3, 7];
 function donusNotifPlan() {
   if (!G.dayLast) return [];
-  const simdi = Date.now(), y = yarisNotifPlan();
+  const simdi = Date.now(), dolu = [yarisNotifPlan(), notifPlan()].filter(Boolean).map(p => p.at.toDateString());
   return DONUS_GUN.map((gun, i) => {
     const at = new Date(simdi);
     at.setDate(at.getDate() + gun - (dayNumber() - G.dayLast));
     at.setHours(NOTIF_HOUR, 0, 0, 0);
     return { id: NOTIF_DONUS[i], gun, at, title: T('notifDonT'), body: T('notifDonB', gun) };
-  }).filter(p => p.at.getTime() > simdi && !(y && y.at.toDateString() === p.at.toDateString()));
+  }).filter(p => p.at.getTime() > simdi && !dolu.includes(p.at.toDateString()));
 }
 
 async function scheduleNotif() {
@@ -2771,8 +2781,8 @@ async function scheduleNotif() {
     // "deponuz doldu" diye haber geliyor.
     await _Notif.cancel({ notifications: [NOTIF_ID, NOTIF_YARIS, ...NOTIF_DONUS].map(id => ({ id })) });
     const p = notifPlan(), y = yarisNotifPlan();
-    // Cuma gecesi çıkanın önlüğü cumartesi sabaha karşı doluyor ve aynı gün
-    // 11:00'de yarış haberi var. Günde bir haber: o gün yarışınki kalıyor.
+    // Cuma gecesi çıkanın önlük haberi cumartesi sabahına düşüyor ve aynı
+    // gün 11:00'de yarış haberi var. Günde bir haber: o gün yarışınki kalıyor.
     const tek = y && y.at.toDateString() === p.at.toDateString();
     await _Notif.schedule({
       notifications: [...(tek ? [] : [{

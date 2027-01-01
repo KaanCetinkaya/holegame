@@ -443,12 +443,15 @@ sonra dönen oyuncu en küçük günlük ödülü alıyordu, çünkü seri 1'e d
 
 - **Haber:** son oynanan günden 2, 3 ve 7 gün sonra 19:00, "Hediyen hazır".
   Günde bir haber: yarışın cumartesisine denk gelen gün atlanıyor, ve cuma
-  gecesi çıkanın sabaha karşı düşen "önlük doldu"su da yarışa yer veriyor
+  gecesi çıkanın cumartesiye düşen "önlük doldu"su da yarışa yer veriyor
   (o çakışma eskiden de vardı).
 - **Hediye:** iki gün ve daha uzun gelmeyene, yokluğunun her günü için bir
   günlük ödül, en fazla 7. Ekrandaki sayı haberdekiyle aynı. Her gün gelen
   yine çok daha fazla alıyor (7 günde 28'e karşı 7), yani beklemek kazanç
   değil. Alınmayan hediye ertesi gün küçülmüyor.
+
+- **Gece haber yok:** 22:00-09:00 arasına düşen "önlük doldu" sabah 09:00'a
+  kalıyor. 23:30'da çıkana 03:30'da gidiyordu (`tybildirim`).
 
 Ölçümü `tydonus`; alınan hediye `return_gift` olayıyla sayılıyor.
 

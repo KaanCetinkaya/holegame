@@ -109,8 +109,17 @@ const VAKA = {
   },
   async 'son meyve: süre biterse de duraklatılırsa da bölüm kazanılıyor'(ok) {
     const pg = await ac();
-    await pg.bolum(9);
-    const a = await pg.evaluate(() => { window.fruitHoleYut(); window.fruitHoleTimeUp(); return window.fruitHoleTur().state; });
+    // Ekran kartı olmayan tarayıcıda WebGL bağlamı açılıştan ~3 saniye sonra bir
+    // kez düşüyor ve oyun kendini durduruyor (doğru davranış). Duran oyunda
+    // ölçülecek bir şey yok: hamle yalnızca oyun oynanırken yapılıyor.
+    let a = 'hiç oynanamadı';
+    for (let i = 0; i < 5; i++) {
+      await pg.waitForFunction(() => !window.fruitHoleGl().lost);
+      await pg.bolum(9);
+      const r = await pg.evaluate(() => { if (window.fruitHoleTur().state !== 'playing') return null;
+        window.fruitHoleYut(); window.fruitHoleTimeUp(); return window.fruitHoleTur().state; });
+      if (r) { a = r; break; }
+    }
     ok(a === 'won', 'yutulurken saat bitti', a);
     await pg.bolum(18);
     await pg.evaluate(() => { window.fruitHoleYut(); document.getElementById('pauseBtn').click(); });

@@ -47,6 +47,8 @@ ok(bos.n.sonra <= 24 * 3600, 'bir günü geçmiyor', `${Math.round(bos.n.sonra /
 
 console.log('\n2) Müdürü olan oyuncu — depo doluyor');
 const dolu = await pg.evaluate(() => {
+  // Öğlen: gece haber sabaha kaldığı için saat sabitlenmeden ölçülemez.
+  const ogle = new Date(); ogle.setHours(12, 0, 0, 0); window.__gercek = Date.now; Date.now = () => ogle.getTime();
   window.jeWipeProgress();
   window.jeGive(1e12);
   for (let i = 0; i < 4; i++) window.jeGiveManager(i);
@@ -59,6 +61,19 @@ ok(/full/i.test(dolu.n.title), 'depo dolduğunu söylüyor');
 // `offlineCap()` tabanı dört saat; araştırma yoksa tam dört olmalı.
 ok(Math.abs(dolu.n.sonra - 4 * 3600) < 60, 'tam tavana değdiği an', `${(dolu.n.sonra / 3600).toFixed(2)} saat`);
 ok(dolu.n.body.includes('4 hours'), 'kaç saat beklediğini yazıyor');
+const uyku = await pg.evaluate(() => {
+  const o = [];
+  for (const [s, d] of [[0, 30], [4, 59], [5, 0], [12, 0], [17, 59], [18, 0], [19, 59], [20, 0], [23, 30]]) {
+    const t = new Date(); t.setHours(s, d, 0, 0); Date.now = () => t.getTime();
+    const at = new Date(t.getTime() + window.jeNotif().sonra * 1000);
+    o.push({ cikis: `${s}:${String(d).padStart(2, '0')}`, saat: at.getHours(), dk: at.getMinutes(), fark: (at - t) / 3600e3 });
+  }
+  Date.now = window.__gercek;
+  return o;
+});
+console.log('     ' + uyku.map(u => `${u.cikis}→${u.saat}:${String(u.dk).padStart(2, '0')}`).join(' · '));
+ok(uyku.every(u => u.saat >= 9 && u.saat < 22), 'gece 22:00 ile 09:00 arasında haber yok');
+ok(uyku.every(u => u.fark >= 3.99 && u.fark < 16), 'önlük dolmadan gitmiyor, en geç ilk sabah', uyku.map(u => u.fark.toFixed(1)).join(' '));
 
 console.log('\n3) Gece yarısı kenarı');
 // Müdürsüz plan "bugün 19:00, geçtiyse yarın" diyor. Saat 19'u geçmişken
