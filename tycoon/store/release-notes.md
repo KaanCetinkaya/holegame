@@ -8,7 +8,7 @@ altında; karakter sayıları başlıkların yanında.
 
 ---
 
-## Bu sürüm (sürüm kodu 23, 1 Ocak 2027: kapalı test incelemesinde)
+## Bu sürüm (sürüm kodu 23, 1 Ocak 2027: kapalı testte yayında)
 
 Günler sonra dönen oyuncu (ayrıntısı README; ölçümü `scratchpad/tydonus.mjs`).
 
@@ -26,7 +26,7 @@ Günler sonra dönen oyuncu (ayrıntısı README; ölçümü `scratchpad/tydonus
 • Bildirimler açıksa hediyen hazır olunca haber veriyoruz: günde en fazla bir kez, gece hiç
 ```
 
-## Önceki sürüm (sürüm kodu 22, 1 Ocak 2027: kapalı testte yayında)
+## Önceki sürüm (sürüm kodu 22, 1 Ocak 2027: kapalı testte yayınlandı)
 
 Hata avı (ayrıntısı README, "Hata avı"; ölçümü `scratchpad/tyhata.mjs`).
 

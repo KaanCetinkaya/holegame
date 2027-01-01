@@ -156,3 +156,30 @@ kazancını toplar mısın? Üç şeye bak:
 Buraya tek satır yazman yeter.
 https://play.google.com/store/apps/details?id=com.kaancetinkaya.motorworks
 ```
+
+## 2 Ocak 2027: ikinci başvurudan önceki son mesaj
+
+Düğme 5 Ocak civarı açılıyor. Kayıtlı testçilere, Kaan atıyor; puan ya da
+yorum istenmiyor. 23 yayında.
+
+Yabancı testçilere:
+
+```
+Hey! Thanks for testing Motor Works 🙏 The new build is live: special orders,
+a weekend race and a gift when you come back after a few days. Could you
+update it and open it on 2-3 different days this week? A minute is enough,
+it's an idle game.
+One question: was there a moment where you had nothing to do?
+https://play.google.com/store/apps/details?id=com.kaancetinkaya.motorworks
+Send me your app too and I'll open it on several days as well.
+```
+
+Türkçe tanıdıklara:
+
+```
+Selam! Motor Works'ü test ettiğin için sağ ol 🙏 Yeni sürüm geldi: özel
+siparişler, hafta sonu yarışı ve birkaç gün sonra dönene hediye. Güncelleyip
+bu hafta 2-3 ayrı gün açar mısın? Bir dakika bile yeter.
+Tek sorum: yapacak bir şey bulamadığın an oldu mu?
+https://play.google.com/store/apps/details?id=com.kaancetinkaya.motorworks
+```

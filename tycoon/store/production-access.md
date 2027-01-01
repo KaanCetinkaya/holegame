@@ -4,7 +4,7 @@ Play Console → Motor Works → **Kontrol paneli → Üretime başvur**. Cevapl
 İngilizce, form İngilizce soruyor. Depodan ve Play Console'dan okunanlarla
 yazıldı; göndermeden önce Kaan 1. cevaba bir baksın, kanallar ona ait.
 
-> **Forma girilecek güncel metin en altta: "İkinci başvuru".** Bu notla
+> **Forma girilecek güncel metin en altta: "2 Ocak 2027".** Bu notla
 > o başlık arasındaki her şey 21 Aralık'ta reddedilen ilk başvurunun kaydı
 > (sürüm 11, yedek kodu, 43 denetim) ve yeniden girilmez.
 
@@ -225,6 +225,54 @@ Complete and stable: four stations, upgrades, managers, research, daily tasks, o
 *Bu sefer neleri farklı yaptınız?* (294 karakter)
 ```
 After the 21 December review, new builds up to 20 went to the closed test: a quicker start, reachable final milestones, a clear cue for when to open a new branch, less waiting on short daily visits, three new cars, a button that spends all research points, timed special orders, and cloud save.
+```
+
+### 2 Ocak 2027: sayaç 11/14, cevaplar 23'e göre yenilendi
+
+Play'de okundu: "12 test kullanıcısı kesintisiz olarak **11 gündür**
+kayıtlı", yani düğme **5 Ocak** civarı açılır. 23 (1.0) kapalı testte yayında
+(1 Ocak 13:29). Son 28 gün: aylık etkin cihaz **12** (+%20), ilk açılış 4
+(-%50), edinme 3 (-%67), 7 gün elde tutma 1.
+
+**Risk:** analitikte (5 Aralık - 1 Ocak) Kaan'ın telefonu ve otomatik test
+cihazları (OnePlus8Pro, sdk_gphone64) çıkınca **4 cihaz** kalıyor. Biri müdür
+aldı ve toplam 25 seviyeyi geçti, biri üç ayrı gün girdi, ikisi yalnızca ilk
+açılış. Analitik 11'den beri var, daha eski sürümde kalan testçi görünmez. Ret
+"daha fazla test" diyordu; cevaplar bunu değiştirmez, testçilerin başvurudan
+önce oyunu birkaç gün açması değiştirir.
+
+Aşağıdakiler 25-29 Aralık metinlerinin yerine geçer. Seçimler, hedef kitle ve
+"ayıran ne" aynı. Gönderilen gün "12" yeniden okunur. Kaan "gönder" demeden
+gönderilmiyor.
+
+*Testçileri nereden buldunuz?* (299 karakter)
+```
+Closed-testing exchange groups for independent Android developers on Telegram, where developers install and test each other's apps, and direct messages to developers there. All joined via the Google Group linked to the test and installed from Play. Twelve have stayed opted in since the last review.
+```
+
+*Etkileşim beklentiyle tutarlı mı?* (297 karakter)
+```
+Partly. Play Console shows 12 monthly active devices, but most visits were short and few people came back after a week. An idle game should be opened for a minute on many days, so that was below what I hoped. The newest builds work on exactly this: reasons to return, even after several days away.
+```
+
+*Geri bildirim ve nasıl toplandı?* (299 karakter)
+```
+Via direct messages with screenshots, Play Console engagement data, in-game analytics and my own play on a phone. The problems found: the tutorial stopped too early, the first minutes were slow, text was cut off on small screens, and there was no reason to come back after a few days. All addressed.
+```
+
+*Ne değiştirdiniz?* (295 karakter)
+```
+The first shipment pays a big bonus and the first manager is cheap, so the factory gets going in the first minute. Added timed special orders, a weekend race, three new cars, cloud save and a gift for players who return after days away. Fixed daily reward, boost and ad bugs; no alerts at night.
+```
+
+*Üretime hazır olduğuna nasıl karar verdiniz?* (292 karakter)
+```
+Complete and stable: four stations, managers, research, daily tasks, offline earnings and branches, in nine languages, with cloud save. More than 50 automated check scripts play the packaged game before release, including economy balance. Optional rewarded video and three one-time purchases.
+```
+
+*Bu sefer neleri farklı yaptınız?* (294 karakter)
+```
+Since the 21 December review the closed test moved from build 11 to 23. Instead of only fixing reports, I looked at where players stop: a faster first minute, a clear cue for opening a new branch, orders and a weekend race to play for, and a welcome-back gift with reminders on days 2, 3 and 7.
 ```
 
 Başvurudan önce:
