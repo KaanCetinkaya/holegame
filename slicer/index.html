@@ -393,7 +393,7 @@
   </div>
 
   <div class="screen" id="daily">
-    <h2 data-t="dailyH">Daily reward 🎁</h2>
+    <h2 id="dBas" style="text-align:center" data-t="dailyH">Daily reward 🎁</h2>
     <p id="dStreak">Day 1</p>
     <div class="card" id="seriKart"></div>
     <div id="dayRow"></div>
@@ -607,6 +607,11 @@ const METIN = {
              '{0}. gün: {1} altın ve yeni parkur seni bekliyor.'],
   notifB7:  ['Day 7: {0} coins and the {1} blade are waiting.',
              '7. gün: {0} altın ve {1} bıçağı seni bekliyor.'],
+  donusH:   ['Your gift is waiting 🎁', 'Hediyen seni bekliyor 🎁'],
+  donusP:   ['Welcome back! Half of the rewards you missed is in here too: +{0} coins.',
+             'Tekrar hoş geldin! Kaçırdığın ödüllerin yarısı da içinde: +{0} altın.'],
+  notifDonT: ['Your gift is ready 🎁', 'Hediyen hazır 🎁'],
+  notifDonB: ['{0} coins and a new challenge are waiting.', '{0} altın ve yeni parkur seni bekliyor.'],
   // Yeni parçaların tanıtımı
   t_mine:     ['Do not cut the mines', 'Mayınları kesme'],
   t_squeeze:  ['Two bars, one gap — find the height', 'İki demir, bir boşluk — yüksekliği bul'],
@@ -732,6 +737,10 @@ const CEVIRI = {
   notifT: ["Tu premio diario está listo","Seu prêmio diário está pronto","Hadiah harianmu sudah siap","Ежедневная награда готова","तुम्हारा रोज़ का इनाम तैयार है","Deine tägliche Belohnung ist bereit","Ta récompense du jour est prête"],
   notifB: ["Día {0}: te esperan {1} monedas y un reto nuevo.","Dia {0}: {1} moedas e um novo desafio esperam por você.","Hari {0}: {1} koin dan tantangan baru menunggumu.","День {0}: тебя ждут {1} монет и новое испытание.","दिन {0}: {1} सिक्के और नई चुनौती इंतज़ार में हैं।","Tag {0}: {1} Münzen und eine neue Challenge warten.","Jour {0} : {1} pièces et un nouveau défi t’attendent."],
   notifB7: ["Día 7: te esperan {0} monedas y la hoja {1}.","Dia 7: {0} moedas e a lâmina {1} esperam por você.","Hari 7: {0} koin dan pisau {1} menunggumu.","День 7: тебя ждут {0} монет и клинок «{1}».","दिन 7: {0} सिक्के और {1} ब्लेड इंतज़ार में हैं।","Tag 7: {0} Münzen und die Klinge „{1}“ warten auf dich.","Jour 7 : {0} pièces et la lame {1} t’attendent."],
+  donusH: ["Tu regalo te espera 🎁","Seu presente espera por você 🎁","Hadiahmu sudah menunggu 🎁","Тебя ждёт подарок 🎁","तुम्हारा तोहफ़ा इंतज़ार में है 🎁","Dein Geschenk wartet 🎁","Ton cadeau t’attend 🎁"],
+  donusP: ["¡Hola de nuevo! Incluye la mitad de los premios que te perdiste: +{0} monedas.","Que bom ver você! Inclui metade dos prêmios que você perdeu: +{0} moedas.","Selamat datang lagi! Termasuk separuh hadiah yang terlewat: +{0} koin.","С возвращением! Внутри и половина пропущенных наград: +{0} монет.","वापसी पर स्वागत है! छूटे हुए इनामों का आधा भी इसमें है: +{0} सिक्के।","Willkommen zurück! Die Hälfte der verpassten Belohnungen ist dabei: +{0} Münzen.","Content de te revoir ! La moitié des récompenses manquées est incluse : +{0} pièces."],
+  notifDonT: ["Tu regalo está listo 🎁","Seu presente está pronto 🎁","Hadiahmu sudah siap 🎁","Твой подарок готов 🎁","तुम्हारा तोहफ़ा तैयार है 🎁","Dein Geschenk ist bereit 🎁","Ton cadeau est prêt 🎁"],
+  notifDonB: ["Te esperan {0} monedas y un reto nuevo.","{0} moedas e um novo desafio esperam por você.","{0} koin dan tantangan baru menunggumu.","Тебя ждут {0} монет и новое испытание.","{0} सिक्के और नई चुनौती इंतज़ार में हैं।","{0} Münzen und eine neue Challenge warten.","{0} pièces et un nouveau défi t’attendent."],
   t_mine: ["No cortes las minas","Não corte as minas","Jangan potong ranjau","Не режь мины","बारूदी सुरंगें मत काटो","Schneide keine Minen","Ne coupe pas les mines"],
   t_squeeze: ["Dos barras, un hueco — encuentra la altura","Duas barras, um vão — ache a altura","Dua palang, satu celah — temukan tingginya","Два бруса, один проход — найди высоту","दो सलाखें, एक जगह — सही ऊँचाई ढूँढो","Zwei Balken, eine Lücke — finde die Höhe","Deux barres, un passage — trouve la hauteur"],
   t_sweep: ["Puertas desde el techo y desde el suelo, por turnos","Portões do teto e do chão, um de cada vez","Gerbang dari atap dan lantai, bergantian","Ворота сверху и снизу, по очереди","छत और फ़र्श से बारी-बारी दरवाज़े","Tore von der Decke und vom Boden, abwechselnd","Des portes du plafond et du sol, tour à tour"],
@@ -3684,14 +3693,32 @@ const anyGoalClaimable = () => GOALS.some(goalClaimable);
 let gunYoklandi = 0;
 let odulSonra = 0;               // ödül alınınca açılacak bölüm; 0: menüde kal
 const gunNo = () => Math.min(DAILY.length, dayStreak + 1);
+// Günler sonra dönen: o günün ödülü artı **kaçırdığı günlerin ödüllerinin
+// yarısı**, en fazla bir haftalık. Yarısı olduğu için her gün gelen hep daha
+// çok alıyor, yani beklemek kazanç değil. Haber de bu hesabı okuyor: telefona
+// günler önce yazılan sayı, açınca ekranda çıkanla aynı olmalı (`sldonus`).
+const DONUS_GUN = 3;
+function gununOdulu(gun = dayNumber()) {
+  const ara = dayLast > 0 ? gun - dayLast : 0;
+  const bu = DAILY[gunNo() - 1];
+  if (ara < DONUS_GUN) return { ara, hediye: 0, toplam: bu };
+  let kacan = 0;
+  for (let i = 1; i < Math.min(7, ara); i++) kacan += DAILY[Math.min(DAILY.length, gunNo() + i) - 1];
+  const hediye = Math.round(kacan / 10) * 5;
+  return { ara, hediye, toplam: bu + hediye };
+}
+let bekleyen = gununOdulu();     // ekranda duran ödül
 
 function checkDaily() {
   const d = gunYoklandi = dayNumber();
   if (dayLast === d) return;
   dayPending = gunNo();
+  bekleyen = gununOdulu(d);
   const bitti = gorunumVar(EJDER);
-  $('dStreak').textContent = bitti ? '' : T('seriP', T('l_dragon'));
-  $('dCoins').textContent = DAILY[dayPending - 1];
+  $('dBas').textContent = T(bekleyen.hediye ? 'donusH' : 'dailyH');
+  $('dStreak').textContent = bekleyen.hediye ? T('donusP', bekleyen.hediye)
+    : bitti ? '' : T('seriP', T('l_dragon'));
+  $('dCoins').textContent = bekleyen.toplam;
   $('seriKart').innerHTML = `${gorunumSvg(EJDER)}<div class="tx">${
     bitti ? T('seriVar', T('l_dragon')) : `${T('l_dragon')} · ${dayPending}/${EJDER.odul}`
     }<span class="yol"><i style="width:${(bitti ? 1 : dayPending / EJDER.odul) * 100}%"></i></span></div>`;
@@ -3706,7 +3733,8 @@ function checkDaily() {
 
 $('dOk').onclick = () => {
   if (!dayPending) return;
-  coins += DAILY[dayPending - 1];
+  coins += bekleyen.toplam;
+  if (bekleyen.hediye) analitik('return_gift', { days: bekleyen.ara, level: maxLevel });
   const ejderdi = gorunumVar(EJDER);
   dayStreak = dayPending;
   dayLast = dayNumber();
@@ -3729,13 +3757,15 @@ $('dOk').onclick = () => {
 // Hatırlatma
 // ---------------------------------------------------------------------
 // Günlük ödül vardı, haber veren bir şey yoktu. Fruit Hole'daki düzenin
-// aynısı: sunucusuz, cihazda zamanlanıyor. Her açılışta **tek** bildirim
-// yeniden kuruluyor; oyunu hiç açmayan bir tane görür, peşine düşülmez.
+// aynısı: sunucusuz, cihazda zamanlanıyor, her açılışta yeniden kuruluyor.
+// Oyunu hiç açmayan üç haber görüyor: ertesi gün, sonra dönüş hediyesi için
+// son ödülden 3 ve 7 gün sonra. Sonra susuyor, ve günde birden fazla yok.
 //
 // İzin açılışta değil, üçüncü bölüm geçilince ve **bir kez** soruluyor.
 const _Notif = _Cap && _Cap.Plugins ? _Cap.Plugins.LocalNotifications : null;
 const HATIRLAT_ON = !!(_Cap && _Cap.isNativePlatform && _Cap.isNativePlatform() && _Notif);
 const HATIRLAT_ID = 1, HATIRLAT_SAAT = 19, HATIRLAT_BOLUM = 3;
+const HATIRLAT_DONUS = [[2, 3], [3, 7]];   // [haberin numarası, son ödülden kaç gün sonra]
 let hatirlatSoruldu = !!store.get('slicerush_notifAsked', false);
 let hatirlatIzinli = false, hatirlatHata = '';
 
@@ -3744,20 +3774,31 @@ function hatirlatNe(simdiki = new Date()) {
   const at = new Date(simdiki);
   at.setHours(HATIRLAT_SAAT, 0, 0, 0);
   if (dayLast === dayNumber(simdiki) || at <= simdiki) at.setDate(at.getDate() + 1);
-  // O gün gerçekten verilecek ödül.
-  const gun = gunNo();
-  return { at, title: T('notifT'),
-           body: gun === EJDER.odul && !gorunumVar(EJDER)
-             ? T('notifB7', DAILY[gun - 1], T('l_dragon'))
-             : T('notifB', gun, DAILY[gun - 1]) };
+  return hatirlatYazi(at);
+}
+// O gün gerçekten verilecek ödül.
+function hatirlatYazi(at) {
+  const gun = gunNo(), { hediye, toplam } = gununOdulu(dayNumber(at));
+  return { at, title: T(hediye ? 'notifDonT' : 'notifT'),
+           body: gun === EJDER.odul && !gorunumVar(EJDER) ? T('notifB7', toplam, T('l_dragon'))
+             : hediye ? T('notifDonB', toplam) : T('notifB', gun, toplam) };
+}
+function hatirlatPlan(simdiki = new Date()) {
+  const ilk = hatirlatNe(simdiki), plan = [{ id: HATIRLAT_ID, ...ilk }];
+  if (dayLast > 0) for (const [id, k] of HATIRLAT_DONUS) {
+    const at = new Date(simdiki);
+    at.setDate(at.getDate() + dayLast + k - dayNumber(simdiki));
+    at.setHours(HATIRLAT_SAAT, 0, 0, 0);
+    if (at > ilk.at) plan.push({ id, ...hatirlatYazi(at) });
+  }
+  return plan;
 }
 async function hatirlatKur() {
   if (!HATIRLAT_ON || !hatirlatIzinli) return;
   try {
-    await _Notif.cancel({ notifications: [{ id: HATIRLAT_ID }] });
-    const { at, title, body } = hatirlatNe();
-    await _Notif.schedule({ notifications: [
-      { id: HATIRLAT_ID, title, body, schedule: { at, allowWhileIdle: true } }] });
+    await _Notif.cancel({ notifications: [HATIRLAT_ID, ...HATIRLAT_DONUS.map(d => d[0])].map(id => ({ id })) });
+    await _Notif.schedule({ notifications: hatirlatPlan().map(({ id, at, title, body }) =>
+      ({ id, title, body, schedule: { at, allowWhileIdle: true } })) });
     hatirlatHata = '';
   } catch (e) { hatirlatHata = String((e && e.message) || e); }
 }
@@ -3781,6 +3822,7 @@ async function hatirlatAc() {
 }
 window.sliceHatirlat = t => ({ acik: HATIRLAT_ON, soruldu: hatirlatSoruldu, izin: hatirlatIzinli,
                                hata: hatirlatHata, ...hatirlatNe(t ? new Date(t) : undefined) });
+window.sliceHatirlatPlan = () => hatirlatPlan();
 window.sliceSiradaki = () => siradakiNe();
 
 // ---------------------------------------------------------------------
@@ -5064,7 +5106,7 @@ window.sliceMap = () => ({
   stars: { ...starsByLvl },
 });
 window.sliceDaily = () => ({ last: dayLast, streak: dayStreak, pending: dayPending,
-                             pay: dayPending ? DAILY[dayPending - 1] : 0,
+                             pay: dayPending ? bekleyen.toplam : 0, hediye: dayPending ? bekleyen.hediye : 0,
                              open: $('daily').classList.contains('show') });
 // Pretend the last claim was `back` days ago, then re-run the check.
 window.sliceSetDay = (back, streak) => {

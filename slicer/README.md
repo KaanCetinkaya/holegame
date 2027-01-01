@@ -498,6 +498,23 @@ Günler **oyuncunun kendi saat diliminde** sayılıyor; gece 3'te sıfırlanan b
 Gün, para gerçekten **alındığında** yazılıyor. Ekranı açıp uygulamadan
 çıkmak günü yakıp hiçbir şey ödememeliydi.
 
+### Günler sonra dönen oyuncu
+
+2 Ocak 2027'ye kadar oyundan çıkana yalnızca **ertesi gün** haber gidiyordu;
+o gün gelmeyeni oyun bir daha hiç çağırmıyordu.
+
+- **Haber:** ertesi gün, sonra son ödülden 3 ve 7 gün sonra 19:00, "Hediyen
+  hazır". Günde bir haber. 7. günden sonra susuyor.
+- **Hediye:** üç gün ve daha uzun gelmeyene, o günün ödülüne ek olarak
+  kaçırdığı günlerin ödüllerinin **yarısı**, en fazla bir haftalık. Bir kez
+  oynayıp 3 gün sonra dönen 125, 7 gün sonra dönen 595 altın alıyor; her gün
+  gelen aynı sürede 205 ve 1145. Yarısı olduğu için beklemek hiçbir seride
+  kazanç değil.
+- Gün sayısı yine bir artıyor: Ejder'e giden yolu hediye kısaltmıyor.
+
+Haberdeki sayı, ekrandaki ve kasaya giren aynı hesaptan (`gununOdulu`).
+Ölçümü `sldonus`; alınan hediye `return_gift` olayıyla sayılıyor.
+
 ## Günün parkuru
 
 Günde bir parkur, tarihten tohumlanıyor (`tohumlu`) ve herkeste aynı;
@@ -643,6 +660,7 @@ ikisini birden). Tek tek de koşturulabilir:
     node scratchpad/slgizle.mjs    # ekran elden gidince tur duruyor mu
     node scratchpad/slekonomi.mjs  # bıçaklar ve hedefler kaç bölümde geliyor
     node scratchpad/slgunluk.mjs   # günün parkuru: herkese aynı mı, her gün geçiliyor mu; görünümler
+    node scratchpad/sldonus.mjs    # günler sonra dönen: 3. ve 7. gün haberi, hediye
     node scratchpad/slyedi.mjs     # 7 gün ödülü: atlanan gün, Ejder, uygulama açıkken gün dönmesi
     node scratchpad/sliap.mjs      # satın alma: verilen, onaylanan, yarıda kalan, geri yüklenen
     node scratchpad/sltablo.mjs    # liderlik tablosu: puan adil mi, doğru tabloya mı gidiyor

@@ -77,7 +77,7 @@ async function yediGun() {
     if (i === 0) await kare(a, '1-gun1');
     if (i === 3) await kare(a, '2-gun4');
     if (i === 6) await kare(a, '3-gun7');
-    alinan.push(d.open ? d.pay : 0);
+    alinan.push(d.open ? d.pay - d.hediye : 0);
     if (i === 6) {
       ok(!(await ejder(a)), 'altı gün alınmışken Ejder kapalı');
       const n = await a.evaluate(() => window.sliceHatirlat().body);
@@ -102,7 +102,7 @@ async function yediGun() {
   ok((await a.evaluate(() => window.sliceLooks().takili)) === 'dragon', 'yeniden açılışta takılı kalıyor');
   await ileri(a, 4); await yenile(a);
   const d = await gunluk(a);
-  ok(d.open && d.pay === 300, 'sekizinci gün hâlâ 300', JSON.stringify(d));
+  ok(d.open && d.pay - d.hediye === 300, 'sekizinci gün hâlâ 300', JSON.stringify(d));
   await kare(a, '6-gun8');
   await a.click('#dOk');
   ok(!(await a.isVisible('[data-look="dragon"]')), 'koleksiyon ikinci kez kendiliğinden açılmıyor');

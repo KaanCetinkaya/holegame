@@ -184,6 +184,7 @@ geriye dönük girmez — sürümle aynı gün kaydet). Ölçümü
 | `rate_ask` | Play'den puan kartı istendi (gösterildiği ya da puan verildiği bilinmiyor) | `level`, `mode`, `count` |
 | `look_wear` | Koleksiyondan görünüm takıldı | `look`, `level` |
 | `daily_claim` | Günlük ödül alındı | `day` (kaçıncı ayrı gün, 1-7; metin, raporda görmek için özel boyut açılmalı), `level` |
+| `return_gift` | Üç gün ve daha uzun aradan sonra dönüş hediyesi alındı (16'dan itibaren) | `days` (kaç gündür ödül almamıştı), `level` |
 
 Bölüm hunisine bakarken `mode = story` süz: günün parkurunda `level`
 oyuncunun bölümü değil, o günün zorluğu (4-10).

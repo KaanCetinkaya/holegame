@@ -161,11 +161,11 @@ await page.evaluate(() => document.getElementById('dOk').click());
 await page.waitForTimeout(60);
 check((await page.evaluate(() => sliceMeta().coins)) === before + 75, 'iki günün toplamı yattı');
 
-// Gün atlamak hiçbir şey götürmüyor (ayrıntısı `slyedi`).
+// Gün atlamak hiçbir şey götürmüyor (ayrıntısı `slyedi`, hediyeninki `sldonus`).
 await page.evaluate(() => sliceSetDay(3, 5));
 await page.waitForTimeout(60);
 d = await page.evaluate(() => sliceDaily());
-check(d.pending === 6 && d.pay === 200, '3 gün sonra kaldığı yerden: 6. gün', [d.pending, d.pay]);
+check(d.pending === 6 && d.pay - d.hediye === 200 && d.hediye === 300, '3 gün sonra kaldığı yerden: 6. gün, artı dönüş hediyesi', [d.pending, d.pay, d.hediye]);
 
 // Yedinci günde tavan.
 await page.evaluate(() => sliceSetDay(1, 7));

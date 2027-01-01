@@ -9,7 +9,28 @@ beri değişti, ve kapalı testteki kişinin neye bakacağını söyleyen tek
 
 ---
 
-## Bu sürüm (sürüm kodu 15) — 1 Ocak 2027'de kapalı test incelemesine gönderildi
+## Bu sürüm (sürüm kodu 16, henüz yüklenmedi)
+
+Günler sonra dönen oyuncu
+(`scratchpad/sldonus.mjs`, README "Günler sonra dönen oyuncu").
+
+### İngilizce — `en-US` (255 karakter)
+
+```
+• A gift is waiting when you come back after 3 days or more: half of the daily rewards you missed
+• A reminder on day 3 and day 7 when your gift is ready, and never more than one a day
+• Skipping days still costs you nothing on the way to the Dragon blade
+```
+
+### Türkçe — `tr-TR` (246 karakter)
+
+```
+• 3 gün ya da daha uzun yoksan dönünce seni bir hediye bekliyor: kaçırdığın günlük ödüllerin yarısı
+• Hediyen hazır olunca 3. ve 7. gün haber geliyor, günde en fazla bir tane
+• Gün atlamak Ejder bıçağına giden yolda yine hiçbir şey kaybettirmiyor
+```
+
+## Önceki sürüm (sürüm kodu 15) — 1 Ocak 2027'de kapalı testte yayına girdi
 
 4. bölümden sonrası (`scratchpad/slorta.mjs` ve `scratchpad/slgec.mjs`, README
 "4-15. bölümler" ve "16. bölüm ve sonrası") ve hata avı
@@ -295,4 +316,4 @@ Kapalı testte bakılacak şeyler (4'te çıkanlar; 5'in yenileri 8-10):
 10. **Hatırlatma** — üçüncü bölüm geçilince izin bir kez soruluyor, 19:00'a
     tek bildirim kuruluyor. Telefonda henüz denenmedi (1 Aralık).
 
-Ölçümler: `npm run test:slicer` (38 ölçüm betiği).
+Ölçümler: `npm run test:slicer` (39 ölçüm betiği).
