@@ -125,7 +125,8 @@ const VAKA = {
       await new Promise(r => setTimeout(r, 200));
       return window.jeProbe().total - a;
     });
-    ok(k >= r.hak, 'yüklenirken AL\'a basan da izlediği reklamın karşılığını aldı', `${Math.round(k)}`);
+    // 1 pay: iki büyük toplamın farkında kayan nokta artığı kalıyor.
+    ok(k >= r.hak - 1, 'yüklenirken AL\'a basan da izlediği reklamın karşılığını aldı', `${Math.round(k)}`);
     return pg;
   },
   async 'hız kutusu: oyunu kapatıp açınca kalan süre duruyor'(ok) {

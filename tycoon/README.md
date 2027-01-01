@@ -434,6 +434,24 @@ kendi saat diliminde** hesaplanıyor: gece 3'te sıfırlanan bir ödülü kimse
 anlamıyor. Bir gün kaçırınca seri başa dönüyor, aynı gün ikinci kez ödeme
 yapmıyor.
 
+## Günler sonra dönen oyuncu
+
+1 Ocak 2027'de Play'de ilk 10 açılıştan 7 gün sonrasına çok az oyuncu
+kalıyordu (örnek küçük), ve iki eksik bulundu. "Önlük doldu" en geç ertesi
+gün gidiyor, sonra cumartesiye kadar hiçbir haber yoktu. Ve bir haftadan
+sonra dönen oyuncu en küçük günlük ödülü alıyordu, çünkü seri 1'e dönüyor.
+
+- **Haber:** son oynanan günden 2, 3 ve 7 gün sonra 19:00, "Hediyen hazır".
+  Günde bir haber: yarışın cumartesisine denk gelen gün atlanıyor, ve cuma
+  gecesi çıkanın sabaha karşı düşen "önlük doldu"su da yarışa yer veriyor
+  (o çakışma eskiden de vardı).
+- **Hediye:** iki gün ve daha uzun gelmeyene, yokluğunun her günü için bir
+  günlük ödül, en fazla 7. Ekrandaki sayı haberdekiyle aynı. Her gün gelen
+  yine çok daha fazla alıyor (7 günde 28'e karşı 7), yani beklemek kazanç
+  değil. Alınmayan hediye ertesi gün küçülmüyor.
+
+Ölçümü `tydonus`; alınan hediye `return_gift` olayıyla sayılıyor.
+
 ## İlk dakika
 
 Oyun yeni oyuncuyu günlük ödül penceresiyle karşılıyordu: daha hiçbir şey
@@ -591,7 +609,8 @@ hat).
 
 **Çevrimdışı ve zaman** — `tycevrimdisi` (kapalıyken kazanılan, açıkken
 kazanılanla aynı mı), `tydurdu` (fabrika durduysa oyuncu öğreniyor mu),
-`tyhizkutusu` (×3 gerçekten üç kat mı), `tybildirim` (depo dolunca).
+`tyhizkutusu` (×3 gerçekten üç kat mı), `tybildirim` (depo dolunca),
+`tydonus` (günler sonra dönenin haberi ve hediyesi).
 
 **Oyuncunun ilk saatleri** — `tyilkdakika` (ilk
 sevkiyat hediyesi, ilk müdür, eski kayıtlar), `tyacilis` (ilk on

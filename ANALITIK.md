@@ -204,6 +204,7 @@ Bölüm yok; ilerleme istasyon seviyeleri ve şubeler.
 | `prestige` | Yeni şube açıldı | `branch`, `points` |
 | `goal_claim` / `daily_task_claim` | Ödül alındı | `goal` / `task` |
 | `offline_return` | Yokluktan dönüş ekranı | `minutes`, `capped` (tavana değdi mi), `branch` |
+| `return_gift` | İki gün ve daha uzun aradan sonra dönüş hediyesi alındı | `days` (2-7), `branch` |
 | `ad_rewarded` | `boost` ya da `offline_double` | `where`, `ok`, `branch` |
 | `iap_purchase` / `iap_cancel` | Satın alma | `product`, `branch` |
 

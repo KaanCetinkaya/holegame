@@ -8,7 +8,26 @@ altında; karakter sayıları başlıkların yanında.
 
 ---
 
-## Bu sürüm (sürüm kodu 22, 1 Ocak 2027: kapalı test incelemesinde)
+## Bu sürüm (sürüm kodu 23, henüz yüklenmedi)
+
+Günler sonra dönen oyuncu (ayrıntısı README; ölçümü `scratchpad/tydonus.mjs`).
+22'nin incelemesi bitmeden gönderilmez.
+
+### İngilizce — `en-US` (181 karakter)
+
+```
+• Away for a few days? A welcome back gift now waits for you: up to 7 days of rewards at once
+• With notifications on, we tell you when your gift is ready. Never more than one a day
+```
+
+### Türkçe — `tr-TR` (168 karakter)
+
+```
+• Birkaç gün gelemedin mi? Artık seni bir hediye bekliyor: 7 güne kadar ödül bir arada
+• Bildirimler açıksa hediyen hazır olunca haber veriyoruz, günde en fazla bir kez
+```
+
+## Önceki sürüm (sürüm kodu 22, 1 Ocak 2027: kapalı test incelemesinde)
 
 Hata avı (ayrıntısı README, "Hata avı"; ölçümü `scratchpad/tyhata.mjs`).
 

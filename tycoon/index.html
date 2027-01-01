@@ -479,7 +479,7 @@
   </div>
 
   <div class="screen" id="daily">
-    <h2 data-t="daily">Daily reward 🎁</h2>
+    <h2 id="dTitle" data-t="daily">Daily reward 🎁</h2>
     <p id="dSub" data-t="dailySub">Every day in a row makes the reward bigger.</p>
     <div class="card">
       <div class="row"><span data-t="day">Day</span><span id="dStreak">1</span></div>
@@ -790,6 +790,12 @@ const METIN = {
   oz3: ['Rocket Car', 'Roket Araba'],
   notifYarT: ['The weekend race is on 🏁', 'Hafta sonu yarışı başladı 🏁'],
   notifYarB: ['Beat three factories and win a special car.', 'Üç fabrikayı geç, özel arabayı kazan.'],
+  // Günler sonra dönen oyuncu: ekran ve haber
+  donusSub: ['A gift was waiting for you: {0} days of rewards at once.',
+             'Seni bir hediye bekliyordu: {0} günün ödülü bir arada.'],
+  notifDonT: ['Your gift is ready 🎁', 'Hediyen hazır 🎁'],
+  notifDonB: ['{0} days of rewards are waiting in your factory.',
+              'Fabrikanda {0} günün ödülü seni bekliyor.'],
   // Bildirim
   notifFullT: ['The yard is full', 'Önlük doldu'],
   notifFullB: ['{0} hours of production is waiting, and the line has stopped stacking.',
@@ -1043,6 +1049,9 @@ const CEVIRI = {
   tipMgr: ["Puedes pagar un <b>gerente</b>. Una estación con gerente funciona sola — y sigue funcionando con la app cerrada.","Você pode pagar um <b>gerente</b>. Uma estação com gerente funciona sozinha — e continua com o app fechado.","Kamu mampu membayar <b>manajer</b>. Stasiun dengan manajer berjalan sendiri — dan tetap berjalan saat aplikasi ditutup.","Тебе хватает на <b>менеджера</b>. Станция с менеджером работает сама — даже когда приложение закрыто.","तुम <b>मैनेजर</b> रख सकते हो। मैनेजर वाला स्टेशन खुद चलता है — और ऐप बंद होने पर भी चलता रहता है।","Du kannst dir einen <b>Manager</b> leisten. Eine Station mit Manager läuft von selbst — auch wenn die App geschlossen ist.","Tu peux te payer un <b>gérant</b>. Une station avec gérant tourne toute seule — même appli fermée."],
   tipNez: ["Tu trabajador ya no tiene nada que cargar. Déjalo en la estación marcada <b>CUELLO DE BOTELLA</b> — va ×{0} mientras esté ahí.","Seu trabalhador não tem mais nada para carregar. Deixe-o na estação marcada como <b>GARGALO</b> — ela roda ×{0} enquanto ele estiver lá.","Pekerjamu tidak punya apa-apa lagi untuk dibawa. Tempatkan dia di stasiun bertanda <b>HAMBATAN</b> — stasiun itu jalan ×{0} selama dia di sana.","Рабочему больше нечего носить. Поставь его на станцию с пометкой <b>УЗКОЕ МЕСТО</b> — пока он там, она работает ×{0}.","तुम्हारे मज़दूर के पास ढोने को कुछ नहीं बचा। उसे <b>रुकावट</b> वाले स्टेशन पर खड़ा करो — जब तक वह वहाँ है, स्टेशन ×{0} चलता है।","Dein Arbeiter hat nichts mehr zu tragen. Stell ihn auf die Station mit <b>ENGPASS</b> — sie läuft ×{0}, solange er dort steht.","Ton ouvrier n’a plus rien à porter. Place-le sur la station marquée <b>GOULOT</b> — elle tourne ×{0} tant qu’il y reste."],
   tipDevir: ["Puedes abrir una <b>nueva sucursal</b>: toca ☰. La fábrica empieza de cero, tus gerentes se quedan y <b>+{0} puntos</b> hacen la nueva hasta ×{1} más rápida.","Você pode abrir uma <b>nova filial</b>: toque em ☰. A fábrica recomeça, seus gerentes ficam e <b>+{0} pontos</b> deixam a nova até ×{1} mais rápida.","Kamu bisa membuka <b>cabang baru</b>: ketuk ☰. Pabrik mulai dari awal, manajermu tetap, dan <b>+{0} poin</b> membuat yang baru hingga ×{1} lebih cepat.","Можно открыть <b>новый филиал</b>: нажми ☰. Завод начнётся заново, менеджеры останутся, а <b>+{0} очк.</b> ускорят новый до ×{1}.","तुम <b>नई ब्रांच</b> खोल सकते हो: ☰ दबाओ। फ़ैक्टरी शुरू से चलेगी, मैनेजर साथ रहेंगे, और <b>+{0} पॉइंट</b> नई फ़ैक्टरी को ×{1} तक तेज़ करेंगे।","Du kannst eine <b>neue Filiale</b> öffnen: Tippe auf ☰. Die Fabrik beginnt neu, deine Manager bleiben, und <b>+{0} Punkte</b> machen die neue bis zu ×{1} schneller.","Tu peux ouvrir une <b>nouvelle filiale</b> : touche ☰. L’usine repart de zéro, tes gérants restent, et <b>+{0} points</b> rendent la nouvelle jusqu’à ×{1} plus rapide."],
+  donusSub: ["Te esperaba un regalo: los premios de {0} días de una vez.","Um presente esperava por você: os prêmios de {0} dias de uma vez.","Hadiah sudah menunggumu: hadiah {0} hari sekaligus.","Тебя ждал подарок: награды сразу за {0} дн.","तुम्हारे लिए तोहफ़ा रखा था: {0} दिनों के इनाम एक साथ।","Ein Geschenk hat auf dich gewartet: Belohnungen für {0} Tage auf einmal.","Un cadeau t’attendait : {0} jours de récompenses d’un coup."],
+  notifDonT: ["Tu regalo está listo 🎁","Seu presente está pronto 🎁","Hadiahmu sudah siap 🎁","Твой подарок готов 🎁","तुम्हारा तोहफ़ा तैयार है 🎁","Dein Geschenk ist da 🎁","Ton cadeau est prêt 🎁"],
+  notifDonB: ["Los premios de {0} días te esperan en tu fábrica.","Os prêmios de {0} dias esperam por você na sua fábrica.","Hadiah {0} hari menunggu di pabrikmu.","Награды за {0} дн. ждут тебя на заводе.","{0} दिनों के इनाम तुम्हारी फ़ैक्टरी में इंतज़ार कर रहे हैं।","Belohnungen für {0} Tage warten in deiner Fabrik.","{0} jours de récompenses t’attendent à l’usine."],
   notifFullT: ["El patio está lleno","O pátio está cheio","Halaman sudah penuh","Площадка заполнена","आँगन भर गया है","Der Hof ist voll","La cour est pleine"],
   notifFullB: ["Te esperan {0} horas de producción y la línea dejó de acumular.","{0} horas de produção esperam por você, e a linha parou de acumular.","{0} jam produksi menunggu, dan jalur berhenti menumpuk.","Тебя ждёт производство за {0} ч., и линия больше не копит.","{0} घंटे का उत्पादन इंतज़ार कर रहा है, और लाइन ने जमा करना बंद कर दिया है।","{0} Stunden Produktion warten, und die Linie stapelt nicht mehr.","{0} heures de production t’attendent, et la ligne n’empile plus."],
   notifIdleT: ["Tu línea está parada","Sua linha está parada","Jalurmu menganggur","Твоя линия стоит","तुम्हारी लाइन रुकी है","Deine Linie steht still","Ta ligne est à l’arrêt"],
@@ -1388,7 +1397,7 @@ function analitik(name, params) {
 // mesaj günlük meydan okumaydı; burada tavan.
 const _Notif = _Cap && _Cap.Plugins ? _Cap.Plugins.LocalNotifications : null;
 const NOTIF_ON = !!(_Cap && _Cap.isNativePlatform && _Cap.isNativePlatform() && _Notif);
-const NOTIF_ID = 1, NOTIF_YARIS = 2;
+const NOTIF_ID = 1, NOTIF_YARIS = 2, NOTIF_DONUS = [3, 4, 5];
 
 // Yan kayıtlar: bozulan biri oyunu açılmaz hâle getirmemeli.
 //
@@ -1746,7 +1755,9 @@ const G = Object.assign({
   boostReady: 0,
   dayLast: 0,             // gün numarası, ardışıklığı bundan buluyoruz
   dayStreak: 0,
-  dayBekle: 0,            // günlük ödül çıktı ama henüz alınmadı
+  // Günlük ödül çıktı ama henüz alınmadı. 1'den büyükse içinde dönüş
+  // hediyesi de var: kaç günün ödülü (bkz. `donusGun`).
+  dayBekle: 0,
   // İlk sevkiyat hediyesi: 0 = yok (eski kayıtlar), 1 = bekliyor, 2 = ödendi.
   ilkSevk: 0,
   boosts: 0,
@@ -2731,22 +2742,49 @@ function yarisNotifPlan() {
   return { at, title: T('notifYarT'), body: T('notifYarB') };
 }
 
+// Gelmeyen oyuncu: 2., 3. ve 7. gün, akşamüstü.
+//
+// "Önlük doldu" en geç ertesi gün gidiyor ve ondan sonra cumartesiye kadar
+// ses yoktu. Söylenen şey gerçek olmalı: o gün açan oyuncuyu yazan sayıda
+// günün ödülü bekliyor (`donusGun`, aynı hesap). Günler son oynanan günden
+// (`dayLast`) sayılıyor, telefonun o anki gününden değil: gece yarısını
+// oyunda geçiren oyuncuda ikisi bir gün ayrılıyor.
+//
+// Günde bir haber: yarışın cumartesisine denk gelen gün atlanıyor.
+const DONUS_GUN = [2, 3, 7];
+function donusNotifPlan() {
+  if (!G.dayLast) return [];
+  const simdi = Date.now(), y = yarisNotifPlan();
+  return DONUS_GUN.map((gun, i) => {
+    const at = new Date(simdi);
+    at.setDate(at.getDate() + gun - (dayNumber() - G.dayLast));
+    at.setHours(NOTIF_HOUR, 0, 0, 0);
+    return { id: NOTIF_DONUS[i], gun, at, title: T('notifDonT'), body: T('notifDonB', gun) };
+  }).filter(p => p.at.getTime() > simdi && !(y && y.at.toDateString() === p.at.toDateString()));
+}
+
 async function scheduleNotif() {
   if (!NOTIF_ON || !notif.granted) return;
   try {
     // Önce eskiyi sil. Her açılışta yeniden kuruluyor, yoksa oyuncu
     // oynadıktan sonra bile eski zamanlama duruyor ve oyun açıkken
     // "deponuz doldu" diye haber geliyor.
-    await _Notif.cancel({ notifications: [{ id: NOTIF_ID }, { id: NOTIF_YARIS }] });
+    await _Notif.cancel({ notifications: [NOTIF_ID, NOTIF_YARIS, ...NOTIF_DONUS].map(id => ({ id })) });
     const p = notifPlan(), y = yarisNotifPlan();
+    // Cuma gecesi çıkanın önlüğü cumartesi sabaha karşı doluyor ve aynı gün
+    // 11:00'de yarış haberi var. Günde bir haber: o gün yarışınki kalıyor.
+    const tek = y && y.at.toDateString() === p.at.toDateString();
     await _Notif.schedule({
-      notifications: [{
+      notifications: [...(tek ? [] : [{
         id: NOTIF_ID, title: p.title, body: p.body,
         schedule: { at: p.at, allowWhileIdle: true },
-      }, ...(y ? [{
+      }]), ...(y ? [{
         id: NOTIF_YARIS, title: y.title, body: y.body,
         schedule: { at: y.at, allowWhileIdle: true },
-      }] : [])],
+      }] : []), ...donusNotifPlan().map(d => ({
+        id: d.id, title: d.title, body: d.body,
+        schedule: { at: d.at, allowWhileIdle: true },
+      }))],
     });
     _notifErr = '';
   } catch (e) { _notifErr = String((e && (e.message || e.errorMessage)) || e); }
@@ -4537,7 +4575,12 @@ $('langBtn').onclick = () => {
 // that resets at 3am local is a reward nobody understands. Miss a day and
 // the streak restarts; the same day twice pays once.
 const dayNumber = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
-const dailyPay = () => chain().income / boostMult() * 1800 * Math.min(7, G.dayStreak);
+const dailyPay = () => chain().income / boostMult() * 1800 * (Math.min(7, G.dayStreak) + donusGun() - 1);
+// Dönüş hediyesi: iki gün ve daha uzun gelmeyen oyuncuya, yokluğunun her
+// günü için bir günlük ödül, en fazla 7. Eskiden bir haftadan sonra dönen
+// oyuncu en küçük ödülü alıyordu (seri 1), yani dönmesi en zor olana en az.
+// Her gün gelen yine çok daha fazla alıyor: 7 günde 28'e karşı 7.
+const donusGun = () => Math.max(1, Math.min(7, Math.floor(+G.dayBekle) || 1));
 
 // ---------------------------------------------------------------------
 // Günlük görevler
@@ -4643,14 +4686,19 @@ function checkDaily() {
     saveNow();
     return;
   }
-  G.dayStreak = (d - G.dayLast === 1) ? G.dayStreak + 1 : 1;
+  const ara = G.dayLast ? d - G.dayLast : 1;
+  G.dayStreak = (G.dayLast && ara === 1) ? G.dayStreak + 1 : 1;
   G.dayLast = d;
-  G.dayBekle = 1;
+  // Alınmamış hediye ertesi gün küçülmüyor.
+  G.dayBekle = Math.max(donusGun(), Math.min(7, ara));
   saveNow();
   gunGoster();
 }
 function gunGoster() {
   gunTutar = dailyPay();
+  const don = donusGun();
+  $('dTitle').textContent = T(don > 1 ? 'notifDonT' : 'daily');
+  $('dSub').textContent = don > 1 ? T('donusSub', don) : T('dailySub');
   $('dStreak').textContent = T('day') + ' ' + G.dayStreak + (G.dayStreak >= 7 ? T('topRun') : '');
   $('dCash').textContent = fmt(gunTutar);
   $('daily').classList.add('show');
@@ -4658,6 +4706,7 @@ function gunGoster() {
 $('dOk').onclick = () => {
   const pay = gunTutar ?? dailyPay();
   gunTutar = null;
+  if (donusGun() > 1) analitik('return_gift', { days: donusGun(), branch: G.branches + 1 });
   G.dayBekle = 0;
   G.cash += pay;
   // Hedeflerle aynı sebep: ödül, kendi ölçüsünü büyütmemeli.
@@ -6202,6 +6251,7 @@ window.jeYarisKur = o => { Object.assign(G.yaris, o); return window.jeYaris(); }
 window.jeYarisGarajKur = l => { G.garaj = [...l]; ozelDiz(); return window.jeYaris(); };
 window.jeYarisCiz = () => { yarisCiz(); return window.jeYaris(); };
 window.jeYarisAc = () => { yarisAc(); return $('yaris').textContent; };
+window.jeDonusNotif = () => donusNotifPlan().map(p => ({ gun: p.gun, at: p.at.getTime(), title: p.title, body: p.body }));
 window.jeYarisNotif = () => { const p = yarisNotifPlan(); return p && { at: p.at.getTime(), title: p.title, body: p.body }; };
 window.jeSiparis = () => ({ ...(G.siparis || {}), var: !!G.siparis, uygun: sipUygun(), sira: sipSira,
   sure: SIP_SURE, sn: SIP_SN, plan: autoChain().flow > 0 ? sipPlan() : null });
