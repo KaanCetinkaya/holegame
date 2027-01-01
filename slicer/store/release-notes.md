@@ -9,7 +9,7 @@ beri değişti, ve kapalı testteki kişinin neye bakacağını söyleyen tek
 
 ---
 
-## Bu sürüm (sürüm kodu 16, henüz yüklenmedi)
+## Bu sürüm (sürüm kodu 16) — 2 Ocak 2027'de kapalı test incelemesine gönderildi
 
 Günler sonra dönen oyuncu
 (`scratchpad/sldonus.mjs`, README "Günler sonra dönen oyuncu").
