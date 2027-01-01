@@ -2209,3 +2209,32 @@ Etiketler: `#valentinesday #satisfying #holegame #mobilegame #indiedev`
 Yeniden çekmek için: `node fruithole/make-clips.mjs --only=kalpresim,kalpdev`.
 Mağaza kareleri: `node fruithole/make-shots.mjs --sevgi` → `store/sevgi/`.
 Sıradan setin ilk üç karesinin yerine konur, 15 Şubat'tan sonra geri alınır.
+
+## Paylaşım sırası: lale, karpuz, futbol — 2 Ocak 2027  *(hazır, atılmadı)*
+
+Profilden okundu (@peelogame, 2 Ocak): görünen son 11 videoda en çok izlenen
+`devler` (484, hızlandırılmış klip), sonra `outback` (447) ve 12 Ekim'deki
+resif (425). `kupa` 246. `kupa` ve `devler` **atılmış**; `hiz*` kliplerinin
+hiçbiri atılmamış.
+
+Üçü `clips/paylas/` altında, 1080×1920, sessiz. Hızlandırılmış kliplerden
+kesildi: boş anlar çıktı, ilk 2.2 saniyede Kaan'ın soru yazısı, sonda ikon B ile
+"Black Hole Fruit Game · Free on Google Play". `hizkapi` elendi: zemin gri ve
+yarısı boş.
+
+| gün | dosya | açıklama |
+|---|---|---|
+| 1 | `lale.mp4` (7.9 sn, `hiztulip`) | `the banana was bigger than the hole. was 🍌🕳️` |
+| 2 | `karpuz.mp4` (9.9 sn, `hizbloom`) | `size 2 to size 7. how much fruit does that take? 🍓🍉🕳️` |
+| 3 | `futbol.mp4` (7.9 sn, `hizcapraz`) | `one pitch, two holes. who eats more? ⚽🕳️` |
+
+Etiketler: `#satisfying #holegame #mobilegame #oddlysatisfying #indiedev`.
+Gün aşırı, 21:00-22:30 arası, yüklerken ses eklenir. Kaan paylaşıyor.
+
+**Bio yanlış yere yolluyor.** "search Peelo: Fruit Hole" yazıyor; 2 Ocak'ta
+Play'de (en/US) o aramada oyun **hiç çıkmıyor**, "Black Hole Fruit Game"
+aramasında 2. sırada. Ad 29 Aralık'ta değişti. Yeni bio (sınır 80 karakter):
+
+```
+Free on Google Play 🕳️ search "Black Hole Fruit Game" #solodev
+```
