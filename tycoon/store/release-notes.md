@@ -8,10 +8,9 @@ altında; karakter sayıları başlıkların yanında.
 
 ---
 
-## Bu sürüm (sürüm kodu 23, henüz yüklenmedi)
+## Bu sürüm (sürüm kodu 23, 1 Ocak 2027: kapalı test incelemesinde)
 
 Günler sonra dönen oyuncu (ayrıntısı README; ölçümü `scratchpad/tydonus.mjs`).
-22'nin incelemesi bitmeden gönderilmez.
 
 ### İngilizce — `en-US` (201 karakter)
 
@@ -27,7 +26,7 @@ Günler sonra dönen oyuncu (ayrıntısı README; ölçümü `scratchpad/tydonus
 • Bildirimler açıksa hediyen hazır olunca haber veriyoruz: günde en fazla bir kez, gece hiç
 ```
 
-## Önceki sürüm (sürüm kodu 22, 1 Ocak 2027: kapalı test incelemesinde)
+## Önceki sürüm (sürüm kodu 22, 1 Ocak 2027: kapalı testte yayında)
 
 Hata avı (ayrıntısı README, "Hata avı"; ölçümü `scratchpad/tyhata.mjs`).
 
