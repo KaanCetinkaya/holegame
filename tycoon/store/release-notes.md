@@ -8,7 +8,7 @@ altında; karakter sayıları başlıkların yanında.
 
 ---
 
-## Bu sürüm (sürüm kodu 22)
+## Bu sürüm (sürüm kodu 22, 1 Ocak 2027: kapalı test incelemesinde)
 
 Hata avı (ayrıntısı README, "Hata avı"; ölçümü `scratchpad/tyhata.mjs`).
 
