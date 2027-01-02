@@ -1101,7 +1101,7 @@ Paketin kopyası: `paketler/fruithole-68-1.21.aab`. On dilde:
 </fr-FR>
 ```
 
-## 70 (1.23) — oyun içi puan kartı  *(hazırlanıyor, gönderilmedi)*
+## 70 (1.23) — oyun içi puan kartı  *(2 Ocak 2027: derlendi, 31/31 test geçti, gönderilmedi)*
 
 Oyuncunun gördüğü tek fark: puan istemi artık Google'ın kendi kartı, oyundan
 çıkmadan açılıyor. Kendi başına duyurulacak bir şey değil, o yüzden not olarak
