@@ -3305,23 +3305,28 @@ Bizde sıfır oy vardı ve oyuncudan puan isteyen hiçbir yer yoktu. Puan hem
 sıralamayı hem mağaza sayfasındaki dönüşümü etkiliyor, yani oy istememek
 indirmeyi de kaybettiriyor.
 
-**Duygu filtresi yok, bilerek.** "Beğendin mi?" diye sorup yalnızca evet
-diyeni mağazaya yollamak yaygın bir kalıp, ama Play'in kurallarına aykırı —
-dürüst puanı caydırmak sayılıyor. Soru düz soruluyor, iki düğme de aynı
-dürüst yere çıkıyor; biri şimdi, biri sonra.
+**70'ten itibaren kart Google'ın kendisi** (`@capacitor-community/in-app-review`):
+oyunun içinde açılıyor, oyuncu yıldıza basıp devam ediyor. Öncesinde kendi
+penceremiz vardı; "Rate" oyuncuyu oyundan çıkarıp mağaza sayfasına atıyordu
+ve başlığı "Enjoying Peelo?" idi.
 
-Ne zaman: **üç yıldızla** bir bölüm bitince, sandık anının 2.6 saniye
-sonrasında. En erken **beşinci bölümden** sonra, en çok **üç kez**, ve iki
-istem arası en az **üç gün**. Puan verildiyse bir daha hiç. Tarayıcıda hiç —
-gidecek bir mağaza sayfası yok.
+[Google'ın kuralları](https://developer.android.com/guide/playcore/in-app-review):
+karttan önce soru yok ("beğendin mi?" dahil), kart bir düğmeye bağlanmıyor,
+sık istenmiyor. Kartın gösterilip gösterilmediğini Google söylemiyor;
+`rate_ask` olayı yalnızca istendiğini sayıyor.
 
-Sayacı artıran şey istemin **gösterilmesi**, düğmeye basılması değil:
-pencereyi görüp hiçbir şeye dokunmadan dönen oyuncuya da sorulmuş sayılır,
-yoksa "en çok üç kez" hiçbir zaman dolmaz.
+Ne zaman: canlanma kullanılmadan **üç yıldızla** biten bir bölümden 2.6
+saniye sonra, en erken **beşinci bölümde**, iki istek arası en az **otuz
+gün**. Aynı ekranda bildirim izni soruluyorsa, ×2 reklamı yükleniyorsa ya da
+oyuncu ekrandan çıktıysa istenmiyor ve hakkı yanmıyor. Kart açılamazsa
+(internet yok) otuz gün baştan başlamıyor. Eski pencerede "Rate"e basmış
+oyuncuya bir daha sorulmuyor.
 
-Mağazaya `market://` ile gidiliyor (Play uygulamasını doğrudan açıyor),
-olmazsa `https` ile; ikisi de `_system`, yani oyunun WebView'ünde değil
-cihazın kendi uygulamasında — içeride açılsa oyuncu oyundan çıkamaz.
+Kart ağdan geç gelirse yeni başlayan bölümün üstüne açılabiliyor; sayfa
+gizlenmediği için saat işlerdi, o yüzden odak kaybında oyun duruyor.
+
+Telefonda denemek için uygulama Play'den kurulmuş olmalı; teşhis perdesindeki
+"PUAN KARTI" bölümü isteğin gidip gitmediğini yazıyor.
 
 **Ölçen dosya `scratchpad/holerate.mjs`.**
 

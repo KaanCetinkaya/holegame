@@ -1,15 +1,13 @@
-// Puan istemi ne zaman çıkıyor, ne zaman çıkmıyor?
+// Play puan kartı doğru anda mı isteniyor?
 //
 //   node build-www.mjs && node scratchpad/holerate.mjs
 //
-// Puan istemi iki yönden de yanlış yapılabilen bir şey. Az sorarsan oy
-// gelmiyor — raftaki rakiplerin hepsi 4.69-4.89 arasında ve 17 binden 170
-// bine oy toplamışken bizde sıfır vardı. Çok sorarsan oyuncuyu kaçırıyorsun,
-// ve Play "dürüst puanı caydırmak" saydığı şeyleri kurallarla yasaklıyor.
+// Kartı Google çiziyor ve çıkıp çıkmadığını söylemiyor, yani burada ölçülen
+// tek şey oyunun **ne zaman istediği**. Yanlış an iki yönde de sessiz: hiç
+// istenmezse kimse fark etmez, sık istenirse kota dolar ve kart çıkmaz.
 //
-// Burada ölçülen: istemin koşulları gerçekten tutuyor mu, ve tutmadığında
-// gerçekten susuyor mu.
-
+// 70'ten önce bu dosya kendi penceremizi ölçüyordu; o pencere oyuncuyu
+// mağazaya atıyordu ve kalktı.
 import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';
 import { createServer } from 'http';
 import { readFileSync } from 'fs';
@@ -23,143 +21,202 @@ const srv = createServer((q, r) => {
   } catch { r.writeHead(404); r.end('no'); }
 }).listen(8245);
 
-const br = await chromium.launch({
-  executablePath: '/opt/pw-browsers/chromium',
-  args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'],
-});
+const br = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium',
+  args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
 
-const fails = [];
-const check = (ok, what, saw) => {
-  console.log(`  ${ok ? 'OK  ' : 'FAIL'} ${what}${saw === undefined ? '' : `   ${saw}`}`);
-  if (!ok) fails.push(what);
-};
+let fail = 0;
+const ok = (c, ad, not = '') => { if (!c) fail++; console.log(`  ${c ? 'OK  ' : 'FAIL'} ${ad}   ${not}`); };
+const hatalar = [];
+const GUN = 86400000;
 
-// Cihazda olduğumuzu söyleyen en küçük sahte Capacitor. Tarayıcıda istem
-// hiç çıkmamalı — gidecek bir mağaza sayfası yok.
-const NATIVE = `window.Capacitor = { isNativePlatform: () => true, Plugins: {} };`;
-
-async function open({ native = true, stats = null, rate = null } = {}) {
-  const pg = await br.newPage({ viewport: { width: 412, height: 915 } });
-  pg.on('pageerror', e => { console.log('  SAYFA HATASI: ' + e); fails.push(String(e)); });
-  if (native) await pg.addInitScript(NATIVE);
-  await pg.addInitScript(a => {
+// Her vaka kendi sayfasında. `kip`: eklentinin cevabı (tamam / red / asili).
+async function ac({ bitis = 10, puan = null, kip = 'tamam', native = true, eklenti = true, izin = true } = {}) {
+  const ctx = await br.newContext({ viewport: { width: 412, height: 915 }, locale: 'en-US' });
+  const pg = await ctx.newPage();
+  pg.setDefaultTimeout(60000);
+  pg.on('pageerror', e => hatalar.push(String(e).split('\n')[0]));
+  await pg.addInitScript(o => {
     localStorage.clear();
-    if (a.stats) localStorage.setItem('fruithole_stats', JSON.stringify(a.stats));
-    if (a.rate) localStorage.setItem('fruithole_rate', JSON.stringify(a.rate));
-  }, { stats, rate });
-  await pg.goto('http://localhost:8245/', { waitUntil: 'load' });
-  await pg.waitForFunction(() => window.fruitHoleRate, null, { timeout: 30000 });
+    const n = new Date(), gun = `${n.getFullYear()}-${n.getMonth() + 1}-${n.getDate()}`;
+    const k = { level: '9', durak: '99', stats: { fruits: 500, levels: o.bitis, stars: 20 },
+      daily: { date: gun, streak: 3, fruits: 0, levels: 0, stars: 0, bestCombo: 0, missions: [],
+               rewardClaimed: true, freeBoosters: {}, loot: { type: 'berry', amount: 150 } } };
+    if (o.izin) k.notif = { asked: true, granted: false };
+    if (o.puan !== null) k.rate = o.puan;
+    for (const [a, v] of Object.entries(k))
+      localStorage.setItem('fruithole_' + a, typeof v === 'string' ? v : JSON.stringify(v));
+    window.__istek = 0; window.__izin = 0; window.__acilan = [];
+    window.open = u => { window.__acilan.push(u); return null; };
+    if (!o.native) return;
+    const d = {};
+    window.__reklam = { yuklendi: null, olay: ad => (d[ad] || []).slice().forEach(f => f({})) };
+    const P = {
+      AdMob: {
+        initialize: async () => {}, showBanner: async () => {}, hideBanner: async () => {},
+        addListener: async (ad, f) => { (d[ad] ||= []).push(f); return { remove: () => { d[ad] = d[ad].filter(x => x !== f); } }; },
+        prepareInterstitial: async () => {}, showInterstitial: async () => {},
+        prepareRewardVideoAd: () => new Promise(r => { window.__reklam.yuklendi = r; }),
+        showRewardVideoAd: () => new Promise(() => {}),
+      },
+      LocalNotifications: { async cancel() {}, async schedule() {}, async getPending() { return { notifications: [] }; },
+        async checkPermissions() { return { display: 'denied' }; },
+        async requestPermissions() { window.__izin++; return { display: 'denied' }; } },
+    };
+    if (o.eklenti) P.InAppReview = { requestReview() {
+      window.__istek++;
+      return o.kip === 'red' ? Promise.reject(new Error('Request review failed'))
+        : o.kip === 'asili' ? new Promise(r => { window.__kapat = r; }) : Promise.resolve();
+    } };
+    window.Capacitor = { isNativePlatform: () => true, Plugins: P };
+  }, { bitis, puan, kip, native, eklenti, izin });
+  await pg.goto('http://localhost:8245/', { waitUntil: 'load', timeout: 90000 });
+  await pg.waitForFunction(() => typeof window.fruitHoleRate === 'function'
+    && document.getElementById('loading').style.display === 'none', null, { timeout: 90000 });
+  await pg.waitForFunction(() => !window.fruitHoleGl().lost, null, { timeout: 30000 });
+  await pg.evaluate(() => window.fruitHoleDrawOff(true));
   return pg;
 }
+// Dokuzuncu bölümü bitir. `sure`: kalan saniye; yıldızı o belirliyor.
+const basla = pg => pg.evaluate(() => { window.fruitHoleSetLevel(9); window.fruitHoleStartLevel(); });
+const temizle = (pg, sure = 500) => pg.evaluate(s => {
+  window.fruitHoleGiveTime(s); window.fruitHoleClear();
+  const son = window.__fa.filter(([n]) => n === 'level_end').pop();
+  const e = son ? son[1] : {};
+  return { durum: window.fruitHoleTur().state, gl: window.fruitHoleGl().lost, yildiz: e.stars, canlandi: e.revived };
+}, sure);
+// Sayfanın kendi saatiyle, isteğin bekleme süresinin bir buçuk katı.
+const bekle = pg => pg.evaluate(() => new Promise(r => setTimeout(r, window.fruitHoleRate().bekle * 1.5)));
+const oku = pg => pg.evaluate(() => ({ istek: window.__istek, izin: window.__izin, acilan: window.__acilan,
+  ...window.fruitHoleRate(), kayit: JSON.parse(localStorage.getItem('fruithole_rate') || 'null'),
+  olay: window.__fa.filter(([n]) => n === 'rate_ask').map(([, p]) => p) }));
+const tik = (pg, id) => pg.evaluate(i => document.getElementById(i).click(), id);
 
-const durum = pg => pg.evaluate(() => window.fruitHoleRate());
-
-console.log('\n1. koşullar');
-{
-  // Yeni oyuncu: beşinci bölümü bitirmeden sorulmaz. İlk oturumunda puan
-  // istenen oyuncu oyunu değil istemi hatırlıyor.
-  let pg = await open({ stats: { levels: 2, stars: 6 } });
-  check((await durum(pg)).due3 === false, 'beşinci bölümden önce sormuyor');
-  await pg.close();
-
-  pg = await open({ stats: { levels: 9, stars: 20 } });
-  const d = await durum(pg);
-  check(d.due3 === true, 'beşinciden sonra ve üç yıldızda soruyor');
-  // İki yıldız "iyi an" değil: oyuncu bölümü zar zor geçmiş.
-  check(d.due2 === false, 'iki yıldızda sormuyor');
-  await pg.close();
-
-  // Tarayıcıda mağaza yok.
-  pg = await open({ native: false, stats: { levels: 9, stars: 20 } });
-  check((await durum(pg)).due3 === false, 'tarayıcıda hiç sormuyor');
-  await pg.close();
+async function vaka(ad, secenek, beklenen, ek) {
+  const pg = await ac(secenek);
+  await basla(pg);
+  const t = await temizle(pg);
+  ok(t.durum === 'won' && t.yildiz === 3, `${ad}: bölüm üç yıldızla bitti (ön şart)`, JSON.stringify(t));
+  if (ek) await ek(pg);
+  await bekle(pg);
+  const d = await oku(pg);
+  ok(d.istek === beklenen, `${ad}: ${beklenen} istek`, `gelen ${d.istek}`);
+  return { pg, d };
 }
+const kapat = pg => pg.context().close();
+const isler = [];
 
-console.log('\n2. ısrar etmiyor');
-{
-  // Puan verildiyse bir daha hiç.
-  let pg = await open({ stats: { levels: 40, stars: 90 }, rate: { done: true, asks: 1 } });
-  check((await durum(pg)).due3 === false, 'puan verildiyse bir daha sormuyor');
-  await pg.close();
-
-  // Üç kere sorulduysa yeter.
-  pg = await open({ stats: { levels: 40, stars: 90 }, rate: { asks: 3, last: 0 } });
-  check((await durum(pg)).due3 === false, 'üç istemden sonra susuyor');
-  await pg.close();
-
-  // Dün soruldu: üç gün dolmadan tekrar sorulmaz.
-  pg = await open({
-    stats: { levels: 40, stars: 90 },
-    rate: { asks: 1, last: Date.now() - 86400000 },
+// 1) İstenmesi gereken an
+// İstek yapılmayan anlar hak yakmıyor, o yüzden hepsi tek sayfada arka arkaya
+// ölçülüyor ve sonunda aynı sayfada istek geliyor: sayfa açmak bir vakanın
+// süresinin çoğu.
+isler.push(async () => {
+  const pg = await ac();
+  const sus = async (ad, sart, t) => {
+    ok(sart, `${ad} (ön şart)`, JSON.stringify(t));
+    await bekle(pg);
+    const d = await oku(pg);
+    ok(d.istek === 0 && !d.asks, `${ad}: istek yok, hak yanmadı`, `gelen ${d.istek}`);
+  };
+  await basla(pg);
+  let t = await temizle(pg, 1);
+  await sus('az yıldız', t.durum === 'won' && t.yildiz < 3, t);
+  await basla(pg); t = await temizle(pg); await tik(pg, 'actionBtn');
+  await sus('oyuncu hemen sıradakine geçti', t.yildiz === 3, t);
+  await basla(pg); t = await temizle(pg); await tik(pg, 'toMenuBtn');
+  await sus('oyuncu menüye döndü', t.yildiz === 3, t);
+  // Reklamla canlanan bölüm: üç yıldız olsa da iyi an sayılmıyor.
+  await basla(pg);
+  await pg.evaluate(async () => {
+    const u = ms => new Promise(r => setTimeout(r, ms));
+    window.fruitHoleTimeUp(); document.getElementById('reviveBtn').click(); await u(150);
+    window.__reklam.yuklendi({}); await u(150);
+    window.__reklam.olay('onRewardedVideoAdReward'); window.__reklam.olay('onRewardedVideoAdDismissed'); await u(150);
   });
-  check((await durum(pg)).due3 === false, 'iki istem arası üç gün geçmeden sormuyor');
-  await pg.close();
+  t = await temizle(pg);
+  await sus('canlanılan bölüm', t.durum === 'won' && t.yildiz === 3 && t.canlandi === 1, t);
 
-  // Dört gün önce soruldu: artık sorulabilir.
-  pg = await open({
-    stats: { levels: 40, stars: 90 },
-    rate: { asks: 1, last: Date.now() - 4 * 86400000 },
+  // İki bölüm 2.6 saniyenin içinde üst üste bitiyor: yalnızca sonuncusu sorar.
+  t = await pg.evaluate(() => {
+    const bitir = () => { window.fruitHoleSetLevel(9); window.fruitHoleStartLevel();
+      window.fruitHoleGiveTime(500); window.fruitHoleClear(); return window.fruitHoleTur().state; };
+    return [bitir(), bitir()];
   });
-  check((await durum(pg)).due3 === true, 'üç gün geçince tekrar sorabiliyor');
-  await pg.close();
-}
+  ok(t.join() === 'won,won', 'iki bölüm üst üste bitti (ön şart)', t.join());
+  await bekle(pg);
+  const d = await oku(pg);
+  ok(d.istek === 1, 'üst üste iki bitişte tek istek', `gelen ${d.istek}`);
+  ok(d.kayit && d.kayit.asks === 1 && Date.now() - d.kayit.last < 60000, 'istek kayda yazıldı', JSON.stringify(d.kayit));
+  ok(d.olay.length === 1 && d.olay[0].count === 1 && d.olay[0].level === 9, 'rate_ask bir kez, biten bölümle gitti', JSON.stringify(d.olay));
+  ok(d.acilan.length === 0, 'oyuncu mağazaya atılmıyor', JSON.stringify(d.acilan));
+  ok(await pg.evaluate(() => !document.getElementById('rate')
+    && [...document.querySelectorAll('.screen.show')].map(e => e.id).join() === 'overlay'),
+    'karttan önce kendi sorumuz yok');
+  await basla(pg); await temizle(pg); await bekle(pg);
+  ok((await oku(pg)).istek === 1, 'hemen sonraki üç yıldızda yeniden istenmiyor');
+  await kapat(pg);
+});
+for (const [ad, s] of [
+  ['31 gün sonra', { puan: { last: Date.now() - 31 * GUN, asks: 1 } }],
+  ['eski pencerede üç kez "Sonra" demiş', { puan: { last: Date.now() - 40 * GUN, asks: 3 } }],
+  ['bozuk kayıt', { puan: '{"last":"muz","asks":-4}' }],
+  ['saati geri alınmış telefon', { puan: { last: Date.now() + 400 * GUN, asks: 1 } }],
+]) isler.push(async () => { await kapat((await vaka(ad, s, 1)).pg); });
 
-console.log('\n3. pencere');
-{
-  const pg = await open({ stats: { levels: 40, stars: 90 } });
-  // Pencere kapalı başlamalı: açılışta oyuncunun önüne çıkan bir şey değil.
-  check(await pg.evaluate(() => !document.getElementById('rate').classList.contains('show')),
-    'açılışta kapalı');
+// 2) İstenmemesi gereken an
+for (const [ad, s, ek] of [
+  ['üçüncü bitiş', { bitis: 2 }],
+  ['29 gün sonra', { puan: { last: Date.now() - 29 * GUN, asks: 1 } }],
+  ['eski pencerede "Rate"e basmış', { puan: { done: true, asks: 1, last: Date.now() - 90 * GUN } }],
+  ['×2 reklamı yükleniyor', {}, pg => pg.evaluate(() => {
+    document.getElementById('chest').click(); document.getElementById('chest2x').click(); })],
+  ['eklentisiz derleme', { eklenti: false }],
+  ['tarayıcı', { native: false }],
+]) isler.push(async () => {
+  const { pg, d } = await vaka(ad, s, 0, ek);
+  ok((d.kayit ? d.kayit.asks || 0 : 0) === (s.puan ? 1 : 0), `${ad}: hak yanmadı`, JSON.stringify(d.kayit));
+  await kapat(pg);
+});
+isler.push(async () => {
+  const { pg, d } = await vaka('bildirim izni soruluyor', { izin: false }, 0);
+  ok(d.izin === 1, 'aynı ekranda yalnızca izin soruldu', `izin ${d.izin}`);
+  await basla(pg); await temizle(pg); await bekle(pg);
+  ok((await oku(pg)).istek === 1, 'puan bir sonraki bölüme kaldı');
+  await kapat(pg);
+});
+// 3) Kart açılamazsa, geç açılırsa
+isler.push(async () => {
+  const { pg, d } = await vaka('internet yok', { kip: 'red' }, 1);
+  ok(d.kayit.asks === 0 && d.kayit.last === 0, 'otuz gün yanmadı', JSON.stringify(d.kayit));
+  ok(/failed/.test(d.hata), 'sebep teşhis perdesine kaldı', d.hata);
+  await kapat(pg);
+});
+isler.push(async () => {
+  const { pg } = await vaka('kart geç geliyor', { kip: 'asili' }, 1);
+  await basla(pg);
+  const r = await pg.evaluate(async () => {
+    const S = () => window.fruitHoleTur().state;
+    const once = S();
+    window.dispatchEvent(new Event('blur'));
+    const kartla = S();
+    window.__kapat();
+    await new Promise(r => setTimeout(r, 50));
+    document.getElementById('resumeBtn').click();
+    window.dispatchEvent(new Event('blur'));
+    return { once, kartla, sonra: S() };
+  });
+  ok(r.once === 'playing' && r.kartla === 'paused', 'kart bölümün üstüne açılınca saat duruyor', JSON.stringify(r));
+  ok(r.sonra === 'playing', 'kart kapandıktan sonra odak kaybı durdurmuyor');
+  await kapat(pg);
+});
 
-  await pg.evaluate(() => document.getElementById('rate').classList.add('show'));
-  const metin = await pg.evaluate(() => document.getElementById('rate').innerText);
-  // Play'in kuralı: dürüst puanı caydıran bir şey olamaz. "Beğendin mi?"
-  // diye sorup yalnızca evet diyeni mağazaya yollamak tam olarak o. Burada
-  // duygu sorusu yok, iki düğme var ve ikisi de dürüst.
-  check(!/enjoy.*\?.*\n.*yes|do you like/i.test(metin) || /Google Play/i.test(metin),
-    'duygu filtresi yok, soru düz soruluyor');
-  check(/Rate/i.test(metin) && /Later/i.test(metin), 'iki düğme de var', metin.replace(/\n/g, ' | '));
+// İlk sayfa tek başına açılıyor: dördü birden açılınca tarayıcının ekran kartı
+// süreci düşüyor, oyun (doğru olarak) duruyor ve ölçüm bunu oyunun hatası
+// diye okuyordu.
+const kuyruk = [...isler];
+await kapat(await ac());
+await Promise.all([1, 2, 3].map(async () => { while (kuyruk.length) await kuyruk.shift()(); }));
 
-  // "Later" hiçbir şeyi işaretlememeli: oyuncu sonra derse sonra sorulur.
-  await pg.click('#rateLater');
-  await pg.waitForTimeout(200);
-  check(await pg.evaluate(() => !document.getElementById('rate').classList.contains('show')),
-    'Later pencereyi kapatıyor');
-  check((await durum(pg)).done !== true, 'Later puan verilmiş saymıyor');
-  await pg.close();
-}
-
-console.log('\n4. sormak sayılıyor');
-{
-  // Sayacı artıran şey istemin **gösterilmesi** olmalı, düğmeye basılması
-  // değil. Oyuncu pencereyi görüp hiçbir şeye dokunmadan oyuna dönerse bu
-  // da bir istemdir; sayılmazsa üç gün sonra yine sorulur ve "en çok üç
-  // kez" kuralı hiçbir zaman dolmaz.
-  const pg = await open({ stats: { levels: 40, stars: 90 } });
-  check((await durum(pg)).asks === undefined, 'başlangıçta hiç sorulmamış');
-
-  await pg.evaluate(() => window.fruitHoleAskRate());
-  await pg.waitForTimeout(150);
-  let d = await durum(pg);
-  check(d.asks === 1, 'gösterince sayaç 1 oldu', String(d.asks));
-  check(typeof d.last === 'number' && Date.now() - d.last < 10000,
-    'zaman damgası atıldı');
-  check(await pg.evaluate(() => document.getElementById('rate').classList.contains('show')),
-    'pencere açıldı');
-  // Az önce sorulduğu için hemen tekrar sorulmamalı.
-  check(d.done !== true, 'gösterim tek başına puan verilmiş saymıyor');
-  check((await durum(pg)).due3 === false, 'hemen ardından tekrar sormuyor');
-
-  // Rate düğmesi: bir daha hiç sorulmasın.
-  await pg.click('#rateGo');
-  await pg.waitForTimeout(200);
-  d = await durum(pg);
-  check(d.done === true, 'Rate puan verilmiş olarak işaretliyor');
-  check(d.due3 === false, 'işaretlendikten sonra bir daha sormuyor');
-  await pg.close();
-}
-
-console.log(fails.length ? `\n${fails.length} kontrol düştü` : '\nhepsi geçti');
-await br.close();
-srv.close();
-process.exit(fails.length ? 1 : 0);
+ok(hatalar.length === 0, 'sayfa hatası yok', hatalar.slice(0, 3).join(' | '));
+console.log(fail ? `\n${fail} kontrol düştü` : '\nhepsi geçti');
+await br.close(); srv.close();
+process.exit(fail ? 1 : 0);

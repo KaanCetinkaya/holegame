@@ -1275,15 +1275,6 @@
     <button class="btn ghost" id="collClose" data-t="close">Close</button>
   </div>
 
-  <div id="rate" class="screen">
-    <h1 data-t="rateTitle">Enjoying Peelo?</h1>
-    <p id="rateSub" data-t="rateBody">A rating on Google Play helps more than you would think.</p>
-    <div class="menuRow">
-      <button class="btn" id="rateGo" data-t="rateGo">⭐ Rate</button>
-      <button class="btn ghost" id="rateLater" data-t="rateLater">Later</button>
-    </div>
-  </div>
-
   <div id="overlay" class="screen">
     <h1 id="overlayTitle" data-t="complete">Level Complete!</h1>
     <div id="winStars" hidden><span></span><span></span><span></span></div>
@@ -2509,11 +2500,6 @@ const METIN = {
   digerGo:   ['Get', 'İndir'],
   d_slicerush:  ['Steer the blade, cut everything in half.', 'Bıçağı yönlendir, her şeyi ikiye böl.'],
   d_motorworks: ['Build the line, grow your car plant.', 'Hattı kur, araba fabrikanı büyüt.'],
-  rateTitle: ['Enjoying Peelo?', 'Peelo hoşuna gitti mi?'],
-  rateBody:  ['A rating on Google Play helps more than you would think.',
-              'Google Play’deki bir puan sandığından çok işe yarıyor.'],
-  rateGo:    ['⭐ Rate', '⭐ Puan ver'],
-  rateLater: ['Later', 'Sonra'],
   // Bölüm sonu
   complete:  ['Level Complete!', 'Bölüm Tamam!'],
   dblIt:     ['📺 Double it', '📺 İki katına çıkar'],
@@ -2849,10 +2835,6 @@ const CEVIRI = {
   digerGo:   ['Obtener', 'Baixar', 'Unduh', 'Скачать', 'पाएँ', 'Laden', 'Obtenir'],
   d_slicerush:  ['Guía la cuchilla, parte todo por la mitad.', 'Guie a lâmina, corte tudo ao meio.', 'Arahkan pisau, belah semuanya.', 'Веди лезвие, режь всё пополам.', 'ब्लेड चलाओ, सब कुछ दो टुकड़े करो।', 'Lenk die Klinge, schneide alles entzwei.', 'Guide la lame, coupe tout en deux.'],
   d_motorworks: ['Monta la línea, haz crecer tu fábrica.', 'Monte a linha, faça a fábrica crescer.', 'Bangun jalur, besarkan pabrik mobilmu.', 'Строй линию, расширяй автозавод.', 'लाइन बनाओ, कार फ़ैक्टरी बढ़ाओ।', 'Bau die Linie, lass dein Autowerk wachsen.', 'Monte la ligne, agrandis ton usine.'],
-  rateTitle: ['¿Te gusta Peelo?', 'Está curtindo o Peelo?', 'Suka Peelo?', 'Нравится Peelo?', 'Peelo पसंद आ रहा है?', 'Gefällt dir Peelo?', 'Tu aimes Peelo ?'],
-  rateBody:  ['Una valoración en Google Play ayuda más de lo que crees.', 'Uma avaliação no Google Play ajuda mais do que você imagina.', 'Rating di Google Play sangat membantu, lebih dari yang kamu kira.', 'Оценка в Google Play помогает больше, чем кажется.', 'Google Play पर रेटिंग आपकी सोच से ज़्यादा मदद करती है।', 'Eine Bewertung bei Google Play hilft mehr, als du denkst.', 'Une note sur Google Play aide plus que tu ne le crois.'],
-  rateGo:    ['⭐ Valorar', '⭐ Avaliar', '⭐ Beri rating', '⭐ Оценить', '⭐ रेट करें', '⭐ Bewerten', '⭐ Noter'],
-  rateLater: ['Más tarde', 'Depois', 'Nanti', 'Позже', 'बाद में', 'Später', 'Plus tard'],
   complete:  ['¡Nivel superado!', 'Nível concluído!', 'Level selesai!', 'Уровень пройден!', 'लेवल पूरा!', 'Level geschafft!', 'Niveau terminé !'],
   dblIt:     ['📺 Duplicar', '📺 Dobrar', '📺 Lipat gandakan', '📺 Удвоить', '📺 दोगुना करें', '📺 Verdoppeln', '📺 Doubler'],
   plus15:    ['📺 +15 segundos', '📺 +15 segundos', '📺 +15 detik', '📺 +15 секунд', '📺 +15 सेकंड', '📺 +15 Sekunden', '📺 +15 secondes'],
@@ -5749,7 +5731,6 @@ const GERI_EKRAN = {
   daily: 'dailyBtn',
   tchest: 'tchestClose',
   diger: 'digerClose',
-  rate: 'rateLater',
   diag: 'diagClose',
   // Bitiş perdesi: oyunun kendi "ana menü" düğmesi. Perdeyi elle
   // kapatmak turu yarım bırakırdı.
@@ -26842,6 +26823,11 @@ const APP_VERSION = 'dev';
         !!(_Cap && _Cap.Plugins && _Cap.Plugins.AdMob))
       + row('reklamsız', yn(adsRemoved())));
 
+    h += bolum('PUAN KARTI', () =>
+      row('istek', `${yn(PUAN_ON)} · ${rate.asks} kez`
+        + (rate.last ? ' · son ' + new Date(rate.last).toLocaleDateString('tr-TR') : '')
+        + (puanHata ? ' · ' + puanHata : ''), PUAN_ON && !puanHata));
+
     h += bolum('ANALİTİK', () =>
       row('Firebase', yn(ANALYTICS_ON), ANALYTICS_ON)
       + row('olay', _faLog.length
@@ -28998,12 +28984,8 @@ function onCleared() {
     (kazanc ? ` · ${kazanc.ikon} ${kazanc.n}/${kazanc.hedef}` : '');
   showOverlay(T('complete') + ' 🎉', sub, T('next'), nextLevel, false);
   offerReward(earned, cleared, advanced ? level : 0, kazanc && kazanc.kaplama);
-  // Sandıktan sonra: ödül anının üstüne binmesin, oyuncu kazandığını
-  // görsün, sonra sorulsun.
-  // "Sonraki"ye çoktan basana sorulmuyor: soru yeni bölümün üstüne açılıyor
-  // ve arkasında saat işliyordu.
-  const tur = turNo;
-  if (rateDue(earned)) setTimeout(() => { if (state === 'won' && turNo === tur) askRate(); }, 2600);
+  // İzin sorusundan önce bakılıyor: aynı ekranda iki soru üst üste binmesin.
+  puanPlanla(earned, cleared);
   // Bildirim: izin üçüncü bölümden sonra bir kez sorulur, zamanlama her
   // bölümde tazelenir — bugün oynamış oyuncuya bugün için bildirim gitmesin.
   askNotif();
@@ -29011,43 +28993,69 @@ function onCleared() {
 }
 
 // ---------------------------------------------------------------------
-// Puan istemi
+// Puan isteme
 //
-// Neden var: raftaki her rakip 4.69 ile 4.89 arasında ve 17 binden 170 bine
-// oy toplamış (Hole Em All, Hole Stars, All in Hole). Bizde sıfır oy vardı,
-// ve oyuncudan puan isteyen hiçbir yer yoktu. Puan hem sıralamayı hem de
-// mağaza sayfasındaki dönüşümü doğrudan etkiliyor, yani oy istememek
-// indirmeyi de kaybettiriyor.
+// Kart Google'ın kendisi: oyunun içinde açılıyor, oyuncu yıldıza basıp devam
+// ediyor. 70'ten önce kendi penceremiz vardı ve "Rate" oyuncuyu oyundan
+// çıkarıp mağaza sayfasına atıyordu.
 //
-// **Duygu filtresi yok, bilerek.** "Beğendin mi?" diye sorup yalnızca evet
-// diyeni mağazaya yollamak yaygın bir kalıp ama Play'in kurallarına aykırı:
-// dürüst puanı caydırmak sayılıyor. Burada soru düz soruluyor, iki düğme de
-// aynı dürüst yere çıkıyor — biri şimdi, biri sonra.
+// Google'ın kuralları: karttan önce soru yok ("beğendin mi?" dahil), kart bir
+// düğmeye bağlanmıyor, sık istenmiyor. Kartın çıkıp çıkmadığını söylemiyor;
+// biz yalnızca **istediğimizi** biliyoruz.
 //
-// Ne zaman: üç yıldızla bir bölüm bitince, yani oyuncunun iyi hissettiği an.
-// En erken beşinci bölümden sonra, en çok üç kez, ve iki istem arası en az
-// üç gün. Puan verildiyse bir daha hiç.
+// Ne zaman: canlanma kullanılmadan üç yıldızla biten bir bölümden 2.6 saniye
+// sonra (sandık anının üstüne binmesin), en erken beşinci bölümde, iki istek
+// arası en az otuz gün.
+const _Puan = _Cap && _Cap.Plugins ? _Cap.Plugins.InAppReview : null;
+const PUAN_ON = !!(IS_NATIVE && _Puan);
+const RATE_AFTER = 5, RATE_GAP = 30 * 86400000, RATE_BEKLE = 2600;
+// `done`: eski pencerede "Rate"e basıp mağazaya gitmiş oyuncu. Ona bir daha
+// sorulmuyor; söz eski sürümde verilmişti.
 const rate = fhOku('fruithole_rate', {});
+for (const k of ['asks', 'last']) if (!Number.isFinite(rate[k]) || rate[k] < 0) rate[k] = 0;
 function saveRate() { fhYaz('fruithole_rate', JSON.stringify(rate)); }
-const RATE_MAX = 3, RATE_GAP = 3 * 86400000, RATE_AFTER = 5;
-const STORE_URL = 'https://play.google.com/store/apps/details?id=com.kaancetinkaya.fruithole';
+let puanBekliyor = false, puanHata = '';
 
 function rateDue(earned) {
-  if (!IS_NATIVE) return false;         // tarayıcıda gidecek bir mağaza yok
-  if (rate.done) return false;
-  if (earned < 3) return false;         // yalnızca iyi anda
+  if (!PUAN_ON || puanBekliyor || rate.done) return false;
+  if (earned < 3 || revivedThisLevel) return false;
   if ((stats.levels || 0) < RATE_AFTER) return false;
-  if ((rate.asks || 0) >= RATE_MAX) return false;
-  if (rate.last && Date.now() - rate.last < RATE_GAP) return false;
-  return true;
+  const gecen = Date.now() - rate.last;
+  // Eksi: telefonun saati geri alınmış. Yoksa istek yıllarca susabilirdi.
+  return !rate.last || gecen < 0 || gecen >= RATE_GAP;
 }
-
-function askRate() {
-  rate.asks = (rate.asks || 0) + 1;
+// Oyuncu o arada "Sonraki"ye ya da menüye basmışsa, ×2 reklamı yükleniyorsa
+// veya başka bir ekran açıksa istek yapılmıyor ve hakkı da yanmıyor.
+function puanPlanla(earned, bolum) {
+  if (!rateDue(earned)) return;
+  if (NOTIF_ON && !notif.asked) return;   // bildirim izni bu ekranda soruluyor
+  const tur = turNo;
+  setTimeout(() => {
+    if (state !== 'won' || turNo !== tur || document.hidden || _reklamSurer) return;
+    const acik = [...document.querySelectorAll('.screen.show')];
+    if (acik.length !== 1 || acik[0] !== overlayEl) return;
+    askRate(bolum);
+  }, RATE_BEKLE);
+}
+async function askRate(bolum) {
+  const once = { asks: rate.asks, last: rate.last };
+  puanBekliyor = true;
+  rate.asks++;
   rate.last = Date.now();
   saveRate();
-  document.getElementById('rate').classList.add('show');
+  analitik('rate_ask', { level: bolum, mode: 'story', count: rate.asks });
+  try { await _Puan.requestReview(); puanHata = ''; }
+  catch (e) {
+    // Açılamadı (internet yok, Play yok): otuz günü boşuna yakma.
+    puanHata = String((e && e.message) || e).slice(0, 80);
+    Object.assign(rate, once);
+    saveRate();
+  }
+  puanBekliyor = false;
 }
+// Kart ağdan geliyor ve oyuncu o arada yeni bölüme başlamış olabilir. Kart
+// oyunun üstüne açılınca sayfa gizlenmiyor, yalnızca odağı kaybediyor.
+addEventListener('blur', () => { if (puanBekliyor) pauseGame(); });
 
 document.getElementById('tchestBtn').addEventListener('click', showTchest);
 document.getElementById('tchestClose').addEventListener('click', closeTchest);
@@ -29134,22 +29142,6 @@ window.fruitHoleProducts = () => PRODUCTS.map(p => ({
   booster: p.id === 'fruithole_starter' ? STARTER_BOOSTERS : 0,
 }));
 window.fruitHoleMarkFound = id => markFound(id);
-
-document.getElementById('rateGo').addEventListener('click', () => {
-  rate.done = true;
-  saveRate();
-  document.getElementById('rate').classList.remove('show');
-  // market:// Play uygulamasını doğrudan açıyor; yoksa https aynı sayfaya
-  // tarayıcıdan gidiyor. _system, bağlantıyı oyunun WebView'ünde değil
-  // cihazın kendi uygulamasında açıyor — içeride açılırsa oyuncu oyundan
-  // çıkamıyor.
-  try { window.open('market://details?id=com.kaancetinkaya.fruithole', '_system'); }
-  catch (e) { try { window.open(STORE_URL, '_system'); } catch (e2) { } }
-});
-
-document.getElementById('rateLater').addEventListener('click', () => {
-  document.getElementById('rate').classList.remove('show');
-});
 
 function onTimeUp() {
   if (state !== 'playing') return;
@@ -30379,8 +30371,8 @@ window.fruitHoleAwards = () => ACHIEVEMENTS.map(a => ({
   done: a.at() >= a.goal,
 }));
 window.fruitHoleClaimAward = id => claimAch(ACH_BY_ID[id]);
-window.fruitHoleRate = () => ({ ...rate, due3: rateDue(3), due2: rateDue(2) });
-window.fruitHoleAskRate = () => askRate();
+window.fruitHoleRate = () => ({ ...rate, acik: PUAN_ON, bekliyor: puanBekliyor, hata: puanHata,
+  bekle: RATE_BEKLE, ara: RATE_GAP, bolum: RATE_AFTER });
 window.fruitHoleNotif = () => ({ ...notif, on: NOTIF_ON,
   when: NOTIF_ON ? notifWhen().toISOString() : null, text: notifText(), err: _notifErr });
 window.fruitHoleAskNotif = () => askNotif();

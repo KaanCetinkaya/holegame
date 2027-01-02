@@ -144,6 +144,7 @@ her olayda boş; o kayıtlar geri gelmiyor. Fruit Hole 62, Slice Rush 9 ve Motor
 | `level_start` | Bölüm başladı (yeniden deneme dahil) | `level`, `mode` (`story`/`daily`), `try` |
 | `first_move` | İlk açılışta kendiliğinden başlayan bölümde oyuncu deliği ilk kez oynattı (Fruit Hole 63'ten itibaren) | `level` |
 | `level_end` | Bölüm bitti | `level`, `mode`, `success`, `stars`, `reason` (`time`/`stuck`), `revived`, günlükte `score`; hikâyede geçince ve süre bitince `time_given`, `time_used` (sn), `time_pct` (bulmacada yok) |
+| `rate_ask` | Play'in puan kartı istendi (70'ten itibaren; gösterildiği ya da puan verildiği bilinmiyor) | `level` (biten bölüm), `mode`, `count` |
 | `ad_rewarded` | Ödüllü reklam teklifi | `where` (`revive` ya da düğme kimliği), `ok`, `level` |
 | `ad_interstitial` | Geçiş reklamı gösterildi | `level` |
 | `iap_purchase` / `iap_cancel` | Satın alma | `product`, `level` |

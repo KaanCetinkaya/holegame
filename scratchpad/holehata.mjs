@@ -50,6 +50,7 @@ async function ac(kayit = {}, { native = false, satin = [], saat = null, inter =
         prepareRewardVideoAd: () => { R.hazirla++; return new Promise(r => { R.yuklendi = r; }); },
         showRewardVideoAd: () => { R.goster++; return new Promise(() => {}); },
       },
+      InAppReview: { requestReview: async () => {} },
       NativePurchases: {
         getProducts: async () => ({ products: [] }), getPurchases: async () => ({ purchases: satin }),
         acknowledgePurchase: async () => {}, consumePurchase: async () => {},
@@ -234,9 +235,10 @@ const VAKA = {
     ok(!await pg.acik('durakKart'), 'kart menüde kalmıyor');
     await pg.bolum(9); await pg.evaluate(() => { window.fruitHoleGiveTime(500); window.fruitHoleClear(); });
     await pg.tik('actionBtn'); await uyu(3200);
-    ok(!await pg.acik('rate'), 'puan sorusu yeni bölümün üstünde değil');
+    const istek = () => pg.evaluate(() => window.fruitHoleRate().asks);
+    ok(await istek() === 0, 'puan kartı yeni bölümün üstüne istenmiyor');
     await pg.evaluate(() => { window.fruitHoleGiveTime(500); window.fruitHoleClear(); }); await uyu(3200);
-    ok(await pg.acik('rate'), 'bekleyen oyuncuya soruluyor');
+    ok(await istek() === 1, 'bekleyen oyuncuya isteniyor');
     return pg;
   },
   async 'satın alımları geri yükle cevabını gösteriyor'(ok) {

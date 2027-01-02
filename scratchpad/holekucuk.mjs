@@ -86,7 +86,7 @@ for (const b of BOYUTLAR) {
     await pg.evaluate(ad => {
       // Her seferinde menüye dön: üst üste açılan ekranlar birbirinin
       // üstünde ölçülür.
-      for (const s of ['levels', 'upgrades', 'goals', 'shop', 'collection', 'daily', 'tchest', 'rate', 'diag'])
+      for (const s of ['levels', 'upgrades', 'goals', 'shop', 'collection', 'daily', 'tchest', 'diag'])
         document.getElementById(s)?.classList.remove('show');
       document.getElementById('menu')?.classList.add('show');
       if (ad) document.getElementById(ad)?.click();

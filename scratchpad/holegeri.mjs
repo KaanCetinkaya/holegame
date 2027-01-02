@@ -45,7 +45,7 @@ await pg.evaluate(() => { document.getElementById('dailyBtn')?.click(); });
 await pg.waitForTimeout(400);
 
 const EKRANLAR = ['levels', 'shop', 'goals', 'upgrades', 'collection',
-                  'daily', 'tchest', 'rate', 'diag', 'pause', 'overlay'];
+                  'daily', 'tchest', 'diag', 'pause', 'overlay'];
 const durum = () => pg.evaluate(ids => ({
   ekran: ids.filter(i => document.getElementById(i)?.classList.contains('show')).join(',') || '(yok)',
   menu: !!document.getElementById('menu')?.classList.contains('show'),

@@ -1101,6 +1101,12 @@ Paketin kopyası: `paketler/fruithole-68-1.21.aab`. On dilde:
 </fr-FR>
 ```
 
+## 70 (1.23) — oyun içi puan kartı  *(hazırlanıyor, gönderilmedi)*
+
+Oyuncunun gördüğü tek fark: puan istemi artık Google'ın kendi kartı, oyundan
+çıkmadan açılıyor. Kendi başına duyurulacak bir şey değil, o yüzden not olarak
+**aşağıdaki 69'un metni aynen** kullanılıyor; etkinlik tarihleri hâlâ ileride.
+
 ## 69 (1.22) — Çiçek Günleri  *(1 Ocak 2027'de üretim incelemesine gönderildi, %100)*
 
 Etkinlik telefonun tarihiyle **20 Mart**'ta açılıp **4 Nisan** gece yarısı
