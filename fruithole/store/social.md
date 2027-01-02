@@ -2238,3 +2238,7 @@ aramasında 2. sırada. Ad 29 Aralık'ta değişti. Yeni bio (sınır 80 karakte
 ```
 Free on Google Play 🕳️ search "Black Hole Fruit Game" #solodev
 ```
+
+**2 Ocak 2027:** Kaan bu bio'yu @peelogame'e telefondan yazdı ve telefonda
+yenisini görüyor; tiktok.com aynı gün hâlâ eskisini gösteriyordu, 3 Ocak'ta
+yeniden bakılacak. @peelogame_0'ın sitedeki bio'su da eski adı taşıyor.
