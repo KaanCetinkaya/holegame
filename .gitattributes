@@ -1,0 +1,10 @@
+# Satır sonları her makinede LF.
+#
+# Depodaki metin dosyalarının hepsi zaten LF'ydi, ama Kaan'ın makinesinde
+# `core.autocrlf=true` çalışma kopyasını CRLF'ye çeviriyordu. Bunun iki
+# bedeli oldu (9 Aralık): her commit'te "LF will be replaced by CRLF"
+# uyarısı, ve karakter sayan araçların (`holelisting`, `store-paste.mjs`)
+# her satır sonunu iki saymasıyla mağaza açıklamasının yanlışlıkla
+# "4079/4000, sığmıyor" görünmesi. Konteynerde ölçülen dosya ile Kaan'ın
+# makinesindeki dosya artık aynı bayt.
+* text=auto eol=lf
